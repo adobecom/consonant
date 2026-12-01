@@ -1,0 +1,20 @@
+{
+  "why": "css/core is the frozen layer Milo consumes: the 0.0.21 files (core/baseline, copied from the 0.0.21 release commit 8bbcb9ef) plus only the changes listed here. Everything newer lives in css/dev. Add a patch only when a consumer of the core asks for it, and name the ticket.",
+  "baseline": "0.0.21",
+  "patches": [
+    {
+      "file": "tokens.responsive.md.css",
+      "from": "@media (min-width: 1024px) {",
+      "to": "@media (width >= 768px) {",
+      "ticket": "MWPW-206973",
+      "why": "The tablet tier starts at 768, not 1024."
+    },
+    {
+      "file": "tokens.semantic.dark.css",
+      "from": "--s2a-color-content-eyebrow: var(--s2a-color-transparent-white-48);",
+      "to": "--s2a-color-content-eyebrow: var(--s2a-color-transparent-white-64);",
+      "ticket": "DOTCOM-201966",
+      "why": "Dark eyebrow text is 64% white, for contrast and to match content-subtle."
+    }
+  ]
+}
