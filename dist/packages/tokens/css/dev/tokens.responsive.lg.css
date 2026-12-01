@@ -82,15 +82,19 @@
   --s2a-typography-line-height-legal: var(--s2a-font-line-height-sm);
 
   /* Other */
-  --s2a-cards-immersive-padding: var(--s2a-spacing-xl);
-  --s2a-hover-list-number-container-width: 64px;
-  --s2a-hover-list-padding-vertical: var(--s2a-spacing-lg);
-  --s2a-segmented-control-segment-padding-x: var(--s2a-spacing-20);
-  --s2a-segmented-control-track-radius: var(--s2a-border-radius-16);
-  --s2a-side-by-side-max-width-overlay: 400px;
-  --s2a-side-by-side-padding-overlay: var(--s2a-spacing-xl);
-  --s2a-side-by-side-padding-underlay: var(--s2a-spacing-lg);
-  --s2a-tab-side-padding: var(--s2a-spacing-lg);
+  --s2a-cards-immersive-padding: var(--s2a-spacing-xl); /** COMPONENT TOKEN. Flagged 2026-12-01: origin unknown, first shipped in 0.0.22. Review before the next release. */
+  --s2a-hover-list-number-container-width: 64px; /** COMPONENT TOKEN. */
+  --s2a-hover-list-padding-vertical: var(--s2a-spacing-lg); /** COMPONENT TOKEN. */
+  --s2a-play-pause-button-size: var(--s2a-spacing-xl); /** COMPONENT TOKEN. */
+  --s2a-play-pause-focus-ring: 34px; /** COMPONENT TOKEN. */
+  --s2a-play-pause-icon-size: var(--s2a-spacing-12); /** COMPONENT TOKEN. */
+  --s2a-segmented-control-segment-padding-x: var(--s2a-spacing-20); /** COMPONENT TOKEN. */
+  --s2a-segmented-control-track-radius: var(--s2a-border-radius-16); /** COMPONENT TOKEN. */
+  --s2a-side-by-side-max-width-overlay: 400px; /** COMPONENT TOKEN. */
+  --s2a-side-by-side-padding-overlay: var(--s2a-spacing-xl); /** COMPONENT TOKEN. */
+  --s2a-side-by-side-padding-padding-reflow-32-24-16: var(--s2a-spacing-xl); /** COMPONENT TOKEN. Flagged 2026-12-01: name repeats &quot;padding&quot; and bakes values in. Never released. Rename or remove before the next release. */
+  --s2a-side-by-side-padding-underlay: var(--s2a-spacing-lg); /** COMPONENT TOKEN. */
+  --s2a-tab-side-padding: var(--s2a-spacing-lg); /** COMPONENT TOKEN. */
 }
 
 }

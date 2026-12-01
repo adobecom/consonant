@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/adobecom/consonant/main/releases/manifest.schema.json",
   "name": "@adobecom/s2a-tokens",
-  "version": "0.0.23",
-  "released": "2026-09-25",
+  "version": "0.0.24",
+  "released": "2026-12-01",
   "spec": "w3c-design-tokens",
   "semver": true,
   "cssVarPrefix": "--s2a-",
   "artifact": {
     "tarball": {
-      "url": "https://raw.githubusercontent.com/adobecom/consonant/main/releases/adobecom-s2a-tokens-0.0.23.tgz",
-      "integrity": "sha256-nxOucmf3+nnFiXtoQQQ3e/cDAwWsH2OM5L6NmpAcMMg=",
-      "bytes": 30008
+      "url": "https://raw.githubusercontent.com/adobecom/consonant/main/releases/adobecom-s2a-tokens-0.0.24.tgz",
+      "integrity": "sha256-oRG/pbXuWIxjBw4MxsR6SX1YcU0MiBtWCxkzR8la1o8=",
+      "bytes": 34190
     },
     "css": {
       "primitives": "css/tokens.primitives.css",
@@ -38,6 +38,13 @@
       ]
     },
     {
+      "name": "Primitives / Color / Theme",
+      "slug": "primitives-color-theme",
+      "modes": [
+        "light"
+      ]
+    },
+    {
       "name": "S2A / Semantic / Dimension / Static",
       "slug": "s2a-semantic-dimension-static",
       "modes": [
@@ -46,10 +53,13 @@
       ]
     },
     {
-      "name": "S2A / Primitives / Color / Theme",
-      "slug": "s2a-primitives-color-theme",
+      "name": "C2 / Design Guides",
+      "slug": "c2-design-guides",
       "modes": [
-        "light"
+        "show-spacers",
+        "show-safe-areas",
+        "show-all",
+        "hide-all"
       ]
     },
     {
@@ -63,11 +73,10 @@
       ]
     },
     {
-      "name": "Typography",
-      "slug": "typography",
+      "name": "Primitives (Core)",
+      "slug": "primitives-core",
       "modes": [
-        "mode-1",
-        "modeless"
+        "mode-1"
       ]
     },
     {
@@ -78,8 +87,23 @@
       ]
     },
     {
-      "name": "Primitives (Core)",
-      "slug": "primitives-core",
+      "name": "Typography",
+      "slug": "typography",
+      "modes": [
+        "modeless",
+        "mode-1"
+      ]
+    },
+    {
+      "name": "S2A / Primitives / Color / Theme",
+      "slug": "s2a-primitives-color-theme",
+      "modes": [
+        "light"
+      ]
+    },
+    {
+      "name": "•S Typography",
+      "slug": "s-typography",
       "modes": [
         "mode-1"
       ]
@@ -93,41 +117,10 @@
       ]
     },
     {
-      "name": "Primitives / Color / Theme",
-      "slug": "primitives-color-theme",
-      "modes": [
-        "light"
-      ]
-    },
-    {
-      "name": "•S Typography",
-      "slug": "s-typography",
-      "modes": [
-        "mode-1"
-      ]
-    },
-    {
       "name": "Specs Layout",
       "slug": "specs-layout",
       "modes": [
         "default"
-      ]
-    },
-    {
-      "name": "S2A / Min-Max",
-      "slug": "s2a-min-max",
-      "modes": [
-        "min",
-        "max"
-      ]
-    },
-    {
-      "name": "C2 / Design Guides",
-      "slug": "c2-design-guides",
-      "modes": [
-        "show-all",
-        "hide-all",
-        "show-spacers"
       ]
     },
     {
@@ -140,7 +133,7 @@
       ]
     }
   ],
-  "tokenCount": 589,
+  "tokenCount": 621,
   "changelog": "https://github.com/adobecom/consonant/blob/main/packages/tokens/CHANGELOG.md",
   "generatedBy": "build-release-manifest.js"
 }

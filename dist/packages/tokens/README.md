@@ -68,7 +68,14 @@ The design tokens follow a **three-tier system** that maps directly to our Figma
 
 Every tier builds on the one below it.
 
-The CSS output currently includes primitives and semantic tokens. Component tokens are filtered out from the build output until they are ready for use.
+The CSS output comes in two layers:
+
+- `css/dev/` and `css/min/tokens.min.css`: every token the design system has today, component tokens included.
+- `css/core/`: the frozen layer. The 0.0.21 files (`core/baseline/`) plus only the changes listed in `core/patches.json`, each with its ticket. Take this layer when you want a stable set that changes only on request (Milo does).
+
+The build fails if a patch does not fit the baseline, or if a patched value is not also in the fresh `css/dev` build (`scripts/core-layer.js`). To change the core, add a patch with a ticket; do not edit the baseline.
+
+> The sections below that say component tokens are "filtered out" and name `tokens.component*.css` describe an earlier plan that was never shipped. Component color tokens are in the semantic theme files in `css/dev/`.
 
 ---
 

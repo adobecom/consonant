@@ -49,56 +49,6 @@
       }
     },
     "containers": {
-      "legacy-retire": {
-        "_static": {
-          "$type": "number",
-          "$value": 1440,
-          "$description": "DESIGN ONLY",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": false,
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "codeSyntax": {
-                "WEB": "var(--s2a-containers-legacy-(retire)-_static)"
-              }
-            }
-          }
-        },
-        "_grid-container-max-width": {
-          "$type": "number",
-          "$value": 1440,
-          "$description": "DESIGN ONLY",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": false,
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "codeSyntax": {
-                "WEB": "var(--s2a-containers-legacy-(retire)-_grid-container-max-width)"
-              }
-            }
-          }
-        },
-        "_grid-container-min-width": {
-          "$type": "number",
-          "$value": 1200,
-          "$description": "DESIGN ONLY",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": false,
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "codeSyntax": {
-                "WEB": "var(--s2a-containers-legacy-(retire)-_grid-container-min-width)"
-              }
-            }
-          }
-        }
-      },
       "default": {
         "_static": {
           "$type": "number",
@@ -165,7 +115,7 @@
           }
         }
       },
-      "fixed-offset": {
+      "fixed": {
         "_static": {
           "$type": "number",
           "$value": 1920,
@@ -615,9 +565,45 @@
             }
           }
         },
-        "_margin-offset-reflow": {
+        "_margin-offset-reflow-default": {
           "$type": "number",
-          "$value": "{s2a.spacing.lg}",
+          "$value": "{s2a.margin.128}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "WIDTH_HEIGHT",
+                "GAP",
+                "FONT_VARIATIONS"
+              ],
+              "codeSyntax": {
+                "WEB": "var(--s2a-viewport-side-margins-_margin-offset-reflow)"
+              }
+            }
+          }
+        },
+        "_margin-offset-reflow-sm": {
+          "$type": "number",
+          "$value": "{s2a.margin.128}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "WIDTH_HEIGHT",
+                "GAP",
+                "FONT_VARIATIONS"
+              ],
+              "codeSyntax": {
+                "WEB": "var(--s2a-viewport-side-margins-_margin-offset-reflow)"
+              }
+            }
+          }
+        },
+        "_margin-offset-reflow-24": {
+          "$type": "number",
+          "$value": "{s2a.margin.24}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -1729,6 +1715,50 @@
         }
       }
     },
+    "play-pause": {
+      "button-size": {
+        "$type": "number",
+        "$value": "{s2a.spacing.xl}",
+        "$description": "COMPONENT TOKEN.",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "codeSyntax": {}
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "number",
+        "$value": "{s2a.spacing.12}",
+        "$description": "COMPONENT TOKEN.",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "codeSyntax": {}
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "number",
+        "$value": 34,
+        "$description": "COMPONENT TOKEN.",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "codeSyntax": {}
+          }
+        }
+      }
+    },
     "app-card": {
       "padding": {
         "$type": "number",
@@ -1848,7 +1878,7 @@
       "number-container-width": {
         "$type": "number",
         "$value": 64,
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -1862,7 +1892,7 @@
       "padding-vertical": {
         "$type": "number",
         "$value": "{s2a.spacing.lg}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2018,7 +2048,7 @@
       "padding-overlay": {
         "$type": "number",
         "$value": "{s2a.spacing.2xl}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2032,7 +2062,7 @@
       "max-width-overlay": {
         "$type": "number",
         "$value": 400,
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2046,7 +2076,7 @@
       "padding-underlay": {
         "$type": "number",
         "$value": "{s2a.spacing.2xl}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2056,13 +2086,29 @@
             "codeSyntax": {}
           }
         }
+      },
+      "padding": {
+        "padding-reflow-32-24-16": {
+          "$type": "number",
+          "$value": "{s2a.spacing.xl}",
+          "$description": "COMPONENT TOKEN. Flagged 2026-12-01: name repeats &quot;padding&quot; and bakes values in. Never released. Rename or remove before the next release.",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "GAP"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
       }
     },
     "tab": {
       "side-padding": {
         "$type": "number",
         "$value": "{s2a.spacing.lg}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2079,7 +2125,7 @@
         "padding": {
           "$type": "number",
           "$value": "{s2a.spacing.2xl}",
-          "$description": "",
+          "$description": "COMPONENT TOKEN. Flagged 2026-12-01: origin unknown, first shipped in 0.0.22. Review before the next release.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -2224,7 +2270,7 @@
       "track-radius": {
         "$type": "number",
         "$value": "{s2a.border.radius.16}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2238,7 +2284,7 @@
       "segment-padding-x": {
         "$type": "number",
         "$value": "{s2a.spacing.20}",
-        "$description": "",
+        "$description": "COMPONENT TOKEN.",
         "$extensions": {
           "com.figma": {
             "hiddenFromPublishing": false,
@@ -2497,30 +2543,48 @@
       }
     },
     "component": {
-      "button": {
-        "_corner-radius": {
+      "news-item": {
+        "side-padding": {
           "$type": "number",
-          "$value": 20,
+          "$value": "{s2a.spacing.lg}",
           "$description": "",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
               "scopes": [
-                "CORNER_RADIUS"
+                "GAP"
               ],
               "codeSyntax": {}
             }
           }
-        },
-        "_focus-radius": {
+        }
+      },
+      "news-item-2": {
+        "side-padding": {
           "$type": "number",
-          "$value": 22,
+          "$value": "{s2a.spacing.lg}",
           "$description": "",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
               "scopes": [
-                "CORNER_RADIUS"
+                "GAP"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
+      },
+      "media-modal": {
+        "_transcript-max-width": {
+          "$type": "number",
+          "$value": 600,
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "WIDTH_HEIGHT"
               ],
               "codeSyntax": {}
             }

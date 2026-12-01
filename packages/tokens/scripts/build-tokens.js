@@ -102,6 +102,7 @@ const {
   sortSemanticThemeCssVars,
 } = require("./utils/css-file-utils");
 
+const { buildCore } = require("./core-layer");
 const PACKAGE_DIR = path.join(__dirname, "..");
 const FIGMA_TOKENS_DIR = path.join(PACKAGE_DIR, "json");
 const FIGMA_METADATA_PATH = path.join(FIGMA_TOKENS_DIR, "metadata.json");
@@ -1275,6 +1276,24 @@ async function buildFromFigma() {
   // 5. MINIFY ALL FILES
   // ============================================================================
   await minifyAllCssFiles();
+
+  // ============================================================================
+  // 5b. CORE LAYER (css/core): the frozen files a consumer of the core takes,
+  // 0.0.21 plus core/patches.json. css/dev and tokens.min.css are untouched.
+  // See scripts/core-layer.js.
+  // ============================================================================
+  {
+    const cssDir = path.join(process.cwd(), "dist", "packages", "tokens", "css");
+    const core = await buildCore({
+      baselineDir: path.join(PACKAGE_DIR, "core", "baseline"),
+      patchesFile: path.join(PACKAGE_DIR, "core", "patches.json"),
+      devDir: path.join(cssDir, "dev"),
+      coreDir: path.join(cssDir, "core"),
+    });
+    console.log(
+      `✓ Core layer: css/core written from ${core.baseline} with ${core.patches} patches (${core.files} files)`,
+    );
+  }
 
   // ============================================================================
   // 6. COPY PACKAGE FILES

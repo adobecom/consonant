@@ -1401,6 +1401,224 @@
           }
         }
       }
+    },
+    "margin": {
+      "8": {
+        "$type": "number",
+        "$value": "{spacing.8}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-xs)"
+            }
+          }
+        }
+      },
+      "12": {
+        "$type": "number",
+        "$value": "{spacing.12}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-sm)"
+            }
+          }
+        }
+      },
+      "16": {
+        "$type": "number",
+        "$value": "{spacing.16}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-md)"
+            }
+          }
+        }
+      },
+      "24": {
+        "$type": "number",
+        "$value": "{spacing.24}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-lg)"
+            }
+          }
+        }
+      },
+      "32": {
+        "$type": "number",
+        "$value": "{spacing.32}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-xl)"
+            }
+          }
+        }
+      },
+      "40": {
+        "$type": "number",
+        "$value": "{spacing.40}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-2xl)"
+            }
+          }
+        }
+      },
+      "48": {
+        "$type": "number",
+        "$value": "{spacing.48}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-3xl)"
+            }
+          }
+        }
+      },
+      "64": {
+        "$type": "number",
+        "$value": "{spacing.64}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-4xl)"
+            }
+          }
+        }
+      },
+      "80": {
+        "$type": "number",
+        "$value": "{s2a.spacing.80}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-layout-sm)"
+            }
+          }
+        }
+      },
+      "96": {
+        "$type": "number",
+        "$value": "{s2a.spacing.96}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-layout-md)"
+            }
+          }
+        }
+      },
+      "128": {
+        "$type": "number",
+        "$value": "{s2a.spacing.128}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-layout-lg)"
+            }
+          }
+        }
+      },
+      "none": {
+        "$type": "number",
+        "$value": "{spacing.0}",
+        "$description": "DESIGN ONLY",
+        "$extensions": {
+          "com.figma": {
+            "hiddenFromPublishing": false,
+            "scopes": [
+              "TEXT_CONTENT",
+              "WIDTH_HEIGHT",
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--s2a-spacing-none)"
+            }
+          }
+        }
+      }
     }
   }
 }
