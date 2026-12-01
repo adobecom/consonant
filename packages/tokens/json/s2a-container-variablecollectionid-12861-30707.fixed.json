@@ -1,8 +1,40 @@
 {
-  "container-margins": {
-    "_side-margins-mode": {
+  "container-margins-mode": {
+    "_-default-side-margins-mode": {
       "$type": "number",
-      "$value": "{s2a.viewport.side-margins._margin-offset-reflow}",
+      "$value": "{s2a.viewport.side-margins._margin-offset-reflow-default}",
+      "$description": "DESIGN ONLY",
+      "$extensions": {
+        "com.figma": {
+          "hiddenFromPublishing": false,
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP",
+            "FONT_VARIATIONS"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "_-sm-5xs-side-margins-mode": {
+      "$type": "number",
+      "$value": "{s2a.viewport.side-margins._margin-offset-reflow-sm}",
+      "$description": "DESIGN ONLY",
+      "$extensions": {
+        "com.figma": {
+          "hiddenFromPublishing": false,
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP",
+            "FONT_VARIATIONS"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "_-static-24-side-margins-mode": {
+      "$type": "number",
+      "$value": "{s2a.viewport.side-margins._margin-offset-reflow-24}",
       "$description": "DESIGN ONLY",
       "$extensions": {
         "com.figma": {
@@ -18,7 +50,7 @@
     },
     "_container-max-mode": {
       "$type": "number",
-      "$value": "{s2a.containers.fixed-offset._grid-container-max-width}",
+      "$value": "{s2a.containers.fixed._grid-container-max-width}",
       "$description": "DESIGN ONLY",
       "$extensions": {
         "com.figma": {

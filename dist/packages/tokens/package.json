@@ -1,6 +1,6 @@
 {
   "name": "@adobecom/s2a-tokens",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "repository": {
     "type": "git",
     "url": "https://github.com/adobecom/consonant.git"
@@ -33,6 +33,15 @@
     "./css/tokens.responsive.md.css": "./css/dev/tokens.responsive.md.css",
     "./css/tokens.responsive.lg.css": "./css/dev/tokens.responsive.lg.css",
     "./css/tokens.responsive.xl.css": "./css/dev/tokens.responsive.xl.css",
+    "./core/tokens.primitives.css": "./css/core/tokens.primitives.css",
+    "./core/tokens.primitives.light.css": "./css/core/tokens.primitives.light.css",
+    "./core/tokens.semantic.css": "./css/core/tokens.semantic.css",
+    "./core/tokens.semantic.light.css": "./css/core/tokens.semantic.light.css",
+    "./core/tokens.semantic.dark.css": "./css/core/tokens.semantic.dark.css",
+    "./core/tokens.responsive.sm.css": "./css/core/tokens.responsive.sm.css",
+    "./core/tokens.responsive.md.css": "./css/core/tokens.responsive.md.css",
+    "./core/tokens.responsive.lg.css": "./css/core/tokens.responsive.lg.css",
+    "./core/tokens.responsive.xl.css": "./css/core/tokens.responsive.xl.css",
     "./css/tokens.min.css": "./css/min/tokens.min.css",
     "./package.json": "./package.json"
   },
