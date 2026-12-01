@@ -4,7 +4,7 @@
       "background": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.900}",
+          "$value": "{s2a.color.gray.25}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -20,7 +20,7 @@
         },
         "subtle": {
           "$type": "color",
-          "$value": "{s2a.color.gray.700}",
+          "$value": "{s2a.color.gray.50}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -68,7 +68,7 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -120,7 +120,7 @@
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.300}",
+          "$value": "{s2a.color.gray.800}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -152,7 +152,7 @@
         },
         "strong": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.900}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -168,7 +168,7 @@
         },
         "knockout": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -184,7 +184,7 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
+          "$value": "{s2a.color.gray.25}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -266,7 +266,7 @@
       "content": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -282,7 +282,7 @@
         },
         "subtle": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.white.64}",
+          "$value": "{s2a.color.transparent.black.64}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -298,7 +298,7 @@
         },
         "strong": {
           "$type": "color",
-          "$value": "{s2a.color.gray.600}",
+          "$value": "{s2a.color.gray.900}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -330,8 +330,8 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
-          "$description": "Text and icon color for content on always-light surfaces — surfaces that stay light regardless of page or section mode (e.g. active state pills, surface-default cards used in a dark context). Resolves to the same dark value in both Light and Dark modes. Counterpart to content/knockout, which is always white for always-dark surfaces.",
+          "$value": "{s2a.color.content.knockout}",
+          "$description": "Text and icons on an inverse surface (background/inverse, surface/inverse): white in Light mode, black in Dark mode. The opposite of content/default. Restored to its 0.0.21 values on 2026-12-01.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -346,8 +346,8 @@
         },
         "on-inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
-          "$description": "Text and icon color for content on always-light surfaces — surfaces that stay light regardless of page or section mode (e.g. active state pills, surface-default cards used in a dark context). Resolves to the same dark value in both Light and Dark modes. Counterpart to content/knockout, which is always white for always-dark surfaces.",
+          "$value": "{s2a.color.gray.25}",
+          "$description": "Same values as content/inverse. Added in 0.0.22 and kept for the components that already use it. Prefer content/inverse.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -355,15 +355,15 @@
                 "ALL_SCOPES"
               ],
               "codeSyntax": {
-                "WEB": "var(--s2a-color-content-inverse)"
+                "WEB": "var(--s2a-color-content-on-inverse)"
               }
             }
           }
         },
         "on-inverse-subtle": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.black.64}",
-          "$description": "Text and icon color for content on always-light surfaces — surfaces that stay light regardless of page or section mode (e.g. active state pills, surface-default cards used in a dark context). Resolves to the same dark value in both Light and Dark modes. Counterpart to content/knockout, which is always white for always-dark surfaces.",
+          "$value": "{s2a.color.transparent.white.64}",
+          "$description": "Secondary text on an inverse surface: 64% white in Light mode, 64% black in Dark mode.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -371,7 +371,7 @@
                 "ALL_SCOPES"
               ],
               "codeSyntax": {
-                "WEB": "var(--s2a-color-content-inverse)"
+                "WEB": "var(--s2a-color-content-on-inverse-subtle)"
               }
             }
           }
@@ -428,7 +428,7 @@
         },
         "heading": {
           "$type": "color",
-          "$value": "{s2a.color.content.knockout}",
+          "$value": "{s2a.color.content.default}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -444,7 +444,7 @@
         },
         "subheading": {
           "$type": "color",
-          "$value": "{s2a.color.content.knockout}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -492,7 +492,7 @@
         },
         "eyebrow": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.white.48}",
+          "$value": "{s2a.color.transparent.black.64}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -508,7 +508,7 @@
         },
         "label": {
           "$type": "color",
-          "$value": "{s2a.color.content.knockout}",
+          "$value": "{s2a.color.content.default}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -542,7 +542,7 @@
       "page": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
+          "$value": "{s2a.color.gray.25}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -556,7 +556,7 @@
         },
         "subtle": {
           "$type": "color",
-          "$value": "{s2a.color.gray.900}",
+          "$value": "{s2a.color.gray.75}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -570,7 +570,7 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -583,76 +583,9 @@
           }
         }
       },
-      "scrim": {
+      "tranparency-scrim-stroke": {
         "transparent": {
-          "scrim-opacity-00": {
-            "$type": "color",
-            "$value": "{s2a.color.transparent.white.00}",
-            "$description": "DESIGN ONLY",
-            "$extensions": {
-              "com.figma": {
-                "hiddenFromPublishing": false,
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL",
-                  "EFFECT_COLOR"
-                ],
-                "codeSyntax": {}
-              }
-            }
-          },
-          "scrim-opacity-64": {
-            "$type": "color",
-            "$value": "{s2a.color.transparent.white.64}",
-            "$description": "DESIGN ONLY",
-            "$extensions": {
-              "com.figma": {
-                "hiddenFromPublishing": false,
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL",
-                  "STROKE_COLOR",
-                  "EFFECT_COLOR"
-                ],
-                "codeSyntax": {}
-              }
-            }
-          },
-          "scrim-opacity-72": {
-            "$type": "color",
-            "$value": "{s2a.color.transparent.white.72}",
-            "$description": "DESIGN ONLY",
-            "$extensions": {
-              "com.figma": {
-                "hiddenFromPublishing": false,
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL",
-                  "STROKE_COLOR",
-                  "EFFECT_COLOR"
-                ],
-                "codeSyntax": {}
-              }
-            }
-          },
-          "scrim-opacity-88": {
-            "$type": "color",
-            "$value": "{s2a.color.transparent.white.88}",
-            "$description": "DESIGN ONLY",
-            "$extensions": {
-              "com.figma": {
-                "hiddenFromPublishing": false,
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL",
-                  "STROKE_COLOR",
-                  "EFFECT_COLOR"
-                ],
-                "codeSyntax": {}
-              }
-            }
-          },
-          "scrim-opacity-00-inverse": {
+          "opacity-00": {
             "$type": "color",
             "$value": "{s2a.color.transparent.black.00}",
             "$description": "DESIGN ONLY",
@@ -662,6 +595,70 @@
                 "scopes": [
                   "FRAME_FILL",
                   "SHAPE_FILL",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-04": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.04}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-08": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.08}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-16": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.16}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-24": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.24}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
                   "STROKE_COLOR",
                   "EFFECT_COLOR"
                 ],
@@ -669,7 +666,41 @@
               }
             }
           },
-          "scrim-opacity-64-inverse": {
+          "opacity-32": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.32}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-48": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.48}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-64": {
             "$type": "color",
             "$value": "{s2a.color.transparent.black.64}",
             "$description": "DESIGN ONLY",
@@ -686,7 +717,7 @@
               }
             }
           },
-          "scrim-opacity-72-inverse": {
+          "opacity-72": {
             "$type": "color",
             "$value": "{s2a.color.transparent.black.72}",
             "$description": "DESIGN ONLY",
@@ -703,9 +734,213 @@
               }
             }
           },
-          "scrim-opacity-88-inverse": {
+          "opacity-80": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.black.80}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-88": {
             "$type": "color",
             "$value": "{s2a.color.transparent.black.88}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-00-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.00}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-04-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.04}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-08-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.08}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-16-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.16}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-24-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.24}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-32-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.32}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-48-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.48}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-64-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.64}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-72-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.72}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-80-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.80}",
+            "$description": "DESIGN ONLY",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL",
+                  "STROKE_COLOR",
+                  "EFFECT_COLOR"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "opacity-88-inverse": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.88}",
             "$description": "DESIGN ONLY",
             "$extensions": {
               "com.figma": {
@@ -725,7 +960,7 @@
       "section": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
+          "$value": "{s2a.color.gray.25}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -741,7 +976,7 @@
       "surface": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
+          "$value": "{s2a.color.gray.25}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -769,7 +1004,7 @@
         },
         "subtle": {
           "$type": "color",
-          "$value": "{s2a.color.gray.900}",
+          "$value": "{s2a.color.gray.50}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -783,7 +1018,7 @@
         },
         "strong": {
           "$type": "color",
-          "$value": "#444444",
+          "$value": "#EEEEEE",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -797,7 +1032,7 @@
         },
         "inverse-subtle": {
           "$type": "color",
-          "$value": "{s2a.color.gray.50}",
+          "$value": "{s2a.color.gray.900}",
           "$description": "Background for surfaces that invert relative to the current page mode — dark in light mode, light in dark mode. Use for expanded or active states where the component flips to contrast against the page (e.g. ElasticCard expanded state). Zero blast radius — safe to evolve. Counterpart: surface/subtle for the resting state.",
           "$extensions": {
             "com.figma": {
@@ -811,7 +1046,7 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "Background for surfaces that invert relative to the current page mode — dark in light mode, light in dark mode. Use for expanded or active states where the component flips to contrast against the page (e.g. ElasticCard expanded state). Zero blast radius — safe to evolve. Counterpart: surface/subtle for the resting state.",
           "$extensions": {
             "com.figma": {
@@ -827,8 +1062,8 @@
       "divider": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.gray.300}",
-          "$description": "",
+          "$value": "{s2a.color.gray.800}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -843,8 +1078,8 @@
         },
         "subtle": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.white.24}",
-          "$description": "",
+          "$value": "{s2a.color.transparent.black.12}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -859,8 +1094,8 @@
         },
         "subtle-inverse": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.black.16}",
-          "$description": "",
+          "$value": "{s2a.color.transparent.white.16}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -875,8 +1110,8 @@
         },
         "strong": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
-          "$description": "",
+          "$value": "{s2a.color.gray.900}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -891,8 +1126,8 @@
         },
         "knockout": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
-          "$description": "",
+          "$value": "{s2a.color.gray.1000}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -907,8 +1142,8 @@
         },
         "inverse": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
-          "$description": "",
+          "$value": "{s2a.color.gray.25}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -925,7 +1160,7 @@
       "focus-ring": {
         "default": {
           "$type": "color",
-          "$value": "{s2a.color.blue.500}",
+          "$value": "{s2a.color.blue.900}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -963,8 +1198,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -979,8 +1214,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.black.64}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -995,8 +1230,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1014,7 +1249,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1030,7 +1265,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1046,7 +1281,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1066,7 +1301,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.black.00}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1082,7 +1317,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.black.08}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1097,8 +1332,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1116,7 +1351,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1132,7 +1367,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1151,8 +1386,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.black.00}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1167,8 +1402,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.12}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.black.08}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1183,8 +1418,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.24}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.black.12}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1202,7 +1437,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1217,8 +1452,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.white.12}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1233,8 +1468,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.transparent.white.16}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1253,8 +1488,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1267,8 +1502,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.64}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1281,8 +1516,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1298,7 +1533,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.00}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1311,8 +1546,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.12}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1325,8 +1560,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1341,8 +1576,8 @@
           "transparent": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.00}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.transparent.black.00}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1355,8 +1590,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.12}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1369,8 +1604,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.24}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$value": "{s2a.color.transparent.black.12}",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1386,7 +1621,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.blue.900}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1400,7 +1635,7 @@
             "hover": {
               "$type": "color",
               "$value": "{s2a.color.blue.1000}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1414,7 +1649,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.blue.1100}",
-              "$description": "Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
+              "$description": "COMPONENT TOKEN. Phase 1 — simplified mode-responsive token. Replaces on-light/on-dark Context variants.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1430,7 +1665,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.900}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1446,7 +1681,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.1000}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1462,7 +1697,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.1100}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1482,7 +1717,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "Knockout style — always-white/light bg for use on dark/colored surfaces.",
+              "$description": "COMPONENT TOKEN. Knockout style — always-white/light bg for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1496,7 +1731,7 @@
             "hover": {
               "$type": "color",
               "$value": "{s2a.color.gray.50}",
-              "$description": "Knockout style — always-white/light bg for use on dark/colored surfaces.",
+              "$description": "COMPONENT TOKEN. Knockout style — always-white/light bg for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1510,7 +1745,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.gray.100}",
-              "$description": "Knockout style — always-white/light bg for use on dark/colored surfaces.",
+              "$description": "COMPONENT TOKEN. Knockout style — always-white/light bg for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1525,8 +1760,8 @@
           "outline-inverse": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.black.00}",
-              "$description": "outline-inverse style — static white values for use on dark/colored surfaces.",
+              "$value": "{s2a.color.transparent.white.00}",
+              "$description": "COMPONENT TOKEN. outline-inverse style — static white values for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1539,8 +1774,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.black.08}",
-              "$description": "outline-inverse style — static white values for use on dark/colored surfaces.",
+              "$value": "{s2a.color.transparent.white.08}",
+              "$description": "COMPONENT TOKEN. outline-inverse style — static white values for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1553,8 +1788,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.black.24}",
-              "$description": "outline-inverse style — static white values for use on dark/colored surfaces.",
+              "$value": "{s2a.color.transparent.white.16}",
+              "$description": "COMPONENT TOKEN. outline-inverse style — static white values for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1573,8 +1808,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.300}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1592,7 +1827,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1608,7 +1843,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1627,8 +1862,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.300}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1646,7 +1881,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no on-light/on-dark segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1665,8 +1900,8 @@
           "outlined": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "DEPRECATED — replaced by s2a/color/border/knockout (same primitives, gray/1000 Light / gray/25 Dark). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/border/knockout (same primitives, gray/1000 Light / gray/25 Dark). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1681,8 +1916,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "DEPRECATED — replaced by s2a/color/border/knockout (same primitives, gray/1000 Light / gray/25 Dark). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/border/knockout (same primitives, gray/1000 Light / gray/25 Dark). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1698,7 +1933,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "Knockout button border — always white. White border on white bg for knockout style.",
+              "$description": "COMPONENT TOKEN. Knockout button border — always white. White border on white bg for knockout style.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1714,7 +1949,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "outline-inverse style — static white values for use on dark/colored surfaces.",
+              "$description": "COMPONENT TOKEN. outline-inverse style — static white values for use on dark/colored surfaces.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1731,7 +1966,7 @@
           "knockout": {
             "$type": "color",
             "$value": "{s2a.color.gray.1000}",
-            "$description": "Knockout button text — always near-black. Pairs with white button bg on dark surfaces.",
+            "$description": "COMPONENT TOKEN. Knockout button text — always near-black. Pairs with white button bg on dark surfaces.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -1746,8 +1981,8 @@
             "solid": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.1000}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$value": "{s2a.color.gray.25}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1763,7 +1998,7 @@
               "inverse": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.1000}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1781,7 +2016,7 @@
               "default": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.1000}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1797,7 +2032,7 @@
               "knockout": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1814,8 +2049,8 @@
             "transparent": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$value": "{s2a.color.gray.1000}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1831,7 +2066,7 @@
               "knockout": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by simplified mode-responsive token (no primary/ segment). Will be renamed to _deprecated/ path once all component bindings are migrated. Removal target: v1 token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -1849,8 +2084,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.1000}",
-              "$description": "DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.25}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1865,8 +2100,8 @@
           "outlined": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1879,8 +2114,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.gray.1000}",
-              "$description": "DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.25}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1895,8 +2130,8 @@
           "transparent": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1912,7 +2147,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
+              "$description": "COMPONENT TOKEN. DEPRECATED — replaced by s2a/color/content/inverse (solid), content/default (outlined, transparent), content/knockout (accent). Will be renamed to _deprecated/ path once all bindings are migrated. Removal target: v1 token release.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -1927,7 +2162,7 @@
           "outline-inverse": {
             "$type": "color",
             "$value": "{s2a.color.gray.25}",
-            "$description": "outline-inverse button text — always white. For use on dark/colored surfaces.",
+            "$description": "COMPONENT TOKEN. outline-inverse button text — always white. For use on dark/colored surfaces.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -1947,8 +2182,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1963,8 +2198,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.64}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1979,8 +2214,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -1997,8 +2232,8 @@
               "on-dark": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.25}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2014,7 +2249,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2030,7 +2265,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2049,8 +2284,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.00}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2065,8 +2300,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.12}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.08}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2081,8 +2316,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2099,8 +2334,8 @@
               "on-dark": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.24}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.white.00}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2116,7 +2351,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.64}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2132,7 +2367,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2151,8 +2386,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.00}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2167,8 +2402,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.12}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.08}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2183,8 +2418,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.24}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.black.12}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2202,7 +2437,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2217,8 +2452,8 @@
                 },
                 "hover": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.white.12}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2233,8 +2468,8 @@
                 },
                 "active": {
                   "$type": "color",
-                  "$value": "{s2a.color.transparent.white.00}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.transparent.white.16}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2256,7 +2491,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.900}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2272,7 +2507,7 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.1000}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2288,7 +2523,7 @@
                 "active": {
                   "$type": "color",
                   "$value": "{s2a.color.blue.1100}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2307,8 +2542,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2321,8 +2556,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.64}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2335,8 +2570,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2351,8 +2586,8 @@
           "transparent": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.00}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.transparent.black.00}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2365,8 +2600,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.12}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2379,8 +2614,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.24}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$value": "{s2a.color.transparent.black.12}",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2396,7 +2631,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2410,7 +2645,7 @@
             "hover": {
               "$type": "color",
               "$value": "{s2a.color.gray.50}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2424,7 +2659,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.gray.100}",
-              "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+              "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2443,8 +2678,8 @@
               "on-light": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.1000}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2462,7 +2697,7 @@
                 "default": {
                   "$type": "color",
                   "$value": "{s2a.color.gray.25}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2480,8 +2715,8 @@
             "outlined": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$value": "{s2a.color.gray.1000}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2497,8 +2732,8 @@
               "on-dark": {
                 "default": {
                   "$type": "color",
-                  "$value": "{s2a.color.gray.700}",
-                  "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                  "$value": "{s2a.color.gray.25}",
+                  "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                   "$extensions": {
                     "com.figma": {
                       "hiddenFromPublishing": false,
@@ -2520,8 +2755,8 @@
             "solid": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.1000}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$value": "{s2a.color.gray.25}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2537,7 +2772,7 @@
               "inverse": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.1000}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2554,8 +2789,8 @@
             "outlined": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$value": "{s2a.color.gray.1000}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2571,7 +2806,7 @@
               "knockout": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2588,8 +2823,8 @@
             "transparent": {
               "default": {
                 "$type": "color",
-                "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$value": "{s2a.color.gray.1000}",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2605,7 +2840,7 @@
               "knockout": {
                 "$type": "color",
                 "$value": "{s2a.color.gray.25}",
-                "$description": "DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
+                "$description": "COMPONENT TOKEN. DEPRECATED — replaced by iconbutton/* simplified tokens. Will be removed in a future token release.",
                 "$extensions": {
                   "com.figma": {
                     "hiddenFromPublishing": false,
@@ -2622,8 +2857,8 @@
           },
           "solid": {
             "$type": "color",
-            "$value": "{s2a.color.gray.1000}",
-            "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+            "$value": "{s2a.color.gray.25}",
+            "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -2636,8 +2871,8 @@
           },
           "transparent": {
             "$type": "color",
-            "$value": "{s2a.color.gray.25}",
-            "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+            "$value": "{s2a.color.gray.1000}",
+            "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -2651,7 +2886,7 @@
           "knockout": {
             "$type": "color",
             "$value": "{s2a.color.gray.1000}",
-            "$description": "Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
+            "$description": "COMPONENT TOKEN. Simplified mode-responsive token. Replaces icon-button/background/primary/* and icon-button/content/primary/* deprecated tokens.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -2672,8 +2907,8 @@
                 "on-dark": {
                   "active": {
                     "$type": "color",
-                    "$value": "{s2a.color.background.inverse}",
-                    "$description": "Deprecated — superseded by promo-cta/button/* tokens (light/dark mode-responsive). Do not use.",
+                    "$value": "{s2a.color.background.default}",
+                    "$description": "COMPONENT TOKEN. Deprecated — superseded by promo-cta/button/* tokens (light/dark mode-responsive). Do not use.",
                     "$extensions": {
                       "com.figma": {
                         "hiddenFromPublishing": false,
@@ -2691,8 +2926,8 @@
             },
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.75}",
-              "$description": "",
+              "$value": "{s2a.color.gray.800}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2705,8 +2940,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.300}",
-              "$description": "",
+              "$value": "{s2a.color.gray.700}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2720,7 +2955,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.gray.1000}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2735,8 +2970,8 @@
           "border": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.200}",
-              "$description": "",
+              "$value": "{s2a.color.gray.700}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2749,8 +2984,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.400}",
-              "$description": "",
+              "$value": "{s2a.color.gray.500}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2764,7 +2999,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.24}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2780,7 +3015,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.gray.25}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2795,8 +3030,8 @@
         },
         "background": {
           "$type": "color",
-          "$value": "{s2a.color.gray.25}",
-          "$description": "",
+          "$value": "{s2a.color.gray.1000}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -2809,8 +3044,8 @@
         },
         "label": {
           "$type": "color",
-          "$value": "{s2a.color.gray.1000}",
-          "$description": "",
+          "$value": "{s2a.color.gray.25}",
+          "$description": "COMPONENT TOKEN.",
           "$extensions": {
             "com.figma": {
               "hiddenFromPublishing": false,
@@ -2827,8 +3062,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.800}",
-              "$description": "",
+              "$value": "{s2a.color.gray.75}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2841,8 +3076,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.700}",
-              "$description": "",
+              "$value": "{s2a.color.gray.300}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2856,7 +3091,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.gray.1000}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2869,8 +3104,8 @@
             },
             "disabled": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.04}",
-              "$description": "",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2883,8 +3118,8 @@
             },
             "focus": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.04}",
-              "$description": "",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2900,7 +3135,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.32}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2914,7 +3149,7 @@
             "hover": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.16}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2928,7 +3163,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.08}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2942,7 +3177,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.16}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2956,7 +3191,7 @@
             "focus": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.32}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2972,7 +3207,7 @@
             "default": {
               "$type": "color",
               "$value": "{s2a.color.transparent.black.64}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -2986,7 +3221,7 @@
             "hover": {
               "$type": "color",
               "$value": "{s2a.color.transparent.black.80}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3000,7 +3235,7 @@
             "active": {
               "$type": "color",
               "$value": "{s2a.color.transparent.black.96}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3014,7 +3249,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{s2a.color.transparent.black.32}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3028,7 +3263,223 @@
             "focus": {
               "$type": "color",
               "$value": "{s2a.color.transparent.black.64}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-solid": {
+            "default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-video": {
+            "default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.80}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.32}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-image": {
+            "default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.80}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.32}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.64}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3045,8 +3496,8 @@
           "solid": {
             "default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.700}",
-              "$description": "",
+              "$value": "{s2a.color.transparent.white.24}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3059,8 +3510,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.500}",
-              "$description": "",
+              "$value": "{s2a.color.gray.400}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3073,8 +3524,8 @@
             },
             "active": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.24}",
-              "$description": "",
+              "$value": "{s2a.color.gray.700}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3087,8 +3538,8 @@
             },
             "disabled": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.08}",
-              "$description": "",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3101,8 +3552,8 @@
             },
             "focus": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.08}",
-              "$description": "",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3118,7 +3569,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{s2a.color.transparent.white.16}",
-              "$description": "",
+              "$description": "COMPONENT TOKEN.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3133,7 +3584,7 @@
           "media": {
             "$type": "color",
             "$value": "{s2a.color.transparent.white.24}",
-            "$description": "",
+            "$description": "COMPONENT TOKEN.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -3141,6 +3592,200 @@
                   "ALL_SCOPES"
                 ],
                 "codeSyntax": {}
+              }
+            }
+          },
+          "on-solid": {
+            "default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.16}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.white.24}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.04}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.08}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-video": {
+            "$type": "color",
+            "$value": "{s2a.color.transparent.white.24}",
+            "$description": "COMPONENT TOKEN.",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "on-image": {
+            "default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.white.24}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.white.24}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "on-solid": {
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.25}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.16}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-video": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.white.32}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "on-image": {
+            "active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.25}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.white.32}",
+              "$description": "COMPONENT TOKEN.",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
               }
             }
           }
@@ -3151,7 +3796,7 @@
           "active": {
             "$type": "color",
             "$value": "{s2a.color.gray.25}",
-            "$description": "",
+            "$description": "COMPONENT TOKEN.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -3167,7 +3812,7 @@
           "active": {
             "$type": "color",
             "$value": "{s2a.color.gray.1000}",
-            "$description": "",
+            "$description": "COMPONENT TOKEN.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -3184,8 +3829,8 @@
         "pro": {
           "surface": {
             "$type": "color",
-            "$value": "{s2a.color.surface.inverse-subtle}",
-            "$description": "",
+            "$value": "{s2a.color.background.knockout}",
+            "$description": "COMPONENT TOKEN.",
             "$extensions": {
               "com.figma": {
                 "hiddenFromPublishing": false,
@@ -3202,7 +3847,7 @@
             "background": {
               "$type": "color",
               "$value": "{s2a.color.surface.inverse-subtle}",
-              "$description": "Dark features panel on the MerchCard highlight style. Aliases surface/inverse-subtle: dark (gray/900) in Light theme, subtle light (gray/50) in Dark theme.",
+              "$description": "COMPONENT TOKEN. Dark features panel on the MerchCard highlight style. Aliases surface/inverse-subtle: dark (gray/900) in Light theme, subtle light (gray/50) in Dark theme.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3216,7 +3861,7 @@
             "content": {
               "$type": "color",
               "$value": "{s2a.color.content.on-inverse}",
-              "$description": "Readable text/icon on the MerchCard highlight features panel. Aliases content/on-inverse: white in Light theme, near-black in Dark theme. Pairs with merch-card/highlight/features/background.",
+              "$description": "COMPONENT TOKEN. Readable text/icon on the MerchCard highlight features panel. Aliases content/on-inverse: white in Light theme, near-black in Dark theme. Pairs with merch-card/highlight/features/background.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3230,7 +3875,7 @@
             "content-subtle": {
               "$type": "color",
               "$value": "{s2a.color.content.on-inverse-subtle}",
-              "$description": "Secondary text on the MerchCard highlight features panel. Aliases content/on-inverse-subtle.",
+              "$description": "COMPONENT TOKEN. Secondary text on the MerchCard highlight features panel. Aliases content/on-inverse-subtle.",
               "$extensions": {
                 "com.figma": {
                   "hiddenFromPublishing": false,
@@ -3253,7 +3898,7 @@
           "background": {
             "_default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.800}",
+              "$value": "{s2a.color.gray.75}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3270,7 +3915,7 @@
             },
             "_hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.700}",
+              "$value": "{s2a.color.gray.300}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3287,7 +3932,7 @@
             },
             "_active": {
               "$type": "color",
-              "$value": "{s2a.color.gray.25}",
+              "$value": "{s2a.color.gray.1000}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3304,7 +3949,7 @@
             },
             "_disabled": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.16}",
+              "$value": "{s2a.color.transparent.black.04}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3321,7 +3966,7 @@
             },
             "_focus": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.16}",
+              "$value": "{s2a.color.transparent.black.04}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3339,7 +3984,7 @@
           },
           "_disabled": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.24}",
+            "$value": "{s2a.color.gray.1000}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3356,7 +4001,7 @@
           "border": {
             "_default": {
               "$type": "color",
-              "$value": "{s2a.color.gray.700}",
+              "$value": "{s2a.color.transparent.white.24}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3372,7 +4017,7 @@
             },
             "_hover": {
               "$type": "color",
-              "$value": "{s2a.color.gray.500}",
+              "$value": "{s2a.color.gray.400}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3388,7 +4033,7 @@
             },
             "_active": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.24}",
+              "$value": "{s2a.color.gray.700}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3404,7 +4049,7 @@
             },
             "_disabled": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.12}",
+              "$value": "{s2a.color.transparent.black.08}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3420,7 +4065,7 @@
             },
             "_focus": {
               "$type": "color",
-              "$value": "{s2a.color.transparent.white.12}",
+              "$value": "{s2a.color.transparent.black.08}",
               "$description": "",
               "$extensions": {
                 "com.figma": {
@@ -3431,6 +4076,100 @@
                   "codeSyntax": {
                     "WEB": "var(--s2a-color-focus-ring-default)"
                   }
+                }
+              }
+            }
+          },
+          "split-aside-chevron": {
+            "_default": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.16}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "STROKE_COLOR"
+                  ],
+                  "codeSyntax": {
+                    "WEB": "var(--s2a-color-focus-ring-default)"
+                  }
+                }
+              }
+            },
+            "_hover": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.12}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "STROKE_COLOR"
+                  ],
+                  "codeSyntax": {
+                    "WEB": "var(--s2a-color-focus-ring-default)"
+                  }
+                }
+              }
+            },
+            "_active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "STROKE_COLOR"
+                  ],
+                  "codeSyntax": {
+                    "WEB": "var(--s2a-color-focus-ring-default)"
+                  }
+                }
+              }
+            },
+            "_accordion": {
+              "$type": "color",
+              "$value": "{s2a.color.transparent.black.12}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "STROKE_COLOR"
+                  ],
+                  "codeSyntax": {
+                    "WEB": "var(--s2a-color-focus-ring-default)"
+                  }
+                }
+              }
+            },
+            "_content-default": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.1000}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "_content-active": {
+              "$type": "color",
+              "$value": "{s2a.color.gray.25}",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "ALL_SCOPES"
+                  ],
+                  "codeSyntax": {}
                 }
               }
             }
@@ -3519,7 +4258,7 @@
           },
           "_outline-hover": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.64}",
+            "$value": "{s2a.color.transparent.black.08}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3551,7 +4290,7 @@
           },
           "_solid-disabled": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.48}",
+            "$value": "{s2a.color.transparent.black.48}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3567,7 +4306,7 @@
           },
           "_transparent-active": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.16}",
+            "$value": "{s2a.color.transparent.black.12}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3633,7 +4372,7 @@
           },
           "_inverted": {
             "$type": "color",
-            "$value": "{s2a.color.gray.25}",
+            "$value": "{s2a.color.gray.1000}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3665,7 +4404,7 @@
           },
           "_outline": {
             "$type": "color",
-            "$value": "{s2a.color.gray.25}",
+            "$value": "{s2a.color.gray.1000}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3731,7 +4470,7 @@
         "content": {
           "_disabled": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.48}",
+            "$value": "{s2a.color.transparent.black.48}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3763,7 +4502,7 @@
           },
           "_inverted-disabled": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.black.48}",
+            "$value": "{s2a.color.transparent.white.48}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3779,7 +4518,7 @@
           },
           "_knockout-disabled": {
             "$type": "color",
-            "$value": "{s2a.color.transparent.white.24}",
+            "$value": "{s2a.color.transparent.white.48}",
             "$description": "",
             "$extensions": {
               "com.figma": {
@@ -3843,10 +4582,305 @@
           }
         }
       },
+      "bc": {
+        "floating-footer": {
+          "bar": {
+            "prompt": {
+              "_background": {
+                "$type": "color",
+                "$value": "#FFFFFFD9",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_body": {
+                "$type": "color",
+                "$value": "#292929",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "TEXT_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              }
+            },
+            "submit-button": {
+              "_background": {
+                "$type": "color",
+                "$value": "#E9E9E9",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_icon": {
+                "$type": "color",
+                "$value": "#C6C6C6",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL",
+                      "STROKE_COLOR"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              }
+            },
+            "suggestion": {
+              "_background": {
+                "$type": "color",
+                "$value": "#FFFFFFF0",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_body": {
+                "$type": "color",
+                "$value": "#292929",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "TEXT_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_border": {
+                "$type": "color",
+                "$value": "#00000038",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "STROKE_COLOR"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_background-hover": {
+                "$type": "color",
+                "$value": "#F8F8F8",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_border-hover": {
+                "$type": "color",
+                "$value": "#505050",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "STROKE_COLOR"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              }
+            },
+            "_background": {
+              "$type": "color",
+              "$value": "#F8F8F8D9",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "FRAME_FILL",
+                    "SHAPE_FILL"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            },
+            "_border": {
+              "$type": "color",
+              "$value": "#0000001F",
+              "$description": "",
+              "$extensions": {
+                "com.figma": {
+                  "hiddenFromPublishing": false,
+                  "scopes": [
+                    "STROKE_COLOR"
+                  ],
+                  "codeSyntax": {}
+                }
+              }
+            }
+          },
+          "button": {
+            "prompt": {
+              "_background": {
+                "$type": "color",
+                "$value": "#F8F8F8D9",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_background-active": {
+                "$type": "color",
+                "$value": "#FFFFFF",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_body": {
+                "$type": "color",
+                "$value": "#292929",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "TEXT_FILL"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_border": {
+                "$type": "color",
+                "$value": "#0000001F",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "STROKE_COLOR"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              },
+              "_icon": {
+                "$type": "color",
+                "$value": "#C6C6C6",
+                "$description": "",
+                "$extensions": {
+                  "com.figma": {
+                    "hiddenFromPublishing": false,
+                    "scopes": [
+                      "FRAME_FILL",
+                      "SHAPE_FILL",
+                      "STROKE_COLOR"
+                    ],
+                    "codeSyntax": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "footer-blade": {
+          "_body-subtle": {
+            "$type": "color",
+            "$value": "#FFFFFFA3",
+            "$description": "",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "TEXT_FILL"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          },
+          "_prompt-subtle": {
+            "$type": "color",
+            "$value": "#C6C6C6",
+            "$description": "",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "TEXT_FILL"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          }
+        }
+      },
       "card": {
         "background": {
           "$type": "color",
-          "$value": "#000000",
+          "$value": "#F6F6F6",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "elastic-carousel": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.1000}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -3862,6 +4896,21 @@
       "media": {
         "_background": {
           "$type": "color",
+          "$value": "{s2a.color.gray.300}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_background-inverse": {
+          "$type": "color",
           "$value": "{s2a.color.gray.800}",
           "$description": "",
           "$extensions": {
@@ -3876,40 +4925,10 @@
           }
         }
       },
-      "scrim": {
-        "_fade-start": {
-          "$type": "color",
-          "$value": "#00000000",
-          "$description": "",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": false,
-              "scopes": [
-                "ALL_SCOPES"
-              ],
-              "codeSyntax": {}
-            }
-          }
-        },
-        "_fade-end": {
-          "$type": "color",
-          "$value": "#000000",
-          "$description": "",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": false,
-              "scopes": [
-                "ALL_SCOPES"
-              ],
-              "codeSyntax": {}
-            }
-          }
-        }
-      },
       "marquee": {
         "product-transparent-background": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.black.72}",
+          "$value": "{s2a.color.transparent.white.72}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -3926,7 +4945,7 @@
         },
         "product-transparent-card-background": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.black.32}",
+          "$value": "{s2a.color.gray.50}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -3943,7 +4962,7 @@
         },
         "product-transparent-pill-background": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.black.32}",
+          "$value": "{s2a.color.gray.50}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -3960,7 +4979,7 @@
         },
         "product-pill-border": {
           "$type": "color",
-          "$value": "{s2a.color.transparent.white.04}",
+          "$value": "{s2a.color.transparent.black.04}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -3974,13 +4993,308 @@
               "codeSyntax": {}
             }
           }
+        },
+        "split-marquee-background": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.75}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "split-marquee-opacity-16": {
+          "$type": "color",
+          "$value": "{s2a.color.transparent.black.16}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "split-marquee-glass-border": {
+          "$type": "color",
+          "$value": "{s2a.color.transparent.white.04}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
+      },
+      "form": {
+        "_border": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.600}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_border-hover": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.800}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_error": {
+          "$type": "color",
+          "$value": "{s2a.color.border.utility.error}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_error-icon": {
+          "$type": "color",
+          "$value": "#F03823",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_content-neutral": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.800}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_value": {
+          "$type": "color",
+          "$value": "{s2a.color.content.default}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_menu-background": {
+          "$type": "color",
+          "$value": "{s2a.color.gray.25}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_menu-shadow-1": {
+          "$type": "color",
+          "$value": "#00000014",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_menu-shadow-2": {
+          "$type": "color",
+          "$value": "#0000000A",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_menu-shadow-3": {
+          "$type": "color",
+          "$value": "#0000001F",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
+      },
+      "scrim": {
+        "_fade-start": {
+          "$type": "color",
+          "$value": "#F6F6F600",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_fade-end": {
+          "$type": "color",
+          "$value": "#F6F6F6",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
+      },
+      "scrim-2": {
+        "_fade-start": {
+          "$type": "color",
+          "$value": "#F6F6F600",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_fade-end": {
+          "$type": "color",
+          "$value": "#F6F6F6",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        }
+      },
+      "tab-bar": {
+        "drop-menu": {
+          "background": {
+            "$type": "color",
+            "$value": "#F8F8F8",
+            "$description": "",
+            "$extensions": {
+              "com.figma": {
+                "hiddenFromPublishing": false,
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "codeSyntax": {}
+              }
+            }
+          }
+        }
+      },
+      "progress-bar": {
+        "_track": {
+          "$type": "color",
+          "$value": "{s2a.color.transparent.black.16}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "codeSyntax": {}
+            }
+          }
+        },
+        "_fill": {
+          "$type": "color",
+          "$value": "{s2a.color.transparent.black.80}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": false,
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "codeSyntax": {}
+            }
+          }
         }
       }
     },
     "design-guides": {
       "_primary": {
         "$type": "color",
-        "$value": "#FF9CF4",
+        "$value": "#FF0AE3",
         "$description": "DESIGN ONLY",
         "$extensions": {
           "com.figma": {
@@ -3996,7 +5310,7 @@
       },
       "_primary-alt": {
         "$type": "color",
-        "$value": "#FFD7FA",
+        "$value": "#850076",
         "$description": "DESIGN ONLY",
         "$extensions": {
           "com.figma": {
@@ -4013,7 +5327,7 @@
       "background": {
         "_alt-text": {
           "$type": "color",
-          "$value": "#2C14294D",
+          "$value": "#FFD5FA4D",
           "$description": "DESIGN ONLY",
           "$extensions": {
             "com.figma": {
@@ -4030,7 +5344,7 @@
         },
         "_primary": {
           "$type": "color",
-          "$value": "#FF9CF426",
+          "$value": "#FF0AE326",
           "$description": "DESIGN ONLY",
           "$extensions": {
             "com.figma": {
@@ -4048,7 +5362,7 @@
         },
         "_primary-no-opacity": {
           "$type": "color",
-          "$value": "#FF9CF400",
+          "$value": "#FF0AE300",
           "$description": "DESIGN ONLY",
           "$extensions": {
             "com.figma": {
@@ -4063,6 +5377,34 @@
               }
             }
           }
+        }
+      }
+    },
+    "_light": {
+      "$type": "boolean",
+      "$value": true,
+      "$description": "",
+      "$extensions": {
+        "com.figma": {
+          "hiddenFromPublishing": false,
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "_dark": {
+      "$type": "boolean",
+      "$value": false,
+      "$description": "",
+      "$extensions": {
+        "com.figma": {
+          "hiddenFromPublishing": false,
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
         }
       }
     }
