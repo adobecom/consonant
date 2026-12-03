@@ -27,18 +27,25 @@
     "theme: value role unknown: router-card-max: cannot tell what kind of value this is",
     "theme: value role unknown: router-card-icon: cannot tell what kind of value this is",
     "theme: value role unknown: router-reset-blur: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-width: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-width-active: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-width-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-width-active-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-media-height: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-media-height-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-icon: cannot tell what kind of value this is",
     "motion recipe parallax: animates filter, which repaints every frame",
-    "semantic tokens no block reads yet (waiting for their block): type-eyebrow-family, type-eyebrow-size, type-eyebrow-line, type-eyebrow-weight, type-heading-2-family, type-heading-2-size, type-heading-2-line, type-heading-2-weight, type-body-lg-family, type-body-lg-size, type-body-lg-line, type-body-lg-weight, type-body-md-family, type-body-md-size, type-body-md-line, type-body-md-weight, type-label-family, type-label-size, type-label-line, type-label-weight, type-heading-2-tracking"
+    "semantic tokens no block reads yet (waiting for their block): type-heading-2-family, type-heading-2-size, type-heading-2-line, type-heading-2-weight, type-body-lg-family, type-body-lg-size, type-body-lg-line, type-body-lg-weight, type-heading-2-tracking"
   ],
   "counts": {
-    "themeLines": 79,
+    "themeLines": 91,
     "motionRecipes": 5,
     "spectrumTokens": 1771
   },
   "size": {
     "ours": {
-      "bytes": 13214,
-      "gzip": 2694
+      "bytes": 14040,
+      "gzip": 2847
     },
     "spectrumTokensCss": {
       "bytes": 127500,

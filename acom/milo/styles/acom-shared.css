@@ -1,20 +1,50 @@
 /* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. Link it in the page head, before any acom block. */
 :root {
+  --s2-background-layer-1-color: var(--s2-gray-50);
+  --s2-bold-font-weight: 700;
+  --s2-font-size-100: 14px;
+  --s2-font-size-200: 16px;
+  --s2-gray-1000: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
+  --s2-gray-25: light-dark(rgb(255, 255, 255), rgb(17, 17, 17));
+  --s2-gray-50: light-dark(rgb(248, 248, 248), rgb(27, 27, 27));
+  --s2-line-height-font-size-100: 18px;
+  --s2-line-height-font-size-200: 20px;
+  --s2-opacity-800: 0.64;
+  --s2-regular-font-weight: 400;
+  --s2-spacing-100: 8px;
+  --s2-spacing-200: 12px;
+  --s2-spacing-400: 24px;
+  --acom-focus-ring: light-dark(rgb(59, 99, 251), rgb(142, 185, 252));
+  --acom-type-eyebrow-family: var(--s2-default-font-family);
+  --acom-type-eyebrow-size: var(--s2-font-size-200);
+  --acom-type-eyebrow-line: var(--s2-line-height-font-size-200);
+  --acom-type-eyebrow-weight: var(--s2-bold-font-weight);
+  --acom-type-body-md-family: var(--s2-default-font-family);
+  --acom-type-body-md-size: var(--s2-font-size-200);
+  --acom-type-body-md-line: var(--s2-line-height-font-size-200);
+  --acom-type-body-md-weight: var(--s2-regular-font-weight);
+  --acom-type-label-family: var(--s2-default-font-family);
+  --acom-type-label-size: var(--s2-font-size-100);
+  --acom-type-label-line: var(--s2-line-height-font-size-100);
+  --acom-type-label-weight: var(--s2-bold-font-weight);
+  --acom-product-lockup-gap-inline-start: var(--s2-spacing-200);
+  --acom-product-lockup-gap-inline: var(--s2-spacing-200);
+  --s2-focus-indicator-color: var(--acom-focus-ring);
+  --s2-default-font-family: "Adobe Clean", adobe-clean, "Trebuchet MS", sans-serif;
+  --s2-corner-radius-800: 16px;
+  --s2-corner-radius-full: 50%;
+  --s2-focus-indicator-thickness: 2px;
+  --s2-spacing-300: 16px;
+  --s2-spacing-75: 4px;
   --s2-base-gap-large: 6px;
   --s2-base-gap-medium: 6px;
   --s2-base-padding-vertical-large: 10px;
   --s2-base-padding-vertical-medium: 7px;
-  --s2-bold-font-weight: 700;
   --s2-border-width-200: 2px;
   --s2-button-corner-radius-l: calc(var(--s2-component-height-200) / 2);
   --s2-button-corner-radius-m: calc(var(--s2-component-height-100) / 2);
   --s2-disabled-background-color: var(--s2-gray-100);
   --s2-disabled-content-color: var(--s2-gray-400);
-  --s2-focus-indicator-color: var(--acom-focus-ring);
-  --s2-focus-indicator-thickness: 2px;
-  --s2-gray-25: light-dark(rgb(255, 255, 255), rgb(17, 17, 17));
-  --s2-line-height-font-size-100: 18px;
-  --s2-line-height-font-size-200: 20px;
   --s2-neutral-background-color-default: var(--s2-gray-1000);
   --s2-neutral-background-color-down: var(--s2-gray-1000);
   --s2-neutral-background-color-hover: var(--s2-transparent-neutral-800);
@@ -42,8 +72,6 @@
   --s2-accent-color-900: var(--s2-blue-900);
   --s2-animation-duration-2000: 1000ms;
   --s2-blue-900: light-dark(rgb(59, 99, 251), rgb(86, 129, 255));
-  --s2-font-size-100: 14px;
-  --s2-font-size-200: 16px;
   --s2-font-size-300: 18px;
   --s2-gray-300: light-dark(rgb(218, 218, 218), rgb(57, 57, 57));
   --s2-progress-bar-thickness-medium: 6px;
@@ -56,15 +84,10 @@
   --s2-black-font-weight: 900;
   --s2-font-size-1000: 40px;
   --s2-font-size-400: 20px;
-  --s2-gray-1000: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
   --s2-line-height-font-size-400: 24px;
-  --s2-spacing-100: 8px;
-  --s2-spacing-200: 12px;
-  --s2-spacing-400: 24px;
   --s2-spacing-800: 64px;
   --s2-spacing-900: 80px;
   --s2-transparent-neutral-800: light-dark( rgba(0, 0, 0, 0.64), rgba(255, 255, 255, 0.64) );
-  --acom-focus-ring: light-dark(rgb(59, 99, 251), rgb(142, 185, 252));
   --acom-button-padding-inline: var(--s2-spacing-400);
   --acom-media-control-background: rgba(0, 0, 0, 0.44);
   --acom-media-control-background-hover: rgba(0, 0, 0, 0.6);
@@ -74,9 +97,6 @@
   --acom-display-font-family: "Adobe Clean Display", adobe-clean-display, "Adobe Clean", sans-serif;
   --acom-product-lockup-gap-block: var(--s2-spacing-200);
   --acom-product-lockup-gap-label: var(--s2-spacing-100);
-  --acom-product-lockup-gap-inline-start: var(--s2-spacing-200);
-  --acom-product-lockup-gap-inline: var(--s2-spacing-200);
-  --s2-default-font-family: "Adobe Clean", adobe-clean, "Trebuchet MS", sans-serif;
   --acom-motion-duration-control: var(--s2-animation-duration-600);
   --acom-motion-duration-enter: var(--s2-animation-duration-2000);
   --acom-motion-duration-dwell: 5000ms;
@@ -87,12 +107,55 @@
   --acom-motion-use-marquee-copy-in: var(--acom-motion-duration-enter) var(--acom-motion-easing-expressive);
   --acom-motion-use-marquee-timer: var(--acom-motion-duration-dwell) var(--acom-motion-easing-linear);
   --acom-motion-use-marquee-track: var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);
-  --s2-corner-radius-full: 50%;
   --s2-border-width-100: 1px;
   --s2-corner-radius-500: 8px;
-  --s2-spacing-300: 16px;
   --s2-spacing-500: 32px;
-  --s2-spacing-75: 4px;
+}
+.acom-product-lockup {
+  display: flex;
+  min-inline-size: 0;
+}
+.acom-product-lockup-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.acom-product-lockup-label-row {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+}
+.acom-product-lockup-label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acom-product-lockup-chevron {
+  display: flex;
+  flex-shrink: 0;
+}
+.acom-product-lockup:dir(rtl) .acom-product-lockup-chevron {
+  transform: scaleX(-1);
+}
+.acom-product-lockup {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--acom-product-lockup-gap-inline-start);
+}
+.acom-product-lockup .acom-product-lockup-label-row {
+  gap: var(--acom-product-lockup-gap-inline);
+}
+@supports (animation-timeline: view()) {
+  @keyframes acom-parallax { from { opacity: var(--acom-parallax-opacity-from); transform: translate3d(var(--acom-parallax-translate-x), var(--acom-parallax-translate-y), 0) scale(var(--acom-parallax-scale)); filter: blur(var(--acom-parallax-blur)); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); } }
+
+  @keyframes acom-stagger { from { transform: translate3d(0, calc(var(--acom-stagger-index) * var(--acom-stagger-drift)), 0); } to { transform: translate3d(0, 0, 0); } }
+
+  @keyframes acom-hero-move-up { from { transform: translateY(0); } to { transform: translateY(var(--acom-hero-move-up-to)); } }
+
+  @keyframes acom-hero-fade-to-dark { from { opacity: 0; } to { opacity: var(--acom-hero-fade-to-dark-to); } }
+
+  @keyframes acom-grid-scale-down { from { scale: var(--acom-grid-scale-down-from); } to { scale: 1; } }
 }
 .s2a-button [hidden],
 .s2a-button[hidden] {
@@ -438,41 +501,6 @@
   block-size: var(--s2-progress-bar-thickness-small);
   border-radius: calc(var(--s2-progress-bar-thickness-small) / 2);
 }
-.acom-product-lockup {
-  display: flex;
-  min-inline-size: 0;
-}
-.acom-product-lockup-icon {
-  display: block;
-  flex-shrink: 0;
-}
-.acom-product-lockup-label-row {
-  display: flex;
-  min-inline-size: 0;
-  align-items: center;
-}
-.acom-product-lockup-label {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.acom-product-lockup-chevron {
-  display: flex;
-  flex-shrink: 0;
-}
-.acom-product-lockup:dir(rtl) .acom-product-lockup-chevron {
-  transform: scaleX(-1);
-}
-.acom-product-lockup {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--acom-product-lockup-gap-inline-start);
-}
-.acom-product-lockup .acom-product-lockup-label-row {
-  gap: var(--acom-product-lockup-gap-inline);
-}
 @media (width >= 1280px) {
   .acom-product-lockup[data-orientation-xl="vertical"] {
     flex-direction: column;
@@ -483,17 +511,6 @@
   .acom-product-lockup[data-orientation-xl="vertical"] .acom-product-lockup-label-row {
     gap: var(--acom-product-lockup-gap-label);
   }
-}
-@supports (animation-timeline: view()) {
-  @keyframes acom-parallax { from { opacity: var(--acom-parallax-opacity-from); transform: translate3d(var(--acom-parallax-translate-x), var(--acom-parallax-translate-y), 0) scale(var(--acom-parallax-scale)); filter: blur(var(--acom-parallax-blur)); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); } }
-
-  @keyframes acom-stagger { from { transform: translate3d(0, calc(var(--acom-stagger-index) * var(--acom-stagger-drift)), 0); } to { transform: translate3d(0, 0, 0); } }
-
-  @keyframes acom-hero-move-up { from { transform: translateY(0); } to { transform: translateY(var(--acom-hero-move-up-to)); } }
-
-  @keyframes acom-hero-fade-to-dark { from { opacity: 0; } to { opacity: var(--acom-hero-fade-to-dark-to); } }
-
-  @keyframes acom-grid-scale-down { from { scale: var(--acom-grid-scale-down-from); } to { scale: 1; } }
 }
 .s2a-button[data-size="l"][data-treatment="cta"] {
   font-family: var(--s2-default-font-family);

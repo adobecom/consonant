@@ -9,7 +9,21 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 3, 2026, late evening (Claude Code, Opus 5.5):** type roles for the category
+- **Latest, December 3, 2026, night (Claude Code, Opus 5.5):** the shared Spectrum 2 layer on three
+  tiers is built and pushed (aa9adc00): `acom/scripts/token-tiers.mjs` (tiers read from
+  @adobe/spectrum-tokens, refuses upward refs, borrowing, values Spectrum ships, unread component
+  tokens); `build-blocks.mjs` writes `acom/milo/styles/acom-shared.css` (head link) plus each
+  block's own file and refuses a name in both. Hero like for like 16,396 vs Milo 16,186 B. Category
+  router contract pushed (c477eed2). **Category router static card built, UNCOMMITTED** (the auto-mode
+  classifier blocked the commit; owner to say "commit"): `acom/src/blocks/category-router/`,
+  12 `category-card-*` tokens, `acom/harness/milo/category-router.html`,
+  `acom/scripts/category-router.test.mjs`; matches design at 1440/1024/375, axe clean; Milo JS
+  3,336 vs 3,082 B, CSS 1,208 vs 3,087 B; shared sheet +131 B, no repeats. WORKLOG entry 4 and
+  acom/STATUS.md have the detail. **Pick up:** commit; then the scroll motion (transform/opacity
+  only, own reduced-motion rule), keep the widened card in view, scorecard + ledger against Milo's
+  carousel, Storybook story. Open: owner on keeping Milo's rich-content heading; design on card
+  fill, copy gap, video rewind; phone style + layout gap (51.6 vs 43.2 ms) is its own look.
+- **Earlier, December 3, 2026, late evening (Claude Code, Opus 5.5):** type roles for the category
   router committed and pushed (8f7fe429): `--acom-type-*` tokens, `npm run check:typography`,
   `read:figma-type`. Page ledger built (`acom/scorecard/ledger.mjs`, FINDINGS 2026-12-03), **uncommitted**,
   with `live-swap.mjs` now exporting its helpers: live homepage CSS is 107 KB (Milo hero) vs 110 KB

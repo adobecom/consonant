@@ -149,3 +149,43 @@ Next: the section heading (eyebrow, heading-2, body-lg, button), then the elasti
 
 Next: the card (lockup atom, title, description, media) as code, static, at all four widths. Then
 the hover and the scroll motion on transform and opacity, with our own reduced-motion rule.
+
+## 4 · 2026-12-03 · the static card, built
+
+`src/blocks/category-router/category-router.{js,css}`, contract status `draft`. Test page:
+`harness/milo/category-router.html` (the live page's five rows, local icons, flat posters).
+
+- **Reads the rows as authored.** Milo hands the block cell 2 as `<a href="….mp4"
+  data-video-poster="<picture>…">`, not a picture; the block reads that, a `<video>`, or a picture.
+  The video's URL from the alt text never reaches the page (checked).
+- **The lockup is the shared atom.** Nothing about it is repeated in the block's file; the build's
+  repeat check passed with both blocks. The shared sheet grew 131 B (3,496 → 3,627 B) to cover the
+  second block.
+- **Tokens:** 12 component tokens (part `category-router`). Colors point at Spectrum: resting fill
+  `background-layer-1-color` (#f8f8f8, the design's 1024 value), active `gray-1000` / `gray-25`,
+  the description's 64% is `opacity-800`. Sizes are the design's (294/496, 243/409, media 394/325,
+  icon 24).
+- **Matches the design:** gaps, padding, radius, type roles at 1440, 1024 and 375. Card heights
+  598 / 517 / 469 against the design's 577 / 510 / 464: the live copy is a line longer than the
+  design's sample text. Milo's page styles give every h3 −1.44px tracking; the title resets it.
+- **No card is active at rest** (as Milo). Hover (with a mouse) or keyboard focus makes a card
+  wide and dark, shows the arrow and hides the lockup's chevron (design). The text keeps the
+  resting width, so it never rewraps. Phones: dark cards, arrow always shown, text leaves it room.
+- **Accessibility:** each card is one link named by its own text, in reading order. A title-only
+  name failed axe's WCAG 2.5.3 Label in Name check (speech users say the words they see), so it
+  was dropped. axe: no violations, light and dark, 1440 and 375.
+- **Video:** plays only while hovered or focused, never under reduced motion, back to the start
+  when left. No timer (Milo rewinds on `setInterval`).
+
+| gzip | Ours | Milo's elastic-carousel |
+|---|---|---|
+| JS, for Milo (lockup atom included) | 3,336 B | 3,082 B |
+| CSS, the block's file | 1,208 B | 3,087 B |
+
+The JS is 254 B over Milo's: the lockup atom's script (about 690 B) is in it. The CSS is far under,
+but ours has no motion yet; that comparison is only fair once it does.
+
+Not yet: the scroll motion (desktop slide-in and gap close, phone sticky stack) on transform and
+opacity; keeping the widened card in view (Milo's stick-left / stick-right); a long category is
+cut with an ellipsis by the atom at 1024 (Milo wraps it); browser checks and the scorecard against
+Milo's carousel; a Storybook story.

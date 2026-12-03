@@ -88,5 +88,5 @@ const kinds = new Map();
 for (const d of diffs) { const k = d.replace(/^\S+ \S+, [^:]+: \d+ /, ''); kinds.set(k, (kinds.get(k) ?? 0) + 1); }
 for (const [k, n] of [...kinds].slice(0, 40)) console.log(`  DIFFERENT (${n} times) ${k.slice(0, 240)}`);
 const m = r.report.milo;
-console.log(diffs.length ? `\nTrim: ${diffs.length} differences.` : `Trim: no difference across ${compared} element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS ${m['css-gzip-bytes-untrimmed']} B untrimmed to ${m['css-gzip-bytes']} B (the block's file) + ${gzipSync(r.sharedCss).length} B (its part of the shared sheet), gzip gzip.`);
+console.log(diffs.length ? `\nTrim: ${diffs.length} differences.` : `Trim: no difference across ${compared} element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS ${m['css-gzip-bytes-untrimmed']} B untrimmed to ${m['css-gzip-bytes']} B (the block's file) + ${gzipSync(r.sharedCss).length} B (its part of the shared sheet), gzip.`);
 process.exit(diffs.length ? 1 : 0);

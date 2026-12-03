@@ -1,0 +1,141 @@
+/* Built by acom/scripts/build-blocks.mjs from src/blocks/category-router/category-router.js. Do not edit. */
+/*
+ * Category router: adobe.com block on Spectrum 2.
+ * Contract: contracts/acom/category-router/category-router.defs.json. Built by
+ * scripts/build-blocks.mjs, which checks this file against the contract.
+ *
+ * Authoring is Milo's elastic-carousel, unchanged: one row per card, two cells.
+ *   cell 1: [icon] | category | h3 title | description | link to the destination
+ *   cell 2: poster picture (its alt is "<video URL> | <description>") and a link to the video
+ * Milo may already have turned cell 2 into a video link (data-video-poster) or a <video>; all three
+ * shapes are read.
+ *
+ * What differs from Milo, on purpose:
+ *   - The icon and category are the shared product-lockup atom, not a fourth copy of it.
+ *   - Each card is one link, named by its own text; the icon, arrow and video are hidden from it.
+ *   - The video's URL in the alt text is never put on the page.
+ *   - The video plays only while the card is hovered or focused, never under reduced motion,
+ *     and goes back to its start when left. No timer: Milo's rewind runs on setInterval.
+ */
+import decorateProductLockup from '../../atoms/product-lockup/product-lockup.js';
+
+const ARROW = '<svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4h6M4.5 1.5 7 4 4.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function el(tag, attrs = {}, html = '') {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) node.setAttribute(k, v);
+  if (html) node.innerHTML = html;
+  return node;
+}
+
+/** "https://…/x.mp4 | A woman runner…" -> { video: 'https://…/x.mp4', text: 'A woman runner…' } */
+export function splitAlt(alt = '') {
+  const [first, ...rest] = alt.split(' | ');
+  return /\.mp4(\?|$)/.test(first.trim()) ? { video: first.trim(), text: rest.join(' | ').trim() } : { video: null, text: alt.trim() };
+}
+
+/** One authored row -> the parts of a card. Pure: reads, never changes the row. */
+export function readRow(row) {
+  const [left, right] = row.children;
+  const parts = [...(left?.children ?? [])];
+  const iconP = parts.find((p) => p.querySelector('img, a[href$=".svg"]'));
+  const title = left?.querySelector('h1, h2, h3, h4, h5, h6');
+  const before = parts.slice(0, parts.indexOf(title)).filter((p) => p !== iconP);
+  const after = parts.slice(parts.indexOf(title) + 1);
+  const linkP = after.findLast((p) => p.querySelector('a'));
+  const iconImg = iconP?.querySelector('img');
+  const iconLink = iconP?.querySelector('a[href$=".svg"]');
+  const video = right?.querySelector('video');
+  // Milo turns a picture whose alt starts with a video URL into <a href="….mp4" data-video-poster="<picture>…">.
+  const posterLink = right?.querySelector('a[data-video-poster]');
+  const posterHtml = posterLink ? Object.assign(document.createElement('template'), { innerHTML: posterLink.dataset.videoPoster }).content : null;
+  const img = right?.querySelector('img') ?? posterHtml?.querySelector('img');
+  const alt = splitAlt(img?.getAttribute('alt') ?? '');
+  return {
+    icon: iconImg?.getAttribute('src') ?? iconLink?.getAttribute('href') ?? null,
+    category: before.map((p) => p.textContent.trim()).join(' ').trim(),
+    title: title?.textContent.trim() ?? '',
+    description: after.filter((p) => p !== linkP).map((p) => p.textContent.trim()).join(' ').trim(),
+    href: linkP?.querySelector('a')?.getAttribute('href') ?? null,
+    poster: video?.getAttribute('poster') ?? img?.getAttribute('src') ?? null,
+    video: video?.dataset.videoSource ?? video?.querySelector('source')?.getAttribute('src')
+      ?? right?.querySelector('a[href$=".mp4"]')?.getAttribute('href') ?? alt.video,
+  };
+}
+
+function buildCard(card, index) {
+  const link = el('a', {
+    class: 'acom-cr-card',
+    href: card.href,
+    // Named by its own text, in reading order: category, title, description (as Milo's is). A
+    // shorter name fails WCAG 2.5.3 Label in Name: someone using speech says the words they see.
+    'daa-ll': `${card.category.slice(0, 20)}-${index + 1}--${card.title.slice(0, 20)}`,
+  });
+
+  // The shared product lockup atom: icon and category. The icon repeats nothing the card says
+  // aloud (its name is the title), so the atom makes it decoration.
+  const lockup = el('span', { class: 'acom-cr-lockup' });
+  if (card.icon) lockup.append(el('img', { src: card.icon, alt: '', loading: 'lazy', width: '24', height: '24' }));
+  lockup.append(card.category);
+  decorateProductLockup(lockup);
+  lockup.querySelector('.acom-product-lockup-icon')?.classList.add('acom-cr-icon');
+  lockup.querySelector('.acom-product-lockup-label').classList.add('acom-cr-label');
+
+  // Poster now; the video file only when the card is first hovered or focused.
+  const media = el('span', { class: 'acom-cr-media' });
+  if (card.video) {
+    const video = el('video', { class: 'acom-cr-video', muted: '', playsinline: '', loop: '', preload: 'none', poster: card.poster, 'aria-hidden': 'true', tabindex: '-1' });
+    video.muted = true;
+    video.dataset.src = card.video;
+    media.append(video);
+  } else if (card.poster) {
+    media.append(el('img', { class: 'acom-cr-poster', src: card.poster, alt: '', loading: 'lazy' }));
+  }
+
+  const copy = el('span', { class: 'acom-cr-copy' });
+  const title = el('h3', { class: 'acom-cr-title' });
+  title.textContent = card.title;
+  copy.append(title);
+  if (card.description) {
+    const desc = el('span', { class: 'acom-cr-description' });
+    desc.textContent = card.description;
+    copy.append(desc);
+  }
+  copy.append(el('span', { class: 'acom-cr-arrow', 'aria-hidden': 'true' }, ARROW));
+
+  link.append(lockup, media, copy);
+  return link;
+}
+
+function play(card) {
+  const video = card.querySelector('video');
+  if (!video || reduced()) return;
+  if (!video.querySelector('source')) video.append(el('source', { src: video.dataset.src, type: 'video/mp4' }));
+  video.play().catch(() => {});
+}
+
+function stop(card) {
+  const video = card.querySelector('video');
+  if (!video || video.paused) return;
+  video.pause();
+  video.currentTime = 0;
+}
+
+export default function init(block) {
+  const cards = [...block.children].map(readRow).filter((c) => c.title);
+  const list = el('ul', { class: 'acom-cr-list' });
+  cards.forEach((card, i) => {
+    const item = el('li', { class: 'acom-cr-item' });
+    const link = buildCard(card, i);
+    link.addEventListener('pointerenter', () => play(link));
+    link.addEventListener('pointerleave', () => stop(link));
+    link.addEventListener('focus', () => play(link));
+    link.addEventListener('blur', () => stop(link));
+    item.append(link);
+    list.append(item);
+  });
+  block.replaceChildren(list);
+  block.classList.add('acom-cr');
+  return block;
+}

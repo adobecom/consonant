@@ -550,6 +550,90 @@
       "reason": "Product lockup, icon before label: label to chevron. 12, the final design's phone card. S2A's token is 8 at sm.",
       "tier": "component",
       "part": "product-lockup"
+    },
+    {
+      "name": "category-card-background",
+      "ref": "background-layer-1-color",
+      "reason": "Resting card fill. Design: #f8f8f8 at 1024 (Spectrum's layer-1 gray), #f5f5f5 at 1440/1920 (drift, asked). Milo: s2a gray-75.",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-background-active",
+      "ref": "gray-1000",
+      "reason": "Hovered or focused card fill: black in light mode (design 8473:17134, Milo context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css .hovered).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-content",
+      "ref": "gray-1000",
+      "reason": "Text on a resting card: black (design).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-content-active",
+      "ref": "gray-25",
+      "reason": "Text and the arrow's disc on the active card: white (design).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-description-opacity",
+      "ref": "opacity-800",
+      "reason": "Description dimmed to 64% (design: #000 at 0.64, white at 0.64 when active).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-width",
+      "value": "294px",
+      "reason": "Resting card width at 1280 and up (design 1440/1920; Milo --elastic-carousel-item-max-width).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-width-active",
+      "value": "496px",
+      "reason": "Hovered or focused card width (design; Milo max-width 496px).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-width-tablet",
+      "value": "243px",
+      "reason": "Resting card width at 768-1279 (design 1024).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-width-active-tablet",
+      "value": "409px",
+      "reason": "Active card width at 768-1279 (design 1024).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-media-height",
+      "value": "394px",
+      "reason": "Media height (design 1440/1920; Milo video height).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-media-height-tablet",
+      "value": "325px",
+      "reason": "Media height at 768-1279 (design 1024).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-icon",
+      "value": "24px",
+      "reason": "Product icon size (design; Milo header img).",
+      "tier": "component",
+      "part": "category-router"
     }
   ],
   "notApplied": [

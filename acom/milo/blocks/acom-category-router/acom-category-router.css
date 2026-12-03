@@ -1,0 +1,222 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-category-router's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+:root {
+  --acom-category-card-background: var(--s2-background-layer-1-color);
+  --acom-category-card-background-active: var(--s2-gray-1000);
+  --acom-category-card-content: var(--s2-gray-1000);
+  --acom-category-card-content-active: var(--s2-gray-25);
+  --acom-category-card-description-opacity: var(--s2-opacity-800);
+  --acom-category-card-width: 294px;
+  --acom-category-card-width-active: 496px;
+  --acom-category-card-width-tablet: 243px;
+  --acom-category-card-width-active-tablet: 409px;
+  --acom-category-card-media-height: 394px;
+  --acom-category-card-media-height-tablet: 325px;
+  --acom-category-card-icon: 24px;
+}
+.acom-cr-list {
+  display: flex;
+  justify-content: center;
+  gap: var(--s2-spacing-100);
+  margin: 0;
+  padding: var(--s2-spacing-75) 0;
+  overflow-x: clip;
+  list-style: none;
+}
+
+.acom-cr-item {
+  flex-shrink: 0;
+}
+
+.acom-cr-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  inline-size: var(--acom-category-card-width);
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: var(--s2-corner-radius-800);
+  background: var(--acom-category-card-background);
+  color: var(--acom-category-card-content);
+  text-decoration: none;
+}
+
+.acom-cr-card:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-indicator-thickness);
+}
+
+.acom-cr-card .acom-cr-lockup {
+  gap: var(--s2-spacing-300);
+  padding: var(--s2-spacing-400);
+}
+
+.acom-cr-icon {
+  inline-size: var(--acom-category-card-icon);
+  block-size: var(--acom-category-card-icon);
+  object-fit: contain;
+}
+
+.acom-cr-label {
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  font-weight: var(--acom-type-label-weight);
+  line-height: var(--acom-type-label-line);
+}
+
+.acom-cr-media {
+  display: block;
+}
+
+.acom-cr-video,
+.acom-cr-poster {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--acom-category-card-media-height);
+  object-fit: cover;
+  border-radius: var(--s2-corner-radius-800);
+}
+
+.acom-cr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-75);
+  box-sizing: border-box;
+  inline-size: var(--acom-category-card-width);
+  padding: var(--s2-spacing-400);
+}
+
+.acom-cr-title {
+  margin: 0;
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+  letter-spacing: normal;
+}
+
+.acom-cr-description {
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+  opacity: var(--acom-category-card-description-opacity);
+}
+
+.acom-cr-arrow {
+  display: flex;
+  position: absolute;
+  inset-block-end: var(--s2-spacing-400);
+  inset-inline-end: var(--s2-spacing-400);
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--acom-category-card-icon);
+  block-size: var(--acom-category-card-icon);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--acom-category-card-content-active);
+  color: var(--acom-category-card-background-active);
+  opacity: 0;
+}
+
+.acom-cr-card:dir(rtl) .acom-cr-arrow svg {
+  transform: scaleX(-1);
+}
+
+.acom-cr-card:focus-visible {
+  inline-size: var(--acom-category-card-width-active);
+  background: var(--acom-category-card-background-active);
+  color: var(--acom-category-card-content-active);
+}
+
+.acom-cr-card:focus-visible .acom-cr-arrow {
+  opacity: 1;
+}
+
+.acom-cr-card:focus-visible .acom-product-lockup-chevron {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .acom-cr-card:hover {
+    inline-size: var(--acom-category-card-width-active);
+    background: var(--acom-category-card-background-active);
+    color: var(--acom-category-card-content-active);
+  }
+
+  .acom-cr-card:hover .acom-cr-arrow {
+    opacity: 1;
+  }
+
+  .acom-cr-card:hover .acom-product-lockup-chevron {
+    visibility: hidden;
+  }
+}
+
+@media (768px <= width < 1280px) {
+  .acom-cr-card,
+  .acom-cr-copy {
+    inline-size: var(--acom-category-card-width-tablet);
+  }
+
+  .acom-cr-card .acom-cr-lockup,
+  .acom-cr-copy {
+    padding: var(--s2-spacing-300);
+  }
+
+  .acom-cr-arrow {
+    inset-block-end: var(--s2-spacing-300);
+    inset-inline-end: var(--s2-spacing-300);
+  }
+
+  .acom-cr-video,
+  .acom-cr-poster {
+    block-size: var(--acom-category-card-media-height-tablet);
+  }
+
+  .acom-cr-card:focus-visible {
+    inline-size: var(--acom-category-card-width-active-tablet);
+  }
+}
+
+@media (hover: hover) and (768px <= width < 1280px) {
+  .acom-cr-card:hover {
+    inline-size: var(--acom-category-card-width-active-tablet);
+  }
+}
+
+@media (width < 768px) {
+  .acom-cr-list {
+    flex-direction: column;
+    margin-inline: var(--s2-spacing-100);
+  }
+
+  .acom-cr-card,
+  .acom-cr-card:focus-visible,
+  .acom-cr-copy {
+    inline-size: auto;
+  }
+
+  .acom-cr-card {
+    background: var(--acom-category-card-background-active);
+    color: var(--acom-category-card-content-active);
+  }
+
+  .acom-cr-arrow {
+    opacity: 1;
+  }
+
+  .acom-cr-copy {
+    padding-inline-end: calc(var(--s2-spacing-400) + var(--acom-category-card-icon) + var(--s2-spacing-300));
+  }
+
+  .acom-cr-video,
+  .acom-cr-poster {
+    block-size: auto;
+    border-radius: var(--s2-corner-radius-0);
+  }
+}
+
+@media (hover: hover) and (width < 768px) {
+  .acom-cr-card:hover {
+    inline-size: auto;
+  }
+}
