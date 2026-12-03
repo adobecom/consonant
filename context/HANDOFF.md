@@ -9,6 +9,25 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Date:** December 3, 2026, afternoon (Claude Code, Opus 5.5). Branch `acom/router-marquee`, draft PR #232.
+  Preview live at https://adobecom.github.io/consonant/pr-preview/pr-232/ (all five pages load).
+  This session's later work is **uncommitted**; the owner was asked whether to push it.
+- **Servers:** Storybook 6006 (restarted after the Storybook upgrade), Contract Book 6007, Milo harness 6020.
+
+### Touched
+
+- **CI on PR #232:** authoring-quality passed on rerun (Studio LCP 2524 vs 2440 budget was runner
+  noise), preview deployed. Scorecard job is red: see acom/STATUS.md Now (pause gap disproved,
+  bytes and style + layout remain).
+- **Storybook** (apps/storybook/STATUS.md Now): adobe.com first; router marquee "Content only" and
+  "Live adobe.com" stories; new `adobe.com/Pages/Homepage` that grows block by block; old S2A homepage
+  moved to "S2A pages (previous)".
+- **Walkthrough video** (`context/private/acom-walkthrough/video/`, gitignored): size line fixed, re-rendered.
+- **Next:** push if the owner says so and check the live hero in the hosted Storybook; then the
+  category router, starting from Milo's live scroll effect and reduced motion.
+
+## Earlier, December 3 (morning) and December 2 (evening)
+
 - **Date:** December 2, 2026, evening (Claude Code, Opus 5.5). Same branch, nothing committed or pushed.
 - **Servers:** Storybook on 6006 (background).
 

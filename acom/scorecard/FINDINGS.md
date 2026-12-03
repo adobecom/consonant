@@ -5,6 +5,20 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · the pause control is no slower than Milo's (repeated)
+
+The first CI scorecard run had ours at 56 ms against Milo's 32 ms on desktop and 72 against 24 on
+phone, from one load each. Repeated here, 20 alternating loads per block per width
+(`node scorecard/pause-repeat.mjs 20`, result in `generated/scorecard/pause-repeat.json`):
+
+| | Ours, median | Milo's, median | Gap, 95% range |
+|---|---|---|---|
+| Desktop | 56 ms | 56 ms | 0 to 0 ms |
+| Phone, 4x slower CPU | 56 ms | 56 ms | -8 to 8 ms |
+
+Both blocks land on the same 48–64 ms values (the browser reports in 8 ms steps). The CI numbers
+were single-load noise on a shared runner. Not yet re-run on CI.
+
 ## 2026-12-03 · Google's loading score: ours now counted, and even
 
 Chrome treats an image covering the whole viewport (or more) as background and never makes it

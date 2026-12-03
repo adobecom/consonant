@@ -24,7 +24,17 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
-- Nothing in flight.
+- 2026-12-03 (uncommitted): adobe.com leads the sidebar (Pages, Blocks, Atoms, in `.storybook/preview.js`).
+  Router marquee stories: "Content only" (live copy over a flat placeholder) and "Live adobe.com"
+  (+ phone), with a `media` none/live control. Live assets come from the committed
+  `acom/src/blocks/router-marquee/fixtures/live-homepage.json` (copy plus each asset's adobe.com
+  address, written by `npm run fetch:media`): local copies when fetched, otherwise loaded from
+  adobe.com, so the PR preview should show the real hero. Not yet seen in a hosted build.
+  New `adobe.com/Pages/Homepage` (`stories/dotcom/Homepage.page.stories.js`): the live hero, then a
+  dashed slot per section not built yet, in page order. The old S2A homepage is now
+  "S2A pages (previous)/Homepage", sorted last; nothing deleted.
+- The dev server had been running since before the Storybook upgrade from main and failed with a
+  missing chunk; restarted. Restart it after any `npm install` that touches Storybook.
 
 - 2026-11-30: new section `adobe.com/Atoms` (`stories/dotcom/`): the Milo atoms
   from `acom/generated/atoms/` with adobe.com's looks, beside Spectrum's
@@ -40,7 +50,7 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 - 2026-11-30: new story `adobe.com/Blocks/Router marquee` (`stories/dotcom/RouterMarquee.stories.js`), importing the built block from `acom/generated/`. Written, not yet opened in Storybook. Its card icons load from adobe.com.
 - 2026-12-01 (later): the router marquee story's body copy now comes from the fetched `bodyHtml` (paragraphs, links, struck-through prices; no hidden or screen-reader-only text), so it reads like live adobe.com. Rerun `npm run fetch:media` in `acom` to refresh it. The title draws in Adobe Clean Display through the block's new `--acom-display-font-family`.
-- 2026-12-01: the router marquee stories show the live adobe.com hero (copy, tiles, videos) when `npm run fetch:media` has been run in `acom`; the files are gitignored, so CI and the PR preview show placeholder copy. The Phone story really renders at 390 now (viewport set through globals). The older `Organisms/RouterMarquee` and this block shared Milo's `rm-` class names and the older stylesheet broke the new story; the block's classes are now `acom-rm-*`. `npm run check:storybook` in `acom` loads every adobe.com story inside the full Storybook and refuses collisions, failed assets, unnamed controls and empty labels.
+- 2026-12-01: the router marquee stories show the live adobe.com hero (copy, tiles, videos) when `npm run fetch:media` has been run in `acom`. (Superseded 2026-12-03: the committed snapshot now gives CI and the preview the live copy, with assets from adobe.com.) The Phone story really renders at 390 now (viewport set through globals). The older `Organisms/RouterMarquee` and this block shared Milo's `rm-` class names and the older stylesheet broke the new story; the block's classes are now `acom-rm-*`. `npm run check:storybook` in `acom` loads every adobe.com story inside the full Storybook and refuses collisions, failed assets, unnamed controls and empty labels.
 
 - A shipped element's hover cannot be forced (no `data-state` seam), so the
   Spectrum button matrix's Hover column equals Default until the parity run's
@@ -51,6 +61,11 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
   one session when an agent started it in the background.
 
 ## Decisions
+
+- 2026-12-03: adobe.com comes first in the sidebar; the old S2A homepage keeps its stories but
+  sorts last (owner: the new homepage gets pieced together under adobe.com/Pages).
+- 2026-12-03: hosted stories load the hero's images and videos from adobe.com rather than
+  committing 17 MB of Adobe marketing assets.
 
 - 2026-10-28: Storybook is the one place a component is drawn. The Contract
   Book shows Storybook's frame rather than rendering anything itself.

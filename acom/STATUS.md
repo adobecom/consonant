@@ -43,6 +43,15 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- 2026-12-03 (later): first CI scorecard run: 48 pass, 7 fail. The pause-control gaps (56 vs 32 ms,
+  72 vs 24 ms) were single-load noise: 20 alternating loads give the same median, 56 ms, for both
+  blocks at both widths (`scorecard/pause-repeat.mjs`, FINDINGS). Still real: block download
+  19.4 vs 14.6 KB gzip (not like for like) and style + layout time. Motion's Figma-video half can't run
+  in CI. `fetch-milo-media.mjs` now also writes the committed `fixtures/live-homepage.json` for
+  Storybook. Walkthrough video: the "never heavier than Milo's block" line corrected and re-voiced
+  (10:49). Next block: category router; record Milo's live scroll effect and its reduced-motion
+  behavior first, then write the motion section of its contract.
+
 - 2026-12-03: first push. Branch `acom/router-marquee`, draft PR #232 with a preview (Storybook,
   Contract Book, Studio, scorecard). CI now installs `source/s2` before building. The preview's hero
   story shows placeholders: fixture media is gitignored.
