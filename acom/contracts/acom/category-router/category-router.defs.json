@@ -1,0 +1,89 @@
+{
+  "$comment": "Block contract (defs) for adobe.com's category router, rebuilt on Spectrum 2. Judgment lives here; evidence is read (fixtures/milo-scroll.json, fixtures/live-fragment.plain.html, the Figma frames below). Status planned: no code yet, so the block build skips it.",
+  "id": "acom.category-router",
+  "tier": "block",
+  "slug": "category-router",
+  "status": "planned",
+  "curated": "Claude Code, 2026-12-03, not yet reviewed",
+  "milo": {
+    "name": "elastic-carousel",
+    "path": "context/milo/libs/c2/blocks/elastic-carousel/",
+    "authored-as": "elastic-carousel parallax-move-up, in the fragment /homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need",
+    "heading": "The section heading ('Everything you need to make anything.') is a separate Milo block, rich-content, in its own section of the same fragment. It is not part of this block."
+  },
+  "content": {
+    "source": "src/blocks/category-router/fixtures/live-fragment.plain.html (fetched 2026-12-03)",
+    "rows": 5,
+    "row": {
+      "cell-1": [
+        "p > a: product icon (svg) and its name after ' | ' (one row has no name: experience-cloud-logo.svg)",
+        "p: category ('Creativity and design')",
+        "h3: title",
+        "p: description",
+        "p > a: destination (some with the URL as the link text, some with ' | Adobe products')"
+      ],
+      "cell-2": [
+        "picture: poster image, 992x788",
+        "img alt: the video's URL, ' | ', then the description. The alt carries a URL: Milo splits it off. Ours must too, and must never read the URL aloud.",
+        "a: the video (mp4)"
+      ]
+    },
+    "must-read-as-authored": "Ours reads the same rows Milo's does, so authors change nothing."
+  },
+  "pieces": [
+    { "part": "acom-cr-card", "what": "One card: the whole card is one link to the destination", "source": "milo" },
+    { "part": "acom-cr-lockup", "what": "Product icon and category, the top row of the card", "atom": "product-lockup", "notes": "The shared product-lockup atom, not a fourth copy (Milo rebuilds it per block: .rm-card-icon, .elastic-carousel-item-header img, base-card)." },
+    { "part": "acom-cr-media", "what": "Poster image, and the video that plays while the card is hovered or focused", "source": "milo" },
+    { "part": "acom-cr-title", "what": "Card title (h3)", "type-role": "eyebrow" },
+    { "part": "acom-cr-description", "what": "Card description", "type-role": "body-md" },
+    { "part": "acom-cr-arrow", "what": "Arrow shown on the active card", "source": "redesign" }
+  ],
+  "layout": {
+    "signoff": { "owner": "Will", "status": "pending", "note": "Grid is Will's call." },
+    "figma": { "file": "fMKQndDRSNu4yTjDYyiQoN", "page": "Home — Final (8450:13352)", "frames": { "375": "8473:16613", "1024": "8473:18202", "1440": "8473:17134", "1920": "8473:17667" } },
+    "per-breakpoint": {
+      "375": { "redesign": "Sticky stack of 5 cards, the front one 359x464, r16, black. Cards behind are drawn smaller and in grays (#303030, #5e5e5e, #8d8d8d, #f5f5f5): the scroll effect frozen mid-way." },
+      "1024": { "redesign": "Row inside 124 side padding, gap 8. Resting card 243x510 (#f8f8f8), active card 409x510 (black). Padding 16. Media 325 tall, r16. Copy gap 2." },
+      "1440": { "redesign": "Row 1702 wide, past the 1192 content width (bleeds right), gap 8. Resting card 294x577 (#f5f5f5), active 496x578 (black). Padding 24. Lockup row gap 16. Media 394 tall, r16. Copy gap 4; on the active card the copy and arrow sit side by side." },
+      "1920": { "redesign": "As 1440; row starts at the page edge (no side padding). Copy gap 2." }
+    },
+    "open": [
+      "The active card: Milo widens and darkens the hovered or focused card. Which card is active at rest (the design shows the second)? Ask design.",
+      "Card fill: #f5f5f5 at 1440/1920, #f8f8f8 at 1024. Which token? Ask design.",
+      "Copy gap 4 at 1440, 2 at 1024 and 1920."
+    ]
+  },
+  "motion": {
+    "source": "fixtures/milo-scroll.json (recorded live 2026-12-03, scripts/record-milo-category-router.mjs)",
+    "milo": {
+      "desktop": "Scroll-driven (animation-timeline: view()). The row slides in (margin-inline-start 200px to 0) and the gaps close (44/36/28/16/8px to 4px) by 38% of the scroll.",
+      "phone": "Sticky stack. Covered cards narrow (margin), move up and dim (filter); the first fades to 20%.",
+      "easing": "cubic-bezier(0.42, 0, 0, 1)",
+      "hover": "The hovered or focused card widens and plays its video; on leave the video rewinds (setInterval) and reloads."
+    },
+    "ours": {
+      "rule": "Same look, but only transform and opacity move: translate instead of margin, opacity over a dark layer instead of filter. No timers: the rewind runs on requestAnimationFrame or is dropped (decision for design).",
+      "reduced-motion": "Our own rule. Milo has none on the carousel: only a site-wide one, which freezes the starting (wide) gaps on desktop. Proposed: the finished state, and no video autoplay."
+    },
+    "cost-to-beat": "Phone layout 137.5 ms with Milo's motion, 9 ms without; 26 vs 24 slow frames of 375."
+  },
+  "a11y": {
+    "floor": [
+      "Each card is one link with one accessible name (title), not a link per part.",
+      "The video's URL in the alt text is never read; the poster's alt is the description, or empty when the title says it.",
+      "Video never plays sound, pauses on leave, and does not autoplay under reduced motion.",
+      "Text stays visible without hover (Milo's README holds this too).",
+      "Keyboard focus gets what hover gets."
+    ]
+  },
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": { "max": 3082, "measured-from": "context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.js, gzip -9, 2026-12-03" },
+      "css-gzip-bytes": { "max": 3087, "measured-from": "context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css, gzip -9, 2026-12-03" }
+    },
+    "shared": "Lockup, type roles and Spectrum tokens come from the shared sheet (milo/styles/acom-shared.css). The build refuses a name this block defines that the shared sheet already has."
+  },
+  "decisions": [
+    { "date": "2026-12-03", "by": "Claude Code (proposed, owner to confirm)", "what": "The section heading stays Milo's rich-content for now.", "why": "The page uses rich-content in other sections too, so rebuilding it here adds bytes without removing any. It moves when rich-content moves for every section." }
+  ]
+}

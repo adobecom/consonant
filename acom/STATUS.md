@@ -57,6 +57,9 @@ Spectrum token it points at. On a page, load it after each atom's
   build-tokens enforce tiers, no repeats, no unread component tokens; build-blocks writes
   `milo/styles/acom-shared.css` (head) + each block's own file. Hero like for like: 16,396 vs 16,186 B;
   shared 3,499 B. Head link is platform's call. Next: the category router proves no repeats.
+- **Category router: contract written 2026-12-03** (status planned). It is Milo's elastic-carousel;
+  the heading stays Milo's rich-content for now (proposed). Budget 3,082 B JS / 3,087 B CSS. Next:
+  the static card. Open for design: active card at rest, card fill, copy gap, video rewind.
 - **Page ledger** (`scorecard/ledger.mjs`, FINDINGS 2026-12-03, uncommitted): live homepage CSS by
   owner with Milo's hero and ours. 107 vs 110 KB gzip; the hero swap frees no Milo site-wide rule;
   half the page's CSS is the Adobe assistant's (50 KB, 0% used at load, its own Spectrum 2 tokens).

@@ -127,3 +127,25 @@ The first part the category router needs. `contracts/acom/typography/` (tier `fo
   hero's built file has the same declarations as before, in a different order.
 
 Next: the section heading (eyebrow, heading-2, body-lg, button), then the elastic card.
+
+## 3 · 2026-12-03 · the contract, from the live content and the design
+
+`category-router.defs.json`, status `planned` (the block build skips it until code exists).
+
+- **What the block is.** On the live page the category router is Milo's `elastic-carousel`, five
+  rows in the fragment `everything-you-need`. The heading above it is a separate `rich-content`
+  block in its own section. Saved the fragment as `fixtures/live-fragment.plain.html`.
+- **The heading stays Milo's for now** (proposed; owner to confirm). The page uses rich-content in
+  other sections too, so rebuilding it here adds bytes and removes none. It moves when rich-content
+  moves everywhere.
+- **Budget:** Milo's carousel, 3,082 B JS and 3,087 B CSS (gzip -9). The lockup, type roles and
+  Spectrum tokens come from the shared sheet, and the build refuses a repeat.
+- **Content quirk:** each poster's alt text starts with the video's URL, then ` | `, then the
+  description. Ours must split it off and never read the URL aloud.
+- **Milo's hover rewinds the video with `setInterval`.** Our build refuses timers. Rewind on
+  `requestAnimationFrame`, or drop it: a design question.
+- **Open for design:** which card is active at rest (the design shows the second, wide and black);
+  the card fill (#f5f5f5 at 1440/1920, #f8f8f8 at 1024); the copy gap (4 at 1440, 2 elsewhere).
+
+Next: the card (lockup atom, title, description, media) as code, static, at all four widths. Then
+the hover and the scroll motion on transform and opacity, with our own reduced-motion rule.

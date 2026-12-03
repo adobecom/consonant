@@ -76,7 +76,10 @@ export function build() {
   const ours = definedIn(readFileSync(join(PKG, 'milo/tokens.css'), 'utf8'));
   for (const slug of readdirSync(join(PKG, 'contracts/acom'))) {
     const defsFile = join(PKG, 'contracts/acom', slug, `${slug}.defs.json`);
-    if (!existsSync(defsFile) || JSON.parse(readFileSync(defsFile, 'utf8')).tier !== 'block') continue;
+    const defsJson = existsSync(defsFile) ? JSON.parse(readFileSync(defsFile, 'utf8')) : null;
+    if (!defsJson || defsJson.tier !== 'block') continue;
+    // A planned block has a contract and no code yet: skipped, and said so.
+    if (defsJson.status === 'planned') { console.log(`SKIP   ${slug} (planned: contract only, no code yet)`); continue; }
     const dir = join(PKG, 'src/blocks', slug);
     const paths = { contract: defsFile, js: join(dir, `${slug}.js`), css: join(dir, `${slug}.css`) };
     if (!existsSync(paths.js) || !existsSync(paths.css)) continue;
