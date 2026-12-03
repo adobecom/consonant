@@ -509,9 +509,17 @@
   --s2-accent-color-900: var(--s2-blue-900);
   --s2-animation-duration-2000: 1000ms;
   --s2-animation-duration-600: 300ms;
+  --s2-black-font-weight: 900;
   --s2-blue-900: light-dark(rgb(59, 99, 251), rgb(86, 129, 255));
+  --s2-bold-font-weight: 700;
+  --s2-font-size-100: 14px;
   --s2-font-size-1000: 40px;
+  --s2-font-size-200: 16px;
+  --s2-font-size-400: 20px;
   --s2-gray-1000: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
+  --s2-line-height-font-size-100: 18px;
+  --s2-line-height-font-size-200: 20px;
+  --s2-line-height-font-size-400: 24px;
   --s2-spacing-100: 8px;
   --s2-spacing-200: 12px;
   --s2-spacing-400: 24px;
@@ -608,11 +616,8 @@
 
 :root {
   --s2-corner-radius-full: 50%;
-  --s2-black-font-weight: 900;
   --s2-border-width-100: 1px;
   --s2-corner-radius-500: 8px;
-  --s2-font-size-400: 20px;
-  --s2-line-height-font-size-400: 24px;
   --s2-spacing-300: 16px;
   --s2-spacing-500: 32px;
   --s2-spacing-75: 4px;

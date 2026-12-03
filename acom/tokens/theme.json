@@ -250,6 +250,111 @@
       "reason": "adobe.com sets headlines in Adobe Clean Display (redesign text style title-1; Milo's --heading-font-family, context/milo/libs/c2/styles/styles.css:450). Spectrum 2 has no display face: its only families are the default and the Spectrum variable font. Named after Spectrum's default-font-family."
     },
     {
+      "name": "type-eyebrow-family",
+      "ref": "default-font-family",
+      "reason": "Family of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-eyebrow-size",
+      "ref": "font-size-200",
+      "reason": "Size of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-eyebrow-line",
+      "ref": "line-height-font-size-200",
+      "reason": "Line of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-eyebrow-weight",
+      "ref": "bold-font-weight",
+      "reason": "Weight of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-heading-2-family",
+      "ref": "acom:display-font-family",
+      "reason": "Family of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's our display-font-family matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-heading-2-size",
+      "value": "56px",
+      "reason": "Size of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px at every width. Spectrum's scale has no 56: its nearest steps are font-size-1200 (51px) and font-size-1300 (58px). The hero's title at 768 to 1279 is the same 56px (marquee-title-size-md)."
+    },
+    {
+      "name": "type-heading-2-line",
+      "value": "56px",
+      "reason": "Line height of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px, solid. Spectrum pairs 58px type with 66px."
+    },
+    {
+      "name": "type-heading-2-weight",
+      "ref": "black-font-weight",
+      "reason": "Weight of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's black-font-weight matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-lg-family",
+      "ref": "default-font-family",
+      "reason": "Family of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-lg-size",
+      "ref": "font-size-400",
+      "reason": "Size of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-400 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-lg-line",
+      "ref": "line-height-font-size-400",
+      "reason": "Line of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-400 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-lg-weight",
+      "ref": "regular-font-weight",
+      "reason": "Weight of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-md-family",
+      "ref": "default-font-family",
+      "reason": "Family of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-md-size",
+      "ref": "font-size-200",
+      "reason": "Size of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-md-line",
+      "ref": "line-height-font-size-200",
+      "reason": "Line of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-body-md-weight",
+      "ref": "regular-font-weight",
+      "reason": "Weight of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-label-family",
+      "ref": "default-font-family",
+      "reason": "Family of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-label-size",
+      "ref": "font-size-100",
+      "reason": "Size of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-100 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-label-line",
+      "ref": "line-height-font-size-100",
+      "reason": "Line of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-100 matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-label-weight",
+      "ref": "bold-font-weight",
+      "reason": "Weight of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design."
+    },
+    {
+      "name": "type-heading-2-tracking",
+      "value": "-1.68px",
+      "reason": "Letter spacing of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): -1.68px (-3% of 56). Spectrum's headings set none."
+    },
+    {
       "name": "marquee-title-size",
       "value": "80px",
       "reason": "Hero title at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:526). Spectrum's scale tops out at 73px; the typography atom decides the final scale."

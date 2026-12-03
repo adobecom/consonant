@@ -82,3 +82,48 @@ each animation, with no script. Easing `cubic-bezier(0.42, 0, 0, 1)` (Milo's `--
 - The parts it needs first: typography and link atoms, the section heading, the elastic card.
 - Then the block, in Storybook's homepage page story, measured against Milo's with this script's
   scroll pass added to the scorecard.
+
+---
+
+## 2. Type roles, from the design to Spectrum's tokens (2026-12-03)
+
+The first part the category router needs. `contracts/acom/typography/` (tier `foundation`).
+
+- **What Spectrum ships:** typography as classes named by size (`.swc-Heading--sizeXL`), no
+  component and no roles. The design names roles (`s2a/typography/eyebrow`, `heading-2`, …). So the
+  roles are ours, and each points at Spectrum's tokens.
+- **No stylesheet of classes ships.** Each role is a set of tokens (`--acom-type-<role>-family`,
+  `-size`, `-line`, `-weight`, and `-tracking` where the design sets one). A block uses the tokens,
+  and the build trims away any it doesn't use.
+- **Evidence:** `node scripts/read-figma-type.mjs` reads the text styles in the category router's
+  frames at 375, 1024, 1440 and 1920 (Home — A.com, Home — Final) into
+  `typography.figma.evidence.json`.
+- **Check:** `npm run check:typography` resolves each role's tokens through our overrides and
+  Spectrum's tokens to plain values and refuses any that differ from the design. Unit tests prove
+  it refuses a drifted size. All five roles match in all 19 places the design uses them.
+
+| Role | Design | Points at |
+|---|---|---|
+| eyebrow | Adobe Clean Bold 16/20 | font-size-200, line-height-font-size-200, bold |
+| heading-2 | Adobe Clean Display Black 56/56, -1.68 | our display family; **56px, 56px and -1.68px are ours**: Spectrum has 51 or 58 |
+| body-lg | Adobe Clean 20/24 | font-size-400, line-height-font-size-400 |
+| body-md | Adobe Clean 16/20 | font-size-200, line-height-font-size-200 |
+| label | Adobe Clean Bold 14/18 | font-size-100, line-height-font-size-100, bold |
+
+**Design drift found (reported, not fixed; Figma is design's):**
+- At 1024 the cards use `s2c/typography/*` styles: the description is 14px there, 16px everywhere
+  else, and the title has 20.8 line height and -0.16 tracking. We follow the s2a styles at every
+  width. Ask design.
+- On phones, the cards behind the first are drawn scaled and partly in the retired `Desktop/*`
+  styles. We follow the front card.
+- `heading-2` stays 56px on phones in the design. Confirm with design before the block ships.
+
+**Two fixes on the way:**
+- The check first read Spectrum's two-scale values (`var(--swc-theme--sizeM, 20px)
+  var(--swc-theme--sizeL, 24px)`) as text, got "not a number", and counted that as a match. Now it
+  reads the medium (desktop) scale and refuses anything it can't read.
+- The token build carried Spectrum's own value for tokens we override (`default-font-family`),
+  which would have brought the Spectrum variable font's name back. It now leaves those out. The
+  hero's built file has the same declarations as before, in a different order.
+
+Next: the section heading (eyebrow, heading-2, body-lg, button), then the elastic card.

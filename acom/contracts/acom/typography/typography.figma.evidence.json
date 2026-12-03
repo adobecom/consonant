@@ -1,0 +1,798 @@
+{
+  "$schema": "acom-figma-type-evidence/1",
+  "extractedAt": "2026-12-03T21:24:56.201Z",
+  "extractor": {
+    "script": "acom/scripts/read-figma-type.mjs",
+    "version": "1"
+  },
+  "source": {
+    "file": "fMKQndDRSNu4yTjDYyiQoN",
+    "page": "Home — Final (8450:13352)"
+  },
+  "note": "Text styles as Figma resolves them in each frame. Unstyled text is counted, not used: it is picture content (app screenshots drawn as layers) or a hand-set value.",
+  "sections": {
+    "category-router": {
+      "375": {
+        "node": "8473:16613",
+        "frame": "Section – Audience Router",
+        "styles": [
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16616"
+            ],
+            "samples": [
+              "Everything you need to make anything."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16617"
+            ],
+            "samples": [
+              "Whether you’re a student, social influencer, cre"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16632"
+            ],
+            "samples": [
+              "Content creation"
+            ]
+          },
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16642"
+            ],
+            "samples": [
+              "Stunning content made easy"
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16643"
+            ],
+            "samples": [
+              "Quickly create and edit images, video, and audio"
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [],
+            "nodes": [
+              "8473:16715"
+            ],
+            "samples": [
+              "Creativity and design"
+            ]
+          },
+          {
+            "style": "Desktop/Eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 19.2,
+            "tracking": -0.16,
+            "boundVariables": [],
+            "nodes": [
+              "8473:16725"
+            ],
+            "samples": [
+              "Create at the highest level."
+            ]
+          },
+          {
+            "style": "Desktop/Body Medium",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20.8,
+            "tracking": 0.16,
+            "boundVariables": [],
+            "nodes": [
+              "8473:16726"
+            ],
+            "samples": [
+              "Do it all with industry-leading apps for design,"
+            ]
+          }
+        ],
+        "unstyledText": 13,
+        "unstyledSamples": [
+          {
+            "node": "8473:16649",
+            "sample": "Content creation",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 12.05,
+            "line": 14.46,
+            "tracking": 0
+          },
+          {
+            "node": "8473:16658",
+            "sample": "Adobe Photoshop",
+            "family": "Adobe Clean Display",
+            "weight": 600,
+            "size": 9.23,
+            "line": 13.85,
+            "tracking": 0
+          },
+          {
+            "node": "8473:16667",
+            "sample": "Stunning content made easy",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 13.77,
+            "line": 16.53,
+            "tracking": -0.14
+          },
+          {
+            "node": "8473:16668",
+            "sample": "Quickly create and edit images, video, and audio",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 13.77,
+            "line": 17.9,
+            "tracking": 0.14
+          },
+          {
+            "node": "8473:16673",
+            "sample": "PDF and productivity",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 11.35,
+            "line": 13.62,
+            "tracking": 0
+          }
+        ]
+      },
+      "1024": {
+        "node": "8473:18202",
+        "frame": "Section - Hub Router",
+        "styles": [
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18206"
+            ],
+            "samples": [
+              "Everything you need to make anything."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18207"
+            ],
+            "samples": [
+              "Whether you’re a student, social influencer, cre"
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:18209;1513:26841",
+              "I8473:18210;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2c/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18.2,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18215",
+              "8473:18224",
+              "8473:18250",
+              "8473:18259",
+              "8473:18272"
+            ],
+            "samples": [
+              "Creativity and design",
+              "Content creation",
+              "PDF and productivity"
+            ]
+          },
+          {
+            "style": "s2c/typography/eyebow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20.8,
+            "tracking": -0.16,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18219",
+              "8473:18242",
+              "8473:18254",
+              "8473:18267",
+              "8473:18276"
+            ],
+            "samples": [
+              "Next-level creative",
+              "Stunning content made easy",
+              "Documents done faster"
+            ]
+          },
+          {
+            "style": "s2c/typography/body-sm",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 14,
+            "line": 18.2,
+            "tracking": 0.14,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18220",
+              "8473:18243",
+              "8473:18255",
+              "8473:18268",
+              "8473:18277",
+              "8473:18286",
+              "8473:18297",
+              "8473:18308",
+              "8473:18319",
+              "8473:18327"
+            ],
+            "samples": [
+              "Do it all with industry-leading apps for design,",
+              "Quickly create and edit images, video, and audio",
+              "Edit, sign, and convert PDFs and create polished"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18282",
+              "8473:18290",
+              "8473:18304",
+              "8473:18312",
+              "8473:18323"
+            ],
+            "samples": [
+              "Creativity and design",
+              "Content creation",
+              "PDF and productivity"
+            ]
+          },
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18285",
+              "8473:18296",
+              "8473:18307",
+              "8473:18318",
+              "8473:18326"
+            ],
+            "samples": [
+              "Create at the highest level.",
+              "Generate stunning content easily.",
+              "Get work done faster."
+            ]
+          }
+        ],
+        "unstyledText": 37,
+        "unstyledSamples": [
+          {
+            "node": "I8473:18236;7649:182625;4009:1542",
+            "sample": "Brush tool",
+            "family": "Adobe Clean Spectrum VF",
+            "weight": 400,
+            "size": 6.41,
+            "line": 8.2,
+            "tracking": 0.24
+          },
+          {
+            "node": "I8473:18236;7649:182626;4009:1528",
+            "sample": "Brush settings",
+            "family": "Adobe Clean Spectrum VF",
+            "weight": 400,
+            "size": 6.41,
+            "line": 8.2,
+            "tracking": 0.24
+          },
+          {
+            "node": "I8473:18236;7649:182627;4009:1528",
+            "sample": "Select background",
+            "family": "Adobe Clean Spectrum VF",
+            "weight": 400,
+            "size": 6.41,
+            "line": 8.2,
+            "tracking": 0.24
+          },
+          {
+            "node": "I8473:18236;7649:182617",
+            "sample": "Select area",
+            "family": "Adobe Clean Spectrum VF",
+            "weight": 700,
+            "size": 10.48,
+            "line": 13.42,
+            "tracking": 0.23
+          },
+          {
+            "node": "I8473:18237;5868:75057;2969:18120",
+            "sample": "9:41",
+            "family": "SF Pro",
+            "weight": 590,
+            "size": 9.9,
+            "line": 12.81,
+            "tracking": 0
+          }
+        ]
+      },
+      "1440": {
+        "node": "8473:17134",
+        "frame": "Section - Hub Router",
+        "styles": [
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17138"
+            ],
+            "samples": [
+              "Everything you need to make anything."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17139"
+            ],
+            "samples": [
+              "Whether you’re a student, social influencer, cre"
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:17141;1513:26841",
+              "I8473:17142;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17147",
+              "8473:17156",
+              "8473:17182",
+              "8473:17191",
+              "8473:17203"
+            ],
+            "samples": [
+              "Firefly Pro",
+              "Content creation",
+              "PDF and productivity"
+            ]
+          },
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17151",
+              "8473:17173",
+              "8473:17186",
+              "8473:17198",
+              "8473:17207"
+            ],
+            "samples": [
+              "Create at the highest level.",
+              "Generate stunning content easily.",
+              "Get work done faster."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17152",
+              "8473:17174",
+              "8473:17187",
+              "8473:17199",
+              "8473:17208"
+            ],
+            "samples": [
+              "Do it all with industry-leading apps for design,",
+              "Quickly create and edit images, video, and audio",
+              "Create, edit, and share PDFs. Make edits and cre"
+            ]
+          }
+        ],
+        "unstyledText": 0,
+        "unstyledSamples": []
+      },
+      "1920": {
+        "node": "8473:17667",
+        "frame": "Section - Hub Router",
+        "styles": [
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17671"
+            ],
+            "samples": [
+              "Everything you need to make anything."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17672"
+            ],
+            "samples": [
+              "Whether you’re a student, social influencer, cre"
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:17674;1513:26841",
+              "I8473:17675;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17680",
+              "8473:17689",
+              "8473:17717",
+              "8473:17726",
+              "8473:17738"
+            ],
+            "samples": [
+              "Creativity and design",
+              "Content creation",
+              "PDF and productivity"
+            ]
+          },
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17684",
+              "8473:17706",
+              "8473:17721",
+              "8473:17733",
+              "8473:17742"
+            ],
+            "samples": [
+              "Create at the highest level.",
+              "Generate stunning content easily.",
+              "Get work done faster."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17685",
+              "8473:17707",
+              "8473:17722",
+              "8473:17734",
+              "8473:17743"
+            ],
+            "samples": [
+              "Do it all with industry-leading apps for design,",
+              "Quickly create and edit images, video, and audio",
+              "Create, edit, and share PDFs. Make edits and cre"
+            ]
+          }
+        ],
+        "unstyledText": 0,
+        "unstyledSamples": []
+      }
+    }
+  }
+}

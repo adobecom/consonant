@@ -48,8 +48,11 @@ Spectrum token it points at. On a page, load it after each atom's
   `src/blocks/category-router/fixtures/milo-scroll.json`, write-up in
   `contracts/acom/category-router/WORKLOG.md`. Scroll-driven CSS on margin and filter (phone layout
   137 ms with motion, 9 without); no reduced-motion rule of its own; reduced desktop freezes the
-  starting gaps. Open design call: what our reduced-motion view shows. Next: typography and link
-  atoms, section heading, elastic card, then the block in the homepage page story.
+  starting gaps. Open design call: what our reduced-motion view shows.
+- **Type roles done 2026-12-03, uncommitted** (`contracts/acom/typography/`, `npm run check:typography`,
+  `npm run read:figma-type`): eyebrow, heading-2, body-lg, body-md, label as `--acom-type-*` tokens
+  over Spectrum's; heading-2's 56/56/-1.68 is ours. Matches the design in 19 places. Design drift at
+  1024 and on phones logged (category router WORKLOG 2). Next: section heading, then elastic card.
 - **Shared sheet experiment** (`scorecard/shared-sheet.mjs`, FINDINGS 2026-12-03): block's own CSS
   2.4 KB vs Milo's 2.5; works only linked in the page head. Build unchanged pending platform.
 

@@ -12,6 +12,8 @@
     "theme: value role unknown: marquee-foreground-height: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-stagger-base: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-stagger-step: cannot tell what kind of value this is",
+    "theme: value role unknown: type-heading-2-line: cannot tell what kind of value this is",
+    "theme: value role unknown: type-heading-2-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-line: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-size-md: cannot tell what kind of value this is",
@@ -28,14 +30,14 @@
     "motion recipe parallax: animates filter, which repaints every frame"
   ],
   "counts": {
-    "themeLines": 65,
+    "themeLines": 86,
     "motionRecipes": 5,
     "spectrumTokens": 1771
   },
   "size": {
     "ours": {
-      "bytes": 11862,
-      "gzip": 2502
+      "bytes": 13347,
+      "gzip": 2719
     },
     "spectrumTokensCss": {
       "bytes": 127500,
