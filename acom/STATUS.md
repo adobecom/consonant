@@ -43,12 +43,16 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- 2026-12-03 (evening): reference is now Milo main; font stacks unified in the theme. Scorecard
+  3 fails (style + layout 51 vs 45 ms phone, 13 vs 11 desktop; download 19.4 vs 16.2 KB). Next levers:
+  a shared atoms sheet, the extra start-up style passes, parity with Milo's helpers (work log 37).
+
 - 2026-12-03 (later): first CI scorecard run: 48 pass, 7 fail. The pause-control gaps (56 vs 32 ms,
   72 vs 24 ms) were single-load noise: 20 alternating loads give the same median, 56 ms, for both
   blocks at both widths (`scorecard/pause-repeat.mjs`, FINDINGS). Still real: block download
   19.4 vs 14.6 KB gzip (not like for like) and style + layout time. Motion's Figma-video half can't run
   in CI. `fetch-milo-media.mjs` now also writes the committed `fixtures/live-homepage.json` for
-  Storybook. Walkthrough video: the "never heavier than Milo's block" line corrected and re-voiced
+  Storybook. Figma "Start here" now has the new video and a Live links card (16751:202498). Walkthrough video: the "never heavier than Milo's block" line corrected and re-voiced
   (10:49). Next block: category router; record Milo's live scroll effect and its reduced-motion
   behavior first, then write the motion section of its contract.
 
@@ -201,7 +205,7 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Open threads
 
-- Live-page swap (`scorecard/live-swap.mjs --as-authored`, FINDINGS 2026-12-03): ours reads MAS fields and takes the promotion like Milo's. On the live page the blocks can't be told apart (every gap inside the noise; summary `compare` tests it). The one real gain is the page-head preload hint on phones (−409 ms). LCP fixed 2026-12-03: full-screen images are background to Chrome, so the viewport is 0.1 px short (`--acom-rm-lcp-offset`, as Milo's MWPW-215812); confirmed by a 15-load rerun: LCP is the hero IMG in all 60 loads, no measurable gap to Milo's. Open: Korea free-trial rule and MEP preview clone event (need Milo utils). `context/milo` is pinned to 2026-10-13, behind live; read main with `git show origin/main:`.
+- Live-page swap (`scorecard/live-swap.mjs --as-authored`, FINDINGS 2026-12-03): ours reads MAS fields and takes the promotion like Milo's. On the live page the blocks can't be told apart (every gap inside the noise; summary `compare` tests it). The one real gain is the page-head preload hint on phones (−409 ms). LCP fixed 2026-12-03: full-screen images are background to Chrome, so the viewport is 0.1 px short (`--acom-rm-lcp-offset`, as Milo's MWPW-215812); confirmed by a 15-load rerun: LCP is the hero IMG in all 60 loads, no measurable gap to Milo's. Open: Korea free-trial rule and MEP preview clone event (need Milo utils). `context/milo` was pinned to 2026-10-13; since 2026-12-03 it is Milo main (see Decisions).
 
 - Scorecard dashboard (`apps/scorecard`) is not on the Pages/PR preview site yet; add it to `pr-preview.yml` with `SCORECARD_BASE_PATH` when the owner is ready to push.
 
@@ -235,6 +239,11 @@ Spectrum token it points at. On a page, load it after each atom's
 - Can Spectrum 2's `card` be the frame for the media card and news item?
 
 ## Decisions
+
+- 2026-12-03: `context/milo` moves from the 2026-10-13 pin to Milo main (9a2df5410, 2026-12-02),
+  byte-identical to the live router marquee. Every scorecard comparison is now against what adobe.com
+  runs (owner). The Oct 13 copy lacked Milo's MAS and promo handling, so it made ours look 1.5 KB heavier
+  than it is. Move the pin forward again before each new block's comparison.
 
 - 2026-12-02 (owner): S2A goes into maintenance; adobe.com's new system is acom, in one
   top-level folder so it can leave for its own repo in one piece. Why: the old layout had

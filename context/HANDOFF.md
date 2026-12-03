@@ -11,7 +11,8 @@ write, keep the other session's entries, and add your own.
 
 - **Date:** December 3, 2026, afternoon (Claude Code, Opus 5.5). Branch `acom/router-marquee`, draft PR #232.
   Preview live at https://adobecom.github.io/consonant/pr-preview/pr-232/ (all five pages load).
-  This session's later work is **uncommitted**; the owner was asked whether to push it.
+  Storybook + pause-test work committed and pushed (26814847, 85d133c0); preview rebuilt and the
+  Live adobe.com story checked in real Chrome (assets load from adobe.com; headless Chromium is blocked).
 - **Servers:** Storybook 6006 (restarted after the Storybook upgrade), Contract Book 6007, Milo harness 6020.
 
 ### Touched
@@ -23,7 +24,24 @@ write, keep the other session's entries, and add your own.
   "Live adobe.com" stories; new `adobe.com/Pages/Homepage` that grows block by block; old S2A homepage
   moved to "S2A pages (previous)".
 - **Walkthrough video** (`context/private/acom-walkthrough/video/`, gitignored): size line fixed, re-rendered.
-- **Next:** push if the owner says so and check the live hero in the hosted Storybook; then the
+- **Figma board** (BbK14RqKK7Cz1NoXl8AVnj, "Start here" 16741:202497): new 10:49 video set in slot
+  16741:202495 (uploaded by fetching it in the plugin from a temporary localhost:8787 server); new
+  "Live links" card 16751:202498 with the PR #232 preview links; caption and cover updated.
+  TL;DR card size line now 18.9 vs 14.2 KB (re-measured locally, current build). Cover 16660:210058 has a
+  POC TL;DR (what, how, result, next); everything below shifted down 288 px.
+  Size growth explained (FINDINGS): +3.7 KB JS from poster-first, MAS and promo handling (work log 33-36).
+  Owner decided: `context/milo` now pinned to Milo main 9a2df5410 (2026-12-02, same as live); gate,
+  specs 86/86, Studio and acom tests pass on it; full scorecard rerun against it. Board chapter 7 "Where we go next: the full homepage" (header 16751:202546,
+  section 16751:202549) added at the end; cover TL;DR Next line updated.
+- **Pushback doc** (owner talk-through, 2026-12-03): `docs/future-notes/spectrum2-poc-pushback-and-answers.md`,
+  draft, not sent. Wording rule now on the board too: "no measurable speed cost in lab tests", never
+  "no performance hit" or "disproved". Parity gaps vs Milo's block listed there (slide-seen analytics,
+  tracking labels, MEP tag, Korea free-trial, federated icons, localized labels). Proposed, not agreed:
+  design system/Forge owns blocks and contracts, platform owns platform; shared trimmed atoms sheet.
+- **Style + layout fix** (owner: "let's address it"): font stacks unified in `acom/tokens/theme.json`;
+  scorecard 5 fails to 3 against Milo main (FINDINGS, work log 37). New tool `acom/scorecard/style-attrib.mjs`.
+  Still failing: style + layout (51 vs 45 ms phone), download (needs the shared atoms sheet).
+- **Next:** build the full homepage block by block (owner, 2026-12-03); first the
   category router, starting from Milo's live scroll effect and reduced motion.
 
 ## Earlier, December 3 (morning) and December 2 (evening)

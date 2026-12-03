@@ -5,6 +5,78 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · style and layout: the buttons named fonts adobe.com never loads (fixed)
+
+Traced with `scorecard/style-attrib.mjs` (Chrome's own counters, 11 alternating loads) and a
+timeline trace. Phone, 4x slower CPU, style + layout:
+
+| | Ours | Milo's current |
+|---|---|---|
+| Before | 60 ms | 44 ms |
+| After the font fix | 51 ms | 44 ms |
+
+- **Cause found:** our text used three font lists where Milo's uses one. Spectrum's button and
+  action button name "Adobe Clean Spectrum VF" first, which adobe.com doesn't load, and our own
+  override used a third, shorter list. Resolving the extra lists cost about 10 ms of layout.
+- **Fix:** in `tokens/theme.json`, Spectrum's two font slots (`default-font-family`,
+  `sans-font-family-stack`) now hold adobe.com's one stack, written exactly as Milo's. No block code
+  changed. Checks after: tests 47/47, floor 10/10, motion 16/16, trim identical (7,826 snapshots),
+  visual parity, accessibility and layout shift all pass.
+- **Not the cause:** the card label's `1cap` trim. It only moves font work from layout into style;
+  the total is the same with a fixed margin (tested again).
+- **Tried and dropped:** measuring the controls once at start instead of three times. No
+  measurable gain, 144 B more script.
+- **Scorecard now:** 3 fails, down from 5. Total main-thread work passes on phone and desktop
+  (188 vs 174 ms, 47 vs 45 ms). Still failing: style + layout, 51 vs 45 ms phone and 13 vs 11 ms
+  desktop (13% and 20% over; the rule allows 10%), and download size. What is left is about seven
+  more small style passes than Milo's during start-up; not yet traced to one cause.
+
+## 2026-12-03 · first full run against Milo's current block (main, 9a2df5410)
+
+51 pass, 5 fail, on this laptop. Same content, both blocks on the test page.
+
+| | Ours | Milo's current | |
+|---|---|---|---|
+| Main content, phone | 132 ms | 140 ms | pass |
+| Main content, desktop | 52 ms | 52 ms | pass |
+| Pause control response, phone / desktop | 56 / 56 ms | 48 / 64 ms | pass |
+| Page elements | 149 | 393 | pass |
+| Block download, gzip | 19,363 B | 16,186 B | fail |
+| Style + layout, phone / desktop | 59 / 16.5 ms | 43.2 / 11 ms | fail |
+| All main-thread work, phone / desktop | 188.8 / 51 ms | 168.9 / 45 ms | fail |
+
+The five fails are three things: download (shared styles), style + layout (the card labels' text
+trim), and total main-thread work, which is about 12% over on both widths and mostly follows the
+style + layout gap. Accessibility, layout shift at eight widths, Lighthouse and visual parity pass.
+
+## 2026-12-03 · why the block download grew 3.8 KB, and the Milo copy we compare against is old
+
+The last local scorecard run (Dec 3, 00:46 UTC) measured our block at 15,583 B gzip; CI and a local
+rerun now measure 19,363 B. The build logs show where it came from. All of it is the block's own
+JavaScript; CSS moved by 51 B.
+
+| Change (work log) | JS, gzip |
+|---|---|
+| Last scorecard run | about 10,100 B |
+| Poster-first video and loading fixes (33) | 10,869 B (+0.8 KB) |
+| MAS fields, CTA rule, promo slides, held pictures (34) | 13,241 B (+2.4 KB) |
+| Failed-field retry, LCP offset and follow-ups (34 to 36) | 13,800 B (+0.6 KB) |
+
+These are behaviors Milo's live block has too. Our comparison doesn't show that: the harness loads
+Milo's block from `context/milo`, pinned 2026-10-13, before Milo added them. Milo's block at main
+(the same as live), fetched today:
+
+| gzip | Ours | Milo, Oct 13 copy (scorecard) | Milo, main / live |
+|---|---|---|---|
+| JS | 13,800 B | 12,200 B | 13,628 B |
+| CSS | 5,524 B | 2,390 B | 2,512 B |
+| Total | 19,363 B | 14,573 B | 16,140 B |
+
+Against the live block, our JavaScript is within 0.2 KB. The remaining 3.2 KB gap is CSS: our
+block carries its Spectrum 2 button, action button, progress bar and lockup styles, which Milo's
+block takes from Milo's site-wide styles.css (not counted). Open: compare against Milo main, not the
+October pin (`context/milo` is reference only and needs the owner's call to move).
+
 ## 2026-12-03 · the pause control is no slower than Milo's (repeated)
 
 The first CI scorecard run had ours at 56 ms against Milo's 32 ms on desktop and 72 against 24 on

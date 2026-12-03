@@ -832,3 +832,16 @@ timing differs. Record: docs/decisions/milo-props-as-data-attributes.md.
 - Checks green: floor 10/10, motion 16/16, trim, contracts. Bundle unchanged (13800 B gzip).
 - `live-swap.mjs` summary `compare` now tests LCP as well as hero-on-screen.
 
+## 37. One font stack, and Milo's current block as the reference (2026-12-03)
+
+- `context/milo` moved from the 2026-10-13 pin to Milo main (9a2df5410, 2026-12-02), the same as
+  live. Against it the block's JavaScript is even (13.8 vs 13.6 KB gzip); the download gap is the
+  atom styles the block carries (5.5 vs 2.5 KB).
+- Style + layout traced: three font lists where Milo has one. Theme now sets Spectrum's
+  `default-font-family` and `sans-font-family-stack` to Milo's body stack. Phone style + layout
+  60 to 51 ms (Milo 44); total main-thread work now passes. The `1cap` trim is not the cause.
+- Pause control repeated 20 times per block: no gap (`scorecard/pause-repeat.mjs`).
+- Open: about seven extra start-up style passes; a shared atoms sheet for the download gap; parity
+  with Milo's helpers (analytics events and labels, MEP tag, Korea free-trial, federated icons,
+  localized labels). See `docs/future-notes/spectrum2-poc-pushback-and-answers.md`.
+
