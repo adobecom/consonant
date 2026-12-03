@@ -82,7 +82,8 @@
   --s2-accent-background-color-down: var(--acom-blue-1100);
   --s2-accent-background-color-key-focus: var(--acom-blue-1100);
   --s2-focus-indicator-color: var(--acom-focus-ring);
-  --s2-default-font-family: "Adobe Clean", sans-serif;
+  --s2-default-font-family: "Adobe Clean", adobe-clean, "Trebuchet MS", sans-serif;
+  --s2-sans-font-family-stack: "Adobe Clean", adobe-clean, "Trebuchet MS", sans-serif;
 }
 :root {
   --acom-motion-duration-control: var(--s2-animation-duration-600);

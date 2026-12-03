@@ -80,8 +80,14 @@
     {
       "kind": "value",
       "name": "default-font-family",
-      "value": "\"Adobe Clean\", sans-serif",
-      "reason": "adobe.com uses Adobe Clean, not Adobe Clean Spectrum VF. Ends in sans-serif so a device without Adobe Clean gets a sans-serif, not the browser default."
+      "value": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+      "reason": "adobe.com uses Adobe Clean, not Adobe Clean Spectrum VF. Written exactly as Milo's body stack (context/milo/libs/c2/styles/styles.css:448), so the browser resolves one font list for the page instead of three. The scorecard measured the difference: a second and third stack, naming fonts adobe.com never loads, cost about 10 ms of layout on a 4x-slowed phone (FINDINGS 2026-12-03)."
+    },
+    {
+      "kind": "value",
+      "name": "sans-font-family-stack",
+      "value": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+      "reason": "Spectrum's button and action button name this stack, which starts with Adobe Clean Spectrum VF. adobe.com doesn't load that font, so every control fell through to a fallback. Written exactly as Milo's body stack (context/milo/libs/c2/styles/styles.css:448), so the browser resolves one font list for the page instead of three. The scorecard measured the difference: a second and third stack, naming fonts adobe.com never loads, cost about 10 ms of layout on a 4x-slowed phone (FINDINGS 2026-12-03)."
     }
   ],
   "newTokens": [
