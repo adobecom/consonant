@@ -44,7 +44,13 @@ write, keep the other session's entries, and add your own.
 - **Shared sheet experiment** (`acom/scorecard/shared-sheet.mjs`, FINDINGS; build not changed): block's own
   CSS 2.4 KB vs Milo's 2.5; shared 3.6 KB; works only linked in the page head (script-loaded shifts 0.497).
   Needs platform's agreement before `build-blocks.mjs` splits for real. Uncommitted.
-- **Next:** build the full homepage block by block (owner, 2026-12-03); first the
+- **Category router started** (owner: "make it so"): live Milo recorded at phone/desktop, motion and reduced
+  motion (`acom/scripts/record-milo-category-router.mjs`, numbers in
+  `acom/src/blocks/category-router/fixtures/milo-scroll.json`, write-up `acom/contracts/acom/category-router/WORKLOG.md`).
+  Findings: scroll-driven CSS; animates margin and filter (phone layout 137 vs 9 ms with motion off);
+  no reduced-motion rule of its own; reduced desktop freezes the start state (wide gaps). Open design
+  call: our reduced-motion view.
+- **Next:** the category router's parts (typography and link atoms, section heading, elastic card); the
   category router, starting from Milo's live scroll effect and reduced motion.
 
 ## Earlier, December 3 (morning) and December 2 (evening)
