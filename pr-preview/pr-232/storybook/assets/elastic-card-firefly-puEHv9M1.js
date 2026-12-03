@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t;function n(){return(n=e((()=>{t=`/consonant/pr-preview/pr-232/storybook/assets/elastic-card-firefly-CDARmW7F.jpg`})))()}export{n,t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{S as t,T as n}from"./spectrum-DGJjU6HP.js";var r;function i(){return(i=e((()=>{n(),r=e=>e??t})))()}function a(){return(a=e((()=>{i()})))()}export{i as n,r,a as t};
