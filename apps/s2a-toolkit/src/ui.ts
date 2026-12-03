@@ -1,3 +1,5 @@
+import UPSTREAM_UI_B64 from './vendor/desktop-bridge/ui-html.js';
+import { installTooltips, label } from './tooltip';
 import { makeState, stateName } from './studio';
 import { createJsonEditor, type JsonEditorHandle } from './json-editor';
 import { emptyStudio, mutateDef, slotsOf, rootTokens, unboundAxes, acceptNames, rankAccepts, propFromAxis, verdictOf, canPublish, STATE_NAMES, ACCEPTS_MODES, type StudioState } from './studio';
@@ -121,23 +123,9 @@ const contractByName = new Map<string, { slug: string; hasDefs: boolean }>();
 const alnum = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 let contractEvidence: { evidence: Record<string, unknown>; canonical: string; hash: string } | null = null;
 let contractIndexCache: { at: number; slugs: Map<string, string> } | null = null;
-let bridgeConnected      = false;
-let bridgeWs: WebSocket | null = null;
-let bridgeWsPort: number | null = null;
-let bridgeKeepaliveTimer: ReturnType<typeof setInterval>  | null = null;
-let bridgeReconnectTimer: ReturnType<typeof setTimeout>   | null = null;
-let bridgeReconnectAttempts = 0;
-let bridgeUserDisconnected  = false;
 let activePanel: Panel = 'docs';
 let isMini = false;
-let bridgeConnecting = false;
 
-const pendingRequests = new Map<string, {
-  resolve: (v: any) => void;
-  reject:  (e: Error) => void;
-  timeoutId: ReturnType<typeof setTimeout>;
-}>();
-let requestCounter = 0;
 
 // ── Panel switching ───────────────────────────────────────────────────────────
 
@@ -306,18 +294,11 @@ const FEATURES: Feature[] = [
 
   // Bridge
   {
-    id: 'bridge:connect',
-    name: 'Connect Bridge',
-    description: 'Open WebSocket connection to Claude Code',
+    id: 'bridge:show',
+    name: 'Show Bridge',
+    description: 'Connection to Claude Code: status, activity log, pause',
     category: 'Bridge',
-    uiAction: () => bridgeConnect(),
-  },
-  {
-    id: 'bridge:disconnect',
-    name: 'Disconnect Bridge',
-    description: 'Close the Bridge WebSocket connection',
-    category: 'Bridge',
-    uiAction: () => bridgeDisconnect(),
+    uiAction: () => toggleBridgeDrawer(true),
   },
 ];
 
@@ -501,9 +482,16 @@ function applySize() {
   postToPlugin('resize-for-view', { width: winSize.width, height: isMini ? 40 : winSize.height });
 }
 
+function labelMiniBtn() {
+  label(toggleMiniBtn, isMini ? 'Expand plugin' : 'Minimize plugin',
+    isMini ? 'Open the plugin back to full size' : 'Shrink the plugin to a single bar');
+}
+labelMiniBtn();
+
 toggleMiniBtn.addEventListener('click', () => {
   isMini = !isMini;
   app.classList.toggle('mini', isMini);
+  labelMiniBtn();
   applySize();
 });
 
@@ -629,192 +617,166 @@ formatSectionBtn.addEventListener('click', () => {
 });
 
 // ── Bridge ────────────────────────────────────────────────────────────────────
+//
+// The bridge is Southleft's Desktop Bridge window (their ui.html, vendored), run
+// in a frame inside ours. It finds the MCP server on ports 9223–9232, answers its
+// commands, forwards Figma's change events, and shows its own status, activity log
+// and update notice. Its sandbox half runs in code.ts (src/upstream-bridge.ts); the
+// two halves talk through us, wrapped as `upstream:*` so they never meet our
+// messages. The header pill mirrors its status and opens it.
 
-const BRIDGE_RECONNECT_BASE_MS = 2000;
-const BRIDGE_RECONNECT_MAX_MS  = 30000;
-const WS_PORTS = [9223,9224,9225,9226,9227,9228,9229,9230,9231,9232];
-
-const bridgeDot       = document.getElementById('bridgeDot')       as HTMLElement;
-const bridgeDotMini   = document.getElementById('bridgeDotMini')   as HTMLElement;
+const bridgeDrawer     = document.getElementById('bridgeDrawer')     as HTMLElement;
+const bridgeDot        = document.getElementById('bridgeDot')        as HTMLElement;
+const bridgeDotMini    = document.getElementById('bridgeDotMini')    as HTMLElement;
 const bridgePillLabel  = document.getElementById('bridgePillLabel')  as HTMLElement;
 const bridgePillAction = document.getElementById('bridgePillAction') as HTMLElement;
-const bridgeTabBtn    = document.getElementById('bridgeTabBtn')    as HTMLButtonElement;
-const bridgeMiniBtn   = document.getElementById('bridgeMiniBtn')   as HTMLButtonElement;
+const bridgeTabBtn     = document.getElementById('bridgeTabBtn')     as HTMLButtonElement;
+const bridgeMiniBtn    = document.getElementById('bridgeMiniBtn')    as HTMLButtonElement;
 
-function sendBridgeCommand(method: string, params: Record<string, unknown> = {}, timeoutMs = 15000): Promise<any> {
-  return new Promise((resolve, reject) => {
-    const requestId = method.toLowerCase() + '_' + (++requestCounter) + '_' + Date.now();
-    const timeoutId = setTimeout(() => {
-      if (pendingRequests.has(requestId)) {
-        pendingRequests.delete(requestId);
-        reject(new Error(method + ' timed out after ' + timeoutMs + 'ms'));
+// What we add to their window. Our plugin is light-only, so their window takes our
+// palette instead of Figma's theme (in Figma's dark mode it would otherwise draw
+// light text on our light header). Their status colors are swapped for ones that
+// reach WCAG 1.4.3's 4.5:1 on white, and the smallest text is raised a step.
+const BRIDGE_FRAME_STYLE = `<style>
+  /* They set their palette on body[data-theme], so ours goes there too. */
+  body, body[data-theme] {
+    --figma-color-text: #1A1C1E !important;            /* our --text-1 */
+    --figma-color-text-secondary: #5B6472 !important;  /* our --text-2: 6.0:1 */
+    --figma-color-border: #D3D6DB !important;
+    --figma-color-bg: #FFFFFF !important;
+    --figma-color-bg-secondary: #F1F3F5 !important;
+    --figma-color-bg-brand: #4B5CF0 !important;        /* white on it: 5.0:1 */
+    --color-connected: #0E7A4F !important;             /* 5.4:1 */
+    --color-connected-glow: rgba(14, 122, 79, 0.35) !important;
+    --color-waiting: #8A5300 !important;
+    --color-error: #C4202F !important;
+    --color-idle: #5B6472 !important;
+  }
+  html, body { background: transparent !important; }
+  #status-state { font-size: 11px !important; font-stretch: normal !important; white-space: normal !important; }
+  .status-meta { font-size: 10px !important; }
+</style>`;
+
+let bridgeFrame: HTMLIFrameElement | null = null;
+let bridgeFrameReady = false;
+const bridgeFrameQueue: unknown[] = [];
+
+function decodeBase64Utf8(b64: string): string {
+  return new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+}
+
+function mountBridgeFrame() {
+  bridgeFrame?.remove();
+  bridgeFrameReady = false;
+  // figma-light: their theme switch reads this class, so their window stays light like ours.
+  const html = decodeBase64Utf8(UPSTREAM_UI_B64)
+    .replace(/<\/head>/i, (m) => `${BRIDGE_FRAME_STYLE}${m}`)
+    .replace(/<html([^>]*)>/i, (m, attrs) => `<html${attrs} class="figma-light">`);
+  const frame = document.createElement('iframe');
+  frame.className = 'bridge-frame';
+  frame.title = 'Claude Code bridge';
+  frame.addEventListener('load', () => {
+    bridgeFrameReady = true;
+    // Fit the frame to their window as it grows and shrinks (log, options row).
+    try {
+      const body = frame.contentDocument?.body;
+      if (body) new ResizeObserver(() => sizeBridgeFrame(body.scrollHeight)).observe(body);
+    } catch { /* not readable: their RESIZE_UI requests still size it */ }
+    try {
+      const doc = frame.contentDocument;
+      if (doc) {
+        // Their window is too short to hold a tooltip, so its tips are drawn in ours.
+        installTooltips(doc, document, () => { const r = frame.getBoundingClientRect(); return { x: r.left, y: r.top }; });
+        labelBridgeControls(doc);
       }
-    }, timeoutMs);
-    pendingRequests.set(requestId, { resolve, reject, timeoutId });
-    postToPlugin('bridge:command', { requestId, method, params });
+    } catch { /* not readable: their own labels and titles still apply */ }
+    for (const m of bridgeFrameQueue.splice(0)) frame.contentWindow?.postMessage({ pluginMessage: m }, '*');
   });
+  frame.srcdoc = html;
+  bridgeDrawer.appendChild(frame);
+  bridgeFrame = frame;
 }
 
-// One click, both directions. Connecting is not instant, so a click while it is
-// in flight cancels rather than queueing a second attempt behind the first.
-function bridgeToggle(e: Event) {
-  e.stopPropagation();
-  if (bridgeConnecting || bridgeConnected) bridgeDisconnect(); else bridgeConnect();
-}
-bridgeTabBtn.addEventListener('click', bridgeToggle);
-bridgeMiniBtn?.addEventListener('click', bridgeToggle);
-
-function setAllDots(on: boolean) {
-  [bridgeDot, bridgeDotMini].forEach(el => el?.classList.toggle('on', on));
-}
-
-// The port used to live in the popover. It is detail, not a decision, so it
-// moves to the pill's tooltip rather than costing a click to read.
-function updateBridgeUi() {
-  const pills = [bridgeTabBtn, bridgeMiniBtn];
-  setAllDots(bridgeConnected);
-  for (const pill of pills) {
-    pill?.classList.toggle('connected', bridgeConnected);
-    pill?.classList.toggle('connecting', bridgeConnecting && !bridgeConnected);
-  }
-  if (bridgeConnected) {
-    if (bridgePillLabel)  bridgePillLabel.textContent  = 'Connected';
-    if (bridgePillAction) bridgePillAction.textContent = 'Disconnect';
-    bridgeTabBtn?.setAttribute('title', `Claude Code on port ${bridgeWsPort} — click to disconnect`);
-    bridgeTabBtn?.setAttribute('aria-label', 'Disconnect from Claude Code');
-  } else if (bridgeConnecting) {
-    if (bridgePillLabel)  bridgePillLabel.textContent  = 'Connecting…';
-    if (bridgePillAction) bridgePillAction.textContent = 'Cancel';
-    bridgeTabBtn?.setAttribute('title', 'Looking for Claude Code — click to cancel');
-    bridgeTabBtn?.setAttribute('aria-label', 'Cancel connecting to Claude Code');
-  } else {
-    if (bridgePillLabel)  bridgePillLabel.textContent  = 'Connect';
-    bridgeTabBtn?.setAttribute('title', 'Connect to Claude Code');
-    bridgeTabBtn?.setAttribute('aria-label', 'Connect to Claude Code');
-  }
-}
-
-function bridgeStartKeepalive() {
-  if (bridgeKeepaliveTimer) clearInterval(bridgeKeepaliveTimer);
-  bridgeKeepaliveTimer = setInterval(() => {
-    if (bridgeWs?.readyState === 1) try { bridgeWs.send(JSON.stringify({ type: 'PING' })); } catch {}
-  }, 15000);
-}
-
-function bridgeStopKeepalive() {
-  if (bridgeKeepaliveTimer) { clearInterval(bridgeKeepaliveTimer); bridgeKeepaliveTimer = null; }
-}
-
-function initBridgeConnection(ws: WebSocket) {
-  sendBridgeCommand('GET_FILE_INFO', {}).then(result => {
-    if (ws.readyState !== 1 || !result) return;
-    const info = result.fileInfo || result;
-    if (!info.fileKey) info.fileKey = 'local-' + Date.now();
-    info.pluginVersion = '0.3.0';
-    ws.send(JSON.stringify({ type: 'FILE_INFO', data: info }));
-  }).catch(() => {});
-
-  sendBridgeCommand('REFRESH_VARIABLES', {}, 30000).then(result => {
-    if (ws.readyState !== 1 || !result?.data) return;
-    ws.send(JSON.stringify({ type: 'VARIABLES_DATA', data: result.data }));
-  }).catch(() => {});
-}
-
-function attachWsHandlers(ws: WebSocket, port: number) {
-  ws.onmessage = (event) => {
-    try {
-      const msg = JSON.parse(event.data);
-      if (!msg.id || !msg.method) return;
-      sendBridgeCommand(msg.method, msg.params || {}, 15000)
-        .then(result => { if (ws.readyState === 1) ws.send(JSON.stringify({ id: msg.id, result })); })
-        .catch(err  => { if (ws.readyState === 1) ws.send(JSON.stringify({ id: msg.id, error: err.message })); });
-    } catch {}
+/**
+ * Their controls name themselves with one word ("Pause", "+") and a native title at
+ * most. Give each a name that says what it acts on and a tooltip that says what
+ * happens, and keep both right as the buttons change state.
+ */
+function labelBridgeControls(doc: Document) {
+  const cta = doc.getElementById('cta-btn');
+  const more = doc.getElementById('expand-btn');
+  const apply = () => {
+    const state = cta?.textContent?.trim();
+    if (state === 'Pause') label(cta, 'Pause bridge', 'Stop answering Claude in this file. Nothing runs until you resume.');
+    else if (state === 'Resume') label(cta, 'Resume bridge', 'Reconnect, so Claude can work in this file again.');
+    else if (state === 'Try again') label(cta, 'Try connecting again', 'No Claude Code server answered. Look again on ports 9223 to 9232.');
+    else if (state) label(cta, state, 'Looking for a Claude Code server.');
+    const open = more?.textContent?.trim() === '−';
+    label(more, open ? 'Fewer options' : 'More options', open ? 'Hide the activity log controls' : 'Show the activity log controls');
   };
-  ws.onclose = () => {
-    bridgeStopKeepalive();
-    bridgeWs = null; bridgeConnected = false;
-    for (const [, p] of pendingRequests) { clearTimeout(p.timeoutId); p.reject(new Error('Bridge disconnected')); }
-    pendingRequests.clear();
-    updateBridgeUi();
-    if (!bridgeUserDisconnected) scheduleReconnect(port);
-  };
-  ws.onerror = () => {};
+  label(doc.getElementById('cloud-icon'), 'Cloud pairing', 'Pair with Claude running on another device, using a code');
+  label(doc.getElementById('log-toggle'), 'Activity', 'Show what Claude has done in this file, newest first');
+  apply();
+  const watch = new MutationObserver(apply);
+  for (const el of [cta, more]) if (el) watch.observe(el, { childList: true, characterData: true, subtree: true });
 }
 
-function scheduleReconnect(port: number) {
-  if (bridgeUserDisconnected) return;
-  bridgeReconnectAttempts++;
-  const delay = Math.min(BRIDGE_RECONNECT_BASE_MS * Math.pow(1.5, bridgeReconnectAttempts - 1), BRIDGE_RECONNECT_MAX_MS);
-  bridgeReconnectTimer = setTimeout(() => {
-    if (!bridgeUserDisconnected) reconnectToPort(port);
-  }, delay);
+/** Their sandbox half → their window. Held until the frame has loaded. */
+function relayToBridgeFrame(m: unknown) {
+  if (bridgeFrame && bridgeFrameReady) bridgeFrame.contentWindow?.postMessage({ pluginMessage: m }, '*');
+  else bridgeFrameQueue.push(m);
 }
 
-function reconnectToPort(port: number) {
+/** Their window asks for a size (its log opens and closes); only the height applies. */
+function sizeBridgeFrame(height: number) {
+  if (bridgeFrame && height > 0) bridgeFrame.style.height = `${height}px`;
+}
+
+// Their window → their sandbox half.
+window.addEventListener('message', (event) => {
+  if (!bridgeFrame || event.source !== bridgeFrame.contentWindow) return;
+  const m = (event.data as { pluginMessage?: unknown })?.pluginMessage;
+  if (m) postToPlugin('upstream:in', { m });
+});
+
+function toggleBridgeDrawer(open = bridgeDrawer.hidden) {
+  bridgeDrawer.hidden = !open;
+  bridgeTabBtn.setAttribute('aria-expanded', String(open));
+  updateBridgeUi();
+}
+bridgeTabBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleBridgeDrawer(); });
+bridgeMiniBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleBridgeDrawer(true); });
+
+// The pill reads their status line. The frame shares our origin (srcdoc), so we
+// can look; if a browser ever refuses, the pill still opens the drawer.
+function readBridgeStatus(): { connected: boolean; text: string } | null {
   try {
-    const ws = new WebSocket('ws://localhost:' + port);
-    const t = setTimeout(() => { if (ws.readyState !== 1) ws.close(); }, 3000);
-    ws.onopen = () => {
-      clearTimeout(t);
-      bridgeWs = ws; bridgeWsPort = port; bridgeConnected = true; bridgeReconnectAttempts = 0;
-      updateBridgeUi(); attachWsHandlers(ws, port); initBridgeConnection(ws); bridgeStartKeepalive();
-    };
-    ws.onerror = () => { clearTimeout(t); };
-    ws.onclose = () => { clearTimeout(t); if (!bridgeConnected && !bridgeUserDisconnected) bridgeConnect(); };
-  } catch { if (!bridgeUserDisconnected) bridgeConnect(); }
+    const doc = bridgeFrame?.contentDocument;
+    const dot = doc?.getElementById('status-dot');
+    const state = doc?.getElementById('status-state');
+    if (!dot || !state) return null;
+    const text = (state.textContent ?? '').trim();
+    return { connected: /connected|ready/i.test(text) && !/not connected|disconnected/i.test(text), text };
+  } catch { return null; }
 }
 
-// Nothing answered on any port. Say so where the person is looking, and name
-// the fix — the bridge is the toolkit plugin itself, running in Figma.
-function bridgeConnectFailed() {
-  bridgeConnecting = false;
-  updateBridgeUi();
-  setPaletteHint('No Claude Code bridge found on ports 9223–9232. Start it, then click Connect.');
+function updateBridgeUi() {
+  const status = readBridgeStatus();
+  const on = !!status?.connected;
+  [bridgeDot, bridgeDotMini].forEach((el) => el?.classList.toggle('on', on));
+  for (const pill of [bridgeTabBtn, bridgeMiniBtn]) pill?.classList.toggle('connected', on);
+  const verb = bridgeDrawer.hidden ? 'Show' : 'Hide';
+  if (bridgePillLabel) bridgePillLabel.textContent = on ? 'Connected' : 'Bridge';
+  if (bridgePillAction) bridgePillAction.textContent = verb;
+  const name = `Claude Code bridge, ${on ? 'connected' : 'not connected'}. ${verb} details`;
+  const tip = `${status?.text ?? 'Claude Code bridge'}. ${verb} the bridge: connection, pause, activity log and cloud pairing.`;
+  // Only touch the attributes when they change, so an open tooltip doesn't flicker.
+  if (bridgeTabBtn.getAttribute('aria-label') !== name || bridgeTabBtn.dataset.tip !== tip) label(bridgeTabBtn, name, tip);
 }
+setInterval(updateBridgeUi, 1000);
 
-function bridgeConnect() {
-  bridgeUserDisconnected = false;
-  if (bridgeReconnectTimer) { clearTimeout(bridgeReconnectTimer); bridgeReconnectTimer = null; }
-  bridgeConnecting = true;
-  updateBridgeUi();
-
-  let found = false;
-  let pending = WS_PORTS.length;
-
-  WS_PORTS.forEach(port => {
-    if (found) return;
-    try {
-      const ws = new WebSocket('ws://localhost:' + port);
-      const t = setTimeout(() => { if (ws.readyState !== 1) ws.close(); }, 3000);
-      ws.onopen = () => {
-        clearTimeout(t);
-        if (found) { ws.close(); return; }
-        found = true;
-        bridgeWs = ws; bridgeWsPort = port; bridgeConnected = true; bridgeConnecting = false; bridgeReconnectAttempts = 0;
-        updateBridgeUi();
-        attachWsHandlers(ws, port); initBridgeConnection(ws); bridgeStartKeepalive();
-      };
-      ws.onerror = () => { clearTimeout(t); };
-      ws.onclose = () => {
-        clearTimeout(t);
-        if (!found) {
-          pending--;
-          if (pending <= 0) { bridgeConnectFailed(); }
-        }
-      };
-    } catch { pending--; if (pending <= 0 && !found) bridgeConnectFailed(); }
-  });
-}
-
-function bridgeDisconnect() {
-  bridgeUserDisconnected = true;
-  bridgeConnecting = false;
-  bridgeStopKeepalive();
-  if (bridgeReconnectTimer) { clearTimeout(bridgeReconnectTimer); bridgeReconnectTimer = null; }
-  try { bridgeWs?.close(); } catch {}
-  bridgeWs = null; bridgeWsPort = null; bridgeConnected = false; bridgeReconnectAttempts = 0;
-  updateBridgeUi();
-}
+installTooltips(document);
+mountBridgeFrame();
 
 // ── Tools — Select ────────────────────────────────────────────────────────────
 
@@ -1923,21 +1885,11 @@ window.addEventListener('message', (event) => {
       telemetryOptOut = msg.optOut === true;
       break;
     }
-    case 'bridge:command-result': {
-      const p = pendingRequests.get(msg.requestId as string);
-      if (p) {
-        clearTimeout(p.timeoutId);
-        pendingRequests.delete(msg.requestId as string);
-        if (msg.success) {
-          const result: Record<string, unknown> = { ...msg };
-          delete result.type; delete result.requestId;
-          p.resolve(result);
-        } else {
-          p.reject(new Error((msg.error as string) || 'Unknown error'));
-        }
-      }
-      break;
-    }
+    // Southleft's Desktop Bridge: its sandbox half talking to its window.
+    case 'upstream:out':   relayToBridgeFrame(msg.m); break;
+    case 'upstream:resize': sizeBridgeFrame(msg.height as number); break;
+    case 'upstream:reload': mountBridgeFrame(); break;
+
     case 'select:axes': {
       if (msg.setId) renderAxes(msg.setId as string, msg.setName as string, msg.axes as any[]);
       else clearSelect();
@@ -2460,21 +2412,7 @@ postToPlugin('gh-token:get');
 applySize();
 
 
-// Self-heal: reconnect when Figma tab regains focus
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !bridgeConnected && !bridgeUserDisconnected && !bridgeReconnectTimer) {
-    bridgeReconnectAttempts = 0;
-    bridgeConnect();
-  }
-});
-
-// Heartbeat: every 45s kick off a fresh scan if disconnected
-setInterval(() => {
-  if (!bridgeConnected && !bridgeUserDisconnected && !bridgeReconnectTimer) {
-    bridgeReconnectAttempts = 0;
-    bridgeConnect();
-  }
-}, 45000);
+// The bridge reconnects on its own (its window watches the ports); nothing to heal here.
 
 // Ask code.ts for the anonymous telemetry id (provisioned in clientStorage).
 postToPlugin('telemetry:init');

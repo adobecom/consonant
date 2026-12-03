@@ -9,13 +9,14 @@
   --border-md:  #D3D6DB;
   --text-1:     #1A1C1E;
   --text-2:     #5B6472;
-  --text-3:     #9AA1AC;
+  --text-3:     #646C7A;   /* muted text; was #9AA1AC (2.5:1). Now 4.5:1+ on every surface (WCAG 1.4.3) */
   --accent:     #4B5CF0;   /* indigo-blue */
   --accent-bg:  rgba(75,92,240,0.08);
   --accent-bdr: rgba(75,92,240,0.28);
   --accent-btn:       #4B5CF0;
   --accent-btn-hover: #3B49D6;
   --green:      #16A46B;
+  --green-text: #0E7A4F;   /* green for text: 4.8:1 on --green-bg, 5.4:1 on white (WCAG 1.4.3) */
   --green-bg:   rgba(22,164,107,0.10);
   --green-bdr:  rgba(22,164,107,0.24);
   --red:        #E5484D;
@@ -174,7 +175,7 @@ body {
 .bridge-pill.connected {
   border-color: var(--green-bdr);
   background: var(--green-bg);
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .bridge-label { line-height: 1; }
@@ -342,7 +343,7 @@ body {
 /* ── Status ─────────────────────────────────────────────────────────────── */
 
 .status { font-size: 11px; color: var(--text-2); margin-top: 8px; min-height: 16px; }
-.status.ok { color: var(--green); }
+.status.ok { color: var(--green-text); }
 .status.err { color: var(--red); }
 
 /* ── Section label ──────────────────────────────────────────────────────── */
@@ -404,7 +405,7 @@ body {
   font-family: inherit;
 }
 .chip:hover { background: var(--bg-hover); color: var(--text-1); border-color: var(--border-md); }
-.chip.on { background: var(--accent-bg); border-color: var(--accent-bdr); color: var(--accent); }
+.chip.on { background: var(--accent-bg); border-color: var(--accent-bdr); color: var(--accent-btn-hover); } /* darker accent: --accent was 4.45:1 here (WCAG 1.4.3) */
 
 .chip-grid { display: flex; flex-wrap: wrap; gap: 4px; }
 
@@ -830,7 +831,7 @@ body {
 
 .studio-footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--border); padding-top: var(--s-3); margin-top: var(--s-3); }
 .studio-verdict { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: var(--s-2); color: var(--text-2); }
-.studio-verdict.ok  { color: var(--green); }
+.studio-verdict.ok  { color: var(--green-text); }
 .studio-verdict.bad { color: var(--red); }
 .studio-verdict.idle { color: var(--text-3); }
 .studio-warnings { font-size: 10px; line-height: 1.5; color: #8A6516; margin-bottom: var(--s-2); white-space: pre-wrap; }
@@ -880,3 +881,8 @@ body {
   .toast { animation: none; }
   .section-flash { animation: none; box-shadow: 0 0 0 3px var(--accent-bdr); background: var(--accent-bg); }
 }
+
+/* ── Bridge drawer: Southleft's Desktop Bridge window, in a frame ───────────── */
+.bridge-drawer { border-bottom: 1px solid var(--figma-color-border, rgba(0,0,0,.1)); }
+.bridge-drawer[hidden] { display: block; height: 0; overflow: hidden; border: 0; }
+.bridge-frame { display: block; width: 100%; height: 40px; border: 0; }

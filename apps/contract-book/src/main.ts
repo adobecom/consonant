@@ -92,6 +92,9 @@ export class ContractBook extends LitElement {
   @state() private parseError: string | null = null;
   @state() private result: BuildResult | null = null;
   @state() private tab: OutputTab = "render";
+  // Another system's Milo code, as generated on disk.
+  @state() private miloDisk: Record<string, string> | null = null;
+  private miloFor: string | null = null;
   @state() private dirty = false;
 
   // The Render tab: Storybook's frame, and whether Storybook is there at all.
@@ -415,7 +418,7 @@ export class ContractBook extends LitElement {
   }
 
   private renderRail() {
-    const uncontracted = components.filter((c) => !c.contracted);
+    const uncontracted = components.filter((c) => !c.contracted && !(c as { shelved?: boolean }).shelved);
     return html`
       <aside class="pane pane--rail">
         <div class="pane__head"><span class="pane__title">Library</span></div>
@@ -538,13 +541,14 @@ export class ContractBook extends LitElement {
     const r = this.result;
     const refusals = r?.refusals ?? [];
     const generated = systemOf(this.slug) === "s2a";
-    const tabs = OUTPUT_TABS.filter(([id]) => generated || !GENERATED_TABS.has(id));
+    const hasMilo = !STATIC && Boolean((contracted.find((c) => c.slug === this.slug)?.defs as { "x-authored"?: { sample?: string } } | null)?.["x-authored"]?.sample);
+    const tabs = OUTPUT_TABS.filter(([id]) => generated || !GENERATED_TABS.has(id) || (id === "milo" && hasMilo));
     if (!tabs.some(([id]) => id === this.tab) && this.tab !== "refusals") this.tab = "render";
     return html`
       <section class="pane">
         <div class="pane__head">
           <div class="tabs">
-            ${tabs.map(([id, label]) => html`<button class="tab ${this.tab === id ? "is-active" : ""}" @click=${() => { this.tab = id; }}>
+            ${tabs.map(([id, label]) => html`<button class="tab ${this.tab === id ? "is-active" : ""}" @click=${() => { if (id === "milo") this.miloFor = null; this.tab = id; }}>
               ${label}${id === "parity" && this.parity?.ok ? html`<span class="count ${this.parity.summary.failing ? "count--fail" : ""}">${this.parity.summary.total - this.parity.summary.failing}/${this.parity.summary.total}</span>` : nothing}
             </button>`)}
             <button class="tab ${this.tab === "refusals" ? "is-active" : ""}" @click=${() => (this.tab = "refusals")}>
@@ -579,7 +583,19 @@ export class ContractBook extends LitElement {
       case "spec": return html`<pre class="output__code">${r.artifacts[`${this.slug}.spec.md`]}</pre>`;
       case "css": return html`<pre class="output__code">${this.litFile(".css") ?? ""}</pre>`;
       case "lit": return files(Object.fromEntries(Object.entries(r.rendered.lit ?? {}).filter(([p]) => !p.endsWith(".css"))));
-      case "milo": return files(r.rendered.milo ?? {});
+      case "milo": {
+        if (systemOf(this.slug) === "s2a") return files(r.rendered.milo ?? {});
+        // Rendered by the command line, because it needs the token build: read it off disk.
+        if (this.miloFor !== this.slug) {
+          const slug = this.slug;
+          this.miloFor = slug;
+          this.miloDisk = null;
+          fetch(`/__milo/files?slug=${encodeURIComponent(slug)}`).then((res) => res.json()).then((out) => { if (this.slug === slug) this.miloDisk = out.files; });
+        }
+        if (!this.miloDisk) return html`<div class="empty">Reading the generated files…</div>`;
+        if (!Object.keys(this.miloDisk).length) return html`<div class="empty">No Milo render yet.<br><small>Run <code>npm run specs:render -- --slug=${this.bare()} --target=milo --system=${systemOf(this.slug)}</code></small></div>`;
+        return files(this.miloDisk);
+      }
       case "figma": return html`<pre class="output__code">${r.artifacts["figma.plan.json"]}</pre>`;
     }
     return html``;
@@ -591,6 +607,25 @@ export class ContractBook extends LitElement {
    * overlay are Storybook's; the link in the corner opens them.
    */
   private renderRender() {
+    // A contract with an authored sample has Milo code to run, and a design-only
+    // one has no element for Storybook to mount. The static Book has no endpoint.
+    const authored = (contracted.find((c) => c.slug === this.slug)?.defs as { "x-authored"?: { sample?: string } } | null)?.["x-authored"];
+    if (authored?.sample && !__BOOK_STATIC__) {
+      const miloSrc = `/__milo/preview?slug=${encodeURIComponent(this.slug)}&mode=${this.renderTheme}`;
+      return html`
+        <div class="render">
+          <div class="render__bar">
+            <span class="topbar__meta">Milo render</span>
+            <select @change=${(e: Event) => { this.renderTheme = (e.target as HTMLSelectElement).value as "light" | "dark"; }}>
+              <option value="light" ?selected=${this.renderTheme === "light"}>light</option>
+              <option value="dark" ?selected=${this.renderTheme === "dark"}>dark</option>
+            </select>
+            <span class="topbar__spacer"></span>
+            <span class="topbar__meta">the generated Milo code, as last rendered, over its authored sample</span>
+          </div>
+          <iframe class="render__frame" src=${miloSrc} title="${this.slug} as Milo renders it"></iframe>
+        </div>`;
+    }
     const id = this.storyId();
     const globals = `figmaOverlay:off;theme:${this.renderTheme}`;
     const src = `${STORYBOOK}/iframe.html?id=${id}&viewMode=story&globals=${encodeURIComponent(globals)}`;

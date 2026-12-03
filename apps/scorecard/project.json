@@ -1,0 +1,17 @@
+{
+  "name": "scorecard",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/scorecard",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": { "command": "npx --yes vite --config apps/scorecard/vite.config.mjs", "cwd": "{workspaceRoot}" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": { "command": "npx --yes vite build --config apps/scorecard/vite.config.mjs", "cwd": "{workspaceRoot}", "outputs": ["{workspaceRoot}/dist/apps/scorecard"] }
+    }
+  },
+  "tags": ["scope:scorecard", "type:app"]
+}

@@ -6,7 +6,7 @@
 import { html } from 'lit';
 import "@adobe/spectrum-wc/components/icon/swc-icon.js";
 import './spectrum.css';
-import ICONS from "../../../../packages/spectrum2/assets/spectrum-icons.json" with { type: "json" };
+import ICONS from "../../../../acom/source/s2/assets/spectrum-icons.json" with { type: "json" };
 
 const TAG = "swc-icon";
 const ICON_NAMES = ['', ...Object.keys(ICONS.entries)];

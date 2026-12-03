@@ -20,6 +20,7 @@ import { dirname, resolve } from "node:path";
 import s2aData from "./vite-plugin-s2a-data.mjs";
 import parity from "./vite-plugin-parity.mjs";
 import extract from "./vite-plugin-extract.mjs";
+import miloPreview from "./vite-plugin-milo-preview.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..", "..");
@@ -32,7 +33,7 @@ export default defineConfig({
   root: here,
   base: pages ? process.env.CONTRACT_BOOK_BASE_PATH || "/consonant/contract-book/" : "/",
   define: { __BOOK_STATIC__: JSON.stringify(pages) },
-  plugins: [s2aData({ root: repoRoot }), parity({ root: repoRoot }), extract({ root: repoRoot })],
+  plugins: [s2aData({ root: repoRoot }), parity({ root: repoRoot }), extract({ root: repoRoot }), miloPreview({ root: repoRoot })],
   resolve: {
     alias: {
       "node:crypto": resolve(here, "src/shims/node-crypto.ts"),
@@ -40,6 +41,7 @@ export default defineConfig({
       // must link, and must refuse by name if ever called from the browser.
       "node:fs": resolve(here, "src/shims/node-fs.ts"),
       "node:path": resolve(here, "src/shims/node-path.ts"),
+      "node:url": resolve(here, "src/shims/node-url.ts"),
     },
   },
   server: {

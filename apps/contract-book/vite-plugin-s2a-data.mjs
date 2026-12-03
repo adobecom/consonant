@@ -23,21 +23,23 @@ export default function s2aData({ root }) {
   const SRC = join(ROOT, "packages", "components", "src");
   const TOKENS = join(ROOT, "dist", "packages", "tokens", "css", "dev");
   // A design system is a source directory plus a token namespace. S2A is one;
-  // packages/spectrum2 is a second, holding contracts that describe Adobe's
+  // acom/contracts/s2 is a second, holding contracts that describe Adobe's
   // Spectrum 2 rather than our own components. Everything downstream groups
   // on `system`, so adding a third is one entry here.
   const SYSTEMS = [
     { id: "s2a", label: "S2A", ns: "s2a", dir: SRC, tokens: TOKENS },
-    // `ns` names the contract (spectrum.button); `tokenNs` names the custom
+    // `ns` names the contract (s2.button); `tokenNs` names the custom
     // properties its tokens actually use. For Spectrum 2 those differ: the
     // implementation is @adobe/spectrum-wc and its variables are --swc-*.
-    { id: "spectrum", label: "Spectrum 2", ns: "spectrum", tokenNs: "swc", dir: join(ROOT, "packages", "spectrum2", "src"), tokens: join(ROOT, "packages", "spectrum2", "tokens") },
+    { id: "spectrum", label: "Spectrum 2", ns: "s2", tokenNs: "swc", dir: join(ROOT, "acom", "contracts", "s2"), tokens: join(ROOT, "acom", "source", "s2", "tokens") },
   ].filter((s) => existsSync(s.dir));
   const ASSETS = join(ROOT, "packages", "spec-dictionary", "out", "assets");
   const SCHEMA = join(ROOT, "packages", "components", "defs.schema.json");
+  const SHELF = join(ROOT, "apps", "contract-book", "shelved.json");
   const CONTRACT_SCHEMA = join(ROOT, "packages", "spec-dictionary", "southleft", "contract.schema.json");
 
   function load() {
+    const shelved = new Set(readJson(SHELF)?.slugs ?? []);
     const components = [];
     for (const system of SYSTEMS)
     for (const slug of readdirSync(system.dir).sort()) {
@@ -47,12 +49,16 @@ export default function s2aData({ root }) {
       // Every component with a spec is in the slug index (specJson needs it to
       // resolve composedOf names); only the contracted ones get a full record.
       if (!spec && !defs) continue;
+      const key = system.id === "s2a" ? slug : `${system.id}:${slug}`;
       components.push({
-        slug: system.id === "s2a" ? slug : `${system.id}:${slug}`,
+        slug: key,
         system: system.id,
         systemLabel: system.label,
         name: spec?.name ?? defs?.component ?? slug,
-        contracted: Boolean(defs),
+        // A shelved contract stays in the index, so composition still resolves;
+        // it only leaves the list.
+        contracted: Boolean(defs) && !shelved.has(key),
+        shelved: shelved.has(key),
         defs,
         figma: readJson(join(dir, `${slug}.figma.evidence.json`)),
         code: readJson(join(dir, `${slug}.code.evidence.json`)),
@@ -95,7 +101,7 @@ export default function s2aData({ root }) {
     // share one map — a slot says `spectrum-icons` or `s2a-icons` and the name
     // is the whole address.
     const assets = {};
-    for (const dir of [ASSETS, join(ROOT, "packages", "spectrum2", "assets")]) {
+    for (const dir of [ASSETS, join(ROOT, "acom", "source", "s2", "assets")]) {
       if (!existsSync(dir)) continue;
       for (const f of readdirSync(dir)) if (f.endsWith(".json")) assets[f.replace(/\.json$/, "")] = readJson(join(dir, f));
     }
@@ -111,6 +117,7 @@ export default function s2aData({ root }) {
       // second to decide whether a reference belongs to the system it is
       // looking at; it cannot derive it from the system id.
       tokenNsBySystem: Object.fromEntries(SYSTEMS.map((x) => [x.id, x.tokenNs ?? x.ns ?? x.id])),
+      contractNsBySystem: Object.fromEntries(SYSTEMS.map((x) => [x.id, x.ns ?? x.id])),
       assets,
       schemas: { defs: readJson(SCHEMA), contract: readJson(CONTRACT_SCHEMA) },
       capturedAt: new Date().toISOString(),
@@ -127,7 +134,7 @@ export default function s2aData({ root }) {
     // Editing a defs/evidence file on disk should show up in the Book without a
     // restart — the point of running against the repo rather than a snapshot.
     configureServer(server) {
-      const watch = [...SYSTEMS.map((x) => x.dir), TOKENS, ASSETS, join(ROOT, "packages", "spectrum2", "assets"), SCHEMA, CONTRACT_SCHEMA];
+      const watch = [SHELF, ...SYSTEMS.map((x) => x.dir), TOKENS, ASSETS, join(ROOT, "acom", "source", "s2", "assets"), SCHEMA, CONTRACT_SCHEMA];
       for (const w of watch) if (existsSync(w)) server.watcher.add(w);
       // A save writes three files in a row and the person has a banner to
       // read, so the reload waits a beat and collapses the burst into one.

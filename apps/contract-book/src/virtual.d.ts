@@ -21,6 +21,7 @@ declare module "virtual:s2a-data" {
     tokenFiles: Record<string, Record<string, string>>;
     tokenFilesBySystem?: Record<string, Record<string, Record<string, string>>>;
     tokenNsBySystem?: Record<string, string>;
+    contractNsBySystem?: Record<string, string>;
     /** Storybook's title for each system's stories ("Generated", "Spectrum"). */
     storybookTitleBySystem?: Record<string, string>;
     assets: Record<string, any>;

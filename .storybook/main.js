@@ -10,7 +10,7 @@ const config = {
     { from: "../evals/datasets/contracts/golden", to: "/figma-goldens" },
     // A second design system's sample art — what its contracts' slot defaults
     // name as assets/<file> (the avatar's photo, say). One entry per system.
-    { from: "../packages/spectrum2/assets", to: "/spectrum-assets" },
+    { from: "../acom/source/s2/assets", to: "/spectrum-assets" },
   ],
   "stories": [
     "../apps/storybook/stories/**/*.mdx",
@@ -56,11 +56,11 @@ const config = {
     }
     config.define = { ...config.define, __FIGMA_TOKEN__: JSON.stringify(figmaToken) };
 
-    // Spectrum 2's web components are a dependency of packages/spectrum2, not of
+    // Spectrum 2's web components are a dependency of acom/contracts/s2, not of
     // the root, so they are not hoisted. The generated Spectrum stories import
     // them by their published names; resolve those into that package.
     const { fileURLToPath } = await import("node:url");
-    const swc = fileURLToPath(new URL("../packages/spectrum2/node_modules/@adobe/spectrum-wc/dist/", import.meta.url));
+    const swc = fileURLToPath(new URL("../acom/source/s2/node_modules/@adobe/spectrum-wc/dist/", import.meta.url));
     config.resolve = {
       ...config.resolve,
       alias: [

@@ -1,4 +1,5 @@
 import { extractEvidence, hashableBody, canonicalJson } from './contract-extract';
+import { startUpstreamBridge, deliverToUpstream } from './upstream-bridge';
 import { align, type TokenCandidate, type Observed } from './token-align';
 
 // --- token candidates ------------------------------------------------------
@@ -242,155 +243,6 @@ async function applyDarkStyle(sec: SectionNode, opts: { rebindText?: boolean } =
   }
 }
 
-// ── Bridge method handler ────────────────────────────────────────────────────
-
-async function handleBridgeMethod(method: string, params: Record<string, any>): Promise<Record<string, unknown>> {
-  switch (method) {
-    case 'EXECUTE_CODE': {
-      const code = params.code as string;
-      if (typeof code !== 'string') throw new Error('EXECUTE_CODE: params.code must be a string');
-      if (code.length > 65536) throw new Error('EXECUTE_CODE: code exceeds 64KB limit');
-      const timeout = Math.min((params.timeout as number) || 5000, 30000);
-      const wrappedCode = '(async function() {\n' + code + '\n})()';
-      const timeoutPromise = new Promise((_r, reject) => {
-        setTimeout(() => reject(new Error('Execution timed out after ' + timeout + 'ms')), timeout);
-      });
-      let codePromise: any;
-      try { codePromise = eval(wrappedCode); } catch (err: any) {
-        throw new Error('Syntax error: ' + (err.message || String(err)));
-      }
-      const result = await Promise.race([codePromise, timeoutPromise]);
-      return { result, fileContext: { fileName: figma.root.name, fileKey: figma.fileKey || null } };
-    }
-
-    case 'GET_FILE_INFO': {
-      return {
-        fileInfo: {
-          fileName: figma.root.name,
-          fileKey: figma.fileKey || null,
-          currentPage: { id: figma.currentPage.id, name: figma.currentPage.name },
-        },
-      };
-    }
-
-    case 'REFRESH_VARIABLES':
-    case 'GET_VARIABLES_DATA': {
-      const variables = await figma.variables.getLocalVariablesAsync();
-      const collections = await figma.variables.getLocalVariableCollectionsAsync();
-      const data = {
-        success: true,
-        timestamp: Date.now(),
-        fileKey: figma.fileKey || null,
-        variables: variables.map(serializeVariable),
-        variableCollections: collections.map(serializeCollection),
-      };
-      return { data };
-    }
-
-    case 'GET_SELECTION_DATA': {
-      const sel = figma.currentPage.selection;
-      if (sel.length === 0) return { selectionData: null };
-      const node = serializeNodeForProto(sel[0]);
-      return {
-        selectionData: {
-          ...node,
-          fileKey: figma.fileKey || null,
-          fileName: figma.root.name,
-          page: { id: figma.currentPage.id, name: figma.currentPage.name },
-        },
-      };
-    }
-
-    // CAPTURE_SCREENSHOT — export a node (or the current page) as PNG/JPG/SVG via
-    // exportAsync; mirrors the bundled Desktop Bridge so figma_capture_screenshot works
-    // through the toolkit. Scale is capped so the longest side is ≤ 1568px (Claude's
-    // vision ceiling) — larger exports only cost bandwidth and tokens.
-    case 'CAPTURE_SCREENSHOT': {
-      const node = params.nodeId ? await figma.getNodeByIdAsync(params.nodeId as string) : figma.currentPage;
-      if (!node) throw new Error('Node not found: ' + params.nodeId);
-      if (!('exportAsync' in node)) throw new Error('Node type ' + node.type + ' does not support export');
-      const format = ((params.format as string) || 'PNG').toUpperCase() as 'PNG' | 'JPG' | 'SVG';
-      const requestedScale = Number(params.scale) > 0 ? Number(params.scale) : 1;
-      let scale = requestedScale;
-      const AI_MAX_DIMENSION = 1568;
-      let w = 0, h = 0;
-      if (node.type === 'PAGE') {
-        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        for (const child of (node as PageNode).children) {
-          const bb = (child as SceneNode).absoluteBoundingBox;
-          if (child.visible !== false && bb) {
-            minX = Math.min(minX, bb.x); minY = Math.min(minY, bb.y);
-            maxX = Math.max(maxX, bb.x + bb.width); maxY = Math.max(maxY, bb.y + bb.height);
-          }
-        }
-        if (minX !== Infinity) { w = maxX - minX; h = maxY - minY; }
-      } else if ('width' in node && 'height' in node) {
-        w = (node as SceneNode & { width: number; height: number }).width;
-        h = (node as SceneNode & { width: number; height: number }).height;
-      }
-      if (w > 0 && h > 0) {
-        const longest = Math.max(w, h);
-        if (longest * scale > AI_MAX_DIMENSION) scale = AI_MAX_DIMENSION / longest;
-      }
-      const advice: string[] = [];
-      if (scale < requestedScale) advice.push('Scale capped from ' + requestedScale + 'x to ' + scale.toFixed(2) + 'x (AI vision max: 1568px).');
-      if (node.type === 'PAGE' && scale < 0.5) advice.push('Full-page capture at ' + scale.toFixed(2) + 'x — text may be unreadable. Pass a nodeId to target a specific frame.');
-      const settings: ExportSettings = format === 'SVG'
-        ? { format: 'SVG' }
-        : { format, constraint: { type: 'SCALE', value: scale } };
-      const bytes = await (node as ExportMixin).exportAsync(settings);
-      const bounds = 'absoluteBoundingBox' in node ? (node as SceneNode).absoluteBoundingBox : null;
-      return {
-        image: {
-          base64: figma.base64Encode(bytes),
-          format,
-          scale,
-          byteLength: bytes.length,
-          node: { id: node.id, name: node.name, type: node.type },
-          bounds,
-          formatAdvice: advice.join(' '),
-        },
-      };
-    }
-
-    // CREATE_SLOT — add a native Slot to a COMPONENT (one call per variant for a set).
-    // createSlot() takes no arguments; renaming the returned node is the naming API.
-    case 'CREATE_SLOT': {
-      const target = await figma.getNodeByIdAsync(params.nodeId as string);
-      if (!target) throw new Error('Node not found: ' + params.nodeId);
-      if (target.type !== 'COMPONENT') {
-        throw new Error('Node must be a COMPONENT (standalone or a variant inside a COMPONENT_SET). Got: ' + target.type + '. For a COMPONENT_SET, call this once per variant component.');
-      }
-      const comp = target as ComponentNode & { createSlot?: () => SceneNode & FrameNode };
-      if (typeof comp.createSlot !== 'function') {
-        throw new Error('createSlot() is not available. Update Figma Desktop to a version with Slots support.');
-      }
-      const slot = comp.createSlot();
-      if (params.name) slot.name = String(params.name);
-      if (params.layoutMode === 'GRID') throw new Error('GRID layoutMode is not allowed on slot nodes');
-      if (params.layoutMode) slot.layoutMode = params.layoutMode as 'NONE' | 'HORIZONTAL' | 'VERTICAL';
-      if (params.width !== undefined || params.height !== undefined) {
-        slot.resize(params.width !== undefined ? Number(params.width) : slot.width,
-                    params.height !== undefined ? Number(params.height) : slot.height);
-      }
-      let propertyKey: string | null = null;
-      try {
-        const refs = (slot as SceneNode & { componentPropertyReferences?: Record<string, string> }).componentPropertyReferences;
-        if (refs && refs.slotContentId) propertyKey = refs.slotContentId;
-      } catch { /* ignore */ }
-      return {
-        slot: {
-          id: slot.id, name: slot.name, type: slot.type, propertyKey,
-          width: slot.width, height: slot.height, layoutMode: slot.layoutMode,
-        },
-      };
-    }
-
-    default:
-      throw new Error('Unknown method: ' + method);
-  }
-}
-
 // ── Selection change ──────────────────────────────────────────────────────────
 
 const PROTO_FRAME_TYPES = new Set([
@@ -631,6 +483,9 @@ const PLUGIN_VERSION = '0.2.1';
 };
 
 figma.showUI(__html__, { width: 320, height: 480, themeColors: true });
+
+// Southleft's Desktop Bridge runs beside our code; its window is a frame in ours.
+startUpstreamBridge();
 
 // Anonymous, random per-install id for usage telemetry. Not tied to identity —
 // generated once and persisted in this user's clientStorage.
@@ -1171,24 +1026,11 @@ figma.ui.onmessage = async (msg: { type: string; [key: string]: unknown }) => {
       break;
     }
 
-    case 'bridge:command': {
-      const requestId = msg.requestId as string;
-      const method = msg.method as string;
-      const params = (msg.params || {}) as Record<string, any>;
-      try {
-        const result = await handleBridgeMethod(method, params);
-        figma.ui.postMessage({ type: 'bridge:command-result', requestId, success: true, ...result });
-      } catch (e: any) {
-        figma.ui.postMessage({ type: 'bridge:command-result', requestId, success: false, error: e.message || String(e) });
-      }
+    // Southleft's Desktop Bridge: a message from its window, for its handler.
+    case 'upstream:in':
+      deliverToUpstream(msg.m);
       break;
-    }
 
-    // Clicking a reported issue jumps to the layer it is about — a finding you
-    // cannot locate is barely a finding.
-    // An INSTANCE_SWAP already declares what belongs in it: a default component
-    // and Figma's preferred-values list. Reading that beats asking a person to
-    // scan every contract in the repo for the one the set already points at.
     case 'studio:swap-targets': {
       try {
         let node = await figma.getNodeByIdAsync(msg.setId as string);

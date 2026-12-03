@@ -58,11 +58,11 @@ export default function extract({ root }) {
     },
     spectrum: {
       label: "Spectrum 2",
-      src: join(root, "packages", "spectrum2", "src"),
-      inbox: join(root, "packages", "spectrum2", "evidence"),
+      src: join(root, "acom", "contracts", "s2"),
+      inbox: join(root, "acom", "generated", "s2-evidence-inbox"),
       ns: "swc",
       anchor: (slug) => ({ importPath: `@adobe/spectrum-wc/components/${slug}`, export: pascal2(slug), cssClass: `swc-${pascal2(slug)}`, pending: true }),
-      build: (slug) => [process.execPath, [join(root, "packages", "spectrum2", "scripts", "build.mjs"), `--slug=${slug}`]],
+      build: (slug) => [process.execPath, [join(root, "acom", "scripts", "build-s2.mjs"), `--slug=${slug}`]],
     },
   };
   const systemOf = (id) => SYSTEMS[id] ?? SYSTEMS.s2a;

@@ -213,7 +213,7 @@ export async function screenshotMatrix(page, matrix) {
       const el = cell.firstElementChild;
       if (!el) return null;
       const r = el.getBoundingClientRect();
-      const t = cell.querySelector('[class*="__label"]')?.getBoundingClientRect() ?? null;
+      const t = cell.querySelector('[class*="__label"], .label')?.getBoundingClientRect() ?? null;
       const cs = getComputedStyle(el);
       return {
         x: r.x - g.x, y: r.y - g.y, w: r.width, h: r.height,

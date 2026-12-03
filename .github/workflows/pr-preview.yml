@@ -37,7 +37,7 @@ jobs:
         run: npm run tokens:build
 
       # The preview mirrors the main site: a landing page at pr-preview/pr-N/
-      # with storybook/, contract-book/ and authoring/ beside it, so a reviewer
+      # with storybook/, contract-book/, authoring/ and scorecard/ beside it, so a reviewer
       # sees exactly what merging will publish. Storybook deep links on the old
       # preview root (?path=...) are redirected into storybook/ by the landing page.
       - name: Build Storybook
@@ -55,6 +55,10 @@ jobs:
       - name: Build S2A Studio
         if: github.event.action != 'closed'
         run: npx nx run authoring-poc:build
+
+      - name: Build the acom scorecard dashboard
+        if: github.event.action != 'closed'
+        run: npx nx build scorecard
 
       - name: Stage the site
         if: github.event.action != 'closed'

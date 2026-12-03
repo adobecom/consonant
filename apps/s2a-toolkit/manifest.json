@@ -5,7 +5,8 @@
   "editorType": [
     "figma",
     "dev",
-    "figjam"
+    "figjam",
+    "slides"
   ],
   "capabilities": [
     "inspect"
@@ -43,9 +44,21 @@
       "ws://localhost:9229",
       "ws://localhost:9230",
       "ws://localhost:9231",
-      "ws://localhost:9232"
+      "ws://localhost:9232",
+      "http://localhost:9223",
+      "http://localhost:9224",
+      "http://localhost:9225",
+      "http://localhost:9226",
+      "http://localhost:9227",
+      "http://localhost:9228",
+      "http://localhost:9229",
+      "http://localhost:9230",
+      "http://localhost:9231",
+      "http://localhost:9232",
+      "wss://figma-console-mcp.southleft.com",
+      "https://figma-console-mcp.southleft.com"
     ],
-    "reasoning": "Bridge tab connects to figma-console MCP over WebSocket (ports 9220-9232) for Claude Code integration; Extract contract posts design evidence to the local contract sync server (9410), the local relay (9420), or the deployed contract relay; the Contract Book dev server (6007) serves the extract and parity endpoints.",
+    "reasoning": "The bridge (Southleft's Desktop Bridge, vendored) finds the figma-console MCP server over HTTP and WebSocket on ports 9223-9232 for Claude Code integration; Extract contract posts design evidence to the local contract sync server (9410), the local relay (9420), or the deployed contract relay; the Contract Book dev server (6007) serves the extract and parity endpoints. Cloud pairing (in the bridge window) reaches the figma-console-mcp.southleft.com relay when Claude runs on another device.",
     "devAllowedDomains": [
       "http://localhost:6006",
       "http://localhost:4002",
@@ -70,7 +83,19 @@
       "ws://localhost:9229",
       "ws://localhost:9230",
       "ws://localhost:9231",
-      "ws://localhost:9232"
+      "ws://localhost:9232",
+      "http://localhost:9223",
+      "http://localhost:9224",
+      "http://localhost:9225",
+      "http://localhost:9226",
+      "http://localhost:9227",
+      "http://localhost:9228",
+      "http://localhost:9229",
+      "http://localhost:9230",
+      "http://localhost:9231",
+      "http://localhost:9232",
+      "wss://figma-console-mcp.southleft.com",
+      "https://figma-console-mcp.southleft.com"
     ]
   }
 }

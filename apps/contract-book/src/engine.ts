@@ -44,11 +44,13 @@ export const contracted = components.filter((c) => c.contracted);
 /** Contracted components grouped by design system, S2A first. */
 export const systems: { id: string; label: string; items: Component[] }[] = (() => {
   const by = new Map<string, { id: string; label: string; items: Component[] }>();
-  for (const c of contracted) {
+  // Every system is listed even with nothing in it, so a new extraction can
+  // still choose its target when the whole library is shelved.
+  for (const c of components) {
     const id = (c as { system?: string }).system ?? "s2a";
     const label = (c as { systemLabel?: string }).systemLabel ?? "S2A";
     if (!by.has(id)) by.set(id, { id, label, items: [] });
-    by.get(id)!.items.push(c);
+    if (c.contracted) by.get(id)!.items.push(c);
   }
   return [...by.values()].sort((a, b) => (a.id === "s2a" ? -1 : b.id === "s2a" ? 1 : a.id.localeCompare(b.id)));
 })();
@@ -59,7 +61,7 @@ const tokens = tokensFromFiles(data.tokenFiles);
 // S2A keeps the default; a second system resolves against its own token build.
 const bySystem = (data as { tokenFilesBySystem?: Record<string, Record<string, Record<string, string>>> }).tokenFilesBySystem ?? {};
 const resolvers: Record<string, ReturnType<typeof tokensFromFiles>> = {};
-for (const [id, files] of Object.entries(bySystem)) resolvers[id] = tokensFromFiles(files, { extraChain: ["tokens.component.css"] });
+for (const [id, files] of Object.entries(bySystem)) resolvers[id] = tokensFromFiles(files, { extraChain: ["tokens.component.css", "tokens.layer.css"] });
 export const systemOf = (slug: string): string => components.find((c) => c.slug === slug)?.system ?? "s2a";
 /** Storybook's title for a system's stories, lowercased: the first half of every story id. */
 const storybookTitles: Record<string, string> = data.storybookTitleBySystem ?? {};
@@ -68,7 +70,7 @@ const tokensFor = (slug: string) => resolvers[systemOf(slug)] ?? tokens;
 /**
  * The namespace a component's token references are written in.
  *
- * Not the same as the system id: `spectrum.button` is a Spectrum 2 contract, but
+ * Not the same as the system id: `s2.button` is a Spectrum 2 contract, but
  * its tokens are `{swc.*}` because the implementation is @adobe/spectrum-wc and
  * that is what its custom properties are called. Deriving one from the other
  * made every Spectrum reference look foreign and fail the shipped-token check.
@@ -76,6 +78,10 @@ const tokensFor = (slug: string) => resolvers[systemOf(slug)] ?? tokens;
 const tokenNsBySystem: Record<string, string> =
   (data as { tokenNsBySystem?: Record<string, string> }).tokenNsBySystem ?? {};
 const nsOf = (slug: string) => tokenNsBySystem[systemOf(slug)] ?? systemOf(slug);
+/** The namespace a contract id is written in: `s2.button` for Spectrum 2, whose tools call the system `spectrum`. */
+const contractNsBySystem: Record<string, string> =
+  (data as { contractNsBySystem?: Record<string, string> }).contractNsBySystem ?? {};
+const contractNsOf = (slug: string) => contractNsBySystem[systemOf(slug)] ?? systemOf(slug);
 const shippedNames: Set<string> = tokens.names;
 
 // Same rule as build.mjs's slugIndex(): a component's display name or its
@@ -190,6 +196,7 @@ function curationRefusals(defs: any, c: Component): Refusal[] {
       for (const e of part.tokensByProp ?? []) for (const [val, m] of Object.entries(e.map ?? {})) maps.push([`@${e.prop}=${val}`, m]);
       for (const e of part.statesByProp ?? []) for (const [val, m] of Object.entries(e.map ?? {})) maps.push([`@${e.prop}=${val}:${e.state}`, m]);
       for (const e of part.tokensByCombination ?? []) for (const r of e.rows ?? []) maps.push([`@${(e.props ?? []).map((p: string, i: number) => `${p}=${r.values?.[i] ?? "*"}`).join(",")}`, r.tokens]);
+      for (const r of part["x-compound"] ?? []) maps.push([`@${Object.entries(r.when ?? {}).map(([k, v]) => `${k}=${v}`).join(",")}${r.state ? `:${r.state}` : ""}`, r.tokens]);
       for (const [where, map] of maps) for (const [prop, ref] of Object.entries(map ?? {}) as [string, string][]) {
         for (const m of ref.matchAll(new RegExp(`\\{${ns}\\.[a-z0-9.-]+\\}`, "g"))) {
           const v = "--" + m[0].slice(1, -1).replace(/\./g, "-");
@@ -197,7 +204,7 @@ function curationRefusals(defs: any, c: Component): Refusal[] {
         }
         if (ref.startsWith("raw:") && !isStructural(prop, ref)) {
           const { label, fix } = rawValueAdvice(ns);
-          warn(`${jp}/tokens/${prop}`, `anatomy ${path} ${prop}${where}: ${ref} is hardcoded — no ${label} variable behind it. ${fix}`);
+          warn(`${jp}/tokens/${prop}`, `anatomy ${path} ${prop}${where}: ${ref} is hardcoded, not bound to a ${label} token. ${fix}`);
         }
       }
 
@@ -298,8 +305,8 @@ export function build(slug: string, defs: unknown): BuildResult {
     const artifacts: Record<string, string> = {
       // `<system>.<component>` — the contract schema's own id shape. The system
       // comes from the component, not from a constant, so a Spectrum contract is
-      // `spectrum.button` rather than `s2a.spectrum:button`.
-      [`${slug}.contract.json`]: JSON.stringify(contractJson(ir, { id: `${systemOf(slug)}.${slug.includes(":") ? slug.split(":")[1] : slug}` }), null, 2),
+      // `s2.button` rather than `s2a.spectrum:button`.
+      [`${slug}.contract.json`]: JSON.stringify(contractJson(ir, { id: `${contractNsOf(slug)}.${slug.includes(":") ? slug.split(":")[1] : slug}` }), null, 2),
       [`${slug}.spec.json`]: JSON.stringify(specJson(ir, { slugOf }), null, 2),
       [`${slug}.catalog.json`]: JSON.stringify(catalogAdapter.artifacts(ir)[0].data, null, 2),
       [`${slug}.spec.md`]: markdown(ir),
@@ -317,6 +324,9 @@ export function build(slug: string, defs: unknown): BuildResult {
     // off disk to do it; the Book shows its result in Storybook's frame instead.
     for (const [id, r] of Object.entries(renderers) as [string, any][]) {
       if (id === "upstream") continue;
+      // Milo renders another system's contract only through the token map, which
+      // lives on disk. The Book hides this tab for those systems anyway.
+      if (id === "milo" && (ir.component?.system ?? "s2a") !== "s2a") continue;
       rendered[id] = r.files(ir, bare, { manifest, contractFor });
     }
     return { slug, ir, refusals, ok: !refusals.some((r) => r.severity === "fail"), artifacts, rendered, manifest };

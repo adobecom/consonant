@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>S2A Toolkit</title>
   <!-- INLINE_CSS -->
 </head>
 <body>
@@ -40,13 +41,12 @@
           <path d="M9.2 9.2L12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </button>
-      <!-- The pill is the control, not a door to one. It reads its state at
-           rest and the action it will take on hover, so connecting and
-           disconnecting are both one click with nothing to dismiss. -->
-      <button class="bridge-pill" id="bridgeTabBtn" aria-label="Connect to Claude Code">
+      <!-- The pill reads the bridge's state at rest and opens its drawer:
+           Southleft's own bridge window, with status, activity log and pause. -->
+      <button class="bridge-pill" id="bridgeTabBtn" aria-label="Claude Code bridge" aria-controls="bridgeDrawer" aria-expanded="false">
         <span class="bridge-dot" id="bridgeDot"></span>
         <span class="bridge-label" id="bridgePillLabel">Connect</span>
-        <span class="bridge-action" id="bridgePillAction" aria-hidden="true">Disconnect</span>
+        <span class="bridge-action" id="bridgePillAction" aria-hidden="true">Show</span>
       </button>
       <button class="icon-btn" id="toggleMiniBtn" aria-label="Minimize plugin">
         <svg class="icon-collapse" width="13" height="13" viewBox="0 0 14 14" fill="none">
@@ -58,6 +58,9 @@
       </button>
     </div>
   </header>
+  <!-- Southleft's Desktop Bridge window runs here (ui.ts, Bridge). Always mounted,
+       so the connection lives while the drawer is closed. -->
+  <div class="bridge-drawer" id="bridgeDrawer" hidden></div>
 
 
   <!-- ── Section context bar ──────────────────────────────────────────── -->

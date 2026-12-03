@@ -1,0 +1,27 @@
+{
+  "$comment": "Contracts hidden from the Book's list. Nothing is deleted: defs, evidence and contracts stay on disk, and the gate and builds still read them. Remove a slug, or this file, to bring it back.",
+  "slugs": [
+    "action-card",
+    "app-icon",
+    "button",
+    "checkbox",
+    "collapsible",
+    "control-button",
+    "divider",
+    "helper-text",
+    "link",
+    "list",
+    "merch-card",
+    "merch-card-feature-section",
+    "merch-card-pricing-display",
+    "merch-card-select-promo",
+    "merch-card-trust-badge",
+    "product-lockup",
+    "radio",
+    "text-card",
+    "spectrum:avatar",
+    "spectrum:badge",
+    "spectrum:button-group",
+    "spectrum:card"
+  ]
+}

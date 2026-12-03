@@ -1,0 +1,82 @@
+# The acom scorecard: our router marquee against Milo's own, every night and on every PR that
+# touches acom or the contract pipeline. See acom/scorecard/README.md.
+#
+# Pull requests: the run fails when a check fails or something got worse since the last recorded
+# run, and the report lands in the job summary. Nightly (main): the same, and the night's line is
+# committed to acom/scorecard/history.jsonl so the trend is kept in git.
+name: acom scorecard
+
+on:
+  schedule:
+    - cron: "17 7 * * *" # 07:17 UTC, nightly
+  pull_request:
+    paths:
+      - "acom/**"
+      - "packages/spec-dictionary/**"
+      - "dist/packages/tokens/**"
+      - "context/milo"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acom-scorecard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true # context/milo: Milo's own block, loader and token sync
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install
+        run: npm install
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build acom
+        working-directory: acom
+        run: npm run build
+
+      - name: Run the scorecard
+        id: run
+        working-directory: acom
+        # Pull requests compare with the history on their base; only the nightly run records a line.
+        run: npm run scorecard -- ${{ github.event_name == 'schedule' && '' || '--no-history' }}
+        env:
+          # Field data (CrUX) and PageSpeed Insights for the live homepage; skipped without it.
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        continue-on-error: true
+
+      - name: Report
+        if: always()
+        run: cat acom/generated/scorecard/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acom-scorecard
+          path: acom/generated/scorecard/
+
+      - name: Record the night
+        if: github.event_name == 'schedule'
+        run: |
+          git config user.name "acom scorecard"
+          git config user.email "actions@github.com"
+          git add acom/scorecard/history.jsonl acom/scorecard/published.json
+          git commit -m "scorecard: nightly $(date -u +%F)" || exit 0
+          git push
+
+      - name: Fail on a failed check or a regression
+        if: steps.run.outcome == 'failure'
+        run: exit 1
