@@ -24,7 +24,7 @@ acom/
     s2/<slug>/      What Spectrum 2 ships, written down (s2.button). S2 has no contracts, so we write them.
     acom/<slug>/    What adobe.com uses (acom.button extends s2.button; acom.product-lockup stands alone).
   src/blocks/     Hand-written block code (router-marquee.js and .css) and its test page.
-  milo/           Generated. What a Milo page loads: tokens.css and blocks/acom-<slug>/. Never edit.
+  milo/           Generated. What a Milo page loads: styles/acom-shared.css (in the head) and blocks/acom-<slug>/. Never edit.
   generated/      Generated, not shipped: S2 renders, full atom builds, the block's dev build, reports.
   scripts/        The pipeline: build, check, measure. One job per script.
   harness/milo/   A real Milo page that loads ours and Milo's own block side by side.

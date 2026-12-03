@@ -14,7 +14,7 @@ export const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 /** The two pages of the router marquee: Milo's own block and ours, same content, same loader. */
 export const PAGES = {
   milo: { file: 'milo.html', block: '.router-marquee', own: '/libs/c2/blocks/router-marquee/', pause: '.rm-pause-play' },
-  ours: { file: 'ours.html', block: '.acom-router-marquee', own: '/blocks/acom-router-marquee/', pause: '.acom-rm-pause-play' },
+  ours: { file: 'ours.html', block: '.acom-router-marquee', own: '/blocks/acom-router-marquee/', shared: '/styles/acom-shared.css', pause: '.acom-rm-pause-play' },
 };
 // Phone runs at 4x slower CPU, roughly a mid-range phone; desktop runs unthrottled.
 export const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };
@@ -37,12 +37,13 @@ export async function load(browser, base, page, viewport, { keep = false, intera
   await cdp.send('Performance.enable');
   if (viewport.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: viewport.cpu });
   const errors = [], files = [];
-  let cssBytes = 0;
+  let cssBytes = 0, sharedBytes = null;
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('response', async (r) => {
     const path = new URL(r.url()).pathname;
     const body = await r.body().catch(() => Buffer.alloc(0));
     if (path.startsWith(page.own)) files.push({ path, bytes: gz(body) });
+    if (page.shared && path === page.shared) sharedBytes = gz(body);
     if (path.endsWith('.css')) cssBytes += gz(body);
   });
   await p.addInitScript(() => {
@@ -69,7 +70,7 @@ export async function load(browser, base, page, viewport, { keep = false, intera
     lcp: loaded.lcp, cls: after.cls, tbt: loaded.tbt, interaction,
     styleMs: (counters.RecalcStyleDuration ?? 0) * 1000, layoutMs: (counters.LayoutDuration ?? 0) * 1000,
     taskMs: (counters.TaskDuration ?? 0) * 1000, scriptMs: (counters.ScriptDuration ?? 0) * 1000,
-    blockBytes: files.reduce((n, f) => n + f.bytes, 0), blockRequests: files.length, cssBytes, nodes: after.nodes, errors,
+    blockBytes: files.reduce((n, f) => n + f.bytes, 0), blockRequests: files.length, sharedBytes, cssBytes, nodes: after.nodes, errors,
   };
   if (keep) return { result, page: p, ctx };
   await ctx.close();

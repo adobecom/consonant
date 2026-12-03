@@ -88,6 +88,9 @@ Checked against Milo's current block on 2026-12-03. Ours does not yet do these:
   instead, the block paints unstyled and jumps, so the head is the only place it works.
 - **The honest cost:** on a page with one block it is slightly more to download, and one more
   request. The saving starts with the second block that shares the parts.
+- **Built (2026-12-03):** the build now writes the shared sheet on three tiers (Spectrum's primitives
+  and semantics, our semantic layer, the shared parts) and refuses any token defined twice. Checks
+  unchanged: pixels, layout shift, accessibility, motion. It still needs the head link to ship.
 - **Platform's call, and the ask:** a Spectrum 2 sheet in the page head, as its own file or as part
   of Milo's site-wide stylesheet.
 
@@ -101,8 +104,10 @@ Checked against Milo's current block on 2026-12-03. Ours does not yet do these:
 
 Against Milo's current block:
 
-- **Download:** 19.4 KB against 16.2 KB. The JavaScript is even (13.8 against 13.6 KB). The gap
-  is the shared styles in item 5.
+- **Download:** with the shared layer built (2026-12-03), the block's own files are 16.4 KB against
+  Milo's 16.2 KB, like for like. Before, as one file, 19.4 KB. The shared Spectrum 2 sheet is 3.5 KB
+  more, loaded once for every acom block; Milo's equivalent is its site-wide stylesheet, which the
+  page loads either way.
 - **Styling and layout work:** still slower, 51 ms against 45 ms on a simulated phone, after a
   fix on 2026-12-03 that took it down from 60 ms (our buttons named fonts adobe.com never loads).
   Total main-thread work now passes. What is left is not yet traced to one cause.

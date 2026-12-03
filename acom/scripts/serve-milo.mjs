@@ -11,6 +11,7 @@ const ROOT = join(PKG, '..');
 const ROUTES = [
   ['/libs/', join(ROOT, 'context/milo/libs/')],
   ['/blocks/', join(PKG, 'milo/blocks/')],
+  ['/styles/', join(PKG, 'milo/styles/')],
   ['/fixtures/', join(PKG, 'src/blocks/router-marquee/fixtures/')],
   ['/scripts/', join(PKG, 'harness/milo/')],
   ['/', join(PKG, 'harness/milo/')],

@@ -26,49 +26,49 @@
     {
       "kind": "alias",
       "name": "neutral-background-color-hover",
-      "to": "acom:solid-hover",
-      "reason": "S2A's solid hover is translucent, which no Spectrum step gives in both modes."
+      "to": "transparent-neutral-800",
+      "reason": "S2A's solid hover: 64% black in light, 64% white in dark. Spectrum's transparent-neutral-800 is exactly that in both modes (it was a token of ours with the same two values until 2026-12-03)."
     },
     {
-      "kind": "value",
+      "kind": "alias",
       "name": "accent-background-color-default",
       "mode": "dark",
-      "value": "rgb(59, 99, 251)",
-      "reason": "S2A keeps blue-900 in both modes."
+      "to": "static-blue-900",
+      "reason": "S2A keeps blue-900 in both modes. Spectrum's static-blue-900 is that value in both modes (was typed in as rgb(59, 99, 251) until 2026-12-03)."
     },
     {
-      "kind": "value",
+      "kind": "alias",
       "name": "accent-background-color-hover",
       "mode": "dark",
-      "value": "rgb(39, 77, 234)",
-      "reason": "S2A keeps blue-1000 in both modes."
+      "to": "static-blue-1000",
+      "reason": "S2A keeps blue-1000 in both modes. Spectrum's static-blue-1000 is that value in both modes (was typed in as rgb(39, 77, 234) until 2026-12-03)."
     },
     {
       "kind": "alias",
       "name": "accent-background-color-down",
       "mode": "light",
-      "to": "acom:blue-1100",
+      "to": "acom:static-blue-1100",
       "reason": "S2A accent active is a step Spectrum's ramp does not have."
     },
     {
       "kind": "alias",
       "name": "accent-background-color-down",
       "mode": "dark",
-      "to": "acom:blue-1100",
+      "to": "acom:static-blue-1100",
       "reason": "S2A accent active in dark."
     },
     {
       "kind": "alias",
       "name": "accent-background-color-key-focus",
       "mode": "light",
-      "to": "acom:blue-1100",
+      "to": "acom:static-blue-1100",
       "reason": "S2A accent focus uses blue-1100."
     },
     {
       "kind": "alias",
       "name": "accent-background-color-key-focus",
       "mode": "dark",
-      "to": "acom:blue-1100",
+      "to": "acom:static-blue-1100",
       "reason": "S2A accent focus uses blue-1100."
     },
     {
@@ -92,387 +92,464 @@
   ],
   "newTokens": [
     {
-      "name": "solid-hover",
-      "light": "rgba(0, 0, 0, 0.64)",
-      "dark": "rgba(255, 255, 255, 0.64)",
-      "reason": "color/button/background/solid/hover in S2A."
-    },
-    {
-      "name": "blue-1100",
+      "name": "static-blue-1100",
       "value": "rgb(29, 62, 207)",
-      "reason": "color/blue/1100 in S2A."
+      "reason": "S2A's accent active: Spectrum's blue-1100 light value, rgb(29, 62, 207), held in both modes. Spectrum ships static blues only to 1000, so this one is ours. A primitive: a raw value the semantic accent overrides point at.",
+      "tier": "primitive"
     },
     {
       "name": "focus-ring",
       "light": "rgb(59, 99, 251)",
       "dark": "rgb(142, 185, 252)",
-      "reason": "color/focus-ring/default in S2A."
+      "reason": "color/focus-ring/default in S2A. Its light value is Spectrum's static-blue-900; its dark value (blue-500's light value) is no Spectrum token in dark mode, so the pair stays ours.",
+      "tier": "primitive"
     },
     {
       "name": "button-padding-inline",
-      "value": "24px",
-      "reason": "S2A's button is wider than any Spectrum base padding."
-    },
-    {
-      "name": "button-padding-block",
-      "value": "14px",
-      "reason": "S2A's button is taller than Spectrum's medium."
-    },
-    {
-      "name": "button-gap",
-      "value": "8px",
-      "reason": "spacing/xs in S2A."
-    },
-    {
-      "name": "button-outline-hover",
-      "light": "rgba(0, 0, 0, 0.08)",
-      "dark": "rgba(255, 255, 255, 0.12)",
-      "reason": "S2A's outlined hover is translucent and works on any ground."
-    },
-    {
-      "name": "button-outline-border",
-      "ref": "gray-1000",
-      "reason": "S2A outlined border is pure black, white in dark. Role token so other themes can set their own."
-    },
-    {
-      "name": "button-radius",
-      "value": "999px",
-      "reason": "border/radius/999 in S2A. Spectrum derives its pill from the height token, so wider padding breaks it."
-    },
-    {
-      "name": "button-outline-border-hover",
-      "ref": "gray-1000",
-      "reason": "S2A does not change the border on hover."
+      "reason": "S2A's button is wider than any Spectrum base padding. Spectrum's spacing-400 (24px); typed in as 24px until 2026-12-03.",
+      "tier": "component",
+      "part": "button",
+      "ref": "spacing-400"
     },
     {
       "name": "media-control-background",
       "value": "rgba(0, 0, 0, 0.44)",
-      "reason": "The pause/play control's dark glass, router-marquee.css:254 (.rm-pause-play .offset-filler)."
+      "reason": "The pause/play control's dark glass, router-marquee.css:254 (.rm-pause-play .offset-filler).",
+      "tier": "component",
+      "part": "action-button"
     },
     {
       "name": "media-control-background-hover",
       "value": "rgba(0, 0, 0, 0.6)",
-      "reason": "Its hover, router-marquee.css:259."
+      "reason": "Its hover, router-marquee.css:259.",
+      "tier": "component",
+      "part": "action-button"
     },
     {
       "name": "media-control-border-color",
       "value": "rgba(255, 255, 255, 0.11)",
-      "reason": "Its 1px edge, router-marquee.css:255."
+      "reason": "Its 1px edge, router-marquee.css:255.",
+      "tier": "component",
+      "part": "action-button"
     },
     {
       "name": "media-control-blur",
       "value": "12px",
-      "reason": "Its backdrop blur, router-marquee.css:252. A length, used inside blur()."
+      "reason": "Its backdrop blur, router-marquee.css:252. A length, used inside blur().",
+      "tier": "component",
+      "part": "action-button"
     },
     {
       "name": "brand-red",
       "value": "#eb1000",
-      "reason": "Adobe red, --s2a-color-brand-adobe-red in Milo's s2a-tokens.css:122. The marquee's timer fill (router-marquee.css:221). Spectrum's red ramp has no step with this value."
+      "reason": "Adobe red, --s2a-color-brand-adobe-red in Milo's s2a-tokens.css:122. The marquee's timer fill (router-marquee.css:221). Spectrum's red ramp has no step with this value.",
+      "tier": "component",
+      "part": "progress-bar"
     },
     {
       "name": "marquee-overlay",
       "value": "linear-gradient(108deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 98.86%)",
-      "reason": "The dark wash that keeps white text readable over hero media at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:511). Spectrum has no gradient tokens."
+      "reason": "The dark wash that keeps white text readable over hero media at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:511). Spectrum has no gradient tokens.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-overlay-compact",
       "value": "linear-gradient(108deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 98.86%)",
-      "reason": "The same wash below 1280, slightly darker (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:281)."
+      "reason": "The same wash below 1280, slightly darker (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:281).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-overlay-rtl",
       "value": "linear-gradient(108deg, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0) 98.86%)",
-      "reason": "Right-to-left pages: the wash starts later and darker (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:39)."
+      "reason": "Right-to-left pages: the wash starts later and darker (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:39).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-max-inline",
       "value": "1920px",
-      "reason": "The hero's content stops growing at 1920 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:60, 136). Layout: pending Will."
+      "reason": "The hero's content stops growing at 1920 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:60, 136). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-content-max",
       "value": "662px",
-      "reason": "Copy column at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:523). Layout: pending Will."
+      "reason": "Copy column at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:523). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-content-max-compact",
       "value": "484px",
-      "reason": "Copy column below 1280, and the body's cap above it (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:286, 536). Layout: pending Will."
+      "reason": "Copy column below 1280, and the body's cap above it (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:286, 536). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-inline-pad",
       "value": "8.333%",
-      "reason": "Side padding at 768 and up: one twelfth of the width (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:470, 515). The redesign draws 64px. Layout: pending Will."
+      "reason": "Side padding at 768 and up: one twelfth of the width (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:470, 515). The redesign draws 64px. Layout: pending Will.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-inline-pad-compact",
       "ref": "spacing-400",
-      "reason": "Side padding below 768: 24px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:396). Spectrum's spacing-400."
+      "reason": "Side padding below 768: 24px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:396). Spectrum's spacing-400.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-nav-clearance",
       "ref": "spacing-800",
-      "reason": "Room for the global navigation above the copy: 64px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:395-396). Spectrum's spacing-800."
+      "reason": "Room for the global navigation above the copy: 64px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:395-396). Spectrum's spacing-800.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-top-gap",
       "ref": "spacing-900",
-      "reason": "Space between the navigation and the copy at 1280 and up: 80px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:515). Spectrum's spacing-900."
+      "reason": "Space between the navigation and the copy at 1280 and up: 80px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:515). Spectrum's spacing-900.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-top-gap-compact",
       "ref": "spacing-400",
-      "reason": "The same space below 1280, or when the copy would hit the cards: 24px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:396, 519)."
+      "reason": "The same space below 1280, or when the copy would hit the cards: 24px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:396, 519).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-controls-bottom",
       "ref": "spacing-900",
-      "reason": "Space under the card row: 80px, Milo's layout-sm (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:443)."
+      "reason": "Space under the card row: 80px, Milo's layout-sm (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:443).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-foreground-height",
       "value": "362px",
-      "reason": "The inline image on phones (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:413). Layout: pending Will."
+      "reason": "The inline image on phones (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:413). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-stagger-base",
       "value": "60px",
-      "reason": "How far the first line of copy slides in from (router-marquee.js STAGGER_BASE)."
+      "reason": "How far the first line of copy slides in from (router-marquee.js STAGGER_BASE).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-stagger-step",
       "value": "20px",
-      "reason": "Each later line starts this much farther out (router-marquee.js STAGGER_STEP)."
+      "reason": "Each later line starts this much farther out (router-marquee.js STAGGER_STEP).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "display-font-family",
       "value": "\"Adobe Clean Display\", adobe-clean-display, \"Adobe Clean\", sans-serif",
-      "reason": "adobe.com sets headlines in Adobe Clean Display (redesign text style title-1; Milo's --heading-font-family, context/milo/libs/c2/styles/styles.css:450). Spectrum 2 has no display face: its only families are the default and the Spectrum variable font. Named after Spectrum's default-font-family."
+      "reason": "adobe.com sets headlines in Adobe Clean Display (redesign text style title-1; Milo's --heading-font-family, context/milo/libs/c2/styles/styles.css:450). Spectrum 2 has no display face: its only families are the default and the Spectrum variable font. Named after Spectrum's default-font-family.",
+      "tier": "semantic"
     },
     {
       "name": "type-eyebrow-family",
       "ref": "default-font-family",
-      "reason": "Family of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Family of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-eyebrow-size",
       "ref": "font-size-200",
-      "reason": "Size of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Size of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-eyebrow-line",
       "ref": "line-height-font-size-200",
-      "reason": "Line of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Line of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-eyebrow-weight",
       "ref": "bold-font-weight",
-      "reason": "Weight of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Weight of the final design's text style s2a/typography/eyebrow (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-heading-2-family",
       "ref": "acom:display-font-family",
-      "reason": "Family of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's our display-font-family matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Family of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's our display-font-family matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-heading-2-size",
       "value": "56px",
-      "reason": "Size of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px at every width. Spectrum's scale has no 56: its nearest steps are font-size-1200 (51px) and font-size-1300 (58px). The hero's title at 768 to 1279 is the same 56px (marquee-title-size-md)."
+      "reason": "Size of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px at every width. Spectrum's scale has no 56: its nearest steps are font-size-1200 (51px) and font-size-1300 (58px). The hero's title at 768 to 1279 is the same 56px (marquee-title-size-md).",
+      "tier": "semantic"
     },
     {
       "name": "type-heading-2-line",
       "value": "56px",
-      "reason": "Line height of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px, solid. Spectrum pairs 58px type with 66px."
+      "reason": "Line height of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px, solid. Spectrum pairs 58px type with 66px.",
+      "tier": "semantic"
     },
     {
       "name": "type-heading-2-weight",
       "ref": "black-font-weight",
-      "reason": "Weight of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's black-font-weight matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Weight of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's black-font-weight matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-lg-family",
       "ref": "default-font-family",
-      "reason": "Family of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Family of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-lg-size",
       "ref": "font-size-400",
-      "reason": "Size of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-400 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Size of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-400 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-lg-line",
       "ref": "line-height-font-size-400",
-      "reason": "Line of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-400 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Line of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-400 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-lg-weight",
       "ref": "regular-font-weight",
-      "reason": "Weight of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Weight of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-md-family",
       "ref": "default-font-family",
-      "reason": "Family of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Family of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-md-size",
       "ref": "font-size-200",
-      "reason": "Size of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Size of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-200 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-md-line",
       "ref": "line-height-font-size-200",
-      "reason": "Line of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Line of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-200 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-body-md-weight",
       "ref": "regular-font-weight",
-      "reason": "Weight of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Weight of the final design's text style s2a/typography/body-md (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's regular-font-weight matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-label-family",
       "ref": "default-font-family",
-      "reason": "Family of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Family of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's default-font-family matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-label-size",
       "ref": "font-size-100",
-      "reason": "Size of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-100 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Size of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-100 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-label-line",
       "ref": "line-height-font-size-100",
-      "reason": "Line of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-100 matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Line of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-100 matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-label-weight",
       "ref": "bold-font-weight",
-      "reason": "Weight of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design."
+      "reason": "Weight of the final design's text style s2a/typography/label (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's bold-font-weight matches it exactly; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
     },
     {
       "name": "type-heading-2-tracking",
       "value": "-1.68px",
-      "reason": "Letter spacing of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): -1.68px (-3% of 56). Spectrum's headings set none."
+      "reason": "Letter spacing of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): -1.68px (-3% of 56). Spectrum's headings set none.",
+      "tier": "semantic"
     },
     {
       "name": "marquee-title-size",
       "value": "80px",
-      "reason": "Hero title at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:526). Spectrum's scale tops out at 73px; the typography atom decides the final scale."
+      "reason": "Hero title at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:526). Spectrum's scale tops out at 73px; the typography atom decides the final scale.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-line",
       "value": "76px",
-      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:527)."
+      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:527).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-tracking",
       "value": "-3.2px",
-      "reason": "Its letter spacing (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:528)."
+      "reason": "Its letter spacing (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:528).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-size-md",
       "value": "56px",
-      "reason": "Hero title from 768 to 1279 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:473). Spectrum's nearest step is 58px."
+      "reason": "Hero title from 768 to 1279 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:473). Spectrum's nearest step is 58px.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-line-md",
       "value": "56px",
-      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:474)."
+      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:474).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-tracking-md",
       "value": "-1.68px",
-      "reason": "Its letter spacing (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:475)."
+      "reason": "Its letter spacing (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:475).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-size-sm",
       "ref": "font-size-1000",
-      "reason": "Hero title on phones: 40px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:427). Spectrum's font-size-1000."
+      "reason": "Hero title on phones: 40px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:427). Spectrum's font-size-1000.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-line-sm",
       "value": "40px",
-      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:428). Spectrum pairs 40px type with 46px."
+      "reason": "Its line height (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:428). Spectrum pairs 40px type with 46px.",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-title-tracking-sm",
       "value": "-1.68px",
-      "reason": "Its letter spacing: the final design (Home — A.com, Home — Final) binds s2a/typography/letter-spacing/heading-1, -1.68 at sm. Milo asks for -1.2 (router-marquee.css:434) and live renders none (missing token)."
+      "reason": "Its letter spacing: the final design (Home — A.com, Home — Final) binds s2a/typography/letter-spacing/heading-1, -1.68 at sm. Milo asks for -1.2 (router-marquee.css:434) and live renders none (missing token).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "marquee-eyebrow-tracking",
       "value": "0px",
-      "reason": "Eyebrow letter spacing: the final design (Home — A.com, Home — Final) binds s2a/typography/letter-spacing/eyebrow, 0 at every width. Milo uses -0.2 (router-marquee.css:99)."
+      "reason": "Eyebrow letter spacing: the final design (Home — A.com, Home — Final) binds s2a/typography/letter-spacing/eyebrow, 0 at every width. Milo uses -0.2 (router-marquee.css:99).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "router-card-background",
       "ref": "acom:media-control-background",
-      "reason": "Dark glass behind a router card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:166). The same glass as the media control."
+      "reason": "Dark glass behind a router card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:166). The same glass as the media control.",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-edge",
       "ref": "acom:media-control-border-color",
-      "reason": "The card's hairline edge (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:168)."
+      "reason": "The card's hairline edge (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:168).",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-blur",
       "ref": "acom:media-control-blur",
-      "reason": "Blur behind a card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:164)."
+      "reason": "Blur behind a card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:164).",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-blur-active",
       "value": "156px",
-      "reason": "Blur behind the active card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:181)."
+      "reason": "Blur behind the active card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:181).",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-min",
       "value": "131px",
-      "reason": "Narrowest a card gets at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:551). Layout: pending Will."
+      "reason": "Narrowest a card gets at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:551). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-max",
       "value": "220px",
-      "reason": "Widest a card gets at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:552). Layout: pending Will."
+      "reason": "Widest a card gets at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:552). Layout: pending Will.",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-card-icon",
       "value": "18px",
-      "reason": "App icon in a card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:185). Spectrum's workflow icons are 20px."
+      "reason": "App icon in a card (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:185). Spectrum's workflow icons are 20px.",
+      "tier": "component",
+      "part": "router-card"
     },
     {
       "name": "router-reset-background",
       "value": "rgba(0, 0, 0, 0.3)",
-      "reason": "The 'Back to first' and 'Next' buttons below 1280 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:322, 377)."
+      "reason": "The 'Back to first' and 'Next' buttons below 1280 (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:322, 377).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "router-reset-blur",
       "value": "24px",
-      "reason": "Blur behind them (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:324)."
+      "reason": "Blur behind them (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:324).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "router-reset-color",
       "value": "rgba(255, 255, 255, 0.75)",
-      "reason": "Their arrow (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:326)."
+      "reason": "Their arrow (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:326).",
+      "tier": "component",
+      "part": "router-marquee"
     },
     {
       "name": "product-lockup-gap-block",
       "ref": "spacing-200",
-      "reason": "Product lockup, icon above label: the gap between them. 12, the final design's card (8473:16970) and S2A's s2a/product-lockup/gap-block."
+      "reason": "Product lockup, icon above label: the gap between them. 12, the final design's card (8473:16970) and S2A's s2a/product-lockup/gap-block.",
+      "tier": "component",
+      "part": "product-lockup"
     },
     {
       "name": "product-lockup-gap-label",
       "ref": "spacing-100",
-      "reason": "Product lockup, icon above label: label to chevron. 8, the final design's card (CTA gap). S2A's component draws 4, unbound (drift on S2A's side)."
+      "reason": "Product lockup, icon above label: label to chevron. 8, the final design's card (CTA gap). S2A's component draws 4, unbound (drift on S2A's side).",
+      "tier": "component",
+      "part": "product-lockup"
     },
     {
       "name": "product-lockup-gap-inline-start",
       "ref": "spacing-200",
-      "reason": "Product lockup, icon before label: the gap between them. 12, the final design's phone card (8473:16494). S2A's token is 8 at sm."
+      "reason": "Product lockup, icon before label: the gap between them. 12, the final design's phone card (8473:16494). S2A's token is 8 at sm.",
+      "tier": "component",
+      "part": "product-lockup"
     },
     {
       "name": "product-lockup-gap-inline",
       "ref": "spacing-200",
-      "reason": "Product lockup, icon before label: label to chevron. 12, the final design's phone card. S2A's token is 8 at sm."
+      "reason": "Product lockup, icon before label: label to chevron. 12, the final design's phone card. S2A's token is 8 at sm.",
+      "tier": "component",
+      "part": "product-lockup"
     }
   ],
   "notApplied": [

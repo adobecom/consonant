@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { lintTheme, split, closeParen } from './theme-lib.mjs';
 import { subsetCss } from '../../packages/spec-dictionary/lib/token-subset.mjs';
 import { SYSTEMS } from '../../packages/spec-dictionary/systems.mjs';
+import { spectrumTiers, checkOurTiers, valueRepeats, unread } from './token-tiers.mjs';
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = join(PKG, '../');
@@ -163,7 +164,18 @@ export function build() {
   const theme = themeLines(json(join(PKG, 'tokens/theme.json')), spectrum);
   const motion = motionCss(json(join(PKG, 'tokens/motion.json')), spectrum);
   const literals = motionLiterals(walk(join(PKG, 'src')).filter((f) => f.endsWith('.css')));
-  const refused = [...theme.refused, ...motion.refused, ...literals.map((l) => `hardcoded motion: ${l}`)];
+  // Three tiers, no repeats (token-tiers.mjs): every token of ours has a tier, none points up a
+  // tier, none re-types a value Spectrum ships, and no component token sits unread.
+  const themeJson = json(join(PKG, 'tokens/theme.json'));
+  const atoms = readdirSync(join(PKG, 'generated/atoms'));
+  const codeText = [...walk(join(PKG, 'src')), ...walk(join(PKG, 'generated/atoms'))].filter((f) => /\.(css|js)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n') + readFileSync(join(PKG, 'tokens/motion.json'), 'utf8');
+  const { dead, waiting } = unread(themeJson, codeText);
+  const tiers = [
+    ...checkOurTiers(themeJson, spectrumTiers(), { atoms }).map((r) => `tiers: ${r}`),
+    ...valueRepeats(themeJson, spectrum).map((r) => `repeat: ${r}`),
+    ...dead.map((n) => `unread: component token ${n} is read by nothing; remove it`),
+  ];
+  const refused = [...theme.refused, ...motion.refused, ...literals.map((l) => `hardcoded motion: ${l}`), ...tiers];
   // Written for Milo. The pipeline's Milo atoms read Spectrum's tokens renamed
   // to --s2-*, each with only the tokens it reaches, so ours use the same names
   // and carry every Spectrum token they point at. Load after the atoms' tokens.
@@ -186,7 +198,7 @@ export function build() {
   const size = (s) => ({ bytes: Buffer.byteLength(s), gzip: gzipSync(s).length });
   const report = {
     refused,
-    review: [...theme.review.map((f) => `theme: ${f.check}: ${f.what}`), ...motion.notes],
+    review: [...theme.review.map((f) => `theme: ${f.check}: ${f.what}`), ...motion.notes, ...(waiting.length ? [`semantic tokens no block reads yet (waiting for their block): ${waiting.join(", ")}`] : [])],
     counts: { themeLines: theme.lines.length, motionRecipes: json(join(PKG, 'tokens/motion.json')).recipes.length, spectrumTokens: spectrum.size },
     size: { ours: size(css), spectrumTokensCss: size(spectrumCss) },
   };

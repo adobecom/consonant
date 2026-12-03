@@ -39,6 +39,12 @@ const AS_AUTHORED = process.argv.includes('--as-authored');
 
 const OUR_JS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.js'), 'utf8');
 export const OUR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.css'), 'utf8');
+// adobe.com's shared Spectrum 2 layer, linked in the head as it must be (scorecard/FINDINGS 2026-12-03).
+export const SHARED_CSS = readFileSync(join(PKG, 'milo/styles/acom-shared.css'), 'utf8');
+export const SHARED_PATH = '/acom/styles/acom-shared.css';
+export const SHARED_LINK = `<link rel="stylesheet" href="${SHARED_PATH}">`;
+/** Our arm's page: the shared sheet linked right after the viewport meta (before Milo's scripts run). */
+export const withShared = (html) => { const vp = html.match(/<meta[^>]+name="viewport"[^>]*>/)?.[0]; return vp ? html.replace(vp, `${vp}${SHARED_LINK}`) : html.replace('<head>', `<head>${SHARED_LINK}`); };
 // Milo imports <block>.js and calls its default export with the block element.
 // One file, as it would ship: our bundle, with Milo's entry point added.
 export const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default function decorate\b/, 'function decorate')}
@@ -207,6 +213,7 @@ async function load(browser, arm, vpName, content, shot) {
     if (req.resourceType() === 'document' && url.split('?')[0] === URL_HOME) {
       const res = await route.fetch();
       let body = AS_AUTHORED ? await res.text() : replaceBlock(await res.text(), content.html);
+      if (arm.startsWith('ours')) body = withShared(body);
       if (arm.endsWith('+hint')) {
         // What a page build that knows the first slide could write into the head: fetch the hero's
         // first picture first. Not something a Milo block can do on its own.
@@ -229,6 +236,13 @@ async function load(browser, arm, vpName, content, shot) {
       // back, and only then is its body swapped for ours. Same network cost, our bytes.
       const isJs = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.js/.test(url);
       const isCss = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.css/.test(url);
+      // The shared sheet doesn't exist on adobe.com yet: its request still goes out to adobe.com and
+      // comes back (a 404) before the body is swapped, so it pays a real round trip like our block's files.
+      if (url.split('?')[0].endsWith(SHARED_PATH)) {
+        const res = await route.fetch();
+        await res.body();
+        return route.fulfill({ status: 200, contentType: 'text/css', body: SHARED_CSS });
+      }
       if (isJs || isCss) {
         const res = await route.fetch();
         await res.body();

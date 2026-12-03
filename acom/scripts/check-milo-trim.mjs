@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { gzipSync } from 'node:zlib';
 // Proves the trimmed stylesheet in the Milo folder cut nothing the block uses. Loads the Milo
 // harness page twice per setting, once with the shipped (trimmed) CSS and once with the untrimmed
 // CSS swapped in, and compares the computed style of every element in the block, with its
@@ -32,7 +33,11 @@ const SNAP = (sel) => {
 async function states(browser, viewport, colorScheme, full) {
   const ctx = await browser.newContext({ viewport, colorScheme });
   const p = await ctx.newPage();
-  if (full) await p.route(`**/${r.miloName}.css`, (route) => route.fulfill({ contentType: 'text/css', body: r.miloFull }));
+  // Untrimmed: everything in the block's file, and the shared sheet emptied (its rules are all in miloFull).
+  if (full) {
+    await p.route(`**/${r.miloName}.css`, (route) => route.fulfill({ contentType: 'text/css', body: r.miloFull }));
+    await p.route('**/styles/acom-shared.css', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
+  }
   await p.goto(`http://localhost:${PORT}/ours.html`);
   const sel = `.${r.miloName}`;
   const vis = (s) => p.locator(`${sel} ${s} >> visible=true`).first();
@@ -83,5 +88,5 @@ const kinds = new Map();
 for (const d of diffs) { const k = d.replace(/^\S+ \S+, [^:]+: \d+ /, ''); kinds.set(k, (kinds.get(k) ?? 0) + 1); }
 for (const [k, n] of [...kinds].slice(0, 40)) console.log(`  DIFFERENT (${n} times) ${k.slice(0, 240)}`);
 const m = r.report.milo;
-console.log(diffs.length ? `\nTrim: ${diffs.length} differences.` : `Trim: no difference across ${compared} element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS ${m['css-gzip-bytes-untrimmed']} B to ${m['css-gzip-bytes']} B gzip.`);
+console.log(diffs.length ? `\nTrim: ${diffs.length} differences.` : `Trim: no difference across ${compared} element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS ${m['css-gzip-bytes-untrimmed']} B untrimmed to ${m['css-gzip-bytes']} B (the block's file) + ${gzipSync(r.sharedCss).length} B (its part of the shared sheet), gzip gzip.`);
 process.exit(diffs.length ? 1 : 0);

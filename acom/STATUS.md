@@ -53,9 +53,10 @@ Spectrum token it points at. On a page, load it after each atom's
   `npm run read:figma-type`): eyebrow, heading-2, body-lg, body-md, label as `--acom-type-*` tokens
   over Spectrum's; heading-2's 56/56/-1.68 is ours. Matches the design in 19 places. Design drift at
   1024 and on phones logged (category router WORKLOG 2). Next: section heading, then elastic card.
-- **Next: one shared Spectrum 2 layer, three tiers** (owner, Mariah on board 2026-12-03): tiers read
-  from @adobe/spectrum-tokens src; a check refuses a name defined twice or a tier pointing the wrong
-  way; one shared sheet in the page head (platform's call). Then the category router proves no repeats.
+- **Shared Spectrum 2 layer, three tiers: built 2026-12-03** (Mariah on board). `token-tiers.mjs` +
+  build-tokens enforce tiers, no repeats, no unread component tokens; build-blocks writes
+  `milo/styles/acom-shared.css` (head) + each block's own file. Hero like for like: 16,396 vs 16,186 B;
+  shared 3,499 B. Head link is platform's call. Next: the category router proves no repeats.
 - **Page ledger** (`scorecard/ledger.mjs`, FINDINGS 2026-12-03, uncommitted): live homepage CSS by
   owner with Milo's hero and ours. 107 vs 110 KB gzip; the hero swap frees no Milo site-wide rule;
   half the page's CSS is the Adobe assistant's (50 KB, 0% used at load, its own Spectrum 2 tokens).

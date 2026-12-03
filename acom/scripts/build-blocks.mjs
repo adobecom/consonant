@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { trim } from './trim-css.mjs';
+import { repeats } from './token-tiers.mjs';
 import { pieceProblems, unproven } from './pieces.mjs';
 import { subsetCss } from '../../packages/spec-dictionary/lib/token-subset.mjs';
 import { SYSTEMS } from '../../packages/spec-dictionary/systems.mjs';
@@ -137,8 +138,29 @@ export function build() {
       { css: tokensCss, keep: () => true },
       { css: outCss, keep: () => true },
     ];
-    const trimmed = trim(sheets, { roots: [...source.matchAll(/'(--[a-z0-9-]+)'/g)].map((m) => m[1]) });
+    const jsRoots = [...source.matchAll(/'(--[a-z0-9-]+)'/g)].map((m) => m[1]);
+    const trimmed = trim(sheets, { roots: jsRoots });
     const fullCss = sheets.map((x) => strip(x.css)).join('\n\n');
+    // Two files, on three tiers (decision 2026-12-03, Mariah on board with one shared system):
+    //   the shared sheet: Spectrum's primitives and semantics, our semantic layer, the shared atoms
+    //     and their component tokens. Written once for every block (sharedSheet below).
+    //   the block's file: its own rules and its own component tokens (theme.json part = this block
+    //     or one of its molecules), nothing else.
+    // The shared sheet has to be linked in the page head: requested by the block's script, the block
+    // paints unstyled first (layout shift 0.497, scorecard/FINDINGS 2026-12-03).
+    const sharedPart = trim(sheets.filter((x) => x.css !== outCss), { roots: [...new Set([...jsRoots, ...[...outCss.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1])])] });
+    const blockOnly = trim([{ css: outCss, keep: () => true }], { roots: jsRoots });
+    const themeTokens = json(join(PKG, 'tokens/theme.json')).newTokens ?? [];
+    const ownTokens = themeTokens.filter((t) => t.tier === 'component' && t.part && !atoms.includes(t.part) && new RegExp(`--acom-${t.name}(?![\\w-])`).test(sharedPart.css + outCss + js));
+    const moved = [];
+    let sharedCss = sharedPart.css;
+    for (const t of ownTokens) {
+      const re = new RegExp(`\\s*--acom-${t.name}\\s*:\\s*([^;]+);`);
+      const m = re.exec(sharedCss);
+      if (m) { moved.push(`  --acom-${t.name}: ${m[1].trim()};`); sharedCss = sharedCss.replace(re, ''); }
+    }
+    const blockCss = `${moved.length ? `:root {\n${moved.join('\n')}\n}\n` : ''}${blockOnly.css}`;
+    for (const r of repeats({ shared: sharedCss, block: blockCss })) refused.push(`${r.name} is defined in both the shared sheet and the block`);
     const scoped = atoms.map((a) => {
       const src = read('generated/atoms', a, `${a}.js`);
       const fn = /^export default function (\w+)/m.exec(src)?.[1];
@@ -151,20 +173,57 @@ export function build() {
     if (/^(import|export) /m.test(blockBody)) refused.push('the block has imports or exports the bundle does not understand');
     const milo = {
       [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\nexport default function decorate(el) {\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
-      [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. */\n${trimmed.css}\n`,
+      [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}'s own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */\n${blockCss}\n`,
     };
-    const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
+    const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-one-file': gz(trimmed.css), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
     results.push({
-      slug, refused, milo, miloFull: fullCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
+      slug, refused, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
       report: { slug, atoms, milo: { name, ...miloSize }, size, budget: Object.fromEntries(Object.keys(size).map((k) => [k, budget[k]?.max ?? null])), withAtoms: { 'js-gzip-bytes': size['js-gzip-bytes'] + atomJs, 'css-gzip-bytes': size['css-gzip-bytes'] + atomCss + gz(tokensCss) }, unmeasured: Object.entries(budget).filter(([, b]) => b.max == null).map(([k]) => k), 'own-pieces-without-proof': unproven(contract.pieces), refused },
     });
   }
   return results;
 }
 
+/** Top-level rules of a stylesheet, in order. */
+const topRules = (css) => {
+  const out = [];
+  let depth = 0, start = 0;
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '{') depth++;
+    else if (text[i] === '}' && --depth === 0) { out.push(text.slice(start, i + 1).trim()); start = i + 1; }
+  }
+  return out;
+};
+
+/**
+ * The one shared sheet: every block's shared part, each rule once. Top-level :root blocks merge into
+ * one (a custom property defined twice with different values is refused: that is a repeat).
+ */
+export function sharedSheet(parts) {
+  const refused = [], rules = [], seen = new Set(), root = new Map();
+  for (const css of parts) {
+    // Within one block's part, a later :root value overrides an earlier one (our theme over Spectrum's
+    // value), as the cascade would: only the winning value is kept.
+    const mine = new Map();
+    for (const r of topRules(css)) {
+      if (/^:root\s*\{/.test(r)) {
+        for (const m of r.slice(r.indexOf('{') + 1, -1).matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);?/g)) mine.set(m[1], m[2].trim());
+      } else if (!seen.has(r)) { seen.add(r); rules.push(r); }
+    }
+    for (const [name, value] of mine) {
+      if (root.has(name) && root.get(name) !== value) refused.push(`${name} is ${root.get(name)} in one block's shared part and ${value} in another`);
+      root.set(name, value);
+    }
+  }
+  const css = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. Link it in the page head, before any acom block. */\n:root {\n${[...root].map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n${rules.join('\n')}\n`;
+  return { css, refused };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let bad = 0;
-  for (const r of build()) {
+  const results = build();
+  for (const r of results) {
     if (r.refused.length) { bad++; r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`)); continue; }
     const dir = join(PKG, 'generated/blocks', r.slug);
     mkdirSync(dir, { recursive: true });
@@ -181,5 +240,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`  for Milo (${r.miloName}, atoms included): js ${r.report.milo['js-gzip-bytes']} / ${budget['js-gzip-bytes']} B gzip   css ${r.report.milo['css-gzip-bytes']} / ${budget['css-gzip-bytes']} B gzip (${r.report.milo['css-gzip-bytes-untrimmed']} before trimming)`);
     if (r.report.unmeasured.length) console.log(`  not measured yet: ${r.report.unmeasured.join(', ')}`);
   }
+  const built = results.filter((r) => !r.refused.length);
+  const shared = sharedSheet(built.map((r) => r.sharedCss));
+  for (const m of shared.refused) { bad++; console.log(`  REFUSED shared sheet: ${m}`); }
+  for (const r of built) for (const x of repeats({ shared: shared.css, block: r.milo[`${r.miloName}.css`] })) { bad++; console.log(`  REFUSED ${r.slug}: ${x.name} is defined in both the shared sheet and the block`); }
+  mkdirSync(join(PKG, 'milo/styles'), { recursive: true });
+  writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), shared.css);
+  const sharedGz = gz(shared.css);
+  writeFileSync(join(PKG, 'generated/blocks/shared.report.json'), `${JSON.stringify({ 'css-gzip-bytes': sharedGz, blocks: built.map((r) => r.slug) }, null, 2)}\n`);
+  console.log(`SHARED milo/styles/acom-shared.css  ${sharedGz} B gzip, for ${built.length} block(s)`);
   process.exit(bad ? 1 : 0);
 }

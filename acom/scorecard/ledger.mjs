@@ -23,7 +23,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { BEACONS, OUR_CSS, PROMO, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent } from './live-swap.mjs';
+import { BEACONS, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'generated/scorecard');
@@ -34,6 +34,7 @@ const gz = (s) => gzipSync(s).length;
 /** Who owns a stylesheet, from its URL. */
 export function owner(url) {
   if (/\/blocks\/router-marquee\/router-marquee\.css/.test(url)) return 'hero block';
+  if (/\/acom\/styles\/acom-shared\.css/.test(url)) return 'acom shared Spectrum 2 sheet';
   if (/\/libs\/c2\/styles\/styles\.css/.test(url)) return 'Milo site-wide (c2/styles.css)';
   if (/\/libs\/c2\/styles\/s2a-tokens\.css/.test(url)) return 'Milo tokens (s2a-tokens.css)';
   if (/\/libs\/styles\/styles\.css/.test(url)) return 'Milo base (styles.css)';
@@ -81,8 +82,10 @@ async function load(browser, arm, vpName, content) {
     if (PROMO.test(url)) return route.fulfill({ contentType: 'application/json', body: '{}' });
     if (req.resourceType() === 'document' && url.split('?')[0] === URL_HOME) {
       const res = await route.fetch();
-      return route.fulfill({ response: res, body: replaceBlock(await res.text(), content.html) });
+      const body = replaceBlock(await res.text(), content.html);
+      return route.fulfill({ response: res, body: arm === 'ours' ? withShared(body) : body });
     }
+    if (arm === 'ours' && url.split('?')[0].endsWith(SHARED_PATH)) return route.fulfill({ status: 200, contentType: 'text/css', body: SHARED_CSS });
     if (arm === 'ours') {
       const isJs = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.js/.test(url);
       const isCss = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.css/.test(url);

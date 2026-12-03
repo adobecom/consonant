@@ -5,6 +5,46 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · one shared Spectrum 2 layer, three tiers: built
+
+Owner's call, Mariah on board: one shared system, only what's needed, no repeats, three tiers.
+
+**Tiers** (`scripts/token-tiers.mjs`, enforced by `build-tokens.mjs`): Spectrum's tier for each token is
+read from its own source (a `component` field → component; points at another token → semantic; a
+raw value → primitive). Ours each carry `tier`, and `part` when they're a component's. The build
+refuses a token pointing up a tier, a block borrowing another block's component token, a color or
+spacing Spectrum already ships (compared with the CSS that ships, not the token source: the two are
+different releases), and a component token nothing reads.
+
+What it found and fixed, in tokens/theme.json:
+- 6 button tokens read by nothing, removed (the build was trimming them already).
+- 4 values Spectrum ships under its own name, now pointing at it: the solid button's hover
+  (`transparent-neutral-800`, both modes), dark accent and accent hover (`static-blue-900`,
+  `static-blue-1000`), the button's inline padding (`spacing-400`).
+- `blue-1100` renamed `static-blue-1100` (Spectrum's light value held in both modes; Spectrum's
+  static blues stop at 1000).
+
+**Two files** (`build-blocks.mjs`): `milo/styles/acom-shared.css` (Spectrum's primitives and
+semantics, our semantic layer, the shared atoms; one copy for every block; must be linked in the
+head) and each block's own file (its rules and its component tokens). The build refuses a name
+defined in both.
+
+| Router marquee, gzip | One file (before) | Split |
+|---|---|---|
+| Block JS + CSS, ours vs Milo's block (scorecard, like for like) | 19,363 vs 16,186 B | **16,396 vs 16,186 B** |
+| Block CSS | 5,549 B | 2,572 B |
+| Shared sheet | — | 3,499 B |
+
+- The gap is 210 B: 125 B of script, about 85 B of CSS (the block's own component tokens now ship
+  with it).
+- With one block the total is ~500 B more than one file. The saving starts with the second block.
+- Overridden Spectrum values no longer ship (only the winning value is kept): the Spectrum variable
+  font's name is gone from what we send.
+- Unchanged: visual parity, layout shift, accessibility floor, trim (7,826 snapshots), motion
+  16/16. Desktop style + layout passes; phone still fails (51.6 vs 43.2 ms; a separate cause).
+- The live swap and the ledger link the shared sheet in the head for our arm; its request goes out
+  to adobe.com and back like our block's files. `shared-sheet.mjs` (the experiment) is retired.
+
 ## 2026-12-03 · page ledger: what the live homepage's CSS is, and what swapping the hero removes
 
 `node scorecard/ledger.mjs` loads live adobe.com (headed Chrome, beacons blocked, promo left out)

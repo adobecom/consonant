@@ -18,7 +18,7 @@ export default {
           const all = [];
           for (let i = 0; i < runs; i++) all.push((await load(browser, server.base, page, viewport)).result);
           const m = (k) => median(all.map((r) => r[k]));
-          got[name] = { taskMs: m('taskMs'), scriptMs: m('scriptMs'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), interaction: m('interaction'), styleMs: m('styleMs'), layoutMs: m('layoutMs'), blockBytes: all.at(-1).blockBytes, blockRequests: all.at(-1).blockRequests, nodes: all.at(-1).nodes, errors: [...new Set(all.flatMap((r) => r.errors))] };
+          got[name] = { taskMs: m('taskMs'), scriptMs: m('scriptMs'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), interaction: m('interaction'), styleMs: m('styleMs'), layoutMs: m('layoutMs'), blockBytes: all.at(-1).blockBytes, sharedBytes: all.at(-1).sharedBytes, blockRequests: all.at(-1).blockRequests, nodes: all.at(-1).nodes, errors: [...new Set(all.flatMap((r) => r.errors))] };
         }
         const { ours, milo } = got;
         const at = ` (${vp}${viewport.cpu > 1 ? `, ${viewport.cpu}x slower CPU` : ''})`;
@@ -41,7 +41,8 @@ export default {
           metric({ check: 'performance', id: `errors-${vp}`, label: `Script errors ours adds over Milo's page${at}`, ours: ours.errors.filter((e) => !milo.errors.includes(e)).length, rule: 'zero', note: `Both pages: ${milo.errors.filter((e) => ours.errors.includes(e)).join('; ') || 'none'}. Ours only: ${ours.errors.filter((e) => !milo.errors.includes(e)).join('; ') || 'none'}.` }),
         );
         if (vp === 'desktop') out.push(
-          metric({ check: 'performance', id: 'block-bytes', label: 'Block JS + CSS, gzip', unit: 'B', ours: ours.blockBytes, milo: milo.blockBytes, rule: 'lte', note: 'Not like for like yet. Ours carries its own button, action button, progress bar and lockup CSS and the tokens they use. Milo\'s block leans on button and token CSS in Milo\'s global styles.css, which every page already loads and this line does not count.' }),
+          metric({ check: 'performance', id: 'block-bytes', label: 'Block JS + CSS, gzip', unit: 'B', ours: ours.blockBytes, milo: milo.blockBytes, rule: 'lte', note: 'The block\'s own files, like for like: Spectrum 2, the shared parts (button, action button, progress bar, lockup) and the semantic layer are in the shared sheet below, as Milo\'s block leans on Milo\'s site-wide styles.css. Neither shared file is counted here.' }),
+          metric({ check: 'performance', id: 'shared-bytes', label: 'Shared Spectrum 2 sheet, gzip', unit: 'B', ours: ours.sharedBytes, rule: 'info', note: 'acom-shared.css, linked in the page head, written once for every acom block. Milo\'s equivalent is its site-wide c2/styles.css (11.6 KB gzip on the live homepage, scorecard/ledger.mjs), which the page loads either way.' }),
           metric({ check: 'performance', id: 'block-requests', label: 'Requests for the block\'s own files', ours: ours.blockRequests, milo: milo.blockRequests, rule: 'lte' }),
         );
       }
