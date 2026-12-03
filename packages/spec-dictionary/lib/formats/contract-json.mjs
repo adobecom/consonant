@@ -70,7 +70,9 @@ const mapPropBindings = (p) => {
     const kind = FIGMA_KIND[f.kind] ?? "NONE";
     // A narrowed binding has no property to name upstream; say so rather than
     // pointing at a layer path as if it were a component property.
-    figma = kind === "NONE" ? { kind: "NONE", property: "—" } : { kind, property: f.property ? String(f.property) : "—", ...(f.values ? { values: f.values } : {}), ...(f.valueMap ? { valueMap: f.valueMap } : {}) };
+    // Our defs call the code-value → Figma-label map `valueMap`; the schema calls it `values`.
+    const values = f.values ?? f.valueMap;
+    figma = kind === "NONE" ? { kind: "NONE", property: "—" } : { kind, property: f.property ? String(f.property) : "—", ...(values ? { values: Object.fromEntries(Object.entries(values).map(([k, v]) => [k, String(v)])) } : {}) };
   }
   // The schema is framework-agnostic — nothing in it is React-shaped; code bindings
   // are {prop, initial, values} and anchors are {importPath, export}. The one hole
@@ -203,6 +205,14 @@ const mapNode = (node) => {
       if (rows.length) combos.push({ props: e.props.map(String), rows });
     }
     if (combos.length) out.tokensByCombination = combos;
+  }
+  // Extension: outside the Southleft shape, so it carries the x- prefix and
+  // upstream.mjs removes it before validating against their schema.
+  if (Array.isArray(node["x-compound"]) && node["x-compound"].length) {
+    out["x-compound"] = node["x-compound"].map((r) => {
+      const { tokens: t, literals: l } = splitTokens(r.tokens);
+      return { when: r.when, ...(r.state ? { state: r.state } : {}), ...(Object.keys(t).length ? { tokens: t } : {}), ...(Object.keys(l).length ? { literals: l } : {}) };
+    });
   }
   if (node.parts && Object.keys(node.parts).length) {
     out.parts = Object.fromEntries(Object.entries(node.parts).map(([n, c]) => [n, mapNode(c)]));

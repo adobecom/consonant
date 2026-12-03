@@ -1,5 +1,8 @@
 # packages/specs — the spec dictionary
 
+> **Shared engine (2026-12-02).** Used by S2A (maintenance) and by `acom/`, which calls it for the Spectrum 2 contracts. It must not learn about either system beyond `systems.mjs`.
+
+
 Style Dictionary's architecture, one level up the stack. Style Dictionary takes one
 token source and fans it out to many platforms. This takes one canonical IR — curated
 definitions plus whatever evidence we extracted — and fans it out along **two orthogonal

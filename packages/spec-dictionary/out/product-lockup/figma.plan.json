@@ -13,6 +13,143 @@
     "slot": null,
     "children": [
       {
+        "name": ".icons",
+        "source": "/.icons",
+        "element": "div",
+        "bindings": {},
+        "slot": null,
+        "children": [
+          {
+            "name": ".app-icon",
+            "source": "/.icons/AppIcon",
+            "element": null,
+            "bindings": {
+              "gap": [
+                "s2a/spacing/none"
+              ],
+              "padding-bottom": [
+                "s2a/spacing/none"
+              ],
+              "padding-left": [
+                "s2a/spacing/none"
+              ],
+              "padding-right": [
+                "s2a/spacing/none"
+              ],
+              "padding-top": [
+                "s2a/spacing/none"
+              ]
+            },
+            "slot": null,
+            "children": []
+          },
+          {
+            "name": ".app-icon-2",
+            "source": "/.icons/AppIcon",
+            "element": null,
+            "bindings": {
+              "gap": [
+                "s2a/spacing/none"
+              ],
+              "padding-bottom": [
+                "s2a/spacing/none"
+              ],
+              "padding-left": [
+                "s2a/spacing/none"
+              ],
+              "padding-right": [
+                "s2a/spacing/none"
+              ],
+              "padding-top": [
+                "s2a/spacing/none"
+              ]
+            },
+            "slot": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": ".label-row",
+        "source": "/Label Row",
+        "element": "div",
+        "bindings": {},
+        "slot": null,
+        "children": [
+          {
+            "name": ".eyebrow",
+            "source": "/Label Row/Eyebrow",
+            "element": "span",
+            "bindings": {
+              "color": [
+                "s2a/color/gray/1000"
+              ],
+              "font-family": [
+                "s2a/font/family/eyebrow"
+              ],
+              "font-size": [
+                "s2a/typography/font-size/eyebrow"
+              ],
+              "font-weight": [
+                "s2a/font/weight/eyebrow"
+              ],
+              "letter-spacing": [
+                "s2a/typography/letter-spacing/eyebrow"
+              ],
+              "line-height": [
+                "s2a/typography/line-height/eyebrow"
+              ]
+            },
+            "slot": {
+              "name": "Eyebrow",
+              "accepts": [
+                "kind:text"
+              ],
+              "mode": "prefer"
+            },
+            "children": []
+          },
+          {
+            "name": ".label",
+            "source": "/Label Row/Label",
+            "element": "span",
+            "bindings": {
+              "font-family": [
+                "s2a/font/family/label"
+              ],
+              "font-size": [
+                "s2a/typography/font-size/label"
+              ],
+              "font-weight": [
+                "s2a/font/weight/label"
+              ],
+              "letter-spacing": [
+                "s2a/typography/letter-spacing/label"
+              ],
+              "line-height": [
+                "s2a/typography/line-height/label"
+              ]
+            },
+            "slot": {
+              "name": "Label",
+              "accepts": [
+                "kind:text"
+              ],
+              "mode": "prefer"
+            },
+            "children": []
+          },
+          {
+            "name": ".s2a-icon-chevron-right",
+            "source": "/Label Row/S2a_Icon_Chevron_Right",
+            "element": null,
+            "bindings": {},
+            "slot": null,
+            "children": []
+          }
+        ]
+      },
+      {
         "name": ".frame-1",
         "source": "/Frame 1",
         "element": "div",
@@ -57,10 +194,59 @@
             ]
           },
           {
+            "name": ".eyebrow",
+            "source": "/Frame 1/Eyebrow",
+            "element": "span",
+            "bindings": {
+              "color": [
+                "s2a/color/content/eyebrow"
+              ],
+              "font-family": [
+                "s2a/font/family/eyebrow"
+              ],
+              "font-size": [
+                "s2a/typography/font-size/eyebrow"
+              ],
+              "font-weight": [
+                "s2a/font/weight/eyebrow"
+              ],
+              "letter-spacing": [
+                "s2a/typography/letter-spacing/eyebrow"
+              ],
+              "line-height": [
+                "s2a/typography/line-height/eyebrow"
+              ]
+            },
+            "slot": {
+              "name": "Eyebrow",
+              "accepts": [
+                "kind:text"
+              ],
+              "mode": "prefer"
+            },
+            "children": []
+          },
+          {
             "name": ".label",
             "source": "/Frame 1/Label",
             "element": "span",
-            "bindings": {},
+            "bindings": {
+              "font-family": [
+                "s2a/font/family/label"
+              ],
+              "font-size": [
+                "s2a/typography/font-size/label"
+              ],
+              "font-weight": [
+                "s2a/font/weight/label"
+              ],
+              "letter-spacing": [
+                "s2a/typography/letter-spacing/label"
+              ],
+              "line-height": [
+                "s2a/typography/line-height/label"
+              ]
+            },
             "slot": {
               "name": "Label",
               "accepts": [
@@ -77,7 +263,13 @@
         "source": "/S2a_Icon_Chevron_Right",
         "element": null,
         "bindings": {},
-        "slot": null,
+        "slot": {
+          "name": "S2a_Icon_Chevron_Right",
+          "accepts": [
+            "kind:icon"
+          ],
+          "mode": "restrict"
+        },
         "children": []
       }
     ]
@@ -87,7 +279,7 @@
     "kind": "component-set",
     "nodeId": "11272:217527",
     "nodeName": "ProductLockup — v2",
-    "componentSetKey": "8f9c978a2017362ecb1449484809b9920c0be4b9",
+    "componentSetKey": "01b963b996e1370d35fbe111b38cb80e3a3ccd75",
     "deprecated": false,
     "successorNodeId": null,
     "usages": []
@@ -154,13 +346,129 @@
       "bindings": {}
     },
     {
+      "name": "/.icons",
+      "selector": ".c-product-lockup__icons",
+      "bindings": {}
+    },
+    {
+      "name": "/.icons/AppIcon",
+      "selector": ".c-product-lockup__app-icon",
+      "bindings": {
+        "gap": [
+          "s2a/spacing/none"
+        ],
+        "padding-bottom": [
+          "s2a/spacing/none"
+        ],
+        "padding-left": [
+          "s2a/spacing/none"
+        ],
+        "padding-right": [
+          "s2a/spacing/none"
+        ],
+        "padding-top": [
+          "s2a/spacing/none"
+        ]
+      }
+    },
+    {
+      "name": "/.icons/AppIcon",
+      "selector": ".c-product-lockup__app-icon-2",
+      "bindings": {
+        "gap": [
+          "s2a/spacing/none"
+        ],
+        "padding-bottom": [
+          "s2a/spacing/none"
+        ],
+        "padding-left": [
+          "s2a/spacing/none"
+        ],
+        "padding-right": [
+          "s2a/spacing/none"
+        ],
+        "padding-top": [
+          "s2a/spacing/none"
+        ]
+      }
+    },
+    {
+      "name": "/Label Row",
+      "selector": ".c-product-lockup__label-row",
+      "bindings": {}
+    },
+    {
+      "name": "/Label Row/Eyebrow",
+      "selector": ".c-product-lockup__eyebrow",
+      "bindings": {
+        "color": [
+          "s2a/color/gray/1000"
+        ],
+        "font-family": [
+          "s2a/font/family/eyebrow"
+        ],
+        "font-size": [
+          "s2a/typography/font-size/eyebrow"
+        ],
+        "font-weight": [
+          "s2a/font/weight/eyebrow"
+        ],
+        "letter-spacing": [
+          "s2a/typography/letter-spacing/eyebrow"
+        ],
+        "line-height": [
+          "s2a/typography/line-height/eyebrow"
+        ]
+      },
+      "slot": {
+        "name": "Eyebrow",
+        "accepts": [
+          "kind:text"
+        ],
+        "mode": "prefer"
+      }
+    },
+    {
+      "name": "/Label Row/Label",
+      "selector": ".c-product-lockup__label",
+      "bindings": {
+        "font-family": [
+          "s2a/font/family/label"
+        ],
+        "font-size": [
+          "s2a/typography/font-size/label"
+        ],
+        "font-weight": [
+          "s2a/font/weight/label"
+        ],
+        "letter-spacing": [
+          "s2a/typography/letter-spacing/label"
+        ],
+        "line-height": [
+          "s2a/typography/line-height/label"
+        ]
+      },
+      "slot": {
+        "name": "Label",
+        "accepts": [
+          "kind:text"
+        ],
+        "mode": "prefer"
+      }
+    },
+    {
+      "name": "/Label Row/S2a_Icon_Chevron_Right",
+      "selector": ".c-product-lockup__s2a-icon-chevron-right",
+      "bindings": {}
+    },
+    {
       "name": "/Frame 1",
       "selector": ".c-product-lockup__frame-1",
       "bindings": {}
     },
     {
       "name": "/Frame 1/.icons",
-      "selector": ".icons",
+      "selector": ".c-product-lockup__icons",
       "bindings": {}
     },
     {
@@ -188,9 +496,56 @@
       }
     },
     {
+      "name": "/Frame 1/Eyebrow",
+      "selector": ".c-product-lockup__eyebrow",
+      "bindings": {
+        "color": [
+          "s2a/color/content/eyebrow"
+        ],
+        "font-family": [
+          "s2a/font/family/eyebrow"
+        ],
+        "font-size": [
+          "s2a/typography/font-size/eyebrow"
+        ],
+        "font-weight": [
+          "s2a/font/weight/eyebrow"
+        ],
+        "letter-spacing": [
+          "s2a/typography/letter-spacing/eyebrow"
+        ],
+        "line-height": [
+          "s2a/typography/line-height/eyebrow"
+        ]
+      },
+      "slot": {
+        "name": "Eyebrow",
+        "accepts": [
+          "kind:text"
+        ],
+        "mode": "prefer"
+      }
+    },
+    {
       "name": "/Frame 1/Label",
       "selector": ".c-product-lockup__label",
-      "bindings": {},
+      "bindings": {
+        "font-family": [
+          "s2a/font/family/label"
+        ],
+        "font-size": [
+          "s2a/typography/font-size/label"
+        ],
+        "font-weight": [
+          "s2a/font/weight/label"
+        ],
+        "letter-spacing": [
+          "s2a/typography/letter-spacing/label"
+        ],
+        "line-height": [
+          "s2a/typography/line-height/label"
+        ]
+      },
       "slot": {
         "name": "Label",
         "accepts": [
@@ -202,8 +557,18 @@
     {
       "name": "/S2a_Icon_Chevron_Right",
       "selector": ".c-product-lockup__s2a-icon-chevron-right",
-      "bindings": {}
+      "bindings": {},
+      "slot": {
+        "name": "S2a_Icon_Chevron_Right",
+        "accepts": [
+          "kind:icon"
+        ],
+        "mode": "restrict"
+      }
     }
   ],
-  "textStyles": []
+  "textStyles": [
+    "s2a/typography/eyebrow",
+    "s2a/typography/label"
+  ]
 }

@@ -38,7 +38,7 @@ const TOKENS = join(ROOT, "dist", "packages", "tokens", "css", "dev");
  *
  * Defaults are ours, so every existing caller — the gate, the Book, npm run
  * specs:build — behaves exactly as before. A contract that describes somebody
- * else's component (Adobe's Spectrum 2, under packages/spectrum2) passes its own
+ * else's component (Adobe's Spectrum 2, under acom/contracts/s2) passes its own
  * three values instead of getting a second, divergent copy of this transform.
  * Keep these as arguments rather than reading argv at module scope: build.mjs is
  * imported by tools with their own command lines.

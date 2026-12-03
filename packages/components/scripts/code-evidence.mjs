@@ -35,7 +35,7 @@ const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.
 const has = (name) => args.includes(`--${name}`);
 // Which component tree, and whose tokens. Both default to S2A, so every existing
 // call is unchanged; a second design system passes its own.
-//   --root=packages/spectrum2/src --ns=spectrum
+//   --root=acom/contracts/s2/src --ns=spectrum
 const SRC = resolve(ROOT, flag("root") ?? join("packages", "components", "src"));
 const NS = flag("ns") ?? "s2a";
 // Evidence records repo-relative paths; the gate re-reads them to decide freshness,

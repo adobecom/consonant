@@ -1617,7 +1617,7 @@ async function main() {
 // sits beside them — only anchors the set and binds props whose names agree.
 //
 //   node packages/spec-dictionary/scaffold.mjs --slug=avatar --from=code \
-//     --root=packages/spectrum2/src --tokens=packages/spectrum2/tokens [--import=@adobe/spectrum-wc/components/avatar]
+//     --root=acom/contracts/s2/src --tokens=acom/source/s2/tokens [--import=@adobe/spectrum-wc/components/avatar]
 async function mainFromCode(slug, arg) {
   const src = arg("root") ? resolve(ROOT, arg("root")) : SRC;
   const dir = join(src, slug);

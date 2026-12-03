@@ -9,7 +9,7 @@ Status: **curated-draft** · root `c-product-lockup` · import `packages/compone
 
 | Side | Where | Notes |
 | --- | --- | --- |
-| Figma | component-set `11272:217527` ProductLockup — v2 | evidence sha256:ac169c4df0a40101b2316342443d9218771c4ef3c01487959abaa458262acd3f; used by — |
+| Figma | component-set `11272:217527` ProductLockup — v2 | evidence sha256:b76c177aad56acd4849a70eb8e7838e05fc9c5d54ba1f4f5ad03eef60808b6ec; used by — |
 | Code | `packages/components/src/product-lockup/product-lockup.js` | render `ProductLockup`, 15 token references, 31 stories |
 
 ## Props
@@ -37,12 +37,59 @@ Status: **curated-draft** · root `c-product-lockup` · import `packages/compone
 
 - **root** `.c-product-lockup` ← Figma `.root`
   - gap: raw `16px`
+  - width: raw `100%`
+  - **icons** `.c-product-lockup__icons` ← Figma `/.icons`
+    - display: raw `none`
+    - **app-icon** `.c-product-lockup__app-icon` ← Figma `/.icons/AppIcon`
+      - gap: `--s2a-spacing-none` = 0
+      - padding-bottom: `--s2a-spacing-none` = 0
+      - padding-left: `--s2a-spacing-none` = 0
+      - padding-right: `--s2a-spacing-none` = 0
+      - padding-top: `--s2a-spacing-none` = 0
+    - **app-icon-2** `.c-product-lockup__app-icon-2` ← Figma `/.icons/AppIcon`
+      - gap: `--s2a-spacing-none` = 0
+      - padding-bottom: `--s2a-spacing-none` = 0
+      - padding-left: `--s2a-spacing-none` = 0
+      - padding-right: `--s2a-spacing-none` = 0
+      - padding-top: `--s2a-spacing-none` = 0
+  - **label-row** `.c-product-lockup__label-row` ← Figma `/Label Row`
+    - display: raw `none`
+    - **eyebrow** `.c-product-lockup__eyebrow` ← Figma `/Label Row/Eyebrow` · slot `Eyebrow` accepts `kind:text` (prefer)
+      - color: `--s2a-color-gray-1000` = #000
+      - font-family: `--s2a-font-family-eyebrow` = "Adobe Clean"
+      - font-size: `--s2a-typography-font-size-eyebrow` = 1rem
+      - font-weight: `--s2a-font-weight-eyebrow` = 700
+      - letter-spacing: `--s2a-typography-letter-spacing-eyebrow` = 0
+      - line-height: `--s2a-typography-line-height-eyebrow` = 20px
+    - **label** `.c-product-lockup__label` ← Figma `/Label Row/Label` · slot `Label` accepts `kind:text` (prefer)
+      - font-family: `--s2a-font-family-label` = "Adobe Clean"
+      - font-size: `--s2a-typography-font-size-label` = 0.875rem
+      - font-weight: `--s2a-font-weight-label` = 700
+      - letter-spacing: `--s2a-typography-letter-spacing-label` = 0
+      - line-height: `--s2a-typography-line-height-label` = 18px
+    - **s2a-icon-chevron-right** `.c-product-lockup__s2a-icon-chevron-right` ← Figma `/Label Row/S2a_Icon_Chevron_Right`
   - **frame-1** `.c-product-lockup__frame-1` ← Figma `/Frame 1`
-    - **icons** `.icons` ← Figma `/Frame 1/.icons`
+    - gap: raw `16px`
+    - **icons** `.c-product-lockup__icons` ← Figma `/Frame 1/.icons`
+      - gap: raw `2px`
       - **app-icon** `.c-product-lockup__app-icon` ← Figma `/Frame 1/.icons/AppIcon` · slot `AppIcon` accepts `AppIcon` (restrict)
       - **app-icon-2** `.c-product-lockup__app-icon-2` ← Figma `/Frame 1/.icons/AppIcon` · slot `AppIcon` accepts `AppIcon` (restrict)
+    - **eyebrow** `.c-product-lockup__eyebrow` ← Figma `/Frame 1/Eyebrow` · slot `Eyebrow` accepts `kind:text` (prefer)
+      - color: `--s2a-color-content-eyebrow` = rgb(0 0 0 / 64%) / dark rgb(255 255 255 / 64%)
+      - font-family: `--s2a-font-family-eyebrow` = "Adobe Clean"
+      - font-size: `--s2a-typography-font-size-eyebrow` = 1rem
+      - font-weight: `--s2a-font-weight-eyebrow` = 700
+      - letter-spacing: `--s2a-typography-letter-spacing-eyebrow` = 0
+      - line-height: `--s2a-typography-line-height-eyebrow` = 20px
     - **label** `.c-product-lockup__label` ← Figma `/Frame 1/Label` · slot `Label` accepts `kind:text` (prefer)
-  - **s2a-icon-chevron-right** `.c-product-lockup__s2a-icon-chevron-right` ← Figma `/S2a_Icon_Chevron_Right`
+      - font-family: `--s2a-font-family-label` = "Adobe Clean"
+      - font-size: `--s2a-typography-font-size-label` = 0.875rem
+      - font-weight: `--s2a-font-weight-label` = 700
+      - letter-spacing: `--s2a-typography-letter-spacing-label` = 0
+      - line-height: `--s2a-typography-line-height-label` = 18px
+  - **s2a-icon-chevron-right** `.c-product-lockup__s2a-icon-chevron-right` ← Figma `/S2a_Icon_Chevron_Right` · slot `S2a_Icon_Chevron_Right` accepts `kind:icon` (restrict)
+    - width: raw `8px`
+    - height: raw `8px`
 
 ## Decisions
 
@@ -69,6 +116,24 @@ Status: **curated-draft** · root `c-product-lockup` · import `packages/compone
 - ⏳ **open** `pl-hardcoded-values` `low confidence` (scaffold): 3 values in the design are set with no variable behind them: root/frame-1/icons gap@orientation=horizontal = 2px; root/s2a-icon-chevron-right width@orientation=horizontal = 8px; root/s2a-icon-chevron-right height@orientation=horizontal = 8px. A literal in a contract is a token gap: bind the property to an S2A variable in Figma and re-extract, or keep the raw: value and record why here. _Evidence: product-lockup.figma.evidence.json unboundValues_
   - The draft chose: carried them through as raw: values so the render matches the file
   - If wrong: In Figma, bind the layer's property to an S2A variable, then re-extract; or replace the raw: with a {s2a.…} token that resolves to the same value.
+- ⏳ **open** `pl-eyebrow-presence` `low confidence` (scaffold): "Eyebrow" appears only in Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill. _Evidence: product-lockup.figma.evidence.json anatomy.variants_
+  - The draft chose: hidden by default; shown by the entries that do explain
+  - If wrong: Add a slot.defaultByProp entry for the condition that shows it.
+- ⏳ **open** `pl-label-presence` `low confidence` (scaffold): "Label" is missing from Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains why. _Evidence: product-lockup.figma.evidence.json anatomy.variants_
+  - The draft chose: left it visible there
+  - If wrong: Add a slot.defaultByProp entry with visible:false for the condition that hides it.
+- ⏳ **open** `pl-app-icon-2-presence` `low confidence` (scaffold): "AppIcon" is missing from Orientation=horizontal, Style=eyebrow, Width=hug; Orientation=horizontal, Style=knockout, Width=hug; Orientation=horizontal, Style=inverse, Width=hug; Orientation=horizontal, Style=label, Width=fill; Orientation=horizontal, Style=eyebrow, Width=fill; Orientation=horizontal, Style=knockout, Width=fill; Orientation=horizontal, Style=inverse, Width=fill and no single axis value explains why. _Evidence: product-lockup.figma.evidence.json anatomy.variants_
+  - The draft chose: left it visible there
+  - If wrong: Add a slot.defaultByProp entry with visible:false for the condition that hides it.
+- ⏳ **open** `pl-icon-defaults` `medium confidence` (scaffold): The design fills the "s2a-icon-chevron-right" slot with S2a_Icon_Chevron_Right. The contract records the design's choice; binding it to the code icon library (packages/components/src/icons, manifest s2a-icons) is a decision — Heal in the Contract Book makes it when the names match, or set slot.default.manifest and slot.default.icon by hand. _Evidence: product-lockup.figma.evidence.json instances_
+  - The draft chose: recorded the design's default instance; left the library binding open
+  - If wrong: Set anatomy.root.parts.<part>.slot.default to { "manifest": "s2a-icons", "icon": "<name>" }; add the SVG to packages/components/src/icons if it is missing, then npm run specs:assets.
+- ⏳ **open** `pl-root-width` `medium confidence` (scaffold): The set draws the component at a fixed width on its page. Is that the component's width, or the frame it was drawn in? _Evidence: product-lockup.figma.evidence.json variants_
+  - The draft chose: the container's: width 100%. A component's width belongs to where it is placed; the design's number is the artboard.
+  - If wrong: If this component really has an intrinsic width, set anatomy.root.tokens.width to it.
+- ⏳ **open** `pl-gap-tokens-design-only` `medium confidence` (tokens): Figma binds the lockup's three gaps to s2a/product-lockup/gap-inline (16), gap-block (12) and gap-inline-start (16), but those variables are marked DESIGN ONLY, so the token build ships no CSS for them. Ship them, or keep the values? _Evidence: product-lockup.figma.evidence.json bindings (re-extracted 2026-12-02); packages/tokens/json/s2a-responsive-container-grid-variablecollectionid-6-178.*.json $description "DESIGN ONLY"_
+  - The draft chose: kept the values the tokens resolve to at xl (16, 12, 16) as raw:, so the contract validates; the bindings are still recorded in the evidence
+  - If wrong: Token owner: drop DESIGN ONLY from the three product-lockup gap variables (at sm they are 8, 12, 8), release tokens, then put the {s2a.product-lockup.*} references back here.
 - ✅ decided `pl-composes` `medium confidence` (scaffold): Built from 1 component set, all of which already have a contract: AppIcon ×32. Confirm the anatomy models them as slots or parts deliberately. → All composed sets are contracted; anatomy models them deliberately. _Evidence: product-lockup.figma.evidence.json instances_
   - The draft chose: recorded 1 composed set, 1 already contracted; 1 icon set left for the icon slot
 - ✅ decided `heal-token-product-lockup-gap-inline` `high confidence` (heal): The design binds s2a/product-lockup/gap-inline and the built token CSS does not ship it. Carry the literal until it does? → {s2a.product-lockup.gap-inline} → raw:16px, the value the design resolves to. A token-pipeline gap: when s2a/product-lockup/gap-inline ships, replace the literal with {s2a.product-lockup.gap-inline}. _Evidence: product-lockup.figma.evidence.json variables · dist/packages/tokens/css/dev_
@@ -150,7 +215,7 @@ States are rendered by setting `data-state`, not by pointing at the component, s
 
 ## Provenance
 
-- defs: sha256:5247cca48f797861d474c050501c22ff6c82c8d40e650c6dd51712d59ebdb5e2
+- defs: sha256:74594d462acdd424976d02b95ad4e9bd298e3a62b971c5766ce67efc97ef0cb5
 - code evidence: sha256:c772bf971ff3f0ca85c9cca8636da958d7d0573b06c6e9af7be69fddb04cd40b
-- figma evidence: sha256:ac169c4df0a40101b2316342443d9218771c4ef3c01487959abaa458262acd3f
+- figma evidence: sha256:b76c177aad56acd4849a70eb8e7838e05fc9c5d54ba1f4f5ad03eef60808b6ec
 

@@ -6,7 +6,8 @@
   "curated": {
     "by": "specs:scaffold from product-lockup.figma.evidence.json (sha256:ac169c4d…) through packages/spec-dictionary/dictionary.json (none)",
     "date": "2026-10-08",
-    "reviewer": "Matt"
+    "reviewer": "Matt",
+    "anatomy": "2026-12-02: anatomy re-taken from a fresh scaffold of the re-extracted evidence (ProductLockup — v2 2.0.1, file BbK14RqKK7Cz1NoXl8AVnj). The October read missed the vertical layout and every gap binding. Props, a11y and decisions kept as curated."
   },
   "description": "Combines an Adobe app icon, a product label, and an optional caret into a single reusable identity unit — the building block for global nav, cards, and product tiles.",
   "archetype": "none",
@@ -247,8 +248,19 @@
       "figma": ".root",
       "element": "div",
       "tokens": {
-        "gap": "raw:16px"
+        "gap": "raw:16px",
+        "width": "raw:100%"
       },
+      "tokensByProp": [
+        {
+          "prop": "orientation",
+          "map": {
+            "vertical": {
+              "gap": "raw:12px"
+            }
+          }
+        }
+      ],
       "layout": {
         "display": "flex",
         "direction": "row",
@@ -257,15 +269,116 @@
         "grow": true
       },
       "parts": {
-        "frame-1": {
-          "selector": ".c-product-lockup__frame-1",
-          "figma": "/Frame 1",
+        "icons": {
+          "selector": ".c-product-lockup__icons",
+          "figma": "/.icons",
           "tokensByProp": [
             {
               "prop": "orientation",
               "map": {
-                "horizontal": {
-                  "gap": "raw:16px"
+                "vertical": {
+                  "gap": "raw:2px"
+                }
+              }
+            },
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "display": "raw:inline-flex"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "display": "inline-flex",
+            "direction": "row"
+          },
+          "element": "div",
+          "parts": {
+            "app-icon": {
+              "selector": ".c-product-lockup__app-icon",
+              "figma": "/.icons/AppIcon",
+              "tokens": {
+                "gap": "{s2a.spacing.none}",
+                "padding-bottom": "{s2a.spacing.none}",
+                "padding-left": "{s2a.spacing.none}",
+                "padding-right": "{s2a.spacing.none}",
+                "padding-top": "{s2a.spacing.none}"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "width": "raw:24px",
+                      "height": "raw:24px"
+                    }
+                  }
+                }
+              ],
+              "layout": {
+                "display": "inline-flex",
+                "direction": "column"
+              }
+            },
+            "app-icon-2": {
+              "selector": ".c-product-lockup__app-icon-2",
+              "figma": "/.icons/AppIcon",
+              "tokens": {
+                "gap": "{s2a.spacing.none}",
+                "padding-bottom": "{s2a.spacing.none}",
+                "padding-left": "{s2a.spacing.none}",
+                "padding-right": "{s2a.spacing.none}",
+                "padding-top": "{s2a.spacing.none}"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "width": "raw:24px",
+                      "height": "raw:24px"
+                    }
+                  }
+                },
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "display": "raw:none"
+                    }
+                  }
+                }
+              ],
+              "layout": {
+                "display": "flex",
+                "direction": "column",
+                "align": "stretch"
+              }
+            }
+          },
+          "tokens": {
+            "display": "raw:none"
+          }
+        },
+        "label-row": {
+          "selector": ".c-product-lockup__label-row",
+          "figma": "/Label Row",
+          "tokensByProp": [
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "gap": "raw:4px"
+                }
+              }
+            },
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "display": "raw:inline-flex"
                 }
               }
             }
@@ -277,19 +390,110 @@
           },
           "element": "div",
           "parts": {
-            "icons": {
-              "selector": ".icons",
-              "figma": "/Frame 1/.icons",
+            "eyebrow": {
+              "selector": ".c-product-lockup__eyebrow",
+              "figma": "/Label Row/Eyebrow",
+              "tokens": {
+                "color": "{s2a.color.gray.1000}",
+                "font-family": "{s2a.font.family.eyebrow}",
+                "font-size": "{s2a.typography.font-size.eyebrow}",
+                "font-weight": "{s2a.font.weight.eyebrow}",
+                "letter-spacing": "{s2a.typography.letter-spacing.eyebrow}",
+                "line-height": "{s2a.typography.line-height.eyebrow}"
+              },
+              "element": "span",
+              "slot": {
+                "name": "Eyebrow",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer",
+                "default": {
+                  "visible": false
+                }
+              }
+            },
+            "label": {
+              "selector": ".c-product-lockup__label",
+              "figma": "/Label Row/Label",
+              "tokens": {
+                "font-family": "{s2a.font.family.label}",
+                "font-size": "{s2a.typography.font-size.label}",
+                "font-weight": "{s2a.font.weight.label}",
+                "letter-spacing": "{s2a.typography.letter-spacing.label}",
+                "line-height": "{s2a.typography.line-height.label}"
+              },
               "tokensByProp": [
                 {
-                  "prop": "orientation",
+                  "prop": "style",
                   "map": {
-                    "horizontal": {
-                      "gap": "raw:2px"
+                    "label": {
+                      "color": "{s2a.color.content.label}"
+                    },
+                    "knockout": {
+                      "color": "{s2a.color.content.knockout}"
+                    },
+                    "inverse": {
+                      "color": "{s2a.color.content.inverse}"
                     }
                   }
                 }
               ],
+              "element": "span",
+              "slot": {
+                "name": "Label",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer",
+                "default": {
+                  "text": "Product label"
+                }
+              }
+            },
+            "s2a-icon-chevron-right": {
+              "selector": ".c-product-lockup__s2a-icon-chevron-right",
+              "figma": "/Label Row/S2a_Icon_Chevron_Right",
+              "tokensByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "width": "raw:8px",
+                      "height": "raw:8px"
+                    }
+                  }
+                }
+              ],
+              "layout": {
+                "display": "flex",
+                "direction": "row"
+              }
+            }
+          },
+          "tokens": {
+            "display": "raw:none"
+          }
+        },
+        "frame-1": {
+          "selector": ".c-product-lockup__frame-1",
+          "figma": "/Frame 1",
+          "tokens": {
+            "gap": "raw:16px"
+          },
+          "layout": {
+            "display": "inline-flex",
+            "direction": "row",
+            "align": "center"
+          },
+          "element": "div",
+          "parts": {
+            "icons": {
+              "selector": ".c-product-lockup__icons",
+              "figma": "/Frame 1/.icons",
+              "tokens": {
+                "gap": "raw:2px"
+              },
               "layout": {
                 "display": "inline-flex",
                 "direction": "row"
@@ -313,7 +517,7 @@
                       "figma": "AppIcon",
                       "slug": "app-icon",
                       "props": {
-                        "Size": "24"
+                        "Size": "md"
                       }
                     },
                     "notes": "Composes AppIcon (app-icon)."
@@ -336,7 +540,7 @@
                       "figma": "AppIcon",
                       "slug": "app-icon",
                       "props": {
-                        "Size": "24"
+                        "Size": "md"
                       },
                       "visible": false
                     },
@@ -345,9 +549,39 @@
                 }
               }
             },
+            "eyebrow": {
+              "selector": ".c-product-lockup__eyebrow",
+              "figma": "/Frame 1/Eyebrow",
+              "tokens": {
+                "color": "{s2a.color.content.eyebrow}",
+                "font-family": "{s2a.font.family.eyebrow}",
+                "font-size": "{s2a.typography.font-size.eyebrow}",
+                "font-weight": "{s2a.font.weight.eyebrow}",
+                "letter-spacing": "{s2a.typography.letter-spacing.eyebrow}",
+                "line-height": "{s2a.typography.line-height.eyebrow}"
+              },
+              "element": "span",
+              "slot": {
+                "name": "Eyebrow",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer",
+                "default": {
+                  "visible": false
+                }
+              }
+            },
             "label": {
               "selector": ".c-product-lockup__label",
               "figma": "/Frame 1/Label",
+              "tokens": {
+                "font-family": "{s2a.font.family.label}",
+                "font-size": "{s2a.typography.font-size.label}",
+                "font-weight": "{s2a.font.weight.label}",
+                "letter-spacing": "{s2a.typography.letter-spacing.label}",
+                "line-height": "{s2a.typography.line-height.label}"
+              },
               "tokensByProp": [
                 {
                   "prop": "style",
@@ -360,18 +594,6 @@
                     },
                     "inverse": {
                       "color": "{s2a.color.content.inverse}"
-                    }
-                  }
-                },
-                {
-                  "prop": "orientation",
-                  "map": {
-                    "horizontal": {
-                      "font-family": "{s2a.font.family.label}",
-                      "font-size": "{s2a.typography.font-size.label}",
-                      "font-weight": "{s2a.font.weight.label}",
-                      "letter-spacing": "{s2a.typography.letter-spacing.label}",
-                      "line-height": "{s2a.typography.line-height.label}"
                     }
                   }
                 }
@@ -388,25 +610,49 @@
                 }
               }
             }
-          }
-        },
-        "s2a-icon-chevron-right": {
-          "selector": ".c-product-lockup__s2a-icon-chevron-right",
-          "figma": "/S2a_Icon_Chevron_Right",
+          },
           "tokensByProp": [
             {
               "prop": "orientation",
               "map": {
-                "horizontal": {
-                  "width": "raw:8px",
-                  "height": "raw:8px"
+                "vertical": {
+                  "display": "raw:none"
                 }
               }
             }
-          ],
+          ]
+        },
+        "s2a-icon-chevron-right": {
+          "selector": ".c-product-lockup__s2a-icon-chevron-right",
+          "figma": "/S2a_Icon_Chevron_Right",
+          "tokens": {
+            "width": "raw:8px",
+            "height": "raw:8px"
+          },
           "layout": {
             "display": "flex",
             "direction": "row"
+          },
+          "slot": {
+            "name": "S2a_Icon_Chevron_Right",
+            "accepts": [
+              "kind:icon"
+            ],
+            "acceptsMode": "restrict",
+            "default": {
+              "figma": "S2a_Icon_Chevron_Right",
+              "size": 8
+            },
+            "defaultByProp": [
+              {
+                "prop": "orientation",
+                "map": {
+                  "vertical": {
+                    "visible": false
+                  }
+                }
+              }
+            ]
           }
         }
       }
@@ -546,6 +792,66 @@
       "owner": "heal",
       "evidence": "product-lockup.figma.evidence.json variables · dist/packages/tokens/css/dev",
       "confidence": "high"
+    },
+    {
+      "id": "pl-eyebrow-presence",
+      "question": "\"Eyebrow\" appears only in Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill.",
+      "chose": "hidden by default; shown by the entries that do explain",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry for the condition that shows it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-label-presence",
+      "question": "\"Label\" is missing from Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains why.",
+      "chose": "left it visible there",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry with visible:false for the condition that hides it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-app-icon-2-presence",
+      "question": "\"AppIcon\" is missing from Orientation=horizontal, Style=eyebrow, Width=hug; Orientation=horizontal, Style=knockout, Width=hug; Orientation=horizontal, Style=inverse, Width=hug; Orientation=horizontal, Style=label, Width=fill; Orientation=horizontal, Style=eyebrow, Width=fill; Orientation=horizontal, Style=knockout, Width=fill; Orientation=horizontal, Style=inverse, Width=fill and no single axis value explains why.",
+      "chose": "left it visible there",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry with visible:false for the condition that hides it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-icon-defaults",
+      "question": "The design fills the \"s2a-icon-chevron-right\" slot with S2a_Icon_Chevron_Right. The contract records the design's choice; binding it to the code icon library (packages/components/src/icons, manifest s2a-icons) is a decision — Heal in the Contract Book makes it when the names match, or set slot.default.manifest and slot.default.icon by hand.",
+      "chose": "recorded the design's default instance; left the library binding open",
+      "confidence": "medium",
+      "fix": "Set anatomy.root.parts.<part>.slot.default to { \"manifest\": \"s2a-icons\", \"icon\": \"<name>\" }; add the SVG to packages/components/src/icons if it is missing, then npm run specs:assets.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json instances"
+    },
+    {
+      "id": "pl-root-width",
+      "question": "The set draws the component at a fixed width on its page. Is that the component's width, or the frame it was drawn in?",
+      "chose": "the container's: width 100%. A component's width belongs to where it is placed; the design's number is the artboard.",
+      "confidence": "medium",
+      "fix": "If this component really has an intrinsic width, set anatomy.root.tokens.width to it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json variants"
+    },
+    {
+      "id": "pl-gap-tokens-design-only",
+      "question": "Figma binds the lockup's three gaps to s2a/product-lockup/gap-inline (16), gap-block (12) and gap-inline-start (16), but those variables are marked DESIGN ONLY, so the token build ships no CSS for them. Ship them, or keep the values?",
+      "chose": "kept the values the tokens resolve to at xl (16, 12, 16) as raw:, so the contract validates; the bindings are still recorded in the evidence",
+      "confidence": "medium",
+      "fix": "Token owner: drop DESIGN ONLY from the three product-lockup gap variables (at sm they are 8, 12, 8), release tokens, then put the {s2a.product-lockup.*} references back here.",
+      "status": "open",
+      "owner": "tokens",
+      "evidence": "product-lockup.figma.evidence.json bindings (re-extracted 2026-12-02); packages/tokens/json/s2a-responsive-container-grid-variablecollectionid-6-178.*.json $description \"DESIGN ONLY\""
     }
   ]
 }

@@ -99,8 +99,8 @@ test("inferParts reads both naming conventions", () => {
 
 test("real evidence: every Spectrum and S2A rule classifies to a known subject", () => {
   const cases = [
-    ["packages/spectrum2/src/avatar/avatar.code.evidence.json", "swc-Avatar"],
-    ["packages/spectrum2/src/badge/badge.code.evidence.json", "swc-Badge"],
+    ["acom/contracts/s2/avatar/avatar.code.evidence.json", "swc-Avatar"],
+    ["acom/contracts/s2/badge/badge.code.evidence.json", "swc-Badge"],
     ["packages/components/src/button/button.code.evidence.json", ".c-button"],
   ];
   for (const [rel, root] of cases) {

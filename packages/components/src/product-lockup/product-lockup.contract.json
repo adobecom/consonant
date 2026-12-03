@@ -269,92 +269,163 @@
         "grow": true
       },
       "literals": {
-        "gap": "16px"
+        "gap": "16px",
+        "width": "100%"
       },
+      "literalsByProp": [
+        {
+          "prop": "orientation",
+          "map": {
+            "vertical": {
+              "gap": "12px"
+            }
+          }
+        }
+      ],
       "parts": {
-        "frame-1": {
+        "icons": {
+          "element": "div",
+          "layout": {
+            "display": "inline-flex",
+            "direction": "row"
+          },
+          "literals": {
+            "display": "none"
+          },
+          "literalsByProp": [
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "gap": "2px"
+                }
+              }
+            },
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "display": "inline-flex"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "app-icon": {
+              "layout": {
+                "display": "inline-flex",
+                "direction": "column"
+              },
+              "tokens": {
+                "gap": "{s2a.spacing.none}",
+                "padding-bottom": "{s2a.spacing.none}",
+                "padding-left": "{s2a.spacing.none}",
+                "padding-right": "{s2a.spacing.none}",
+                "padding-top": "{s2a.spacing.none}"
+              },
+              "literalsByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "width": "24px",
+                      "height": "24px"
+                    }
+                  }
+                }
+              ]
+            },
+            "app-icon-2": {
+              "layout": {
+                "display": "flex",
+                "direction": "column",
+                "align": "stretch"
+              },
+              "tokens": {
+                "gap": "{s2a.spacing.none}",
+                "padding-bottom": "{s2a.spacing.none}",
+                "padding-left": "{s2a.spacing.none}",
+                "padding-right": "{s2a.spacing.none}",
+                "padding-top": "{s2a.spacing.none}"
+              },
+              "literalsByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "width": "24px",
+                      "height": "24px"
+                    }
+                  }
+                },
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "vertical": {
+                      "display": "none"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "label-row": {
           "element": "div",
           "layout": {
             "display": "inline-flex",
             "direction": "row",
             "align": "center"
           },
+          "literals": {
+            "display": "none"
+          },
           "literalsByProp": [
             {
               "prop": "orientation",
               "map": {
-                "horizontal": {
-                  "gap": "16px"
+                "vertical": {
+                  "gap": "4px"
+                }
+              }
+            },
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "display": "inline-flex"
                 }
               }
             }
           ],
           "parts": {
-            "icons": {
-              "element": "div",
-              "layout": {
-                "display": "inline-flex",
-                "direction": "row"
+            "eyebrow": {
+              "element": "span",
+              "tokens": {
+                "color": "{s2a.color.gray.1000}",
+                "font-family": "{s2a.font.family.eyebrow}",
+                "font-size": "{s2a.typography.font-size.eyebrow}",
+                "font-weight": "{s2a.font.weight.eyebrow}",
+                "letter-spacing": "{s2a.typography.letter-spacing.eyebrow}",
+                "line-height": "{s2a.typography.line-height.eyebrow}"
               },
-              "literalsByProp": [
-                {
-                  "prop": "orientation",
-                  "map": {
-                    "horizontal": {
-                      "gap": "2px"
-                    }
-                  }
-                }
-              ],
-              "parts": {
-                "app-icon": {
-                  "layout": {
-                    "display": "flex",
-                    "direction": "column"
-                  },
-                  "slot": {
-                    "name": "AppIcon",
-                    "accepts": [
-                      "AppIcon"
-                    ],
-                    "acceptsMode": "restrict",
-                    "defaultContent": [
-                      {
-                        "id": "app-icon",
-                        "props": {
-                          "figma": "AppIcon",
-                          "Size": "24"
-                        }
-                      }
-                    ]
-                  }
-                },
-                "app-icon-2": {
-                  "layout": {
-                    "display": "flex",
-                    "direction": "column"
-                  },
-                  "slot": {
-                    "name": "AppIcon",
-                    "accepts": [
-                      "AppIcon"
-                    ],
-                    "acceptsMode": "restrict",
-                    "defaultContent": [
-                      {
-                        "id": "app-icon",
-                        "props": {
-                          "figma": "AppIcon",
-                          "Size": "24"
-                        }
-                      }
-                    ]
-                  }
-                }
+              "slot": {
+                "name": "Eyebrow",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer"
               }
             },
             "label": {
               "element": "span",
+              "tokens": {
+                "font-family": "{s2a.font.family.label}",
+                "font-size": "{s2a.typography.font-size.label}",
+                "font-weight": "{s2a.font.weight.label}",
+                "letter-spacing": "{s2a.typography.letter-spacing.label}",
+                "line-height": "{s2a.typography.line-height.label}"
+              },
               "slot": {
                 "name": "Label",
                 "accepts": [
@@ -382,16 +453,157 @@
                       "color": "{s2a.color.content.inverse}"
                     }
                   }
-                },
+                }
+              ]
+            },
+            "s2a-icon-chevron-right": {
+              "layout": {
+                "display": "flex",
+                "direction": "row"
+              },
+              "literalsByProp": [
                 {
                   "prop": "orientation",
                   "map": {
-                    "horizontal": {
-                      "font-family": "{s2a.font.family.label}",
-                      "font-size": "{s2a.typography.font-size.label}",
-                      "font-weight": "{s2a.font.weight.label}",
-                      "letter-spacing": "{s2a.typography.letter-spacing.label}",
-                      "line-height": "{s2a.typography.line-height.label}"
+                    "vertical": {
+                      "width": "8px",
+                      "height": "8px"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "frame-1": {
+          "element": "div",
+          "layout": {
+            "display": "inline-flex",
+            "direction": "row",
+            "align": "center"
+          },
+          "literals": {
+            "gap": "16px"
+          },
+          "literalsByProp": [
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "display": "none"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "icons": {
+              "element": "div",
+              "layout": {
+                "display": "inline-flex",
+                "direction": "row"
+              },
+              "literals": {
+                "gap": "2px"
+              },
+              "parts": {
+                "app-icon": {
+                  "layout": {
+                    "display": "flex",
+                    "direction": "column"
+                  },
+                  "slot": {
+                    "name": "AppIcon",
+                    "accepts": [
+                      "AppIcon"
+                    ],
+                    "acceptsMode": "restrict",
+                    "defaultContent": [
+                      {
+                        "id": "app-icon",
+                        "props": {
+                          "figma": "AppIcon",
+                          "Size": "md"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "app-icon-2": {
+                  "layout": {
+                    "display": "flex",
+                    "direction": "column"
+                  },
+                  "slot": {
+                    "name": "AppIcon",
+                    "accepts": [
+                      "AppIcon"
+                    ],
+                    "acceptsMode": "restrict",
+                    "defaultContent": [
+                      {
+                        "id": "app-icon",
+                        "props": {
+                          "figma": "AppIcon",
+                          "Size": "md"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "eyebrow": {
+              "element": "span",
+              "tokens": {
+                "color": "{s2a.color.content.eyebrow}",
+                "font-family": "{s2a.font.family.eyebrow}",
+                "font-size": "{s2a.typography.font-size.eyebrow}",
+                "font-weight": "{s2a.font.weight.eyebrow}",
+                "letter-spacing": "{s2a.typography.letter-spacing.eyebrow}",
+                "line-height": "{s2a.typography.line-height.eyebrow}"
+              },
+              "slot": {
+                "name": "Eyebrow",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer"
+              }
+            },
+            "label": {
+              "element": "span",
+              "tokens": {
+                "font-family": "{s2a.font.family.label}",
+                "font-size": "{s2a.typography.font-size.label}",
+                "font-weight": "{s2a.font.weight.label}",
+                "letter-spacing": "{s2a.typography.letter-spacing.label}",
+                "line-height": "{s2a.typography.line-height.label}"
+              },
+              "slot": {
+                "name": "Label",
+                "accepts": [
+                  "kind:text"
+                ],
+                "acceptsMode": "prefer",
+                "defaultContent": [
+                  {
+                    "id": "text",
+                    "text": "Product label"
+                  }
+                ]
+              },
+              "tokensByProp": [
+                {
+                  "prop": "style",
+                  "map": {
+                    "label": {
+                      "color": "{s2a.color.content.label}"
+                    },
+                    "knockout": {
+                      "color": "{s2a.color.content.knockout}"
+                    },
+                    "inverse": {
+                      "color": "{s2a.color.content.inverse}"
                     }
                   }
                 }
@@ -404,17 +616,37 @@
             "display": "flex",
             "direction": "row"
           },
-          "literalsByProp": [
-            {
-              "prop": "orientation",
-              "map": {
-                "horizontal": {
-                  "width": "8px",
-                  "height": "8px"
+          "literals": {
+            "width": "8px",
+            "height": "8px"
+          },
+          "slot": {
+            "name": "S2a_Icon_Chevron_Right",
+            "accepts": [
+              "kind:icon"
+            ],
+            "acceptsMode": "restrict",
+            "defaultContent": [
+              {
+                "id": "figma:S2a_Icon_Chevron_Right",
+                "props": {
+                  "figma": "S2a_Icon_Chevron_Right",
+                  "size": "8"
                 }
               }
-            }
-          ]
+            ],
+            "conditionalContent": [
+              {
+                "prop": "orientation",
+                "value": "vertical",
+                "content": [
+                  {
+                    "id": "text"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     }
@@ -434,7 +666,7 @@
     "figma": {
       "anchors": {
         "fileKey": "qAF4nlt6O4ThbeXeO7jzdb",
-        "componentSetKey": "8f9c978a2017362ecb1449484809b9920c0be4b9",
+        "componentSetKey": "01b963b996e1370d35fbe111b38cb80e3a3ccd75",
         "nodeId": "11272:217527"
       }
     },
@@ -447,7 +679,7 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:5247cca48f797861d474c050501c22ff6c82c8d40e650c6dd51712d59ebdb5e2",
+    "canonicalRevision": "sha256:74594d462acdd424976d02b95ad4e9bd298e3a62b971c5766ce67efc97ef0cb5",
     "source": {
       "kind": "code",
       "adapter": "s2a-spec-transform@1",

@@ -18,17 +18,18 @@ const Ajv = require("ajv");
 const schema = JSON.parse(readFileSync(join(ROOT, "packages", "components", "defs.schema.json"), "utf8"));
 const validate = new Ajv({ allErrors: true, strict: false }).compile(schema);
 
-const S2 = join(ROOT, "packages", "spectrum2");
-const have = (slug) => existsSync(join(S2, "src", slug, `${slug}.code.evidence.json`));
+const S2 = join(ROOT, "acom", "contracts", "s2");
+const S2_TOKENS = join(ROOT, "acom", "source", "s2", "tokens");
+const have = (slug) => existsSync(join(S2, slug, `${slug}.code.evidence.json`));
 const load = (slug) => {
-  const dir = join(S2, "src", slug);
+  const dir = join(S2, slug);
   const code = JSON.parse(readFileSync(join(dir, `${slug}.code.evidence.json`), "utf8"));
   const fp = join(dir, `${slug}.figma.evidence.json`);
   const figma = existsSync(fp) ? JSON.parse(readFileSync(fp, "utf8")) : null;
   const template = existsSync(join(dir, `${slug}.js`)) ? readFileSync(join(dir, `${slug}.js`), "utf8") : null;
   return { code, figma, template };
 };
-const tokens = loadShippedTokens(join(S2, "tokens"));
+const tokens = loadShippedTokens(S2_TOKENS);
 
 const fixture = {
   component: { slug: "chip", name: "Chip", cssClass: "x-Chip", importPath: "x/chip.js", exports: ["Chip"] },
@@ -83,7 +84,7 @@ test("fixture: indirection, shorthands, states, parts, vendor prefixes", () => {
 
 test("avatar: regenerated from code, it is the hand-written contract", { skip: !have("avatar") && "no spectrum2 evidence" }, () => {
   const { code, figma, template } = load("avatar");
-  const hand = JSON.parse(readFileSync(join(S2, "src", "avatar", "avatar.defs.json"), "utf8"));
+  const hand = JSON.parse(readFileSync(join(S2, "avatar", "avatar.defs.json"), "utf8"));
   const d = fromImplementation(code, { slug: "avatar", tokens, figma, template, importPath: hand.anchors.code.importPath, today: "2026-10-28" });
   assert.ok(validate(d), JSON.stringify(validate.errors));
 

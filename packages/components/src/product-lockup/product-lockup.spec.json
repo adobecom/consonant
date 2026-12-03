@@ -336,14 +336,30 @@
     }
   ],
   "tokenBindings": {
+    "app-icon-gap": "--s2a-spacing-none",
+    "app-icon-padding-bottom": "--s2a-spacing-none",
+    "app-icon-padding-left": "--s2a-spacing-none",
+    "app-icon-padding-right": "--s2a-spacing-none",
+    "app-icon-padding-top": "--s2a-spacing-none",
+    "app-icon-2-gap": "--s2a-spacing-none",
+    "app-icon-2-padding-bottom": "--s2a-spacing-none",
+    "app-icon-2-padding-left": "--s2a-spacing-none",
+    "app-icon-2-padding-right": "--s2a-spacing-none",
+    "app-icon-2-padding-top": "--s2a-spacing-none",
+    "eyebrow-color": "--s2a-color-content-eyebrow",
+    "eyebrow-font-family": "--s2a-font-family-eyebrow",
+    "eyebrow-font-size": "--s2a-typography-font-size-eyebrow",
+    "eyebrow-font-weight": "--s2a-font-weight-eyebrow",
+    "eyebrow-letter-spacing": "--s2a-typography-letter-spacing-eyebrow",
+    "eyebrow-line-height": "--s2a-typography-line-height-eyebrow",
+    "label-font-family": "--s2a-font-family-label",
+    "label-font-size": "--s2a-typography-font-size-label",
+    "label-font-weight": "--s2a-font-weight-label",
+    "label-letter-spacing": "--s2a-typography-letter-spacing-label",
+    "label-line-height": "--s2a-typography-line-height-label",
     "label-color@style=label": "--s2a-color-content-label",
     "label-color@style=knockout": "--s2a-color-content-knockout",
-    "label-color@style=inverse": "--s2a-color-content-inverse",
-    "label-font-family@orientation=horizontal": "--s2a-font-family-label",
-    "label-font-size@orientation=horizontal": "--s2a-typography-font-size-label",
-    "label-font-weight@orientation=horizontal": "--s2a-font-weight-label",
-    "label-letter-spacing@orientation=horizontal": "--s2a-typography-letter-spacing-label",
-    "label-line-height@orientation=horizontal": "--s2a-typography-line-height-label"
+    "label-color@style=inverse": "--s2a-color-content-inverse"
   },
   "tier": "component",
   "composedOf": [
@@ -376,25 +392,62 @@
         "value": "raw:16px",
         "raw": true,
         "tokens": []
+      },
+      "width": {
+        "value": "raw:100%",
+        "raw": true,
+        "tokens": []
       }
     },
+    "tokensByProp": [
+      {
+        "prop": "orientation",
+        "map": {
+          "vertical": {
+            "gap": {
+              "value": "raw:12px",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      }
+    ],
     "parts": {
-      "frame-1": {
-        "selector": ".c-product-lockup__frame-1",
-        "figma": "/Frame 1",
+      "icons": {
+        "selector": ".c-product-lockup__icons",
+        "figma": "/.icons",
         "element": "div",
         "layout": {
           "display": "inline-flex",
-          "direction": "row",
-          "align": "center"
+          "direction": "row"
+        },
+        "tokens": {
+          "display": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          }
         },
         "tokensByProp": [
           {
             "prop": "orientation",
             "map": {
-              "horizontal": {
+              "vertical": {
                 "gap": {
-                  "value": "raw:16px",
+                  "value": "raw:2px",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          },
+          {
+            "prop": "orientation",
+            "map": {
+              "vertical": {
+                "display": {
+                  "value": "raw:inline-flex",
                   "raw": true,
                   "tokens": []
                 }
@@ -403,82 +456,418 @@
           }
         ],
         "parts": {
-          "icons": {
-            "selector": ".icons",
-            "figma": "/Frame 1/.icons",
-            "element": "div",
+          "app-icon": {
+            "selector": ".c-product-lockup__app-icon",
+            "figma": "/.icons/AppIcon",
             "layout": {
               "display": "inline-flex",
-              "direction": "row"
+              "direction": "column"
+            },
+            "tokens": {
+              "gap": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-bottom": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-left": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-right": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-top": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              }
             },
             "tokensByProp": [
               {
                 "prop": "orientation",
                 "map": {
-                  "horizontal": {
-                    "gap": {
-                      "value": "raw:2px",
+                  "vertical": {
+                    "width": {
+                      "value": "raw:24px",
+                      "raw": true,
+                      "tokens": []
+                    },
+                    "height": {
+                      "value": "raw:24px",
                       "raw": true,
                       "tokens": []
                     }
                   }
                 }
               }
-            ],
-            "parts": {
-              "app-icon": {
-                "selector": ".c-product-lockup__app-icon",
-                "figma": "/Frame 1/.icons/AppIcon",
-                "layout": {
-                  "display": "flex",
-                  "direction": "column"
-                },
-                "slot": {
-                  "name": "AppIcon",
-                  "accepts": [
-                    "AppIcon"
-                  ],
-                  "acceptsMode": "restrict",
-                  "default": {
-                    "figma": "AppIcon",
-                    "slug": "app-icon",
-                    "props": {
-                      "Size": "24"
+            ]
+          },
+          "app-icon-2": {
+            "selector": ".c-product-lockup__app-icon-2",
+            "figma": "/.icons/AppIcon",
+            "layout": {
+              "display": "flex",
+              "direction": "column",
+              "align": "stretch"
+            },
+            "tokens": {
+              "gap": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-bottom": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-left": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-right": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "padding-top": {
+                "value": "{s2a.spacing.none}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.spacing.none}",
+                    "cssVar": "--s2a-spacing-none",
+                    "figma": "s2a/spacing/none",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              }
+            },
+            "tokensByProp": [
+              {
+                "prop": "orientation",
+                "map": {
+                  "vertical": {
+                    "width": {
+                      "value": "raw:24px",
+                      "raw": true,
+                      "tokens": []
+                    },
+                    "height": {
+                      "value": "raw:24px",
+                      "raw": true,
+                      "tokens": []
                     }
-                  },
-                  "notes": "Composes AppIcon (app-icon)."
+                  }
                 }
               },
-              "app-icon-2": {
-                "selector": ".c-product-lockup__app-icon-2",
-                "figma": "/Frame 1/.icons/AppIcon",
-                "layout": {
-                  "display": "flex",
-                  "direction": "column"
-                },
-                "slot": {
-                  "name": "AppIcon",
-                  "accepts": [
-                    "AppIcon"
-                  ],
-                  "acceptsMode": "restrict",
-                  "default": {
-                    "figma": "AppIcon",
-                    "slug": "app-icon",
-                    "props": {
-                      "Size": "24"
-                    },
-                    "visible": false
-                  },
-                  "notes": "Composes AppIcon (app-icon)."
+              {
+                "prop": "orientation",
+                "map": {
+                  "vertical": {
+                    "display": {
+                      "value": "raw:none",
+                      "raw": true,
+                      "tokens": []
+                    }
+                  }
                 }
+              }
+            ]
+          }
+        }
+      },
+      "label-row": {
+        "selector": ".c-product-lockup__label-row",
+        "figma": "/Label Row",
+        "element": "div",
+        "layout": {
+          "display": "inline-flex",
+          "direction": "row",
+          "align": "center"
+        },
+        "tokens": {
+          "display": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "orientation",
+            "map": {
+              "vertical": {
+                "gap": {
+                  "value": "raw:4px",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          },
+          {
+            "prop": "orientation",
+            "map": {
+              "vertical": {
+                "display": {
+                  "value": "raw:inline-flex",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          }
+        ],
+        "parts": {
+          "eyebrow": {
+            "selector": ".c-product-lockup__eyebrow",
+            "figma": "/Label Row/Eyebrow",
+            "element": "span",
+            "tokens": {
+              "color": {
+                "value": "{s2a.color.gray.1000}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.color.gray.1000}",
+                    "cssVar": "--s2a-color-gray-1000",
+                    "figma": "s2a/color/gray/1000",
+                    "shipped": true,
+                    "value": "#000"
+                  }
+                ]
+              },
+              "font-family": {
+                "value": "{s2a.font.family.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.family.eyebrow}",
+                    "cssVar": "--s2a-font-family-eyebrow",
+                    "figma": "s2a/font/family/eyebrow",
+                    "shipped": true,
+                    "value": "\"Adobe Clean\""
+                  }
+                ]
+              },
+              "font-size": {
+                "value": "{s2a.typography.font-size.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.font-size.eyebrow}",
+                    "cssVar": "--s2a-typography-font-size-eyebrow",
+                    "figma": "s2a/typography/font-size/eyebrow",
+                    "shipped": true,
+                    "value": "1rem"
+                  }
+                ]
+              },
+              "font-weight": {
+                "value": "{s2a.font.weight.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.weight.eyebrow}",
+                    "cssVar": "--s2a-font-weight-eyebrow",
+                    "figma": "s2a/font/weight/eyebrow",
+                    "shipped": true,
+                    "value": "700"
+                  }
+                ]
+              },
+              "letter-spacing": {
+                "value": "{s2a.typography.letter-spacing.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.letter-spacing.eyebrow}",
+                    "cssVar": "--s2a-typography-letter-spacing-eyebrow",
+                    "figma": "s2a/typography/letter-spacing/eyebrow",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "line-height": {
+                "value": "{s2a.typography.line-height.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.line-height.eyebrow}",
+                    "cssVar": "--s2a-typography-line-height-eyebrow",
+                    "figma": "s2a/typography/line-height/eyebrow",
+                    "shipped": true,
+                    "value": "20px"
+                  }
+                ]
+              }
+            },
+            "slot": {
+              "name": "Eyebrow",
+              "accepts": [
+                "kind:text"
+              ],
+              "acceptsMode": "prefer",
+              "default": {
+                "visible": false
               }
             }
           },
           "label": {
             "selector": ".c-product-lockup__label",
-            "figma": "/Frame 1/Label",
+            "figma": "/Label Row/Label",
             "element": "span",
+            "tokens": {
+              "font-family": {
+                "value": "{s2a.font.family.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.family.label}",
+                    "cssVar": "--s2a-font-family-label",
+                    "figma": "s2a/font/family/label",
+                    "shipped": true,
+                    "value": "\"Adobe Clean\""
+                  }
+                ]
+              },
+              "font-size": {
+                "value": "{s2a.typography.font-size.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.font-size.label}",
+                    "cssVar": "--s2a-typography-font-size-label",
+                    "figma": "s2a/typography/font-size/label",
+                    "shipped": true,
+                    "value": "0.875rem"
+                  }
+                ]
+              },
+              "font-weight": {
+                "value": "{s2a.font.weight.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.weight.label}",
+                    "cssVar": "--s2a-font-weight-label",
+                    "figma": "s2a/font/weight/label",
+                    "shipped": true,
+                    "value": "700"
+                  }
+                ]
+              },
+              "letter-spacing": {
+                "value": "{s2a.typography.letter-spacing.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.letter-spacing.label}",
+                    "cssVar": "--s2a-typography-letter-spacing-label",
+                    "figma": "s2a/typography/letter-spacing/label",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "line-height": {
+                "value": "{s2a.typography.line-height.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.line-height.label}",
+                    "cssVar": "--s2a-typography-line-height-label",
+                    "figma": "s2a/typography/line-height/label",
+                    "shipped": true,
+                    "value": "18px"
+                  }
+                ]
+              }
+            },
             "tokensByProp": [
               {
                 "prop": "style",
@@ -524,80 +913,365 @@
                           "cssVar": "--s2a-color-content-inverse",
                           "figma": "s2a/color/content/inverse",
                           "shipped": true,
-                          "value": "#000",
-                          "dark": "#fff"
+                          "value": "#fff",
+                          "dark": "#000"
                         }
                       ]
                     }
                   }
                 }
-              },
+              }
+            ],
+            "slot": {
+              "name": "Label",
+              "accepts": [
+                "kind:text"
+              ],
+              "acceptsMode": "prefer",
+              "default": {
+                "text": "Product label"
+              }
+            }
+          },
+          "s2a-icon-chevron-right": {
+            "selector": ".c-product-lockup__s2a-icon-chevron-right",
+            "figma": "/Label Row/S2a_Icon_Chevron_Right",
+            "layout": {
+              "display": "flex",
+              "direction": "row"
+            },
+            "tokensByProp": [
               {
                 "prop": "orientation",
                 "map": {
-                  "horizontal": {
-                    "font-family": {
-                      "value": "{s2a.font.family.label}",
+                  "vertical": {
+                    "width": {
+                      "value": "raw:8px",
+                      "raw": true,
+                      "tokens": []
+                    },
+                    "height": {
+                      "value": "raw:8px",
+                      "raw": true,
+                      "tokens": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "frame-1": {
+        "selector": ".c-product-lockup__frame-1",
+        "figma": "/Frame 1",
+        "element": "div",
+        "layout": {
+          "display": "inline-flex",
+          "direction": "row",
+          "align": "center"
+        },
+        "tokens": {
+          "gap": {
+            "value": "raw:16px",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "orientation",
+            "map": {
+              "vertical": {
+                "display": {
+                  "value": "raw:none",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          }
+        ],
+        "parts": {
+          "icons": {
+            "selector": ".c-product-lockup__icons",
+            "figma": "/Frame 1/.icons",
+            "element": "div",
+            "layout": {
+              "display": "inline-flex",
+              "direction": "row"
+            },
+            "tokens": {
+              "gap": {
+                "value": "raw:2px",
+                "raw": true,
+                "tokens": []
+              }
+            },
+            "parts": {
+              "app-icon": {
+                "selector": ".c-product-lockup__app-icon",
+                "figma": "/Frame 1/.icons/AppIcon",
+                "layout": {
+                  "display": "flex",
+                  "direction": "column"
+                },
+                "slot": {
+                  "name": "AppIcon",
+                  "accepts": [
+                    "AppIcon"
+                  ],
+                  "acceptsMode": "restrict",
+                  "default": {
+                    "figma": "AppIcon",
+                    "slug": "app-icon",
+                    "props": {
+                      "Size": "md"
+                    }
+                  },
+                  "notes": "Composes AppIcon (app-icon)."
+                }
+              },
+              "app-icon-2": {
+                "selector": ".c-product-lockup__app-icon-2",
+                "figma": "/Frame 1/.icons/AppIcon",
+                "layout": {
+                  "display": "flex",
+                  "direction": "column"
+                },
+                "slot": {
+                  "name": "AppIcon",
+                  "accepts": [
+                    "AppIcon"
+                  ],
+                  "acceptsMode": "restrict",
+                  "default": {
+                    "figma": "AppIcon",
+                    "slug": "app-icon",
+                    "props": {
+                      "Size": "md"
+                    },
+                    "visible": false
+                  },
+                  "notes": "Composes AppIcon (app-icon)."
+                }
+              }
+            }
+          },
+          "eyebrow": {
+            "selector": ".c-product-lockup__eyebrow",
+            "figma": "/Frame 1/Eyebrow",
+            "element": "span",
+            "tokens": {
+              "color": {
+                "value": "{s2a.color.content.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.color.content.eyebrow}",
+                    "cssVar": "--s2a-color-content-eyebrow",
+                    "figma": "s2a/color/content/eyebrow",
+                    "shipped": true,
+                    "value": "rgb(0 0 0 / 64%)",
+                    "dark": "rgb(255 255 255 / 64%)"
+                  }
+                ]
+              },
+              "font-family": {
+                "value": "{s2a.font.family.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.family.eyebrow}",
+                    "cssVar": "--s2a-font-family-eyebrow",
+                    "figma": "s2a/font/family/eyebrow",
+                    "shipped": true,
+                    "value": "\"Adobe Clean\""
+                  }
+                ]
+              },
+              "font-size": {
+                "value": "{s2a.typography.font-size.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.font-size.eyebrow}",
+                    "cssVar": "--s2a-typography-font-size-eyebrow",
+                    "figma": "s2a/typography/font-size/eyebrow",
+                    "shipped": true,
+                    "value": "1rem"
+                  }
+                ]
+              },
+              "font-weight": {
+                "value": "{s2a.font.weight.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.weight.eyebrow}",
+                    "cssVar": "--s2a-font-weight-eyebrow",
+                    "figma": "s2a/font/weight/eyebrow",
+                    "shipped": true,
+                    "value": "700"
+                  }
+                ]
+              },
+              "letter-spacing": {
+                "value": "{s2a.typography.letter-spacing.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.letter-spacing.eyebrow}",
+                    "cssVar": "--s2a-typography-letter-spacing-eyebrow",
+                    "figma": "s2a/typography/letter-spacing/eyebrow",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "line-height": {
+                "value": "{s2a.typography.line-height.eyebrow}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.line-height.eyebrow}",
+                    "cssVar": "--s2a-typography-line-height-eyebrow",
+                    "figma": "s2a/typography/line-height/eyebrow",
+                    "shipped": true,
+                    "value": "20px"
+                  }
+                ]
+              }
+            },
+            "slot": {
+              "name": "Eyebrow",
+              "accepts": [
+                "kind:text"
+              ],
+              "acceptsMode": "prefer",
+              "default": {
+                "visible": false
+              }
+            }
+          },
+          "label": {
+            "selector": ".c-product-lockup__label",
+            "figma": "/Frame 1/Label",
+            "element": "span",
+            "tokens": {
+              "font-family": {
+                "value": "{s2a.font.family.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.family.label}",
+                    "cssVar": "--s2a-font-family-label",
+                    "figma": "s2a/font/family/label",
+                    "shipped": true,
+                    "value": "\"Adobe Clean\""
+                  }
+                ]
+              },
+              "font-size": {
+                "value": "{s2a.typography.font-size.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.font-size.label}",
+                    "cssVar": "--s2a-typography-font-size-label",
+                    "figma": "s2a/typography/font-size/label",
+                    "shipped": true,
+                    "value": "0.875rem"
+                  }
+                ]
+              },
+              "font-weight": {
+                "value": "{s2a.font.weight.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.font.weight.label}",
+                    "cssVar": "--s2a-font-weight-label",
+                    "figma": "s2a/font/weight/label",
+                    "shipped": true,
+                    "value": "700"
+                  }
+                ]
+              },
+              "letter-spacing": {
+                "value": "{s2a.typography.letter-spacing.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.letter-spacing.label}",
+                    "cssVar": "--s2a-typography-letter-spacing-label",
+                    "figma": "s2a/typography/letter-spacing/label",
+                    "shipped": true,
+                    "value": "0"
+                  }
+                ]
+              },
+              "line-height": {
+                "value": "{s2a.typography.line-height.label}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{s2a.typography.line-height.label}",
+                    "cssVar": "--s2a-typography-line-height-label",
+                    "figma": "s2a/typography/line-height/label",
+                    "shipped": true,
+                    "value": "18px"
+                  }
+                ]
+              }
+            },
+            "tokensByProp": [
+              {
+                "prop": "style",
+                "map": {
+                  "label": {
+                    "color": {
+                      "value": "{s2a.color.content.label}",
                       "raw": false,
                       "tokens": [
                         {
-                          "ref": "{s2a.font.family.label}",
-                          "cssVar": "--s2a-font-family-label",
-                          "figma": "s2a/font/family/label",
+                          "ref": "{s2a.color.content.label}",
+                          "cssVar": "--s2a-color-content-label",
+                          "figma": "s2a/color/content/label",
                           "shipped": true,
-                          "value": "\"Adobe Clean\""
+                          "value": "#000",
+                          "dark": "#fff"
                         }
                       ]
-                    },
-                    "font-size": {
-                      "value": "{s2a.typography.font-size.label}",
+                    }
+                  },
+                  "knockout": {
+                    "color": {
+                      "value": "{s2a.color.content.knockout}",
                       "raw": false,
                       "tokens": [
                         {
-                          "ref": "{s2a.typography.font-size.label}",
-                          "cssVar": "--s2a-typography-font-size-label",
-                          "figma": "s2a/typography/font-size/label",
+                          "ref": "{s2a.color.content.knockout}",
+                          "cssVar": "--s2a-color-content-knockout",
+                          "figma": "s2a/color/content/knockout",
                           "shipped": true,
-                          "value": "0.875rem"
+                          "value": "#fff"
                         }
                       ]
-                    },
-                    "font-weight": {
-                      "value": "{s2a.font.weight.label}",
+                    }
+                  },
+                  "inverse": {
+                    "color": {
+                      "value": "{s2a.color.content.inverse}",
                       "raw": false,
                       "tokens": [
                         {
-                          "ref": "{s2a.font.weight.label}",
-                          "cssVar": "--s2a-font-weight-label",
-                          "figma": "s2a/font/weight/label",
+                          "ref": "{s2a.color.content.inverse}",
+                          "cssVar": "--s2a-color-content-inverse",
+                          "figma": "s2a/color/content/inverse",
                           "shipped": true,
-                          "value": "700"
-                        }
-                      ]
-                    },
-                    "letter-spacing": {
-                      "value": "{s2a.typography.letter-spacing.label}",
-                      "raw": false,
-                      "tokens": [
-                        {
-                          "ref": "{s2a.typography.letter-spacing.label}",
-                          "cssVar": "--s2a-typography-letter-spacing-label",
-                          "figma": "s2a/typography/letter-spacing/label",
-                          "shipped": true,
-                          "value": "0"
-                        }
-                      ]
-                    },
-                    "line-height": {
-                      "value": "{s2a.typography.line-height.label}",
-                      "raw": false,
-                      "tokens": [
-                        {
-                          "ref": "{s2a.typography.line-height.label}",
-                          "cssVar": "--s2a-typography-line-height-label",
-                          "figma": "s2a/typography/line-height/label",
-                          "shipped": true,
-                          "value": "18px"
+                          "value": "#fff",
+                          "dark": "#000"
                         }
                       ]
                     }
@@ -625,25 +1299,39 @@
           "display": "flex",
           "direction": "row"
         },
-        "tokensByProp": [
-          {
-            "prop": "orientation",
-            "map": {
-              "horizontal": {
-                "width": {
-                  "value": "raw:8px",
-                  "raw": true,
-                  "tokens": []
-                },
-                "height": {
-                  "value": "raw:8px",
-                  "raw": true,
-                  "tokens": []
+        "tokens": {
+          "width": {
+            "value": "raw:8px",
+            "raw": true,
+            "tokens": []
+          },
+          "height": {
+            "value": "raw:8px",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "slot": {
+          "name": "S2a_Icon_Chevron_Right",
+          "accepts": [
+            "kind:icon"
+          ],
+          "acceptsMode": "restrict",
+          "default": {
+            "figma": "S2a_Icon_Chevron_Right",
+            "size": 8
+          },
+          "defaultByProp": [
+            {
+              "prop": "orientation",
+              "map": {
+                "vertical": {
+                  "visible": false
                 }
               }
             }
-          }
-        ]
+          ]
+        }
       }
     }
   },
@@ -654,19 +1342,19 @@
         "kind": "component-set",
         "nodeId": "11272:217527",
         "nodeName": "ProductLockup — v2",
-        "componentSetKey": "8f9c978a2017362ecb1449484809b9920c0be4b9",
+        "componentSetKey": "01b963b996e1370d35fbe111b38cb80e3a3ccd75",
         "deprecated": false,
         "successorNodeId": null,
         "usages": []
       },
       "evidence": {
-        "hash": "sha256:ac169c4df0a40101b2316342443d9218771c4ef3c01487959abaa458262acd3f",
-        "extractedAt": "2026-10-08T18:04:27.716Z",
+        "hash": "sha256:b76c177aad56acd4849a70eb8e7838e05fc9c5d54ba1f4f5ad03eef60808b6ec",
+        "extractedAt": "2026-12-02T16:21:07.153Z",
         "meta": {
-          "version": "2.0.0",
+          "version": "2.0.1",
           "status": "active",
-          "updated": "2026-08-04",
-          "changelog": "2.0.0   2026-08-04  init         Initial release"
+          "updated": "2026-11-30",
+          "changelog": "2.0.1   2026-11-30  patch        Label property now drives the text in the knockout and inverse styles (8 variants)\n2.0.0   2026-08-04  init         Initial release"
         }
       }
     },
@@ -805,12 +1493,72 @@
       "owner": "heal",
       "evidence": "product-lockup.figma.evidence.json variables · dist/packages/tokens/css/dev",
       "confidence": "high"
+    },
+    {
+      "id": "pl-eyebrow-presence",
+      "question": "\"Eyebrow\" appears only in Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill.",
+      "chose": "hidden by default; shown by the entries that do explain",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry for the condition that shows it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-label-presence",
+      "question": "\"Label\" is missing from Orientation=vertical, Style=eyebrow, Width=hug; Orientation=vertical, Style=eyebrow, Width=fill and no single axis value explains why.",
+      "chose": "left it visible there",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry with visible:false for the condition that hides it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-app-icon-2-presence",
+      "question": "\"AppIcon\" is missing from Orientation=horizontal, Style=eyebrow, Width=hug; Orientation=horizontal, Style=knockout, Width=hug; Orientation=horizontal, Style=inverse, Width=hug; Orientation=horizontal, Style=label, Width=fill; Orientation=horizontal, Style=eyebrow, Width=fill; Orientation=horizontal, Style=knockout, Width=fill; Orientation=horizontal, Style=inverse, Width=fill and no single axis value explains why.",
+      "chose": "left it visible there",
+      "confidence": "low",
+      "fix": "Add a slot.defaultByProp entry with visible:false for the condition that hides it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json anatomy.variants"
+    },
+    {
+      "id": "pl-icon-defaults",
+      "question": "The design fills the \"s2a-icon-chevron-right\" slot with S2a_Icon_Chevron_Right. The contract records the design's choice; binding it to the code icon library (packages/components/src/icons, manifest s2a-icons) is a decision — Heal in the Contract Book makes it when the names match, or set slot.default.manifest and slot.default.icon by hand.",
+      "chose": "recorded the design's default instance; left the library binding open",
+      "confidence": "medium",
+      "fix": "Set anatomy.root.parts.<part>.slot.default to { \"manifest\": \"s2a-icons\", \"icon\": \"<name>\" }; add the SVG to packages/components/src/icons if it is missing, then npm run specs:assets.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json instances"
+    },
+    {
+      "id": "pl-root-width",
+      "question": "The set draws the component at a fixed width on its page. Is that the component's width, or the frame it was drawn in?",
+      "chose": "the container's: width 100%. A component's width belongs to where it is placed; the design's number is the artboard.",
+      "confidence": "medium",
+      "fix": "If this component really has an intrinsic width, set anatomy.root.tokens.width to it.",
+      "status": "open",
+      "owner": "scaffold",
+      "evidence": "product-lockup.figma.evidence.json variants"
+    },
+    {
+      "id": "pl-gap-tokens-design-only",
+      "question": "Figma binds the lockup's three gaps to s2a/product-lockup/gap-inline (16), gap-block (12) and gap-inline-start (16), but those variables are marked DESIGN ONLY, so the token build ships no CSS for them. Ship them, or keep the values?",
+      "chose": "kept the values the tokens resolve to at xl (16, 12, 16) as raw:, so the contract validates; the bindings are still recorded in the evidence",
+      "confidence": "medium",
+      "fix": "Token owner: drop DESIGN ONLY from the three product-lockup gap variables (at sm they are 8, 12, 8), release tokens, then put the {s2a.product-lockup.*} references back here.",
+      "status": "open",
+      "owner": "tokens",
+      "evidence": "product-lockup.figma.evidence.json bindings (re-extracted 2026-12-02); packages/tokens/json/s2a-responsive-container-grid-variablecollectionid-6-178.*.json $description \"DESIGN ONLY\""
     }
   ],
   "provenance": {
-    "defs": "sha256:5247cca48f797861d474c050501c22ff6c82c8d40e650c6dd51712d59ebdb5e2",
+    "defs": "sha256:74594d462acdd424976d02b95ad4e9bd298e3a62b971c5766ce67efc97ef0cb5",
     "codeEvidence": "sha256:c772bf971ff3f0ca85c9cca8636da958d7d0573b06c6e9af7be69fddb04cd40b",
-    "figmaEvidence": "sha256:ac169c4df0a40101b2316342443d9218771c4ef3c01487959abaa458262acd3f",
+    "figmaEvidence": "sha256:b76c177aad56acd4849a70eb8e7838e05fc9c5d54ba1f4f5ad03eef60808b6ec",
     "generator": "s2a-spec-transform@1"
   }
 }

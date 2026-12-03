@@ -41,6 +41,8 @@ function componentTier(src) {
   return map;
 }
 const COMPONENT_TIER = "tokens.component.css";
+// Tokens S2 does not have, written by us. See the file's own header.
+const LAYER_TIER = "tokens.layer.css";
 
 export const SYSTEMS = {
   s2a: {
@@ -57,13 +59,14 @@ export const SYSTEMS = {
   },
   spectrum: {
     id: "spectrum",
-    src: join(ROOT, "packages", "spectrum2", "src"),
-    out: join(ROOT, "packages", "spectrum2", "out"),
-    ns: "spectrum",
+    src: join(ROOT, "acom", "contracts", "s2"),
+    out: join(ROOT, "acom", "generated", "s2"),
+    // Contract ids are s2.<slug> (acom, 2026-12-02); `spectrum:` stays the tools' address for the system.
+    ns: "s2",
     tokenNs: "swc",
-    tokensDir: join(ROOT, "packages", "spectrum2", "tokens"),
-    tokens() { return loadShippedTokens(this.tokensDir, { files: { [COMPONENT_TIER]: componentTier(this.src) }, extraChain: [COMPONENT_TIER] }); },
-    assets: join(ROOT, "packages", "spectrum2", "assets"),
+    tokensDir: join(ROOT, "acom", "source", "s2", "tokens"),
+    tokens() { return loadShippedTokens(this.tokensDir, { files: { [COMPONENT_TIER]: componentTier(this.src) }, extraChain: [COMPONENT_TIER, LAYER_TIER] }); },
+    assets: join(ROOT, "acom", "source", "s2", "assets"),
     storybook: {
       title: "Spectrum", dir: "apps/storybook/stories/spectrum", renderer: "upstream",
       // The package's `components/<name>` entry exports the class only; the
@@ -76,7 +79,7 @@ export const SYSTEMS = {
       canvas: "{swc.gray.25}",
       layer: "{swc.gray.100}",
     },
-    build: (slug) => `node packages/spectrum2/scripts/build.mjs --slug=${slug}`,
+    build: (slug) => `node acom/scripts/build-s2.mjs --slug=${slug}`,
   },
 };
 

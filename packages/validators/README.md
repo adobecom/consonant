@@ -1,5 +1,8 @@
 # `@adobecom/s2a-validators`
 
+> **S2A is in maintenance (2026-12-02).** Fixes only; new adobe.com work goes in `acom/` (see `acom/README.md`). `main` still ships this package.
+
+
 **One authoritative home** for S2A token/spec and responsive CSS validation — the same logic the
 `s2a-ds` MCP, CI, and the eval scorers should all call. One definition of "what's
 a violation," everywhere. (See `docs/evals/eval-discipline.md`.)
