@@ -1,0 +1,233 @@
+{
+  "$comment": "Molecule contract (defs) for the router card: one tile in the router marquee's card row. Judgment only: which parts it has, which atom each part is, what its props mean, and what is still open. Every token and literal in the derived contract is read from the block's CSS by selector (scripts/derive-contracts.mjs); none is typed here. Figma: acom/RouterCard 16612:198433 in 's2a x s2 x forge x milo' (Orientation block | inline, State default | active), built from ProductLockup v2 and acom/MarqueeTimer.",
+  "id": "acom.router-card",
+  "tier": "molecule",
+  "name": "Router card",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-02, not yet reviewed",
+  "description": "One tile in the router marquee's card row: a product lockup (app icon, label, chevron) over a timer bar. It is a tab: choosing it shows its slide. Inline (icon beside the label) below 1280px, block (icon above the label) from 1280px. The active card turns solid white and runs the timer.",
+  "builtFrom": [
+    "acom.product-lockup",
+    "acom.progress-bar"
+  ],
+  "usedBy": [
+    "acom.router-card-row"
+  ],
+  "code": {
+    "css": "src/blocks/router-marquee/router-marquee.css",
+    "js": "src/blocks/router-marquee/router-marquee.js",
+    "builder": "buildCard()"
+  },
+  "archetype": "tabs",
+  "semantics": {
+    "element": "a",
+    "role": "tab"
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The product or category name. One line; a long label ends in an ellipsis and its full text goes in a tooltip.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "description": "The slide's eyebrow. Not shown on the card; it leads the card's accessible name ('eyebrow, label').",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "eyebrow"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon's image URL, from the Brand Assets Library. Decoration: the label says the same thing, so its alt is empty.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card links. Without one the card is still a focusable tab (tabindex 0).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      }
+    },
+    {
+      "name": "state",
+      "type": {
+        "enum": [
+          "default",
+          "active"
+        ]
+      },
+      "default": "default",
+      "description": "Active is the card whose slide is showing. The row sets it; there is one at a time.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "State",
+          "values": {
+            "default": "default",
+            "active": "active"
+          }
+        },
+        "code": {
+          "prop": "aria-selected",
+          "values": {
+            "default": "false",
+            "active": "true"
+          }
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "inline",
+          "block"
+        ]
+      },
+      "default": "inline",
+      "description": "Set by the viewport, not by an author: inline below 1280px, block from 1280px.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Orientation",
+          "values": {
+            "inline": "inline",
+            "block": "block"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "inline": "width < 1280px",
+            "block": "width >= 1280px"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "state": {
+      "active": {
+        "selectorSuffix": "[aria-selected=\"true\"]"
+      }
+    },
+    "orientation": {
+      "block": {
+        "media": "(width >= 1280px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-rm-card",
+      "element": "a",
+      "description": "The tile: glass over the media, a hairline edge, rounded corners. Its width in the row belongs to the row's contract (`except`).",
+      "states": {
+        "focus-visible": ":focus-visible"
+      },
+      "parts": {
+        "lockup": {
+          "selector": ".acom-rm-card-lockup",
+          "element": "span",
+          "description": "adobe.com's product lockup atom. It lays out the icon, label and chevron and their gaps; the card only sizes the icon and sets the label's type.",
+          "component": {
+            "id": "acom.product-lockup",
+            "props": {
+              "label": "{label}",
+              "orientation": {
+                "prop": "orientation",
+                "map": {
+                  "inline": "horizontal",
+                  "block": "vertical"
+                }
+              },
+              "showIconEnd": true
+            }
+          },
+          "parts": {
+            "icon": {
+              "selector": ".acom-rm-card-icon",
+              "element": "span",
+              "description": "The app icon, sized by the card."
+            },
+            "label": {
+              "selector": ".acom-rm-card-label",
+              "element": "span",
+              "description": "The label: 14/18 bold, trimmed to its cap height as the design draws it."
+            }
+          }
+        },
+        "timer": {
+          "selector": ".acom-rm-card-progress",
+          "element": "div",
+          "description": "Spectrum 2's progress bar with adobe.com's marquee-timer treatment, pinned to the card's bottom edge. Decoration (aria-hidden); the pause control carries the meaning. It runs only on the active card.",
+          "component": {
+            "id": "acom.progress-bar",
+            "props": {
+              "size": "s",
+              "treatment": "marquee-timer"
+            }
+          },
+          "attrs": {
+            "aria-hidden": "true"
+          }
+        }
+      },
+      "except": [
+        "flex",
+        "flex-shrink",
+        "min-inline-size",
+        "max-inline-size"
+      ]
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "A tab in the row's tablist: the row moves focus with the arrow keys, Home and End.",
+    "notes": "From the block's floor: a11y-tabs (role tab, aria-selected), a11y-tab-name (name is 'eyebrow, label'), a11y-focus-ring. The timer is aria-hidden."
+  },
+  "figma": {
+    "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+    "componentSetKey": "5f25eff15292e4ecad2ffb567a5b382cd25e36bc",
+    "nodeId": "16612:198433"
+  },
+  "drift": [
+    {
+      "id": "d-card-inline-padding",
+      "where": "figma vs code",
+      "what": "Inline (below 1280): Figma pads the card 12 on every side and draws it 48 tall; the code keeps the block card's 12/12/16 and is 46 tall, matching the 46px reset button beside it.",
+      "decider": "owner",
+      "status": "open"
+    }
+  ]
+}

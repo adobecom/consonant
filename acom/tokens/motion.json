@@ -1,0 +1,346 @@
+{
+  "$comment": "adobe.com motion, on top of Spectrum 2's own animation tokens (--swc-animation-duration-*, --swc-animation-ease-*). Read from Milo's redesign: context/milo/libs/c2/styles/styles.css (the parallax-* classes, about lines 450 and 1200-1560) and the blocks in context/milo/libs/c2/blocks/. A token aliases a Spectrum token when the value matches exactly; otherwise it carries its own value and says why. Recipes list every CSS property they animate, and the build refuses a property that makes the browser redo layout. Names follow the Motion Design System's three tiers (owner, 2026-11-30): primitives, semantic, and use recipes that pair a duration with an easing. Its ladder is in `system`, value for value. Durations and easings listed outside it are adobe.com's own (origin: acom): Milo's production values, which sit off the ladder and are kept as they are.",
+  "prefix": "acom",
+  "source": {
+    "milo": "context/milo/libs/c2/styles/styles.css",
+    "miloCommit": "e524fd090",
+    "spectrum": "@adobe/spectrum-wc/dist/tokens.css"
+  },
+  "durations": [
+    {
+      "name": "motion-duration-control",
+      "alias": "animation-duration-600",
+      "reason": "Button background, border and color change over 300ms (styles.css:941). Spectrum's duration-600 is 300ms.",
+      "origin": "acom"
+    },
+    {
+      "name": "motion-duration-move",
+      "alias": "animation-duration-1000",
+      "reason": "The link chevron and card transforms move over 0.5s (styles.css:649, elastic-carousel). Spectrum's duration-1000 is 500ms.",
+      "origin": "acom"
+    },
+    {
+      "name": "motion-duration-enter",
+      "alias": "animation-duration-2000",
+      "reason": "The marquee's eyebrow, title, body and buttons slide in over 1000ms (router-marquee.js). Spectrum's duration-2000 is 1000ms.",
+      "origin": "acom"
+    },
+    {
+      "name": "motion-duration-media",
+      "value": "750ms",
+      "reason": "Card images scale on hover over 0.75s (base-card.css). Spectrum has 700 (350ms) and 1000 (500ms) but nothing at 750ms.",
+      "origin": "acom"
+    },
+    {
+      "name": "motion-duration-dwell",
+      "value": "5000ms",
+      "reason": "How long each slide of the router marquee stays before the next (router-marquee.js AUTOPLAY_MS). The card's timer runs for the same time.",
+      "origin": "acom"
+    }
+  ],
+  "easings": [
+    {
+      "name": "motion-easing-expressive",
+      "value": "cubic-bezier(0.42, 0, 0, 1)",
+      "reason": "Milo's --parallax-easing (styles.css:454), used by every scroll recipe and most transitions. No Spectrum curve matches: Spectrum's ease-in-out is (0.45, 0, 0.4, 1).",
+      "origin": "acom"
+    },
+    {
+      "name": "motion-easing-hero-exit",
+      "value": "ease-out",
+      "reason": "The hero's sticky move-up uses the CSS keyword ease-out, which is (0, 0, 0.58, 1). Spectrum's ease-out is (0, 0, 0.4, 1). Kept as Milo has it until design says the Spectrum curve is fine.",
+      "origin": "acom"
+    }
+  ],
+  "recipes": [
+    {
+      "name": "parallax",
+      "variants": {
+        "move-up": {
+          "translate-y": "100px"
+        },
+        "scale-up": {
+          "scale": "0.9"
+        },
+        "scale-down": {
+          "scale": "1.1"
+        },
+        "blur": {
+          "blur": "10px"
+        },
+        "opacity": {
+          "opacity-from": "0"
+        }
+      },
+      "params": {
+        "opacity-from": "1",
+        "translate-x": "0",
+        "translate-y": "0",
+        "scale": "1",
+        "blur": "0"
+      },
+      "animates": [
+        "opacity",
+        "transform",
+        "filter"
+      ],
+      "keyframes": {
+        "from": {
+          "opacity": "var(--P-opacity-from)",
+          "transform": "translate3d(var(--P-translate-x), var(--P-translate-y), 0) scale(var(--P-scale))",
+          "filter": "blur(var(--P-blur))"
+        },
+        "to": {
+          "opacity": "1",
+          "transform": "translate3d(0, 0, 0) scale(1)",
+          "filter": "blur(0)"
+        }
+      },
+      "timeline": "view(block 40% 10%)",
+      "range": "entry 0% entry 100%",
+      "easing": "motion-easing-expressive",
+      "reducedMotion": "none",
+      "evidence": "styles.css: [class*=\"parallax-\"], .parallax-move-up, .parallax-scale-*, .parallax-blur, .parallax-opacity, @keyframes enable-parallax"
+    },
+    {
+      "name": "stagger",
+      "appliesTo": "children",
+      "params": {
+        "drift": "48px",
+        "index": "0"
+      },
+      "animates": [
+        "transform"
+      ],
+      "keyframes": {
+        "from": {
+          "transform": "translate3d(0, calc(var(--P-index) * var(--P-drift)), 0)"
+        },
+        "to": {
+          "transform": "translate3d(0, 0, 0)"
+        }
+      },
+      "viewTimeline": {
+        "name": "--P-timeline",
+        "axis": "block",
+        "inset": "40% 10%"
+      },
+      "range": "entry 0% entry 100%",
+      "easing": "motion-easing-expressive",
+      "reducedMotion": "none",
+      "note": "Milo sets each child's index per column count (two-up, three-up, four-up, six-up). The block sets --P-index; the recipe only reads it.",
+      "evidence": "styles.css: [class*=\"parallax-stagger-\"], @keyframes enable-parallax-stagger"
+    },
+    {
+      "name": "hero-move-up",
+      "params": {
+        "to": "-35vh"
+      },
+      "animates": [
+        "transform"
+      ],
+      "keyframes": {
+        "from": {
+          "transform": "translateY(0)"
+        },
+        "to": {
+          "transform": "translateY(var(--P-to))"
+        }
+      },
+      "timeline": "scroll(root block)",
+      "range": "0px 80vh",
+      "easing": "motion-easing-hero-exit",
+      "reducedMotion": "none",
+      "note": "Milo offsets the range by the promo bar's height and moves 50vh on short laptop screens. Those are page concerns, left to the marquee block.",
+      "evidence": "styles.css: .section.parallax-move-up-fast, @keyframes parallax-move-up-fast"
+    },
+    {
+      "name": "hero-fade-to-dark",
+      "params": {
+        "to": "0.75"
+      },
+      "animates": [
+        "opacity"
+      ],
+      "keyframes": {
+        "from": {
+          "opacity": "0"
+        },
+        "to": {
+          "opacity": "var(--P-to)"
+        }
+      },
+      "timeline": "scroll(root block)",
+      "range": "0px 80vh",
+      "easing": "motion-easing-linear",
+      "reducedMotion": "none",
+      "evidence": "styles.css: .section.parallax-move-up-fast::after, @keyframes parallax-fade-to-dark"
+    },
+    {
+      "name": "grid-scale-down",
+      "params": {
+        "from": "1"
+      },
+      "animates": [
+        "scale"
+      ],
+      "keyframes": {
+        "from": {
+          "scale": "var(--P-from)"
+        },
+        "to": {
+          "scale": "1"
+        }
+      },
+      "timeline": "view(block 40% 10%)",
+      "range": "entry 0% entry 100%",
+      "easing": "motion-easing-expressive",
+      "reducedMotion": "none",
+      "note": "Milo computes the starting scale from the grid's widths so the section grows from the grid to the full width. That calculation belongs with the layout contract; the block passes the result in --P-from.",
+      "evidence": "styles.css: .parallax-scale-down-grid, @keyframes enable-grid-parallax"
+    }
+  ],
+  "notCarriedOver": [
+    {
+      "what": "The category rail's slide-in and gap shrink (elastic-carousel.css: elasticCarouselSlideIn, elasticItemsGapShrink).",
+      "why": "They animate margin-left and margin-inline, which redo layout every frame; the measure kit failed our copy of them. The category router block will do the same motion with transform, decided at step 4."
+    },
+    {
+      "what": "Garage-door and double-garage-door recipes.",
+      "why": "Not on the homepage."
+    },
+    {
+      "what": "Navigation caret transitions (0.1s).",
+      "why": "Navigation is out of scope for the proof."
+    }
+  ],
+  "system": {
+    "source": "Motion Design System (motiondesignsystem.org, Ryan Smith), /motion/motion.css, read 2026-11-30.",
+    "license": "none stated on the site; ask Ryan before this leaves the POC",
+    "durations": {
+      "instant": "0ms",
+      "fade": "160ms",
+      "quick": "100ms",
+      "short": "160ms",
+      "medium": "240ms",
+      "long": "360ms",
+      "extra-long": "560ms",
+      "super-long": "800ms",
+      "cinematic": "1200ms"
+    },
+    "easings": {
+      "standard": "cubic-bezier(0.45, 0.05, 0.25, 0.95)",
+      "entrance": "cubic-bezier(0, 0, 0.2, 1)",
+      "exit": "cubic-bezier(0.5, 0, 1, 1)",
+      "emphasized": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "gentle": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "linear": "cubic-bezier(0, 0, 1, 1)"
+    },
+    "notCarriedOver": [
+      "the two spring curves",
+      "transform primitives",
+      "motion-base-* recipes",
+      "the choreography tier"
+    ]
+  },
+  "uses": [
+    {
+      "name": "hover",
+      "duration": "quick",
+      "easing": "standard",
+      "reason": "--motion-use-hover.",
+      "origin": "system"
+    },
+    {
+      "name": "focus",
+      "duration": "quick",
+      "easing": "entrance",
+      "reason": "--motion-use-focus.",
+      "origin": "system"
+    },
+    {
+      "name": "press",
+      "duration": "quick",
+      "easing": "exit",
+      "reason": "--motion-use-press.",
+      "origin": "system"
+    },
+    {
+      "name": "disclosure-in",
+      "duration": "short",
+      "easing": "entrance",
+      "reason": "--motion-use-disclosure-in.",
+      "origin": "system"
+    },
+    {
+      "name": "disclosure-out",
+      "duration": "quick",
+      "easing": "exit",
+      "reason": "--motion-use-disclosure-out.",
+      "origin": "system"
+    },
+    {
+      "name": "overlay-in",
+      "duration": "medium",
+      "easing": "entrance",
+      "reason": "--motion-use-overlay-in.",
+      "origin": "system"
+    },
+    {
+      "name": "overlay-out",
+      "duration": "short",
+      "easing": "exit",
+      "reason": "--motion-use-overlay-out.",
+      "origin": "system"
+    },
+    {
+      "name": "page-transition",
+      "duration": "long",
+      "easing": "emphasized",
+      "reason": "--motion-use-page-transition.",
+      "origin": "system"
+    },
+    {
+      "name": "celebration",
+      "duration": "extra-long",
+      "easing": "emphasized",
+      "reason": "--motion-use-celebration.",
+      "origin": "system"
+    },
+    {
+      "name": "color",
+      "duration": "extra-long",
+      "easing": "gentle",
+      "reason": "--motion-use-color.",
+      "origin": "system"
+    },
+    {
+      "name": "marquee-slide",
+      "duration": "control",
+      "easing": "expressive",
+      "reason": "One router marquee slide replaces another: 300ms on Milo's curve (router-marquee.js SLIDE_MS, EASE).",
+      "origin": "acom"
+    },
+    {
+      "name": "marquee-copy-in",
+      "duration": "enter",
+      "easing": "expressive",
+      "reason": "Eyebrow, title, body and buttons slide in over 1000ms (STAGGER_MS).",
+      "origin": "acom"
+    },
+    {
+      "name": "marquee-timer",
+      "duration": "dwell",
+      "easing": "linear",
+      "reason": "The red timer on the active card runs for as long as the slide stays (AUTOPLAY_MS).",
+      "origin": "acom"
+    },
+    {
+      "name": "marquee-track",
+      "duration": "control",
+      "easing": "expressive",
+      "reason": "Below 1280 the card row slides to bring the active card to the start.",
+      "origin": "acom"
+    }
+  ]
+}

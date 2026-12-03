@@ -1,0 +1,255 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "Picker",
+  "setName": "Picker",
+  "anatomy": {
+    "name": ".root",
+    "source": ".root",
+    "element": "div",
+    "bindings": {
+      "gap": [
+        "swc/form/item/gap/medium"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".field",
+        "source": "/Field",
+        "element": "div",
+        "bindings": {
+          "background-color": [
+            "swc/gray/100"
+          ],
+          "border-radius": [
+            "swc/corner/radius/medium/size/medium"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".value",
+        "source": "/Field/Field content/Value",
+        "element": "select",
+        "bindings": {
+          "font-family": [
+            "swc/sans/font/family/stack"
+          ],
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "font-weight": [
+            "swc/regular/font/weight"
+          ],
+          "letter-spacing": [
+            "swc/letter/spacing"
+          ],
+          "line-height": [
+            "swc/line/height/font/size/100"
+          ],
+          "color": [
+            "swc/neutral/content/color/default"
+          ],
+          "padding-inline": [
+            "swc/base/padding/horizontal/medium"
+          ],
+          "padding-block": [
+            "swc/base/padding/vertical/medium"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".chevron",
+        "source": "/Field/End container/S2_Icon_UIChevron_N",
+        "element": "span",
+        "bindings": {
+          "inset-inline-end": [
+            "swc/base/padding/horizontal/medium"
+          ],
+          "inline-size": [
+            "swc/ui/icon/medium"
+          ],
+          "block-size": [
+            "swc/ui/icon/medium"
+          ],
+          "background-color": [
+            "swc/neutral/content/color/default"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".help-text",
+        "source": "/Help text",
+        "element": "p",
+        "bindings": {
+          "font-family": [
+            "swc/sans/font/family/stack"
+          ],
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "font-weight": [
+            "swc/regular/font/weight"
+          ],
+          "letter-spacing": [
+            "swc/letter/spacing"
+          ],
+          "line-height": [
+            "swc/line/height/font/size/100"
+          ],
+          "color": [
+            "swc/neutral-subdued/content/color/default"
+          ]
+        },
+        "slot": null,
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+    "kind": "component-set",
+    "nodeId": "10109:92114",
+    "nodeName": "Picker",
+    "componentSetKey": "d55afc97c2e75ef0fc9678b92daeb41d4c2daa64",
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [
+    {
+      "name": "Size",
+      "type": "VARIANT",
+      "options": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "defaultValue": "m"
+    },
+    {
+      "name": "Placeholder label#2682:721",
+      "type": "TEXT",
+      "forProp": "label"
+    }
+  ],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE"
+    },
+    {
+      "name": "focus-visible",
+      "figma": "NONE"
+    },
+    {
+      "name": "disabled",
+      "figma": "NONE"
+    }
+  ],
+  "layers": [
+    {
+      "name": ".root",
+      "selector": ".s2a-picker",
+      "bindings": {
+        "gap": [
+          "swc/form/item/gap/medium"
+        ]
+      }
+    },
+    {
+      "name": "/Field",
+      "selector": ".s2a-picker .field",
+      "bindings": {
+        "background-color": [
+          "swc/gray/100"
+        ],
+        "border-radius": [
+          "swc/corner/radius/medium/size/medium"
+        ]
+      }
+    },
+    {
+      "name": "/Field/Field content/Value",
+      "selector": ".s2a-picker .value",
+      "bindings": {
+        "font-family": [
+          "swc/sans/font/family/stack"
+        ],
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "font-weight": [
+          "swc/regular/font/weight"
+        ],
+        "letter-spacing": [
+          "swc/letter/spacing"
+        ],
+        "line-height": [
+          "swc/line/height/font/size/100"
+        ],
+        "color": [
+          "swc/neutral/content/color/default"
+        ],
+        "padding-inline": [
+          "swc/base/padding/horizontal/medium"
+        ],
+        "padding-block": [
+          "swc/base/padding/vertical/medium"
+        ]
+      }
+    },
+    {
+      "name": "/Field/End container/S2_Icon_UIChevron_N",
+      "selector": ".s2a-picker .chevron",
+      "bindings": {
+        "inset-inline-end": [
+          "swc/base/padding/horizontal/medium"
+        ],
+        "inline-size": [
+          "swc/ui/icon/medium"
+        ],
+        "block-size": [
+          "swc/ui/icon/medium"
+        ],
+        "background-color": [
+          "swc/neutral/content/color/default"
+        ]
+      }
+    },
+    {
+      "name": "/Help text",
+      "selector": ".s2a-picker .help-text",
+      "bindings": {
+        "font-family": [
+          "swc/sans/font/family/stack"
+        ],
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "font-weight": [
+          "swc/regular/font/weight"
+        ],
+        "letter-spacing": [
+          "swc/letter/spacing"
+        ],
+        "line-height": [
+          "swc/line/height/font/size/100"
+        ],
+        "color": [
+          "swc/neutral-subdued/content/color/default"
+        ]
+      }
+    }
+  ],
+  "textStyles": []
+}

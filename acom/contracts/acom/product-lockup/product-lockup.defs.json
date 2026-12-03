@@ -1,0 +1,135 @@
+{
+  "$comment": "adobe.com's own atom: S2A's ProductLockup, built on Spectrum 2 tokens. Spectrum 2 has no lockup (decision d-lockup-no-s2), so unlike the other atoms this one is not Spectrum's plus overrides. Its shape comes from the S2A contract. Its gaps follow the final design (Home — A.com, Home — Final), which draws the router card's lockup by hand and differs from the S2A component in three of four gaps. Each gap is an adobe.com token pointing at a Spectrum 2 spacing token. build-atoms.mjs refuses the atom when a gap's value differs from the design's, and reports each gap where the S2A component's own token (packages/tokens/json, at that width) differs.",
+  "id": "acom.product-lockup",
+  "tier": "atom",
+  "broughtFrom": {
+    "system": "s2a",
+    "contract": "from-s2a/product-lockup.contract.json",
+    "evidence": "from-s2a/product-lockup.figma.evidence.json",
+    "note": "S2 has no product lockup (d-lockup-no-s2). Copied from S2A on 2026-12-02; S2A keeps its own, untouched."
+  },
+  "atom": "acom.product-lockup",
+  "kind": "own",
+  "class": "acom-product-lockup",
+  "contract": "from-s2a/product-lockup.contract.json",
+  "figma": "ProductLockup — v2 2.0.1 (11272:217527), evidence re-extracted 2026-12-02",
+  "markup": {
+    "$comment": "One shape for both orientations, so a card can switch between them with a class. The contract's frame-1 is not rendered: in code it only wraps the icon and the label row, which the root already does.",
+    "root": "span.acom-product-lockup",
+    "parts": {
+      "icon": {
+        "element": "img",
+        "contract": "icons/app-icon",
+        "alt": ""
+      },
+      "label-row": {
+        "element": "span",
+        "contract": "label-row"
+      },
+      "label": {
+        "element": "span",
+        "parent": "label-row",
+        "contract": "label-row/label"
+      },
+      "chevron": {
+        "element": "span",
+        "parent": "label-row",
+        "contract": "label-row/s2a-icon-chevron-right"
+      }
+    }
+  },
+  "orientations": {
+    "horizontal": {
+      "direction": "row",
+      "align": "center",
+      "use": "Inline: the icon before the label. The router card below 1280.",
+      "attr": null
+    },
+    "vertical": {
+      "direction": "column",
+      "align": "stretch",
+      "use": "Block: the icon above the label. The router card at 1280 and up.",
+      "attr": "data-orientation=\"vertical\""
+    },
+    "vertical-xl": {
+      "same-as": "vertical",
+      "media": "(width >= 1280px)",
+      "use": "A responsive prop, as React writes orientation={{ base, xl }}: inline below 1280, block from 1280: the router card. The final design draws the card block at 1024 too; the S2 rebuild follows Milo there (d-tile-tablet-layout, Will).",
+      "attr": "data-orientation-xl=\"vertical\""
+    }
+  },
+  "gaps": [
+    {
+      "between": [
+        "icon",
+        "label-row"
+      ],
+      "orientation": "vertical",
+      "design": {
+        "value": "12px",
+        "where": "Home - 1440 (8473:16970) and Home - 1024 (8473:18038): Card N, vertical, gap 12"
+      },
+      "s2a": {
+        "token": "s2a.product-lockup.gap-block",
+        "breakpoint": "xl"
+      },
+      "token": "product-lockup-gap-block",
+      "s2": "spacing-200"
+    },
+    {
+      "between": [
+        "label",
+        "chevron"
+      ],
+      "orientation": "vertical",
+      "design": {
+        "value": "8px",
+        "where": "Home - 1440 and Home - 1024: Card N › CTA, gap 8"
+      },
+      "s2a": {
+        "value": "4px",
+        "note": "Label Row's gap, not bound to a variable"
+      },
+      "token": "product-lockup-gap-label",
+      "s2": "spacing-100"
+    },
+    {
+      "between": [
+        "icon",
+        "label-row"
+      ],
+      "orientation": "horizontal",
+      "design": {
+        "value": "12px",
+        "where": "Home - 320-767 (8473:16494): Card N, horizontal, gap 12"
+      },
+      "s2a": {
+        "token": "s2a.product-lockup.gap-inline-start",
+        "breakpoint": "sm"
+      },
+      "token": "product-lockup-gap-inline-start",
+      "s2": "spacing-200"
+    },
+    {
+      "between": [
+        "label",
+        "chevron"
+      ],
+      "orientation": "horizontal",
+      "design": {
+        "value": "12px",
+        "where": "Home - 320-767: Card N › CTA, gap 12"
+      },
+      "s2a": {
+        "token": "s2a.product-lockup.gap-inline",
+        "breakpoint": "sm"
+      },
+      "token": "product-lockup-gap-inline",
+      "s2": "spacing-200"
+    }
+  ],
+  "label": {
+    "$comment": "One line, ending in an ellipsis (decision d-card-label-clamp). The decorator puts the full label in a title when it is cut.",
+    "truncate": true
+  }
+}

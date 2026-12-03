@@ -1,0 +1,177 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "List updated",
+  "setName": "List — updated",
+  "anatomy": {
+    "name": ".root",
+    "source": ".root",
+    "element": "div",
+    "bindings": {
+      "gap": [
+        "swc/spacing/200"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".divider",
+        "source": "/.divider",
+        "element": "hr",
+        "bindings": {},
+        "slot": {
+          "name": "divider",
+          "accepts": [
+            "Divider"
+          ],
+          "mode": "restrict"
+        },
+        "children": []
+      },
+      {
+        "name": ".title",
+        "source": "/.title",
+        "element": "p",
+        "bindings": {
+          "font-family": [
+            "swc/sans/font/family/stack"
+          ],
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "font-weight": [
+            "swc/bold/font/weight"
+          ],
+          "letter-spacing": [
+            "swc/letter/spacing"
+          ],
+          "line-height": [
+            "swc/line/height/font/size/100"
+          ],
+          "color": [
+            "swc/neutral/content/color/default"
+          ],
+          "gap": [
+            "swc/spacing/100"
+          ]
+        },
+        "slot": {
+          "name": "title",
+          "accepts": [
+            "Icon",
+            "kind:text"
+          ],
+          "mode": "prefer"
+        },
+        "children": []
+      },
+      {
+        "name": ".items",
+        "source": "/.items",
+        "element": "ul",
+        "bindings": {
+          "padding-inline-start": [
+            "swc/spacing/400"
+          ]
+        },
+        "slot": {
+          "name": "items",
+          "accepts": [
+            "List view item"
+          ],
+          "mode": "restrict"
+        },
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+    "kind": "pattern-frame",
+    "nodeId": "15743:28125",
+    "nodeName": "List — updated",
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [],
+  "layers": [
+    {
+      "name": ".root",
+      "selector": ".s2a-list-updated",
+      "bindings": {
+        "gap": [
+          "swc/spacing/200"
+        ]
+      }
+    },
+    {
+      "name": "/.divider",
+      "selector": ".s2a-list-updated .divider",
+      "bindings": {},
+      "slot": {
+        "name": "divider",
+        "accepts": [
+          "Divider"
+        ],
+        "mode": "restrict"
+      }
+    },
+    {
+      "name": "/.title",
+      "selector": ".s2a-list-updated .title",
+      "bindings": {
+        "font-family": [
+          "swc/sans/font/family/stack"
+        ],
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "font-weight": [
+          "swc/bold/font/weight"
+        ],
+        "letter-spacing": [
+          "swc/letter/spacing"
+        ],
+        "line-height": [
+          "swc/line/height/font/size/100"
+        ],
+        "color": [
+          "swc/neutral/content/color/default"
+        ],
+        "gap": [
+          "swc/spacing/100"
+        ]
+      },
+      "slot": {
+        "name": "title",
+        "accepts": [
+          "Icon",
+          "kind:text"
+        ],
+        "mode": "prefer"
+      }
+    },
+    {
+      "name": "/.items",
+      "selector": ".s2a-list-updated .items",
+      "bindings": {
+        "padding-inline-start": [
+          "swc/spacing/400"
+        ]
+      },
+      "slot": {
+        "name": "items",
+        "accepts": [
+          "List view item"
+        ],
+        "mode": "restrict"
+      }
+    }
+  ],
+  "textStyles": []
+}

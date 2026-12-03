@@ -1,0 +1,51 @@
+{
+  "id": "s2a.list-view-item",
+  "name": "List view item",
+  "slug": "list-view-item",
+  "tier": "atom",
+  "status": "curated-draft",
+  "description": "List view item, from the S2 Figma library, in its plain form: a row of text. Adobe ships no web code for it.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "dividers",
+      "type": "string",
+      "lever": true
+    }
+  ],
+  "parts": [
+    "root",
+    "root.label"
+  ],
+  "slots": [
+    {
+      "path": "root.label",
+      "accepts": [
+        "kind:text"
+      ],
+      "mode": "restrict"
+    }
+  ],
+  "tokens": 12,
+  "a11y": {
+    "role": "listitem",
+    "wcag": [
+      "1.3.1",
+      "1.4.3"
+    ]
+  },
+  "anchors": {
+    "code": {
+      "importPath": "",
+      "export": "",
+      "controller": null,
+      "cssClass": "s2a-list-view-item"
+    },
+    "figma": "10108:5873"
+  },
+  "openDecisions": 2
+}

@@ -1,0 +1,2152 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json (not yet published)"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "ActionButton",
+  "slug": "action-button",
+  "cssClass": "swc-ActionButton",
+  "description": "A compact button for toolbars and icon-first controls: play and pause, previous and next. Layer one: an optional leading icon and a label.",
+  "variants": {},
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "defaultValue": "\"m\"",
+      "description": "The size of the button.",
+      "enum": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "size",
+          "attr": "data-size",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Applies the quiet (low-emphasis) visual treatment.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "quiet",
+          "attr": "data-quiet",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "staticColor",
+      "type": "string",
+      "description": "Static color treatment for display over colored or image backgrounds.",
+      "enum": [
+        "white",
+        "black"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "staticColor",
+          "attr": "data-static-color",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Whether the button is disabled. Removes focusability and prevents interaction.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "disabled",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "description": "Accessible label forwarded to the internal `<button>` element as `aria-label`. Required for icon-only buttons, which have no visible text.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "accessibleLabel",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "pending",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "pendingLabel",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "pendingActive",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "pendingActive",
+          "attr": "data-pending-active",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "default",
+      "type": "string",
+      "description": "Visible button label.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "default",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "description": "Optional leading icon displayed before the label.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "icon",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    }
+  ],
+  "tokenBindings": {
+    "root-min-block-size": "--swc-component-height-100",
+    "root-font-family": "--swc-sans-font-family-stack",
+    "root-font-size": "--swc-font-size-100",
+    "root-color": "--swc-gray-800",
+    "root-background-color": "--swc-gray-100",
+    "root-border-start-start-radius": "--swc-corner-radius-medium-size-medium",
+    "root-border-start-end-radius": "--swc-corner-radius-medium-size-medium",
+    "root-border-end-start-radius": "--swc-corner-radius-medium-size-medium",
+    "root-border-end-end-radius": "--swc-corner-radius-medium-size-medium",
+    "root-transition-timing-function": "--swc-animation-ease-in-out",
+    "root-transition-duration": "--swc-animation-duration-100",
+    "root-color:hover": "--swc-gray-900",
+    "root-background-color:hover": "--swc-gray-200",
+    "root-color:focus-visible": "--swc-gray-900",
+    "root-background-color:focus-visible": "--swc-gray-200",
+    "root-outline-color:focus-visible": "--swc-blue-800",
+    "root-color:active": "--swc-gray-900",
+    "root-background-color:active": "--swc-gray-200",
+    "root-color:disabled": "--swc-gray-400",
+    "root-background-color:disabled": "--swc-gray-100",
+    "root-font-size@size=xs": "--swc-font-size-50",
+    "root-min-block-size@size=xs": "--swc-component-height-50",
+    "root-border-start-start-radius@size=xs": "--swc-corner-radius-medium-size-extra-small",
+    "root-border-start-end-radius@size=xs": "--swc-corner-radius-medium-size-extra-small",
+    "root-border-end-start-radius@size=xs": "--swc-corner-radius-medium-size-extra-small",
+    "root-border-end-end-radius@size=xs": "--swc-corner-radius-medium-size-extra-small",
+    "root-font-size@size=s": "--swc-font-size-75",
+    "root-min-block-size@size=s": "--swc-component-height-75",
+    "root-border-start-start-radius@size=s": "--swc-corner-radius-medium-size-small",
+    "root-border-start-end-radius@size=s": "--swc-corner-radius-medium-size-small",
+    "root-border-end-start-radius@size=s": "--swc-corner-radius-medium-size-small",
+    "root-border-end-end-radius@size=s": "--swc-corner-radius-medium-size-small",
+    "root-font-size@size=l": "--swc-font-size-200",
+    "root-min-block-size@size=l": "--swc-component-height-200",
+    "root-border-start-start-radius@size=l": "--swc-corner-radius-medium-size-large",
+    "root-border-start-end-radius@size=l": "--swc-corner-radius-medium-size-large",
+    "root-border-end-start-radius@size=l": "--swc-corner-radius-medium-size-large",
+    "root-border-end-end-radius@size=l": "--swc-corner-radius-medium-size-large",
+    "root-font-size@size=xl": "--swc-font-size-300",
+    "root-min-block-size@size=xl": "--swc-component-height-300",
+    "root-border-start-start-radius@size=xl": "--swc-corner-radius-medium-size-extra-large",
+    "root-border-start-end-radius@size=xl": "--swc-corner-radius-medium-size-extra-large",
+    "root-border-end-start-radius@size=xl": "--swc-corner-radius-medium-size-extra-large",
+    "root-border-end-end-radius@size=xl": "--swc-corner-radius-medium-size-extra-large",
+    "root-color@staticColor=white": "--swc-transparent-static-white-900",
+    "root-background-color@staticColor=white": "--swc-transparent-static-white-200",
+    "root-color@staticColor=black": "--swc-transparent-static-black-900",
+    "root-background-color@staticColor=black": "--swc-transparent-static-black-150",
+    "root-color@pendingActive=true": "--swc-gray-400",
+    "root-background-color@pendingActive=true": "--swc-gray-100",
+    "root-color@staticColor=white:hover": "--swc-transparent-static-white-950",
+    "root-background-color@staticColor=white:hover": "--swc-transparent-static-white-300",
+    "root-color@staticColor=black:hover": "--swc-transparent-static-black-950",
+    "root-background-color@staticColor=black:hover": "--swc-transparent-static-black-200",
+    "root-color@pendingActive=true:hover": "--swc-gray-400",
+    "root-background-color@pendingActive=true:hover": "--swc-gray-100",
+    "root-color@staticColor=white:focus-visible": "--swc-transparent-static-white-950",
+    "root-background-color@staticColor=white:focus-visible": "--swc-transparent-static-white-300",
+    "root-outline-color@staticColor=white:focus-visible": "--swc-transparent-static-white-1000",
+    "root-color@staticColor=black:focus-visible": "--swc-transparent-static-black-950",
+    "root-background-color@staticColor=black:focus-visible": "--swc-transparent-static-black-200",
+    "root-outline-color@staticColor=black:focus-visible": "--swc-transparent-static-black-1000",
+    "root-color@pendingActive=true:focus-visible": "--swc-gray-400",
+    "root-background-color@pendingActive=true:focus-visible": "--swc-gray-100",
+    "root-color@staticColor=white:active": "--swc-transparent-static-white-950",
+    "root-background-color@staticColor=white:active": "--swc-transparent-static-white-300",
+    "root-color@staticColor=black:active": "--swc-transparent-static-black-950",
+    "root-background-color@staticColor=black:active": "--swc-transparent-static-black-200",
+    "root-color@pendingActive=true:active": "--swc-gray-400",
+    "root-background-color@pendingActive=true:active": "--swc-gray-100",
+    "root-color@staticColor=white:disabled": "--swc-transparent-static-white-350",
+    "root-background-color@staticColor=white:disabled": "--swc-transparent-static-white-200",
+    "root-color@staticColor=black:disabled": "--swc-transparent-static-black-400",
+    "root-background-color@staticColor=black:disabled": "--swc-transparent-static-black-150",
+    "icon-inline-size": "--swc-workflow-icon-medium",
+    "icon-block-size": "--swc-workflow-icon-medium",
+    "icon-inline-size@size=xs": "--swc-workflow-icon-extra-small",
+    "icon-block-size@size=xs": "--swc-workflow-icon-extra-small",
+    "icon-inline-size@size=s": "--swc-workflow-icon-small",
+    "icon-block-size@size=s": "--swc-workflow-icon-small",
+    "icon-inline-size@size=l": "--swc-workflow-icon-large",
+    "icon-block-size@size=l": "--swc-workflow-icon-large",
+    "icon-inline-size@size=xl": "--swc-workflow-icon-extra-large",
+    "icon-block-size@size=xl": "--swc-workflow-icon-extra-large"
+  },
+  "tier": "atom",
+  "composedOf": [],
+  "a11y": {
+    "role": "button",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "2.5.8",
+      "1.4.11"
+    ],
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Activate"
+      },
+      {
+        "key": "Space",
+        "action": "Activate"
+      }
+    ],
+    "notes": [
+      "An icon-only button has no visible text, so it needs an accessible name (accessibleLabel, rendered as aria-label). The build should refuse markup without one.",
+      "2.5.8 Target size: the smallest size (xs, 20px) is under 24px; use s or larger unless the spacing exception applies.",
+      "1.4.11 Non-text contrast: over a photo or video, use staticColor so the control keeps 3:1 against what is behind it."
+    ]
+  },
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE",
+      "code": {
+        "mechanism": ":hover"
+      },
+      "notes": "Runtime state, never an authored prop."
+    },
+    {
+      "name": "active",
+      "figma": "NONE",
+      "code": {
+        "mechanism": ":active"
+      },
+      "notes": "Spectrum calls this down. It also pushes the button back slightly (a 3D transform)."
+    },
+    {
+      "name": "focus-visible",
+      "figma": "NONE",
+      "code": {
+        "mechanism": ":focus-visible"
+      },
+      "notes": "A real focus ring: 2px, offset 2px."
+    },
+    {
+      "name": "disabled",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "[disabled]"
+      },
+      "notes": "Set from the disabled prop."
+    }
+  ],
+  "anatomy": {
+    "selector": ".swc-ActionButton",
+    "element": "button",
+    "tokens": {
+      "display": {
+        "value": "raw:inline-flex",
+        "raw": true,
+        "tokens": []
+      },
+      "vertical-align": {
+        "value": "raw:top",
+        "raw": true,
+        "tokens": []
+      },
+      "box-sizing": {
+        "value": "raw:border-box",
+        "raw": true,
+        "tokens": []
+      },
+      "position": {
+        "value": "raw:relative",
+        "raw": true,
+        "tokens": []
+      },
+      "row-gap": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "column-gap": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "align-items": {
+        "value": "raw:center",
+        "raw": true,
+        "tokens": []
+      },
+      "justify-content": {
+        "value": "raw:center",
+        "raw": true,
+        "tokens": []
+      },
+      "min-block-size": {
+        "value": "{swc.component.height.100}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.component.height.100}",
+            "cssVar": "--swc-component-height-100",
+            "figma": "swc/component/height/100",
+            "shipped": true,
+            "value": "var(--swc-theme--sizeM, 32px)\n    var(--swc-theme--sizeL, 40px)"
+          }
+        ]
+      },
+      "padding-inline": {
+        "value": "raw:calc(var(--swc-base-padding-horizontal-medium) - 1px)",
+        "raw": true,
+        "tokens": []
+      },
+      "margin-top": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "margin-right": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "margin-bottom": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "margin-left": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      },
+      "font-family": {
+        "value": "{swc.sans.font.family.stack}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.sans.font.family.stack}",
+            "cssVar": "--swc-sans-font-family-stack",
+            "figma": "swc/sans/font/family/stack",
+            "shipped": true,
+            "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+          }
+        ]
+      },
+      "font-size": {
+        "value": "{swc.font.size.100}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.font.size.100}",
+            "cssVar": "--swc-font-size-100",
+            "figma": "swc/font/size/100",
+            "shipped": true,
+            "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+          }
+        ]
+      },
+      "font-weight": {
+        "value": "raw:500",
+        "raw": true,
+        "tokens": []
+      },
+      "line-height": {
+        "value": "raw:round(down,1.3em,1px)",
+        "raw": true,
+        "tokens": []
+      },
+      "color": {
+        "value": "{swc.gray.800}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.gray.800}",
+            "cssVar": "--swc-gray-800",
+            "figma": "swc/gray/800",
+            "shipped": true,
+            "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+          }
+        ]
+      },
+      "text-transform": {
+        "value": "raw:none",
+        "raw": true,
+        "tokens": []
+      },
+      "text-decoration": {
+        "value": "raw:none",
+        "raw": true,
+        "tokens": []
+      },
+      "background-color": {
+        "value": "{swc.gray.100}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.gray.100}",
+            "cssVar": "--swc-gray-100",
+            "figma": "swc/gray/100",
+            "shipped": true,
+            "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+          }
+        ]
+      },
+      "border-width": {
+        "value": "raw:1px",
+        "raw": true,
+        "tokens": []
+      },
+      "border-style": {
+        "value": "raw:solid",
+        "raw": true,
+        "tokens": []
+      },
+      "border-color": {
+        "value": "raw:transparent",
+        "raw": true,
+        "tokens": []
+      },
+      "border-start-start-radius": {
+        "value": "{swc.corner.radius.medium.size.medium}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.corner.radius.medium.size.medium}",
+            "cssVar": "--swc-corner-radius-medium-size-medium",
+            "figma": "swc/corner/radius/medium/size/medium",
+            "shipped": true,
+            "value": "8px"
+          }
+        ]
+      },
+      "border-start-end-radius": {
+        "value": "{swc.corner.radius.medium.size.medium}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.corner.radius.medium.size.medium}",
+            "cssVar": "--swc-corner-radius-medium-size-medium",
+            "figma": "swc/corner/radius/medium/size/medium",
+            "shipped": true,
+            "value": "8px"
+          }
+        ]
+      },
+      "border-end-start-radius": {
+        "value": "{swc.corner.radius.medium.size.medium}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.corner.radius.medium.size.medium}",
+            "cssVar": "--swc-corner-radius-medium-size-medium",
+            "figma": "swc/corner/radius/medium/size/medium",
+            "shipped": true,
+            "value": "8px"
+          }
+        ]
+      },
+      "border-end-end-radius": {
+        "value": "{swc.corner.radius.medium.size.medium}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.corner.radius.medium.size.medium}",
+            "cssVar": "--swc-corner-radius-medium-size-medium",
+            "figma": "swc/corner/radius/medium/size/medium",
+            "shipped": true,
+            "value": "8px"
+          }
+        ]
+      },
+      "overflow": {
+        "value": "raw:visible",
+        "raw": true,
+        "tokens": []
+      },
+      "cursor": {
+        "value": "raw:default",
+        "raw": true,
+        "tokens": []
+      },
+      "user-select": {
+        "value": "raw:none",
+        "raw": true,
+        "tokens": []
+      },
+      "transition-timing-function": {
+        "value": "{swc.animation.ease.in.out}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.animation.ease.in.out}",
+            "cssVar": "--swc-animation-ease-in-out",
+            "figma": "swc/animation/ease/in/out",
+            "shipped": true,
+            "value": "cubic-bezier(0.45, 0, 0.4, 1)"
+          }
+        ]
+      },
+      "transition-duration": {
+        "value": "{swc.animation.duration.100}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.animation.duration.100}",
+            "cssVar": "--swc-animation-duration-100",
+            "figma": "swc/animation/duration/100",
+            "shipped": true,
+            "value": "130ms"
+          }
+        ]
+      },
+      "transition-property": {
+        "value": "raw:border-color,color,background-color,transform",
+        "raw": true,
+        "tokens": []
+      }
+    },
+    "states": {
+      "hover": {
+        "color": {
+          "value": "{swc.gray.900}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.900}",
+              "cssVar": "--swc-gray-900",
+              "figma": "swc/gray/900",
+              "shipped": true,
+              "value": "light-dark(rgb(19, 19, 19), rgb(242, 242, 242))"
+            }
+          ]
+        },
+        "background-color": {
+          "value": "{swc.gray.200}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.200}",
+              "cssVar": "--swc-gray-200",
+              "figma": "swc/gray/200",
+              "shipped": true,
+              "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+            }
+          ]
+        },
+        "border-color": {
+          "value": "raw:transparent",
+          "raw": true,
+          "tokens": []
+        }
+      },
+      "focus-visible": {
+        "color": {
+          "value": "{swc.gray.900}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.900}",
+              "cssVar": "--swc-gray-900",
+              "figma": "swc/gray/900",
+              "shipped": true,
+              "value": "light-dark(rgb(19, 19, 19), rgb(242, 242, 242))"
+            }
+          ]
+        },
+        "background-color": {
+          "value": "{swc.gray.200}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.200}",
+              "cssVar": "--swc-gray-200",
+              "figma": "swc/gray/200",
+              "shipped": true,
+              "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+            }
+          ]
+        },
+        "border-color": {
+          "value": "raw:transparent",
+          "raw": true,
+          "tokens": []
+        },
+        "outline-width": {
+          "value": "raw:2px",
+          "raw": true,
+          "tokens": []
+        },
+        "outline-style": {
+          "value": "raw:solid",
+          "raw": true,
+          "tokens": []
+        },
+        "outline-color": {
+          "value": "{swc.blue.800}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.blue.800}",
+              "cssVar": "--swc-blue-800",
+              "figma": "swc/blue/800",
+              "shipped": true,
+              "value": "light-dark(rgb(75, 117, 255), rgb(64, 105, 253))"
+            }
+          ]
+        },
+        "outline-offset": {
+          "value": "raw:2px",
+          "raw": true,
+          "tokens": []
+        }
+      },
+      "active": {
+        "color": {
+          "value": "{swc.gray.900}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.900}",
+              "cssVar": "--swc-gray-900",
+              "figma": "swc/gray/900",
+              "shipped": true,
+              "value": "light-dark(rgb(19, 19, 19), rgb(242, 242, 242))"
+            }
+          ]
+        },
+        "background-color": {
+          "value": "{swc.gray.200}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.200}",
+              "cssVar": "--swc-gray-200",
+              "figma": "swc/gray/200",
+              "shipped": true,
+              "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+            }
+          ]
+        },
+        "border-color": {
+          "value": "raw:transparent",
+          "raw": true,
+          "tokens": []
+        },
+        "transform": {
+          "value": "raw:perspective(var(--swc-component-height-100)) translate3d(0, 0, -2px)",
+          "raw": true,
+          "tokens": []
+        },
+        "will-change": {
+          "value": "raw:transform",
+          "raw": true,
+          "tokens": []
+        }
+      },
+      "disabled": {
+        "color": {
+          "value": "{swc.gray.400}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.400}",
+              "cssVar": "--swc-gray-400",
+              "figma": "swc/gray/400",
+              "shipped": true,
+              "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+            }
+          ]
+        },
+        "background-color": {
+          "value": "{swc.gray.100}",
+          "raw": false,
+          "tokens": [
+            {
+              "ref": "{swc.gray.100}",
+              "cssVar": "--swc-gray-100",
+              "figma": "swc/gray/100",
+              "shipped": true,
+              "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+            }
+          ]
+        },
+        "border-color": {
+          "value": "raw:transparent",
+          "raw": true,
+          "tokens": []
+        },
+        "cursor": {
+          "value": "raw:default",
+          "raw": true,
+          "tokens": []
+        },
+        "transform": {
+          "value": "raw:none",
+          "raw": true,
+          "tokens": []
+        }
+      }
+    },
+    "tokensByProp": [
+      {
+        "prop": "size",
+        "map": {
+          "xs": {
+            "row-gap": {
+              "value": "raw:4px",
+              "raw": true,
+              "tokens": []
+            },
+            "column-gap": {
+              "value": "raw:4px",
+              "raw": true,
+              "tokens": []
+            },
+            "font-size": {
+              "value": "{swc.font.size.50}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.font.size.50}",
+                  "cssVar": "--swc-font-size-50",
+                  "figma": "swc/font/size/50",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 11px)\n    var(--swc-theme--sizeL, 13px)"
+                }
+              ]
+            },
+            "min-block-size": {
+              "value": "{swc.component.height.50}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.component.height.50}",
+                  "cssVar": "--swc-component-height-50",
+                  "figma": "swc/component/height/50",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 20px)\n    var(--swc-theme--sizeL, 26px)"
+                }
+              ]
+            },
+            "padding-inline": {
+              "value": "raw:calc(var(--swc-base-padding-horizontal-extra-small) - 1px)",
+              "raw": true,
+              "tokens": []
+            },
+            "border-start-start-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-small}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-small",
+                  "figma": "swc/corner/radius/medium/size/extra-small",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            },
+            "border-start-end-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-small}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-small",
+                  "figma": "swc/corner/radius/medium/size/extra-small",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            },
+            "border-end-start-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-small}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-small",
+                  "figma": "swc/corner/radius/medium/size/extra-small",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            },
+            "border-end-end-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-small}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-small",
+                  "figma": "swc/corner/radius/medium/size/extra-small",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            }
+          },
+          "s": {
+            "row-gap": {
+              "value": "raw:4px",
+              "raw": true,
+              "tokens": []
+            },
+            "column-gap": {
+              "value": "raw:4px",
+              "raw": true,
+              "tokens": []
+            },
+            "font-size": {
+              "value": "{swc.font.size.75}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.font.size.75}",
+                  "cssVar": "--swc-font-size-75",
+                  "figma": "swc/font/size/75",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                }
+              ]
+            },
+            "min-block-size": {
+              "value": "{swc.component.height.75}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.component.height.75}",
+                  "cssVar": "--swc-component-height-75",
+                  "figma": "swc/component/height/75",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 24px)\n    var(--swc-theme--sizeL, 30px)"
+                }
+              ]
+            },
+            "padding-inline": {
+              "value": "raw:calc(var(--swc-base-padding-horizontal-small) - 1px)",
+              "raw": true,
+              "tokens": []
+            },
+            "border-start-start-radius": {
+              "value": "{swc.corner.radius.medium.size.small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.small}",
+                  "cssVar": "--swc-corner-radius-medium-size-small",
+                  "figma": "swc/corner/radius/medium/size/small",
+                  "shipped": true,
+                  "value": "7px"
+                }
+              ]
+            },
+            "border-start-end-radius": {
+              "value": "{swc.corner.radius.medium.size.small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.small}",
+                  "cssVar": "--swc-corner-radius-medium-size-small",
+                  "figma": "swc/corner/radius/medium/size/small",
+                  "shipped": true,
+                  "value": "7px"
+                }
+              ]
+            },
+            "border-end-start-radius": {
+              "value": "{swc.corner.radius.medium.size.small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.small}",
+                  "cssVar": "--swc-corner-radius-medium-size-small",
+                  "figma": "swc/corner/radius/medium/size/small",
+                  "shipped": true,
+                  "value": "7px"
+                }
+              ]
+            },
+            "border-end-end-radius": {
+              "value": "{swc.corner.radius.medium.size.small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.small}",
+                  "cssVar": "--swc-corner-radius-medium-size-small",
+                  "figma": "swc/corner/radius/medium/size/small",
+                  "shipped": true,
+                  "value": "7px"
+                }
+              ]
+            }
+          },
+          "l": {
+            "row-gap": {
+              "value": "raw:6px",
+              "raw": true,
+              "tokens": []
+            },
+            "column-gap": {
+              "value": "raw:6px",
+              "raw": true,
+              "tokens": []
+            },
+            "font-size": {
+              "value": "{swc.font.size.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.font.size.200}",
+                  "cssVar": "--swc-font-size-200",
+                  "figma": "swc/font/size/200",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                }
+              ]
+            },
+            "min-block-size": {
+              "value": "{swc.component.height.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.component.height.200}",
+                  "cssVar": "--swc-component-height-200",
+                  "figma": "swc/component/height/200",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 40px)\n    var(--swc-theme--sizeL, 50px)"
+                }
+              ]
+            },
+            "padding-inline": {
+              "value": "raw:calc(var(--swc-base-padding-horizontal-large) - 1px)",
+              "raw": true,
+              "tokens": []
+            },
+            "border-start-start-radius": {
+              "value": "{swc.corner.radius.medium.size.large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.large}",
+                  "cssVar": "--swc-corner-radius-medium-size-large",
+                  "figma": "swc/corner/radius/medium/size/large",
+                  "shipped": true,
+                  "value": "9px"
+                }
+              ]
+            },
+            "border-start-end-radius": {
+              "value": "{swc.corner.radius.medium.size.large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.large}",
+                  "cssVar": "--swc-corner-radius-medium-size-large",
+                  "figma": "swc/corner/radius/medium/size/large",
+                  "shipped": true,
+                  "value": "9px"
+                }
+              ]
+            },
+            "border-end-start-radius": {
+              "value": "{swc.corner.radius.medium.size.large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.large}",
+                  "cssVar": "--swc-corner-radius-medium-size-large",
+                  "figma": "swc/corner/radius/medium/size/large",
+                  "shipped": true,
+                  "value": "9px"
+                }
+              ]
+            },
+            "border-end-end-radius": {
+              "value": "{swc.corner.radius.medium.size.large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.large}",
+                  "cssVar": "--swc-corner-radius-medium-size-large",
+                  "figma": "swc/corner/radius/medium/size/large",
+                  "shipped": true,
+                  "value": "9px"
+                }
+              ]
+            }
+          },
+          "xl": {
+            "row-gap": {
+              "value": "raw:6px",
+              "raw": true,
+              "tokens": []
+            },
+            "column-gap": {
+              "value": "raw:6px",
+              "raw": true,
+              "tokens": []
+            },
+            "font-size": {
+              "value": "{swc.font.size.300}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.font.size.300}",
+                  "cssVar": "--swc-font-size-300",
+                  "figma": "swc/font/size/300",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                }
+              ]
+            },
+            "min-block-size": {
+              "value": "{swc.component.height.300}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.component.height.300}",
+                  "cssVar": "--swc-component-height-300",
+                  "figma": "swc/component/height/300",
+                  "shipped": true,
+                  "value": "var(--swc-theme--sizeM, 48px)\n    var(--swc-theme--sizeL, 60px)"
+                }
+              ]
+            },
+            "padding-inline": {
+              "value": "raw:calc(var(--swc-base-padding-horizontal-extra-large) - 1px)",
+              "raw": true,
+              "tokens": []
+            },
+            "border-start-start-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-large}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-large",
+                  "figma": "swc/corner/radius/medium/size/extra-large",
+                  "shipped": true,
+                  "value": "10px"
+                }
+              ]
+            },
+            "border-start-end-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-large}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-large",
+                  "figma": "swc/corner/radius/medium/size/extra-large",
+                  "shipped": true,
+                  "value": "10px"
+                }
+              ]
+            },
+            "border-end-start-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-large}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-large",
+                  "figma": "swc/corner/radius/medium/size/extra-large",
+                  "shipped": true,
+                  "value": "10px"
+                }
+              ]
+            },
+            "border-end-end-radius": {
+              "value": "{swc.corner.radius.medium.size.extra-large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.corner.radius.medium.size.extra-large}",
+                  "cssVar": "--swc-corner-radius-medium-size-extra-large",
+                  "figma": "swc/corner/radius/medium/size/extra-large",
+                  "shipped": true,
+                  "value": "10px"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "staticColor",
+        "map": {
+          "white": {
+            "color": {
+              "value": "{swc.transparent.static.white.900}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.900}",
+                  "cssVar": "--swc-transparent-static-white-900",
+                  "figma": "swc/transparent/static/white/900",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.8)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.white.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.200}",
+                  "cssVar": "--swc-transparent-static-white-200",
+                  "figma": "swc/transparent/static/white/200",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.12)"
+                }
+              ]
+            }
+          },
+          "black": {
+            "color": {
+              "value": "{swc.transparent.static.black.900}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.900}",
+                  "cssVar": "--swc-transparent-static-black-900",
+                  "figma": "swc/transparent/static/black/900",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.8)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.black.150}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.150}",
+                  "cssVar": "--swc-transparent-static-black-150",
+                  "figma": "swc/transparent/static/black/150",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.08)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "pendingActive",
+        "map": {
+          "true": {
+            "color": {
+              "value": "{swc.gray.400}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.400}",
+                  "cssVar": "--swc-gray-400",
+                  "figma": "swc/gray/400",
+                  "shipped": true,
+                  "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.gray.100}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.100}",
+                  "cssVar": "--swc-gray-100",
+                  "figma": "swc/gray/100",
+                  "shipped": true,
+                  "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+                }
+              ]
+            },
+            "border-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            },
+            "align-items": {
+              "value": "raw:center",
+              "raw": true,
+              "tokens": []
+            },
+            "justify-content": {
+              "value": "raw:center",
+              "raw": true,
+              "tokens": []
+            },
+            "transition": {
+              "value": "raw:none",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      },
+      {
+        "prop": "quiet",
+        "map": {
+          "true": {
+            "background-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      }
+    ],
+    "statesByProp": [
+      {
+        "prop": "staticColor",
+        "state": "hover",
+        "map": {
+          "white": {
+            "color": {
+              "value": "{swc.transparent.static.white.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.950}",
+                  "cssVar": "--swc-transparent-static-white-950",
+                  "figma": "swc/transparent/static/white/950",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.white.300}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.300}",
+                  "cssVar": "--swc-transparent-static-white-300",
+                  "figma": "swc/transparent/static/white/300",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.16)"
+                }
+              ]
+            }
+          },
+          "black": {
+            "color": {
+              "value": "{swc.transparent.static.black.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.950}",
+                  "cssVar": "--swc-transparent-static-black-950",
+                  "figma": "swc/transparent/static/black/950",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.black.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.200}",
+                  "cssVar": "--swc-transparent-static-black-200",
+                  "figma": "swc/transparent/static/black/200",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.12)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "pendingActive",
+        "state": "hover",
+        "map": {
+          "true": {
+            "color": {
+              "value": "{swc.gray.400}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.400}",
+                  "cssVar": "--swc-gray-400",
+                  "figma": "swc/gray/400",
+                  "shipped": true,
+                  "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.gray.100}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.100}",
+                  "cssVar": "--swc-gray-100",
+                  "figma": "swc/gray/100",
+                  "shipped": true,
+                  "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+                }
+              ]
+            },
+            "border-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      },
+      {
+        "prop": "staticColor",
+        "state": "focus-visible",
+        "map": {
+          "white": {
+            "color": {
+              "value": "{swc.transparent.static.white.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.950}",
+                  "cssVar": "--swc-transparent-static-white-950",
+                  "figma": "swc/transparent/static/white/950",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.white.300}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.300}",
+                  "cssVar": "--swc-transparent-static-white-300",
+                  "figma": "swc/transparent/static/white/300",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.16)"
+                }
+              ]
+            },
+            "outline-color": {
+              "value": "{swc.transparent.static.white.1000}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.1000}",
+                  "cssVar": "--swc-transparent-static-white-1000",
+                  "figma": "swc/transparent/static/white/1000",
+                  "shipped": true,
+                  "value": "rgb(255, 255, 255)"
+                }
+              ]
+            }
+          },
+          "black": {
+            "color": {
+              "value": "{swc.transparent.static.black.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.950}",
+                  "cssVar": "--swc-transparent-static-black-950",
+                  "figma": "swc/transparent/static/black/950",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.black.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.200}",
+                  "cssVar": "--swc-transparent-static-black-200",
+                  "figma": "swc/transparent/static/black/200",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.12)"
+                }
+              ]
+            },
+            "outline-color": {
+              "value": "{swc.transparent.static.black.1000}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.1000}",
+                  "cssVar": "--swc-transparent-static-black-1000",
+                  "figma": "swc/transparent/static/black/1000",
+                  "shipped": true,
+                  "value": "rgb(0, 0, 0)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "pendingActive",
+        "state": "focus-visible",
+        "map": {
+          "true": {
+            "color": {
+              "value": "{swc.gray.400}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.400}",
+                  "cssVar": "--swc-gray-400",
+                  "figma": "swc/gray/400",
+                  "shipped": true,
+                  "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.gray.100}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.100}",
+                  "cssVar": "--swc-gray-100",
+                  "figma": "swc/gray/100",
+                  "shipped": true,
+                  "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+                }
+              ]
+            },
+            "border-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      },
+      {
+        "prop": "staticColor",
+        "state": "active",
+        "map": {
+          "white": {
+            "color": {
+              "value": "{swc.transparent.static.white.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.950}",
+                  "cssVar": "--swc-transparent-static-white-950",
+                  "figma": "swc/transparent/static/white/950",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.white.300}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.300}",
+                  "cssVar": "--swc-transparent-static-white-300",
+                  "figma": "swc/transparent/static/white/300",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.16)"
+                }
+              ]
+            }
+          },
+          "black": {
+            "color": {
+              "value": "{swc.transparent.static.black.950}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.950}",
+                  "cssVar": "--swc-transparent-static-black-950",
+                  "figma": "swc/transparent/static/black/950",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.96)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.black.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.200}",
+                  "cssVar": "--swc-transparent-static-black-200",
+                  "figma": "swc/transparent/static/black/200",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.12)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "pendingActive",
+        "state": "active",
+        "map": {
+          "true": {
+            "color": {
+              "value": "{swc.gray.400}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.400}",
+                  "cssVar": "--swc-gray-400",
+                  "figma": "swc/gray/400",
+                  "shipped": true,
+                  "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.gray.100}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.100}",
+                  "cssVar": "--swc-gray-100",
+                  "figma": "swc/gray/100",
+                  "shipped": true,
+                  "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+                }
+              ]
+            },
+            "border-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            },
+            "transform": {
+              "value": "raw:none",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      },
+      {
+        "prop": "staticColor",
+        "state": "disabled",
+        "map": {
+          "white": {
+            "color": {
+              "value": "{swc.transparent.static.white.350}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.350}",
+                  "cssVar": "--swc-transparent-static-white-350",
+                  "figma": "swc/transparent/static/white/350",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.2)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.white.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.white.200}",
+                  "cssVar": "--swc-transparent-static-white-200",
+                  "figma": "swc/transparent/static/white/200",
+                  "shipped": true,
+                  "value": "rgba(255, 255, 255, 0.12)"
+                }
+              ]
+            }
+          },
+          "black": {
+            "color": {
+              "value": "{swc.transparent.static.black.400}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.400}",
+                  "cssVar": "--swc-transparent-static-black-400",
+                  "figma": "swc/transparent/static/black/400",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.24)"
+                }
+              ]
+            },
+            "background-color": {
+              "value": "{swc.transparent.static.black.150}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.transparent.static.black.150}",
+                  "cssVar": "--swc-transparent-static-black-150",
+                  "figma": "swc/transparent/static/black/150",
+                  "shipped": true,
+                  "value": "rgba(0, 0, 0, 0.08)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prop": "quiet",
+        "state": "disabled",
+        "map": {
+          "true": {
+            "background-color": {
+              "value": "raw:transparent",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      }
+    ],
+    "tokensByCombination": [
+      {
+        "props": [
+          "quiet",
+          "staticColor"
+        ],
+        "rows": [
+          {
+            "values": [
+              "true",
+              "white"
+            ],
+            "tokens": {
+              "background-color": {
+                "value": "raw:transparent",
+                "raw": true,
+                "tokens": []
+              }
+            }
+          },
+          {
+            "values": [
+              "true",
+              "black"
+            ],
+            "tokens": {
+              "background-color": {
+                "value": "raw:transparent",
+                "raw": true,
+                "tokens": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "parts": {
+      "label": {
+        "selector": ".swc-ActionButton-label",
+        "element": "span",
+        "tokens": {
+          "box-sizing": {
+            "value": "raw:border-box",
+            "raw": true,
+            "tokens": []
+          },
+          "text-align": {
+            "value": "raw:center",
+            "raw": true,
+            "tokens": []
+          },
+          "pointer-events": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "pendingActive",
+            "map": {
+              "true": {
+                "display": {
+                  "value": "raw:none",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          }
+        ]
+      },
+      "icon": {
+        "selector": ".swc-ActionButton-icon",
+        "element": "span",
+        "tokens": {
+          "display": {
+            "value": "raw:inline-flex",
+            "raw": true,
+            "tokens": []
+          },
+          "flex-shrink": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "align-self": {
+            "value": "raw:center",
+            "raw": true,
+            "tokens": []
+          },
+          "inline-size": {
+            "value": "{swc.workflow.icon.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.workflow.icon.medium}",
+                "cssVar": "--swc-workflow-icon-medium",
+                "figma": "swc/workflow/icon/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 24px)"
+              }
+            ]
+          },
+          "block-size": {
+            "value": "{swc.workflow.icon.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.workflow.icon.medium}",
+                "cssVar": "--swc-workflow-icon-medium",
+                "figma": "swc/workflow/icon/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 24px)"
+              }
+            ]
+          },
+          "--iconPrimary": {
+            "value": "raw:currentColor",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "xs": {
+                "inline-size": {
+                  "value": "{swc.workflow.icon.extra.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.extra.small}",
+                      "cssVar": "--swc-workflow-icon-extra-small",
+                      "figma": "swc/workflow/icon/extra/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 16px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.workflow.icon.extra.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.extra.small}",
+                      "cssVar": "--swc-workflow-icon-extra-small",
+                      "figma": "swc/workflow/icon/extra/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 16px)"
+                    }
+                  ]
+                }
+              },
+              "s": {
+                "inline-size": {
+                  "value": "{swc.workflow.icon.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.small}",
+                      "cssVar": "--swc-workflow-icon-small",
+                      "figma": "swc/workflow/icon/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 18px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.workflow.icon.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.small}",
+                      "cssVar": "--swc-workflow-icon-small",
+                      "figma": "swc/workflow/icon/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 18px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "inline-size": {
+                  "value": "{swc.workflow.icon.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.large}",
+                      "cssVar": "--swc-workflow-icon-large",
+                      "figma": "swc/workflow/icon/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 20px)\n    var(--swc-theme--sizeL, 28px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.workflow.icon.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.large}",
+                      "cssVar": "--swc-workflow-icon-large",
+                      "figma": "swc/workflow/icon/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 20px)\n    var(--swc-theme--sizeL, 28px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "inline-size": {
+                  "value": "{swc.workflow.icon.extra.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.extra.large}",
+                      "cssVar": "--swc-workflow-icon-extra-large",
+                      "figma": "swc/workflow/icon/extra/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 30px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.workflow.icon.extra.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.workflow.icon.extra.large}",
+                      "cssVar": "--swc-workflow-icon-extra-large",
+                      "figma": "swc/workflow/icon/extra/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 30px)"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "prop": "pendingActive",
+            "map": {
+              "true": {
+                "display": {
+                  "value": "raw:none",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          }
+        ],
+        "slot": {
+          "name": "icon",
+          "accepts": [
+            "kind:icon"
+          ],
+          "acceptsMode": "prefer",
+          "min": 0,
+          "max": 1,
+          "notes": "Any workflow glyph. The default names a real entry in the spectrum-icons manifest so the slot can be exercised.",
+          "default": {
+            "manifest": "spectrum-icons",
+            "icon": "add-circle"
+          }
+        }
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "",
+        "kind": "none",
+        "nodeId": null,
+        "nodeName": null,
+        "componentSetKey": null,
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": null
+    },
+    "code": {
+      "anchors": {
+        "importPath": "@adobe/spectrum-wc/components/action-button",
+        "export": "ActionButton",
+        "controller": null,
+        "cssClass": "swc-ActionButton"
+      },
+      "evidence": {
+        "hash": "sha256:c9e3a98511ad4ceba3063102b82548408ee1e8927d4b8d2c2f3e1208b19aa680"
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "ab-rule-0",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-ActionButton--hasIcon .swc-ActionButton-label` conditions on something the props do not express (hasIcon). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "text-align: start",
+      "decision": "Left out. hasIcon only aligns the label to the start when an icon is present; the label is centered otherwise, and adobe.com's uses are icon-only."
+    },
+    {
+      "id": "ab-rule-1",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-PendingSpinner` conditions on something the props do not express (.swc-PendingSpinner). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-action-button-icon-size: var(--swc-action-button-icon-size, var(--swc-workflow-icon-medium)); --_swc-action-button-icon-block-size: var(--swc-action-button-icon-block-size, var(--_swc-action-button-icon-size)); --_swc-pending-spinner-size: var(--_swc-action-button-icon-size); box-sizing: border-box; flex-shrink: 0; align-self: center; inline-size: var(--swc-action-button-icon-inline-size, var(--_swc-action-button-icon-size)); block-size: var(--_swc-action-button-icon-block-size); margin-inline-start: calc(var(--swc-action-button-edge-to-visual, var(--swc-base-padding-horizontal-medium)) - var(--swc-action-button-edge-to-text, var(--swc-base-padding-horizontal-medium)))",
+      "decision": "Left out with pending. The spinner is Spectrum's own element; adobe.com's controls never wait on a request."
+    },
+    {
+      "id": "ab-rule-2",
+      "status": "open",
+      "owner": "Matt",
+      "question": "Spectrum adds .swc-ActionButton--iconOnly when the label slot is empty, which squares the button (padding base-padding-horizontal-uniform-<size>). That is a variant decided by content, which the contract cannot express: a prop has to be declared, and this one is not.",
+      "confidence": "high",
+      "fix": "Either the schema learns a content-derived variant (keyed on an empty part), or icon-only stays a consumer setting. adobe.com's media controls set their own square size in acom, so they don't wait on this.",
+      "evidence": "--swc-action-button-gap: 0; padding-inline: calc(var(--swc-action-button-edge-to-visual-only, 7px) - var(--_swc-action-button-border-width))",
+      "chose": "left out"
+    },
+    {
+      "id": "ab-conditional-rules",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "4 rules apply only under a condition the contract does not model (@media (prefers-reduced-motion:reduce); @media (forced-colors:active)). They are not in the draft.",
+      "confidence": "high",
+      "fix": "If one carries a real variant, add the prop it keys on; forced-colours and reduced-motion rules are platform behaviour and stay out.",
+      "evidence": "@media (prefers-reduced-motion:reduce) .swc-ActionButton; @media (forced-colors:active) .swc-ActionButton; @media (forced-colors:active) :host([aria-disabled=\"true\"]); @media (forced-colors:active) .swc-ActionButton--pendingActive",
+      "decision": "Stays out. Reduced motion (transition-duration 0) and forced colors are platform behavior. On adobe.com the reduced-motion rule comes from acom's tokens, not from each atom."
+    },
+    {
+      "id": "ab-undrafted-rules",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "4 rules condition on more than the schema can place (three props, a state on a combination, or a state the schema does not name) and are not in the draft: .swc-ActionButton when staticColor=white & quiet=true & disabled; .swc-ActionButton when staticColor=black & quiet=true & disabled; .swc-ActionButton when ariaDisabled=true & staticColor=white & quiet=true; .swc-ActionButton when ariaDisabled=true & staticColor=black & quiet=true.",
+      "confidence": "high",
+      "fix": "Either the schema grows a shape for them or the contract records them as decisions.",
+      "decision": "Left out: disabled over a static color, quiet. adobe.com's media controls are never disabled."
+    },
+    {
+      "id": "ab-composite-values",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "2 values mix a token with a literal (calc(), a gradient, a shadow) and are kept as raw: calc(var(--swc-action-button-edge-to-text, var(--swc-base-padding-horizontal-medium)) - var(--_swc-action-button-border-width)) · perspective(var(--_swc-action-button-min-block-size)) translate3d(0, 0, -2px).",
+      "chose": "kept raw, unbound",
+      "confidence": "high",
+      "fix": "Name a token that carries the computed value, or accept the literal.",
+      "decision": "Rewritten on Spectrum's tokens. Padding is calc(base-padding-horizontal-<size> - 1px), the 1px being the border Spectrum keeps in a private variable. The pressed transform's perspective uses component-height-100 at every size; Spectrum uses the size's own height, so l and xl press a little deeper. Visually minor."
+    },
+    {
+      "id": "ab-rules-off-anatomy",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "4 rules style an element that is not the root or a named part and are not in the draft: slot[name=icon]::slotted(*) · slot[name=icon]::slotted(swc-avatar) · .swc-ActionButton--iconOnly slot[name=icon]::slotted(*) · .swc-ActionButton--pendingActive slot[name=icon]::slotted(*).",
+      "confidence": "high",
+      "fix": "If it is a part, name it on the component's class convention.",
+      "decision": "The slotted icon is now a named part, .swc-ActionButton-icon, sized by workflow-icon-<size>. Avatar in the icon slot is left out."
+    },
+    {
+      "id": "ab-elements",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "No markup was available to read the element of .swc-ActionButton; the renderer will default.",
+      "confidence": "medium",
+      "fix": "Set element on each part.",
+      "decision": "Root is a button; the icon a span."
+    },
+    {
+      "id": "ab-rebuilt-from-code",
+      "status": "decided",
+      "owner": "scaffold",
+      "question": "Drafted from the implementation (@adobe/spectrum-wc/components/action-button): 27 rules, 10 declared props, 1 part. The design file was not consulted.",
+      "chose": "code is the source; design is the check",
+      "confidence": "high",
+      "decision": "For a shipped library the stylesheet and the type declarations are the contract. Every token, condition and state here is read from a rule; nothing is transcribed from the design file's layer tree.",
+      "evidence": "acom/contracts/s2/action-button/action-button.js, acom/contracts/s2/action-button/action-button.css, acom/contracts/s2/action-button/action-button.d.ts"
+    },
+    {
+      "id": "ab-inline-size",
+      "question": "Spectrum's sheet sets inline-size: 100% on .swc-ActionButton. Inside Spectrum's element that fills the inline-block host; on a Milo page there is no host, so the button would stretch to its container.",
+      "chose": "left out",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "Removed. The host is what sizes Spectrum's element; without one, the button is sized by its content, which is what the host gives it.",
+      "evidence": ".swc-ActionButton{inline-size:100%} after :host{display:inline-block}"
+    },
+    {
+      "id": "ab-radius-token",
+      "question": "Spectrum's sheet types the corner radius per size (6, 7, 8, 9, 10px) instead of naming a token, though its documentation names corner-radius-medium-size-medium.",
+      "chose": "bound to corner-radius-medium-size-<size>",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "The tokens carry exactly the typed numbers (6/7/8/9/10px), so binding changes nothing visible and lets a theme reach the radius.",
+      "evidence": "--swc-action-button-border-radius: 6px..10px; --swc-corner-radius-medium-size-*"
+    },
+    {
+      "id": "ab-motion-tokens",
+      "question": "The transition is typed as cubic-bezier(.45,0,.4,1) over .13s.",
+      "chose": "bound to animation-ease-in-out and animation-duration-100",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "Both tokens hold exactly those values (130ms; (0.45, 0, 0.4, 1)).",
+      "evidence": "--swc-animation-duration-100: 130ms; --swc-animation-ease-in-out"
+    },
+    {
+      "id": "ab-aria-disabled",
+      "question": "The draft keyed rows on ariaDisabled, an attribute the base class reflects, not a declared property.",
+      "chose": "left out",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "Removed. aria-disabled renders the same as the disabled state, which the contract already has."
+    },
+    {
+      "id": "ab-static-color-tokens",
+      "question": "The static-color fills and text are typed as rgba() in Spectrum's sheet.",
+      "chose": "bound to transparent-static-white-* and -black-*",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "Each value equals a Spectrum token exactly (the validator matched them), so binding is the same color and a theme can reach it."
+    },
+    {
+      "id": "ab-raw-values",
+      "question": "27 values stay raw: layout keywords (top, 0, center), the 500 weight, the 1px border, the 2px focus outline and offset, the 4px and 6px gaps, round(down, 1.3em, 1px) line height, and the padding calc()s that subtract the 1px border.",
+      "chose": "kept raw",
+      "confidence": "high",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "Spectrum types each of these in its own sheet and ships no token for them. Each padding calc() is built on a base-padding-horizontal-* token."
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:2c0a705a896abcc01d72ae7afff6e254849bad3b26da0ac16f836b0cd002e7b4",
+    "codeEvidence": "sha256:c9e3a98511ad4ceba3063102b82548408ee1e8927d4b8d2c2f3e1208b19aa680",
+    "figmaEvidence": null,
+    "generator": "s2a-spec-transform@1"
+  }
+}

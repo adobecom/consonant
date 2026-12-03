@@ -1,0 +1,56 @@
+{
+  "$comment": "adobe.com's overrides for Spectrum 2's button, on the Milo atom the pipeline generates (acom/generated/s2/button/milo/). Until 2026-12-01 this list was empty (decision 2026-11-30: Spectrum's value wins). The owner then compared the build with the redesign and live Milo: both use a 14/18 Adobe Clean label, 24px side padding and a solid white fill, and Spectrum's Large button has none of the three. The overrides below change only those values. Chip still has the final say (d-s2-button-type, d-s2-white-fill in the router marquee contract); removing an override here puts Spectrum's button back.",
+  "id": "acom.button",
+  "tier": "atom",
+  "extends": "s2.button",
+  "atom": "spectrum.button",
+  "class": "s2a-button",
+  "overrides": [
+    {
+      "name": "cta",
+      "use": "adobe.com's call-to-action label and width, on fill and outline buttons: hero and block CTAs.",
+      "evidence": "Redesign hero 8278:188667, layers 'CTA - Secondary' (label 14/18 Adobe Clean Bold, padding 24). Live Milo .con-button.rm-cta-primary measured 2026-12-01: 14px/18px, weight 700, Adobe Clean, padding-inline 24px, height 40px.",
+      "props": {
+        "size": "l"
+      },
+      "set": {
+        "default": {
+          "font-family": "{s2.default-font-family}",
+          "font-size": "{s2.font-size-100}",
+          "line-height": "{s2.line-height-font-size-100}",
+          "padding-inline": "{acom.button-padding-inline}"
+        }
+      },
+      "why": {
+        "font-family": "Spectrum's button names the Spectrum variable font. adobe.com sets buttons in Adobe Clean, which is what our theme makes of Spectrum's default family.",
+        "font-size": "Spectrum's Large label is 16/20. The redesign and Milo both use 14/18, Spectrum's own font-size-100.",
+        "padding-inline": "Spectrum's Large padding is 16px. The redesign and Milo both use 24px (--acom-button-padding-inline)."
+      },
+      "a11y": [
+        "Height stays Spectrum's 40px, above the 24px target minimum (2.5.8).",
+        "14px bold label keeps 4.5:1 on the fills it ships with; checked by the block's contrast check."
+      ]
+    },
+    {
+      "name": "cta-solid",
+      "use": "A solid white fill for the static white button over photos and video.",
+      "evidence": "Redesign hero 8278:188667 'CTA - Secondary' fill #fff at 100%. Live Milo .con-button.fill measured 2026-12-01: background rgb(255, 255, 255).",
+      "props": {
+        "variant": "primary",
+        "size": "l",
+        "staticColor": "white"
+      },
+      "set": {
+        "default": {
+          "background-color": "{s2.transparent-static-white-1000}"
+        }
+      },
+      "why": {
+        "background-color": "Spectrum's static white fill is white at 85 to 90%, which reads light gray over a dark video. The redesign and Milo use solid white. Hover, focus and pressed stay Spectrum's."
+      },
+      "a11y": [
+        "Black label on solid white is 21:1."
+      ]
+    }
+  ]
+}

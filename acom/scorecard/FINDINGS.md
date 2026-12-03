@@ -1,0 +1,181 @@
+# Scorecard findings
+
+What each scorecard run taught us, newest first. Numbers come from the run named in the heading;
+the full results are in `history.jsonl`. The Figma panel shows the newest section, so write each
+item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
+changed, what is still open.
+
+## 2026-12-03 · Google's loading score: ours now counted, and even
+
+Chrome treats an image covering the whole viewport (or more) as background and never makes it
+LCP (local repro, Chrome 158: full height or taller, not counted; 1 px short, counted). Our hero
+was exactly full height, so Chrome fell back to the title (phone) or a later video (desktop).
+Milo's block is 0.1 px short on purpose (MWPW-215812, `--rm-lcp-height-offset`, 2026-11-18). Ours
+now does the same (`--acom-rm-lcp-offset`, WORKLOG 36).
+
+Rerun, as authored, 15 loads per block per device: LCP is the hero IMG in all 60 loads.
+
+| Ours − Milo's, typical load | Phone | Desktop |
+|---|---|---|
+| Hero on screen | +20 ms, range −57 to +49, p 0.68 | +48 ms, range −25 to +126, p 0.42 |
+| LCP (Google's score) | +20 ms, range −52 to +48, p 0.74 | +36 ms, range −28 to +120, p 0.56 |
+
+No measurable difference on either. Blocking time, layout shift and errors the same. Previous run
+kept as `generated/scorecard/live-swap/*-run7-authored-no-lcp-offset.json`.
+
+## 2026-12-03 · correction: on the live page, the blocks can't be told apart
+
+Every live block-vs-block gap reported so far is inside the load-to-load noise. Tested on the
+loads themselves (difference of medians, 95% bootstrap range, rank test; now in
+`live-swap.mjs`'s summary as `compare`):
+
+| Run | Phone, ours − Milo's (median) | Desktop |
+|---|---|---|
+| As authored, 2026-12-03 | +6 ms, range −131 to +127, p 0.92 | +65 ms, range −25 to +133, p 0.10 |
+| Promo off, fair, 2026-12-03 | −100 ms, range −256 to +104, p 0.29 | −68 ms, range −232 to +139, p 0.42 |
+| Promo off, run 3, 2026-12-02 | −91 ms, range −189 to +77, p 0.29 | −52 ms, range −226 to +297, p 0.91 |
+
+- So "6 to 10% sooner" (promo off) and "6 to 12% behind on desktop" (as authored) were both noise.
+  What holds: on the live page, ours is even with Milo's.
+- Each block's own start-up is about 5 ms (timed live with `SWAP_DEBUG=1`); nearly all of "block
+  ready" is the page reaching the block (promo row, MAS fields), the same for both.
+- The only result bigger than the noise: the page-head preload hint on phones, Milo's block −409 ms
+  (range −559 to −230), ours −278 ms (−425 to −87). On desktop it made no measurable difference.
+- To resolve a 5% gap would take far more loads (roughly 150 a side at this spread); not worth it
+  while the gaps that matter are page-level.
+
+## 2026-12-03 · live swap as visitors get it: MAS text and the Cyber Monday promo, in both blocks
+
+`scorecard/live-swap.mjs --loads=15 --as-authored --arms=milo,ours`: the homepage exactly as authored,
+merchandising (MAS) fields, prices and the live promo campaign included, in both arms. Our block now
+reads MAS fields and takes the promotion as Milo's does (WORKLOG 34). The hero here is the promo
+slide's picture (a still image on desktop too, so the poster-first gain below doesn't apply).
+
+### Future state (ours on Spectrum 2), slower quarter of loads (median in brackets)
+- Phone, hero on screen: ours 977 ms vs Milo's 972 ms (836 vs 830). Even.
+- Desktop, hero on screen: ours 645 ms vs Milo's 607 ms (605 vs 540). Not a measurable difference
+  (see the correction above). Ours ships more script (13.8 vs 12.2 KB gzip, Milo bundle with atoms).
+- Main thread blocked, layout shift, script errors: the same for both (shift 0.23 phone, 0.05
+  desktop, both from the promo bar above the page).
+- Google's largest-contentful-paint still can't compare them: Chrome counts the hero picture for
+  Milo's, and for ours a line of text (phone) or, on desktop, sometimes a video that paints later
+  (desktop p75 908 vs 632 ms). Why Chrome skips our hero picture is the next thing to find out: it
+  would show in Google's field numbers once ours is live.
+
+### What the live test found in our block (all fixed)
+- MAS CTA authored as split links (`ctas[`, **label**, `]`) resolved to three "Save now" buttons;
+  Milo's block keeps only the primary and secondary. Ours now does the same.
+- Copying the smaller-screen rows for desktop, and taking unused rows out of the page, started
+  downloads of the promotion's phone image (102 KB at desktop width). Ours now holds every row's
+  pictures first.
+- With a picture hero, the next slide's video warmed up before the hero had painted. Ours now waits
+  for the hero image to decode.
+
+### Not done
+- Korea's free-trial rule (`shouldBlockFreeTrialLinks`) needs Milo's utils; ours doesn't import them.
+- MEP preview's clone event (`cloneWithPreviewMetadata`) likewise.
+- `context/milo` is pinned to 2026-10-13; live and Milo's main are 2026-12-02 and differ in the
+  router marquee's MAS handling. This work read main (`git show origin/main:...`).
+
+### Previous run (promo off, resolved text): superseded for the block comparison
+Ours 1.31 vs 1.40 s (phone) and 0.94 vs 1.04 s (desktop) on a video hero with the promo off. That
+measured the poster-first change; the as-authored run above is the comparison to quote.
+
+## 2026-12-03 · live swap, fair run: ours vs Milo's in the real adobe.com homepage
+
+`scorecard/live-swap.mjs --loads=15 --arms=milo,ours,milo+hint,ours+hint`, fresh browser each
+load, arms rotating, phone with a 4x slower processor. Same resolved hero text and the live images
+and videos in every arm (the live hero reads its text from MAS, which ours doesn't yet); the Black
+Friday promo campaign off in all arms (Milo's block makes a late promo slide 1, ours doesn't yet);
+analytics and logging calls blocked. Our block's files now take the same real request to
+adobe.com as Milo's, as one file.
+
+### Correction
+- The 2026-12-02 live numbers (hero 1.22 vs 1.28 s phone, 1.72 vs 1.53 s desktop) gave our block a
+  free network round trip: its files were served from the test machine, Milo's came from
+  adobe.com. They are replaced by this run.
+
+### Future state (ours on Spectrum 2), slower quarter of loads (75th percentile)
+- Phone, hero photo on screen: ours 1.31 s vs Milo's 1.40 s (median 1.17 vs 1.27 s). Block ready
+  0.91 vs 0.94 s; main thread blocked 383 vs 359 ms.
+- Desktop, hero (poster) on screen: ours 0.94 s vs Milo's 1.04 s (median 0.72 vs 0.79 s). Block
+  ready 0.91 vs 1.02 s; main thread blocked 38 vs 39 ms.
+- Layout shift 0 and no script errors in every arm. With 15 loads a side, a 6 to 10% edge is
+  small; it is consistent across both devices and both the median and the slower quarter.
+- Changes behind it: live hero videos now play (`data-video-source`); the next slide waits for the
+  hero; the hero video shows its poster first (high priority) and fetches the video after the
+  page loads. That closed the earlier desktop gap.
+- A page-head preload hint for the hero picture is the bigger lever, and it is the page's, not the
+  block's: phone hero 1.40 to 0.98 s for Milo's block, 1.31 to 0.98 s for ours. With it, the two
+  blocks are even (phone 0.98 vs 0.98 s, desktop 0.96 vs 0.93 s). A page build that knows the
+  first slide can write it; a Milo block can't.
+- Google's largest-contentful-paint still can't compare the blocks: Chrome counts a line of text
+  for ours and the photo or video for Milo's. Unexplained; the test times the hero directly.
+- Gaps to close before ours can ship: MAS fields, and the promo-first slide.
+
+### Current Milo (live adobe.com)
+- The Black Friday / Cyber Monday promo campaign is what shifts the phone page: 0.233 with it, 0
+  without, the same for both blocks. Field data shows 0.28 for real phone visits.
+
+## 2026-12-02 · correction: the test page now loads like production
+
+### Fixed (the harness, not a block)
+- Our two test pages lacked the first line of Milo's head.html, `body { display: none; }`, which
+  every adobe.com page ships. Without it, raw content sometimes painted before any block had
+  decorated it: a 0.3 to 0.45 layout shift on both blocks, on most loads in a busy run. With it,
+  layout shift is 0 at all 8 widths, on every load, for both blocks.
+- This corrects two earlier lines. Lighthouse on a simulated phone is 98 vs 98, not 93 vs 89:
+  that gap came from the harness. The "1 load in 12" loader note no longer applies.
+- Still true after the fix: Lighthouse accessibility on a phone is 100 vs Milo's 94; the card-row
+  fix holds (without it, the 0.18 shift at 1280-1400px comes back; it costs no speed index).
+
+## 2026-12-02 · first field data: the live homepage today (Milo)
+
+### Current Milo (live adobe.com)
+- On phones, the live homepage misses Google's "good" line on all three Core Web Vitals for real
+  Chrome visits (Nov 3-30): largest paint 3.5 s (good is under 2.5), interaction 253 ms (under
+  200), layout shift 0.28 (under 0.1; 0.28 is "poor").
+- The homepage's phone layout shift (0.28) is far worse than adobe.com's as a whole (0.08), so
+  it comes from something on the homepage itself.
+- On desktop the homepage passes all three (2.2 s, 103 ms, 0.05).
+- PageSpeed Insights, on Google's servers: phone score 34, 1.6 s of blocking time, 8.4 MB;
+  desktop score 57, 23.9 MB.
+
+## 2026-12-02 · lab, remote lab and field (router marquee)
+
+### Fixed
+- Our card row shifted after load between 1280 and about 1440px wide (layout shift 0.18, "poor"
+  is over 0.25, "good" under 0.1). The script measured the row before its CSS had applied. The
+  controls now stay hidden until they are placed. Lighthouse desktop went from 91 to 100, level
+  with Milo's own block. The width sweep is now part of the scorecard, because 1440 alone read 0.
+
+### Better than Milo's own
+- Lighthouse accessibility on a simulated phone: 100 vs 94. (The 93 vs 89 score read here was
+  the harness; see the correction above.)
+
+### Open
+- About 1 load in 12, on either block, the test page paints the authored rows before a block has
+  decorated them (a 0.3 to 0.4 shift in the first ~12 ms). That is the loader, not a block.
+- Field and remote-lab numbers for the live homepage wait on a Google API key; private field
+  data (AEM RUM, Lana, Contentsquare, Analytics, Akamai) waits on access. See MEASUREMENT.md.
+
+## 2026-12-02 · first runs (router marquee)
+
+### Fixed
+- The reset button sat inside the card tablist, which axe rates critical at phone width. The tabs
+  now have their own wrapper; the block looks the same (0.000% of pixels changed).
+
+### Better than Milo's own
+- Largest paint is faster: 140 vs 164 ms on a phone, 56 vs 60 ms on desktop.
+- The block builds 149 DOM nodes; Milo's builds 393.
+- No axe problems in either block; no layout shift or blocking time in either.
+
+### Open
+- Style + layout is 18.6 vs 13.3 ms on desktop. The cause is the card label's 1cap trim. A fixed
+  margin only moved the cost into layout, so it stays until a better trim is chosen.
+- Block bytes are 15.3 vs 14.6 KB gzip. Not like for like yet: Milo's block also relies on button
+  and token CSS in Milo's global stylesheet, which this line doesn't count.
+
+### Current Milo (MWPW-206973)
+- Shipping css/dev instead of css/core through Milo's own sync changes no pixels at phone, tablet
+  or desktop width, keeps the same largest paint, and adds 1.5 KB gzip.

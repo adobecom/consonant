@@ -1,0 +1,185 @@
+#!/usr/bin/env node
+// Step 3: adobe.com's blocks. A block is hand-written (blocks/<slug>/<slug>.js and .css)
+// against its contract (blocks/<slug>/<slug>.block.json) and composes the generated atoms.
+// This build copies it to out/blocks/<slug>/ and refuses it when it breaks the contract:
+//   - a CSS value that is not a token and carries no "hardcoded:" reason
+//   - a token nobody defines
+//   - motion that is not a motion token, or that moves anything but transform and opacity
+//   - no reduced-motion rule
+//   - a piece in the contract the code never names
+//   - JavaScript or CSS heavier than the contract's budget (Milo's own block)
+// Run build-tokens.mjs and build-atoms.mjs first. Exit 1 when anything is refused.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { trim } from './trim-css.mjs';
+import { pieceProblems, unproven } from './pieces.mjs';
+import { subsetCss } from '../../packages/spec-dictionary/lib/token-subset.mjs';
+import { SYSTEMS } from '../../packages/spec-dictionary/systems.mjs';
+
+const PKG = fileURLToPath(new URL('../', import.meta.url));
+const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const gz = (text) => gzipSync(Buffer.from(text), { level: 9 }).length;
+const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
+
+const LITERAL = /(?<![\w-])-?\d*\.?\d+(px|r?em|ms|s|vh|svh|vw)\b|rgba?\(|#[0-9a-f]{3,8}\b/i;
+const COMPOSITED = new Set(['transform', 'opacity']);
+
+/** Every declaration in a stylesheet: { prop, value, reason, keyframes }. Comments kept as reasons. */
+export function declarations(css) {
+  const out = [];
+  let keyframes = null, depth = 0, kfDepth = -1;
+  for (const raw of css.split('\n')) {
+    const reason = /\/\*\s*hardcoded:\s*([^*]+)\*\//.exec(raw)?.[1].trim() ?? null;
+    const line = raw.replace(/\/\*.*?\*\//g, '');
+    const kf = /@keyframes\s+([\w-]+)/.exec(line);
+    if (kf) { keyframes = kf[1]; kfDepth = depth; }
+    for (const m of line.matchAll(/(?:^|[{;])\s*([a-z-]+)\s*:\s*([^;{}]+);/g)) out.push({ prop: m[1], value: m[2].trim(), reason, keyframes });
+    depth += (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length;
+    if (keyframes && depth <= kfDepth) keyframes = null;
+  }
+  return out;
+}
+
+/** One block's CSS against the rules. local = custom properties the block sets itself, in CSS or JS. */
+export function checkCss(css, { defined, local }) {
+  const refused = [], reached = new Set();
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const d of declarations(css)) {
+    if (d.prop.startsWith('--')) continue;
+    const where = `${d.prop}: ${d.value}`;
+    for (const m of d.value.matchAll(/var\((--[a-z0-9-]+)/g)) {
+      const v = m[1];
+      if (defined.has(v) || local.has(v)) continue;
+      if (v.startsWith('--s2-')) reached.add(`--swc-${v.slice(5)}`);
+      else refused.push(`${where}: ${v} is not defined`);
+    }
+    if (LITERAL.test(d.value.replace(/var\([^()]*\)/g, '')) && !d.reason) refused.push(`${where}: a literal with no "hardcoded:" reason`);
+    if (/^(transition|animation)$/.test(d.prop) && !/^none\b/.test(d.value)) {
+      const tokens = [...d.value.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]);
+      // A use recipe (--acom-motion-use-*) carries a duration and an easing together.
+      const recipe = tokens.some((t) => t.startsWith('--acom-motion-use-'));
+      if (!recipe && !tokens.some((t) => t.startsWith('--acom-motion-duration-'))) refused.push(`${where}: duration is not a motion token`);
+      if (!recipe && !tokens.some((t) => t.startsWith('--acom-motion-easing-'))) refused.push(`${where}: easing is not a motion token`);
+      if (d.prop === 'transition' && !COMPOSITED.has(d.value.split(/\s+/)[0])) refused.push(`${where}: transitions ${d.value.split(/\s+/)[0]}, which redoes layout or paint`);
+    }
+    if (d.keyframes && !COMPOSITED.has(d.prop)) refused.push(`@keyframes ${d.keyframes} changes ${d.prop}; only transform and opacity may move`);
+  }
+  if (/\b(animation|transition)\s*:/.test(text) && !/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(text)) refused.push('moves, but has no prefers-reduced-motion rule');
+  return { refused, reached };
+}
+
+export function build() {
+  const results = [];
+  const ours = definedIn(readFileSync(join(PKG, 'milo/tokens.css'), 'utf8'));
+  for (const slug of readdirSync(join(PKG, 'contracts/acom'))) {
+    const defsFile = join(PKG, 'contracts/acom', slug, `${slug}.defs.json`);
+    if (!existsSync(defsFile) || JSON.parse(readFileSync(defsFile, 'utf8')).tier !== 'block') continue;
+    const dir = join(PKG, 'src/blocks', slug);
+    const paths = { contract: defsFile, js: join(dir, `${slug}.js`), css: join(dir, `${slug}.css`) };
+    if (!existsSync(paths.js) || !existsSync(paths.css)) continue;
+    const refused = [];
+    if (!existsSync(paths.contract)) { results.push({ slug, refused: [`${slug}: no contract (${slug}.defs.json)`] }); continue; }
+    const contract = json(paths.contract), css = readFileSync(paths.css, 'utf8'), js = readFileSync(paths.js, 'utf8');
+
+    // Atoms the block composes: their tokens count as defined, and their weight is reported.
+    const atoms = [...js.matchAll(/from '\.\.\/\.\.\/\.\.\/generated\/atoms\/([a-z-]+)\/\1\.js'/g)].map((m) => m[1]);
+    const defined = new Set(ours);
+    let atomJs = 0, atomCss = 0;
+    for (const a of atoms) {
+      const at = (f) => join(PKG, 'generated/atoms', a, f);
+      if (!existsSync(at(`${a}.js`))) { refused.push(`imports atom ${a}, which is not built`); continue; }
+      for (const v of definedIn(readFileSync(at(`${a}.tokens.css`), 'utf8'))) defined.add(v);
+      atomJs += gz(readFileSync(at(`${a}.js`), 'utf8'));
+      atomCss += gz(['.css', '.tokens.css', '.overrides.css'].map((x) => readFileSync(at(a + x), 'utf8')).join('\n'));
+    }
+    for (const m of js.matchAll(/^import .* from '([^']+)'/gm)) if (!m[1].startsWith('../../../generated/atoms/')) refused.push(`imports ${m[1]}; a block may import only generated atoms`);
+
+    const local = new Set([...[...css.matchAll(/[{;\s](--[a-z0-9-]+)\s*:/g)].map((m) => m[1]), ...[...js.matchAll(/setProperty\('(--[a-z0-9-]+)'/g)].map((m) => m[1])]);
+    const check = checkCss(css, { defined, local });
+    refused.push(...check.refused);
+    const subset = check.reached.size ? subsetCss(SYSTEMS.spectrum.tokens().files, check.reached).css.split('\n/* Colours')[0].trim() : '';
+    for (const v of check.reached) if (!definedIn(subset).has(`--s2-${v.slice(6)}`)) refused.push(`--s2-${v.slice(6)} is not a Spectrum token`);
+
+    refused.push(...pieceProblems(contract.pieces, js + css));
+    if (/setTimeout\(|setInterval\(/.test(js.replace(/FIRST_FRAME_FALLBACK_MS\)/g, '')) && !/requestIdleCallback \?\? setTimeout/.test(js)) refused.push('uses a timer; motion and autoplay run on CSS and its events');
+    if (/\.style\.(transition|animation)/.test(js)) refused.push('sets transition or animation from JavaScript; motion belongs to the stylesheet and its tokens');
+
+    const outJs = `/* Built by acom/scripts/build-blocks.mjs from src/blocks/${slug}/${slug}.js. Do not edit. */\n${js.replaceAll("'../../../generated/atoms/", "'../../atoms/")}`;
+    const tokensCss = `/* Built by acom/scripts/build-blocks.mjs. Spectrum 2 tokens ${slug} reaches that its atoms don't define. Do not edit. */\n${subset}\n`;
+    const budget = contract.performance?.budget ?? {};
+    // What ships is what is weighed: the built CSS drops its comments (the reasons stay in the source).
+    const outCss = `/* Built by acom/scripts/build-blocks.mjs from src/blocks/${slug}/${slug}.css. Do not edit. */\n${css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+    const size = { 'js-gzip-bytes': gz(outJs), 'css-gzip-bytes': gz(outCss) };
+    for (const [k, v] of Object.entries(size)) if (budget[k]?.max != null && v > budget[k].max) refused.push(`${k} is ${v}, over the budget of ${budget[k].max}`);
+    // For Milo: one folder a consumer site can serve from /blocks/acom-<slug>/. Milo loads <name>.js and
+    // <name>.css by the block's first class, so the block is authored as "acom-<slug>" and never collides
+    // with Milo's own <slug>. One stylesheet (atoms, tokens, block) so the page makes one request for it.
+    const name = `acom-${slug}`;
+    const read = (...x) => readFileSync(join(PKG, ...x), 'utf8');
+    const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n{3,}/g, '\n\n').trim();
+    // The atoms' CSS is trimmed to the classes the contract says this block sets (code.atoms), and
+    // every custom property nothing reads is dropped. The JavaScript is one file: each atom in its
+    // own scope, then the block. Two requests, as for a block of Milo's own.
+    const uses = contract.code?.atoms ?? {};
+    const source = js + css;
+    const never = (t) => t === '[hidden]';
+    const sheet = (text, classes) => ({ css: text, keep: (t) => never(t) || classes.has(t) });
+    // A part is a class (label → .label); a prop is a data attribute, listed as the selector it is ([data-size="l"]).
+    const token = (c) => (c.startsWith('[') ? c : `.${c}`);
+    const atomClasses = (a) => new Set([`.s2a-${a}`, ...(uses[a] ?? []).map(token), ...(uses.overrides ?? []).map(token)]);
+    for (const a of atoms) if (!uses[a]) refused.push(`code.atoms does not say which ${a} classes the block sets`);
+    const sheets = [
+      ...atoms.flatMap((a) => [sheet(read('generated/atoms', a, `${a}.tokens.css`), atomClasses(a)), sheet(read('generated/atoms', a, `${a}.css`), atomClasses(a))]),
+      { css: read('milo/tokens.css'), keep: (t) => never(t) || (t.startsWith('.') && new RegExp(`\\b${t.slice(1)}\\b`).test(source)) },
+      ...atoms.map((a) => sheet(read('generated/atoms', a, `${a}.overrides.css`), atomClasses(a))),
+      { css: tokensCss, keep: () => true },
+      { css: outCss, keep: () => true },
+    ];
+    const trimmed = trim(sheets, { roots: [...source.matchAll(/'(--[a-z0-9-]+)'/g)].map((m) => m[1]) });
+    const fullCss = sheets.map((x) => strip(x.css)).join('\n\n');
+    const scoped = atoms.map((a) => {
+      const src = read('generated/atoms', a, `${a}.js`);
+      const fn = /^export default function (\w+)/m.exec(src)?.[1];
+      const body = src.replace(/^export default function/m, 'function').replace(/^export const/gm, 'const');
+      if (!fn || /^(import|export) /m.test(body)) refused.push(`atom ${a} has imports or exports the bundle does not understand`);
+      const as = new RegExp(`^import (\\w+) from '\\.\\./\\.\\./\\.\\./generated/atoms/${a}/${a}\\.js';$`, 'm').exec(js)?.[1];
+      return `const ${as} = (() => {\n${body.trim()}\nreturn ${fn};\n})();`;
+    });
+    const blockBody = js.replace(/^import .*\n/gm, '').replace(/^export default function/m, 'function').replace(/^export (const|function)/gm, '$1');
+    if (/^(import|export) /m.test(blockBody)) refused.push('the block has imports or exports the bundle does not understand');
+    const milo = {
+      [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\nexport default function decorate(el) {\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
+      [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. */\n${trimmed.css}\n`,
+    };
+    const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
+    results.push({
+      slug, refused, milo, miloFull: fullCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
+      report: { slug, atoms, milo: { name, ...miloSize }, size, budget: Object.fromEntries(Object.keys(size).map((k) => [k, budget[k]?.max ?? null])), withAtoms: { 'js-gzip-bytes': size['js-gzip-bytes'] + atomJs, 'css-gzip-bytes': size['css-gzip-bytes'] + atomCss + gz(tokensCss) }, unmeasured: Object.entries(budget).filter(([, b]) => b.max == null).map(([k]) => k), 'own-pieces-without-proof': unproven(contract.pieces), refused },
+    });
+  }
+  return results;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let bad = 0;
+  for (const r of build()) {
+    if (r.refused.length) { bad++; r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`)); continue; }
+    const dir = join(PKG, 'generated/blocks', r.slug);
+    mkdirSync(dir, { recursive: true });
+    for (const [name, text] of Object.entries(r.files)) writeFileSync(join(dir, name), text);
+    rmSync(join(PKG, 'milo/blocks', r.miloName), { recursive: true, force: true });
+    for (const [file, text] of Object.entries(r.milo)) {
+      const to = join(PKG, 'milo/blocks', r.miloName, file);
+      mkdirSync(join(to, '..'), { recursive: true });
+      writeFileSync(to, text);
+    }
+    writeFileSync(join(dir, `${r.slug}.report.json`), `${JSON.stringify(r.report, null, 2)}\n`);
+    const { size, budget, withAtoms } = r.report;
+    console.log(`BUILT  ${r.slug}  js ${size['js-gzip-bytes']} / ${budget['js-gzip-bytes']} B gzip   css ${size['css-gzip-bytes']} / ${budget['css-gzip-bytes']} B gzip   with atoms: js ${withAtoms['js-gzip-bytes']}, css ${withAtoms['css-gzip-bytes']}`);
+    console.log(`  for Milo (${r.miloName}, atoms included): js ${r.report.milo['js-gzip-bytes']} / ${budget['js-gzip-bytes']} B gzip   css ${r.report.milo['css-gzip-bytes']} / ${budget['css-gzip-bytes']} B gzip (${r.report.milo['css-gzip-bytes-untrimmed']} before trimming)`);
+    if (r.report.unmeasured.length) console.log(`  not measured yet: ${r.report.unmeasured.join(', ')}`);
+  }
+  process.exit(bad ? 1 : 0);
+}

@@ -1,0 +1,143 @@
+{
+  "id": "s2a.progress-bar",
+  "name": "ProgressBar",
+  "slug": "progress-bar",
+  "tier": "atom",
+  "status": "curated-draft",
+  "description": "Shows how far along something is, from 0 to 100%. A track with a fill, and an optional label, value and description.",
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "lever": true
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "lever": true
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "lever": true
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "lever": true
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "valueLabel",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "formatOptions",
+      "type": "string",
+      "lever": false
+    },
+    {
+      "name": "labelPosition",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "staticColor",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "sanitizedMin",
+      "type": "number",
+      "lever": false
+    },
+    {
+      "name": "sanitizedMax",
+      "type": "number",
+      "lever": false
+    },
+    {
+      "name": "clampedValue",
+      "type": "number",
+      "lever": false
+    },
+    {
+      "name": "fillPercent",
+      "type": "number",
+      "lever": false
+    },
+    {
+      "name": "formattedValue",
+      "type": "string",
+      "lever": false
+    },
+    {
+      "name": "hasLabelSlotContent",
+      "type": "boolean",
+      "lever": false
+    },
+    {
+      "name": "hasDescriptionSlotContent",
+      "type": "boolean",
+      "lever": false
+    },
+    {
+      "name": "labelContainerId",
+      "type": "string",
+      "lever": false
+    },
+    {
+      "name": "descriptionContainerId",
+      "type": "string",
+      "lever": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "lever": true
+    }
+  ],
+  "parts": [
+    "root",
+    "root.label",
+    "root.value",
+    "root.track",
+    "root.track.fill",
+    "root.description"
+  ],
+  "slots": [],
+  "tokens": 36,
+  "a11y": {
+    "role": "progressbar",
+    "wcag": [
+      "1.3.1",
+      "4.1.2",
+      "1.4.11"
+    ]
+  },
+  "anchors": {
+    "code": {
+      "importPath": "@adobe/spectrum-wc/components/progress-bar",
+      "export": "ProgressBar",
+      "controller": null,
+      "cssClass": "swc-LinearProgress"
+    },
+    "figma": null
+  },
+  "openDecisions": 2
+}

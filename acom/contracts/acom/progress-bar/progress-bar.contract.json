@@ -1,0 +1,758 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "acom.progress-bar",
+  "name": "ProgressBar (adobe.com)",
+  "version": "2.0.0",
+  "status": "draft",
+  "description": "adobe.com's progressbar: Spectrum 2's s2.progress-bar with 1 opt-in treatment (the treatment prop). Every other value is Spectrum's. Derived from contracts/acom/progress-bar/progress-bar.defs.json; the reasons, evidence and a11y notes for each value are there. Kept in the defs only (the golden schema has no place for them): marquee-timer fill rtl.",
+  "semantics": {
+    "element": "div",
+    "role": "progressbar"
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "s",
+          "m",
+          "l",
+          "xl"
+        ]
+      },
+      "description": "The size of the progress bar.",
+      "default": "\"m\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": "When true, the bar runs a looping fill animation and all four `aria-value*` attributes are omitted from the DOM. The visible value text is also omitted.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "indeterminate"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "value"
+        }
+      }
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "default": "0",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "minValue"
+        }
+      }
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "default": "100",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "maxValue"
+        }
+      }
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "accessibleLabel"
+        }
+      }
+    },
+    {
+      "name": "valueLabel",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "valueLabel"
+        }
+      }
+    },
+    {
+      "name": "formatOptions",
+      "type": "text",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "formatOptions"
+        }
+      }
+    },
+    {
+      "name": "labelPosition",
+      "type": {
+        "enum": [
+          "top",
+          "side"
+        ]
+      },
+      "default": "\"top\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "labelPosition"
+        }
+      }
+    },
+    {
+      "name": "staticColor",
+      "type": {
+        "enum": [
+          "white",
+          "black"
+        ]
+      },
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "staticColor"
+        }
+      }
+    },
+    {
+      "name": "sanitizedMin",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "sanitizedMin"
+        }
+      }
+    },
+    {
+      "name": "sanitizedMax",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "sanitizedMax"
+        }
+      }
+    },
+    {
+      "name": "clampedValue",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "clampedValue"
+        }
+      }
+    },
+    {
+      "name": "fillPercent",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "fillPercent"
+        }
+      }
+    },
+    {
+      "name": "formattedValue",
+      "type": "text",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "formattedValue"
+        }
+      }
+    },
+    {
+      "name": "hasLabelSlotContent",
+      "type": "boolean",
+      "description": "Internal: computed by the element, not set by an author.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "hasLabelSlotContent"
+        }
+      }
+    },
+    {
+      "name": "hasDescriptionSlotContent",
+      "type": "boolean",
+      "description": "Internal: computed by the element, not set by an author.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "hasDescriptionSlotContent"
+        }
+      }
+    },
+    {
+      "name": "labelContainerId",
+      "type": "text",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "labelContainerId"
+        }
+      }
+    },
+    {
+      "name": "descriptionContainerId",
+      "type": "text",
+      "description": "Internal: computed by the element, not set by an author.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "descriptionContainerId"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "Visible label for the progress bar. Referenced via",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "Additional description text below the progress bar.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "treatment",
+      "description": "adobe.com's opt-in look, added in code as the data attribute data-treatment=\"<treatment>\". marquee-timer: The router marquee's tab timer: how long until the next slide. Decoration, so it is aria-hidden; the pause control carries the meaning. Needs size=s.",
+      "type": {
+        "enum": [
+          "none",
+          "marquee-timer"
+        ]
+      },
+      "default": "none",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "data-treatment",
+          "values": {
+            "none": null,
+            "marquee-timer": "marquee-timer"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "element": "div",
+      "literals": {
+        "display": "grid",
+        "inline-size": "100%",
+        "min-inline-size": "48px",
+        "max-inline-size": "768px",
+        "vertical-align": "top",
+        "box-sizing": "border-box",
+        "position": "relative",
+        "grid-template-areas": "\"label value\" \"track track\" \"description description\"",
+        "grid-template-columns": "1fr auto"
+      },
+      "literalsByProp": [
+        {
+          "prop": "labelPosition",
+          "map": {
+            "side": {
+              "grid-template-areas": "\"label track value\" \"description description description\"",
+              "grid-template-columns": "auto minmax(30%,1fr) auto",
+              "align-items": "center"
+            }
+          }
+        },
+        {
+          "prop": "treatment",
+          "map": {
+            "marquee-timer": {
+              "min-inline-size": "0"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "label": {
+          "element": "span",
+          "tokens": {
+            "font-size": "{swc.font.size.100}",
+            "color": "{swc.gray.700}"
+          },
+          "literals": {
+            "box-sizing": "border-box",
+            "margin-block-start": "7px",
+            "margin-block-end": "4px",
+            "line-height": "1.3",
+            "text-align": "start",
+            "word-wrap": "break-word",
+            "grid-area": "label"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}"
+                }
+              }
+            },
+            {
+              "prop": "staticColor",
+              "map": {
+                "white": {
+                  "color": "{swc.transparent.static.white.1000}"
+                },
+                "black": {
+                  "color": "{swc.transparent.static.black.1000}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "margin-block-start": "4px"
+                },
+                "l": {
+                  "margin-block-start": "10px"
+                },
+                "xl": {
+                  "margin-block-start": "13px"
+                }
+              }
+            },
+            {
+              "prop": "labelPosition",
+              "map": {
+                "side": {
+                  "grid-area": "label",
+                  "margin-block": "0",
+                  "margin-inline-end": "12px"
+                }
+              }
+            }
+          ]
+        },
+        "value": {
+          "element": "span",
+          "tokens": {
+            "font-size": "{swc.font.size.100}",
+            "color": "{swc.gray.700}"
+          },
+          "literals": {
+            "box-sizing": "border-box",
+            "margin-block-start": "7px",
+            "margin-block-end": "4px",
+            "line-height": "1.3",
+            "text-align": "start",
+            "word-wrap": "break-word",
+            "grid-area": "value",
+            "justify-self": "end",
+            "margin-inline-start": "12px",
+            "font-feature-settings": "\"tnum\"",
+            "font-variant-numeric": "tabular-nums",
+            "word-break": "normal"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}"
+                }
+              }
+            },
+            {
+              "prop": "staticColor",
+              "map": {
+                "white": {
+                  "color": "{swc.transparent.static.white.1000}"
+                },
+                "black": {
+                  "color": "{swc.transparent.static.black.1000}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "margin-block-start": "4px"
+                },
+                "l": {
+                  "margin-block-start": "10px"
+                },
+                "xl": {
+                  "margin-block-start": "13px"
+                }
+              }
+            },
+            {
+              "prop": "labelPosition",
+              "map": {
+                "side": {
+                  "grid-area": "value",
+                  "margin-block": "0",
+                  "margin-inline-start": "12px",
+                  "text-align": "end"
+                }
+              }
+            }
+          ]
+        },
+        "track": {
+          "element": "div",
+          "tokens": {
+            "block-size": "{swc.progress.bar.thickness.medium}",
+            "background-color": "{swc.gray.300}"
+          },
+          "literals": {
+            "box-sizing": "border-box",
+            "grid-area": "track",
+            "inline-size": "100%",
+            "border-radius": "calc(var(--swc-progress-bar-thickness-medium) / 2)",
+            "overflow": "hidden"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "block-size": "{swc.progress.bar.thickness.small}"
+                },
+                "l": {
+                  "block-size": "{swc.progress.bar.thickness.large}"
+                },
+                "xl": {
+                  "block-size": "{swc.progress.bar.thickness.extra.large}"
+                }
+              }
+            },
+            {
+              "prop": "staticColor",
+              "map": {
+                "white": {
+                  "background-color": "{swc.transparent.static.white.300}"
+                },
+                "black": {
+                  "background-color": "{swc.transparent.static.black.300}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "border-radius": "calc(var(--swc-progress-bar-thickness-small) / 2)"
+                },
+                "l": {
+                  "border-radius": "calc(var(--swc-progress-bar-thickness-large) / 2)"
+                },
+                "xl": {
+                  "border-radius": "calc(var(--swc-progress-bar-thickness-extra-large) / 2)"
+                }
+              }
+            },
+            {
+              "prop": "treatment",
+              "map": {
+                "marquee-timer": {
+                  "background-color": "transparent"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "fill": {
+              "element": "div",
+              "tokens": {
+                "block-size": "{swc.progress.bar.thickness.medium}",
+                "transition-duration": "{swc.animation.duration.2000}",
+                "background-color": "{swc.accent.color.900}"
+              },
+              "literals": {
+                "box-sizing": "border-box",
+                "min-inline-size": "3%",
+                "border-style": "none",
+                "border-radius": "calc(var(--swc-progress-bar-thickness-medium) / 2)",
+                "transition-property": "inline-size",
+                "inline-size": "var(--progress-bar-value, 0%)"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "size",
+                  "map": {
+                    "s": {
+                      "block-size": "{swc.progress.bar.thickness.small}"
+                    },
+                    "l": {
+                      "block-size": "{swc.progress.bar.thickness.large}"
+                    },
+                    "xl": {
+                      "block-size": "{swc.progress.bar.thickness.extra.large}"
+                    }
+                  }
+                },
+                {
+                  "prop": "staticColor",
+                  "map": {
+                    "white": {
+                      "background-color": "{swc.transparent.static.white.950}"
+                    },
+                    "black": {
+                      "background-color": "{swc.transparent.static.black.950}"
+                    }
+                  }
+                },
+                {
+                  "prop": "treatment",
+                  "map": {
+                    "marquee-timer": {
+                      "background-color": "{acom.brand.red}"
+                    }
+                  }
+                }
+              ],
+              "literalsByProp": [
+                {
+                  "prop": "size",
+                  "map": {
+                    "s": {
+                      "border-radius": "calc(var(--swc-progress-bar-thickness-small) / 2)"
+                    },
+                    "l": {
+                      "border-radius": "calc(var(--swc-progress-bar-thickness-large) / 2)"
+                    },
+                    "xl": {
+                      "border-radius": "calc(var(--swc-progress-bar-thickness-extra-large) / 2)"
+                    }
+                  }
+                },
+                {
+                  "prop": "treatment",
+                  "map": {
+                    "marquee-timer": {
+                      "inline-size": "100%",
+                      "min-inline-size": "0",
+                      "transform": "translateX(calc(var(--progress-bar-value, 0%) - 100%))"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "description": {
+          "element": "span",
+          "tokens": {
+            "font-size": "{swc.font.size.100}",
+            "color": "{swc.gray.700}"
+          },
+          "literals": {
+            "box-sizing": "border-box",
+            "grid-area": "description",
+            "margin-block-start": "4px",
+            "line-height": "1.3"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}"
+                }
+              }
+            },
+            {
+              "prop": "staticColor",
+              "map": {
+                "white": {
+                  "color": "{swc.transparent.static.white.1000}"
+                },
+                "black": {
+                  "color": "{swc.transparent.static.black.1000}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "progressbar",
+    "wcag": [
+      "1.3.1",
+      "4.1.2",
+      "1.4.11"
+    ],
+    "requiredAriaAttrs": [
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-valuemax"
+    ],
+    "notes": [
+      "Needs a name: aria-label, or aria-labelledby pointing at the label.",
+      "Indeterminate leaves out aria-valuenow.",
+      "1.4.11 Non-text contrast: the fill needs 3:1 against the track, and the track against the page. Over media use staticColor.",
+      "A progress bar that only marks time (the marquee's autoplay timer) is decoration, not status: aria-hidden, with the pause control carrying the meaning."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "@adobe/spectrum-wc/components/progress-bar",
+        "export": "ProgressBar"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:93a2391cc05bc75f672c0d24c2a19497de958a43db98f558c4e6eab26768dc38",
+    "source": {
+      "kind": "code",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:fd74ea9ce2cde818a9c5e17af41c03c2a48623ed6663168a3a05ae4c9ff7be4f"
+    }
+  }
+}

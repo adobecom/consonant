@@ -1,0 +1,44 @@
+@import url('../../divider/milo/divider.css');
+@import url('../../icon/milo/icon.css');
+@import url('../../list-view-item/milo/list-view-item.css');
+
+/* List updated — atom, generated from list-updated.contract.json.
+ * Applied by decorateListUpdated() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=list-updated --target=milo --system=spectrum */
+
+.s2a-list-updated [hidden],
+.s2a-list-updated[hidden] {
+  display: none !important;
+}
+
+.s2a-list-updated {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-200);
+}
+
+.s2a-list-updated .divider {
+  margin: 0;
+  border: 0;
+}
+
+.s2a-list-updated .title {
+  display: flex;
+  align-items: center;
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-bold-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-content-color-default);
+  gap: var(--s2-spacing-100);
+}
+
+.s2a-list-updated .items {
+  list-style: none;
+  margin: 0;
+  padding-block: 0;
+  padding-inline-end: 0;
+  padding-inline-start: var(--s2-spacing-400);
+}

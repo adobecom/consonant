@@ -1,0 +1,303 @@
+/* ActionButton — atom, generated from action-button.contract.json.
+ * Applied by decorateActionButton() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=action-button --target=milo --system=spectrum */
+
+.s2a-action-button [hidden],
+.s2a-action-button[hidden] {
+  display: none !important;
+}
+
+.s2a-action-button {
+  border: 0;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 0;
+  appearance: none;
+  display: inline-flex;
+  vertical-align: top;
+  box-sizing: border-box;
+  position: relative;
+  row-gap: 0;
+  column-gap: 0;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--s2-component-height-100);
+  padding-inline: calc(var(--s2-base-padding-horizontal-medium) - 1px); /* hardcoded: contract value, not a token */
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: 500;
+  line-height: round(down,1.3em,1px); /* hardcoded: contract value, not a token */
+  color: var(--s2-gray-800);
+  text-transform: none;
+  text-decoration: none;
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bw: 1px; /* hardcoded: contract value, not a token */
+  border-style: solid;
+  --s2a-action-button-bc: transparent;
+  border-start-start-radius: var(--s2-corner-radius-medium-size-medium);
+  border-start-end-radius: var(--s2-corner-radius-medium-size-medium);
+  border-end-start-radius: var(--s2-corner-radius-medium-size-medium);
+  border-end-end-radius: var(--s2-corner-radius-medium-size-medium);
+  overflow: visible;
+  cursor: default;
+  user-select: none;
+  transition-timing-function: var(--s2-animation-ease-in-out);
+  transition-duration: var(--s2-animation-duration-100);
+  transition-property: border-color,color,background-color,transform;
+  box-shadow: inset 0 0 0 var(--s2a-action-button-bw, 0) var(--s2a-action-button-bc, transparent);
+}
+
+.s2a-action-button:hover,
+.s2a-action-button[data-state="hover"] {
+  color: var(--s2-gray-900);
+  background-color: var(--s2-gray-200);
+  --s2a-action-button-bc: transparent;
+}
+
+.s2a-action-button:focus-visible,
+.s2a-action-button[data-state="focus"] {
+  color: var(--s2-gray-900);
+  background-color: var(--s2-gray-200);
+  --s2a-action-button-bc: transparent;
+  outline-width: 2px; /* hardcoded: contract value, not a token */
+  outline-style: solid;
+  outline-color: var(--s2-blue-800);
+  outline-offset: 2px; /* hardcoded: contract value, not a token */
+}
+
+.s2a-action-button:active,
+.s2a-action-button[data-state="active"] {
+  color: var(--s2-gray-900);
+  background-color: var(--s2-gray-200);
+  --s2a-action-button-bc: transparent;
+  transform: perspective(var(--s2-component-height-100)) translate3d(0, 0, -2px); /* hardcoded: contract value, not a token */
+  will-change: transform;
+}
+
+.s2a-action-button:disabled,
+.s2a-action-button[data-state="disabled"] {
+  color: var(--s2-gray-400);
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bc: transparent;
+  cursor: default;
+  transform: none;
+}
+
+.s2a-action-button[data-size="xs"] {
+  row-gap: 4px; /* hardcoded: contract value, not a token */
+  column-gap: 4px; /* hardcoded: contract value, not a token */
+  font-size: var(--s2-font-size-50);
+  min-block-size: var(--s2-component-height-50);
+  padding-inline: calc(var(--s2-base-padding-horizontal-extra-small) - 1px); /* hardcoded: contract value, not a token */
+  border-start-start-radius: var(--s2-corner-radius-medium-size-extra-small);
+  border-start-end-radius: var(--s2-corner-radius-medium-size-extra-small);
+  border-end-start-radius: var(--s2-corner-radius-medium-size-extra-small);
+  border-end-end-radius: var(--s2-corner-radius-medium-size-extra-small);
+}
+
+.s2a-action-button[data-size="s"] {
+  row-gap: 4px; /* hardcoded: contract value, not a token */
+  column-gap: 4px; /* hardcoded: contract value, not a token */
+  font-size: var(--s2-font-size-75);
+  min-block-size: var(--s2-component-height-75);
+  padding-inline: calc(var(--s2-base-padding-horizontal-small) - 1px); /* hardcoded: contract value, not a token */
+  border-start-start-radius: var(--s2-corner-radius-medium-size-small);
+  border-start-end-radius: var(--s2-corner-radius-medium-size-small);
+  border-end-start-radius: var(--s2-corner-radius-medium-size-small);
+  border-end-end-radius: var(--s2-corner-radius-medium-size-small);
+}
+
+.s2a-action-button[data-size="l"] {
+  row-gap: 6px; /* hardcoded: contract value, not a token */
+  column-gap: 6px; /* hardcoded: contract value, not a token */
+  font-size: var(--s2-font-size-200);
+  min-block-size: var(--s2-component-height-200);
+  padding-inline: calc(var(--s2-base-padding-horizontal-large) - 1px); /* hardcoded: contract value, not a token */
+  border-start-start-radius: var(--s2-corner-radius-medium-size-large);
+  border-start-end-radius: var(--s2-corner-radius-medium-size-large);
+  border-end-start-radius: var(--s2-corner-radius-medium-size-large);
+  border-end-end-radius: var(--s2-corner-radius-medium-size-large);
+}
+
+.s2a-action-button[data-size="xl"] {
+  row-gap: 6px; /* hardcoded: contract value, not a token */
+  column-gap: 6px; /* hardcoded: contract value, not a token */
+  font-size: var(--s2-font-size-300);
+  min-block-size: var(--s2-component-height-300);
+  padding-inline: calc(var(--s2-base-padding-horizontal-extra-large) - 1px); /* hardcoded: contract value, not a token */
+  border-start-start-radius: var(--s2-corner-radius-medium-size-extra-large);
+  border-start-end-radius: var(--s2-corner-radius-medium-size-extra-large);
+  border-end-start-radius: var(--s2-corner-radius-medium-size-extra-large);
+  border-end-end-radius: var(--s2-corner-radius-medium-size-extra-large);
+}
+
+.s2a-action-button[data-static-color="white"] {
+  color: var(--s2-transparent-static-white-900);
+  background-color: var(--s2-transparent-static-white-200);
+}
+
+.s2a-action-button[data-static-color="black"] {
+  color: var(--s2-transparent-static-black-900);
+  background-color: var(--s2-transparent-static-black-150);
+}
+
+.s2a-action-button[data-pending-active] {
+  color: var(--s2-gray-400);
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bc: transparent;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+}
+
+.s2a-action-button[data-quiet] {
+  background-color: transparent;
+}
+
+.s2a-action-button[data-static-color="white"]:hover,
+.s2a-action-button[data-static-color="white"][data-state="hover"] {
+  color: var(--s2-transparent-static-white-950);
+  background-color: var(--s2-transparent-static-white-300);
+}
+
+.s2a-action-button[data-static-color="black"]:hover,
+.s2a-action-button[data-static-color="black"][data-state="hover"] {
+  color: var(--s2-transparent-static-black-950);
+  background-color: var(--s2-transparent-static-black-200);
+}
+
+.s2a-action-button[data-pending-active]:hover,
+.s2a-action-button[data-pending-active][data-state="hover"] {
+  color: var(--s2-gray-400);
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bc: transparent;
+}
+
+.s2a-action-button[data-static-color="white"]:focus-visible,
+.s2a-action-button[data-static-color="white"][data-state="focus"] {
+  color: var(--s2-transparent-static-white-950);
+  background-color: var(--s2-transparent-static-white-300);
+  outline-color: var(--s2-transparent-static-white-1000);
+}
+
+.s2a-action-button[data-static-color="black"]:focus-visible,
+.s2a-action-button[data-static-color="black"][data-state="focus"] {
+  color: var(--s2-transparent-static-black-950);
+  background-color: var(--s2-transparent-static-black-200);
+  outline-color: var(--s2-transparent-static-black-1000);
+}
+
+.s2a-action-button[data-pending-active]:focus-visible,
+.s2a-action-button[data-pending-active][data-state="focus"] {
+  color: var(--s2-gray-400);
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bc: transparent;
+}
+
+.s2a-action-button[data-static-color="white"]:active,
+.s2a-action-button[data-static-color="white"][data-state="active"] {
+  color: var(--s2-transparent-static-white-950);
+  background-color: var(--s2-transparent-static-white-300);
+}
+
+.s2a-action-button[data-static-color="black"]:active,
+.s2a-action-button[data-static-color="black"][data-state="active"] {
+  color: var(--s2-transparent-static-black-950);
+  background-color: var(--s2-transparent-static-black-200);
+}
+
+.s2a-action-button[data-pending-active]:active,
+.s2a-action-button[data-pending-active][data-state="active"] {
+  color: var(--s2-gray-400);
+  background-color: var(--s2-gray-100);
+  --s2a-action-button-bc: transparent;
+  transform: none;
+}
+
+.s2a-action-button[data-static-color="white"]:disabled,
+.s2a-action-button[data-static-color="white"][data-state="disabled"] {
+  color: var(--s2-transparent-static-white-350);
+  background-color: var(--s2-transparent-static-white-200);
+}
+
+.s2a-action-button[data-static-color="black"]:disabled,
+.s2a-action-button[data-static-color="black"][data-state="disabled"] {
+  color: var(--s2-transparent-static-black-400);
+  background-color: var(--s2-transparent-static-black-150);
+}
+
+.s2a-action-button[data-quiet]:disabled,
+.s2a-action-button[data-quiet][data-state="disabled"] {
+  background-color: transparent;
+}
+
+.s2a-action-button[data-quiet][data-static-color="white"] {
+  background-color: transparent;
+}
+
+.s2a-action-button[data-quiet][data-static-color="black"] {
+  background-color: transparent;
+}
+
+.s2a-action-button .label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+}
+
+.s2a-action-button[data-pending-active] .label {
+  display: none;
+}
+
+.s2a-action-button .icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: center;
+  inline-size: var(--s2-workflow-icon-medium);
+  block-size: var(--s2-workflow-icon-medium);
+  --iconPrimary: currentColor;
+}
+
+.s2a-action-button .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s2a-action-button .icon > svg,
+.s2a-action-button .icon > [data-open-state] > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.s2a-action-button[data-size="xs"] .icon {
+  inline-size: var(--s2-workflow-icon-extra-small);
+  block-size: var(--s2-workflow-icon-extra-small);
+}
+
+.s2a-action-button[data-size="s"] .icon {
+  inline-size: var(--s2-workflow-icon-small);
+  block-size: var(--s2-workflow-icon-small);
+}
+
+.s2a-action-button[data-size="l"] .icon {
+  inline-size: var(--s2-workflow-icon-large);
+  block-size: var(--s2-workflow-icon-large);
+}
+
+.s2a-action-button[data-size="xl"] .icon {
+  inline-size: var(--s2-workflow-icon-extra-large);
+  block-size: var(--s2-workflow-icon-extra-large);
+}
+
+.s2a-action-button[data-pending-active] .icon {
+  display: none;
+}

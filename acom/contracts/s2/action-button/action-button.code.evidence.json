@@ -1,0 +1,1255 @@
+{
+  "$schema": "s2a-code-evidence/1",
+  "extractedAt": "2026-11-30T15:35:51.037Z",
+  "extractor": {
+    "script": "packages/components/scripts/code-evidence.mjs",
+    "version": "1"
+  },
+  "component": {
+    "slug": "action-button",
+    "name": "action-button",
+    "cssClass": null,
+    "importPath": "packages/spectrum2/src/action-button/action-button.js",
+    "exports": [
+      "ActionButton"
+    ],
+    "render": null,
+    "otherRenders": [],
+    "spec": null
+  },
+  "sources": {
+    "packages/spectrum2/src/action-button/action-button.js": "sha256:815967827fb21e77a5589e878d150c1a11ee1de4f4f57627744a6d9ae1816b6e",
+    "packages/spectrum2/src/action-button/action-button.css": "sha256:d6a4d5b11ec71e54f9e966bd406f1b3a308618e6e0ce741761882dbddfe30999",
+    "packages/spectrum2/src/action-button/action-button.d.ts": "sha256:72645d5e48306d164f98214550cd64b382fcce556b4016a071b0ec4f11531dfa"
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": "ButtonSize",
+      "default": "m",
+      "description": "The size of the button."
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "description": "Applies the quiet (low-emphasis) visual treatment."
+    },
+    {
+      "name": "staticColor",
+      "type": "enum",
+      "values": [
+        "white",
+        "black"
+      ],
+      "optional": true,
+      "description": "Static color treatment for display over colored or image backgrounds."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Whether the button is disabled. Removes focusability and prevents interaction."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "optional": true,
+      "description": "Accessible label forwarded to the internal `<button>` element as `aria-label`. Required for icon-only buttons, which have no visible text."
+    },
+    {
+      "name": "pending",
+      "type": "boolean"
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "pendingActive",
+      "type": "boolean"
+    },
+    {
+      "name": "default",
+      "type": "slot",
+      "description": "Visible button label."
+    },
+    {
+      "name": "icon",
+      "type": "slot",
+      "description": "Optional leading icon displayed before the label."
+    }
+  ],
+  "attributes": {},
+  "parts": {
+    "template": [
+      "swc-ActionButton",
+      "swc-ActionButton-label"
+    ],
+    "stylesheet": [
+      "swc-ActionButton",
+      "swc-ActionButton--hasIcon",
+      "swc-ActionButton--iconOnly",
+      "swc-ActionButton--pendingActive",
+      "swc-ActionButton-label",
+      "swc-PendingSpinner"
+    ],
+    "runtime": [],
+    "own": [
+      "swc-ActionButton",
+      "swc-ActionButton-label"
+    ]
+  },
+  "declarations": {
+    "element": "swc-action-button",
+    "slots": [
+      {
+        "name": "default",
+        "description": "Visible button label."
+      },
+      {
+        "name": "icon",
+        "description": "Optional leading icon displayed before the label."
+      }
+    ],
+    "cssProps": [
+      "--swc-action-button-background-color-default",
+      "--swc-action-button-background-color-disabled",
+      "--swc-action-button-background-color-down",
+      "--swc-action-button-background-color-focus",
+      "--swc-action-button-background-color-hover",
+      "--swc-action-button-border-color-default",
+      "--swc-action-button-border-color-disabled",
+      "--swc-action-button-border-color-down",
+      "--swc-action-button-border-color-focus",
+      "--swc-action-button-border-color-hover",
+      "--swc-action-button-border-end-end-radius",
+      "--swc-action-button-border-end-start-radius",
+      "--swc-action-button-border-radius",
+      "--swc-action-button-border-start-end-radius",
+      "--swc-action-button-border-start-start-radius",
+      "--swc-action-button-content-color-default",
+      "--swc-action-button-content-color-disabled",
+      "--swc-action-button-content-color-down",
+      "--swc-action-button-content-color-focus",
+      "--swc-action-button-content-color-hover",
+      "--swc-action-button-down-state-transform",
+      "--swc-action-button-edge-to-text",
+      "--swc-action-button-edge-to-visual",
+      "--swc-action-button-edge-to-visual-only",
+      "--swc-action-button-focus-indicator-color",
+      "--swc-action-button-font-size",
+      "--swc-action-button-gap",
+      "--swc-action-button-icon-block-size",
+      "--swc-action-button-icon-inline-size",
+      "--swc-action-button-icon-size",
+      "--swc-action-button-min-block-size"
+    ]
+  },
+  "aria": {
+    "roles": [],
+    "attributes": [
+      "aria-disabled",
+      "aria-expanded",
+      "aria-haspopup",
+      "aria-label"
+    ],
+    "tags": [
+      "button"
+    ]
+  },
+  "imports": [
+    "../../_virtual/_@oxc-project_runtime@0.124.0/helpers/decorate.js",
+    "../../stylesheets/_lit-styles/pending-spinner.js",
+    "./action-button.js"
+  ],
+  "tokens": {
+    "references": {
+      "--swc-action-button-background-color-default": {
+        "fallback": true
+      },
+      "--swc-action-button-background-color-disabled": {
+        "fallback": true
+      },
+      "--swc-action-button-background-color-down": {
+        "fallback": true
+      },
+      "--swc-action-button-background-color-focus": {
+        "fallback": true
+      },
+      "--swc-action-button-background-color-hover": {
+        "fallback": true
+      },
+      "--swc-action-button-border-color-default": {
+        "fallback": true
+      },
+      "--swc-action-button-border-color-disabled": {
+        "fallback": true
+      },
+      "--swc-action-button-border-color-down": {
+        "fallback": true
+      },
+      "--swc-action-button-border-color-focus": {
+        "fallback": true
+      },
+      "--swc-action-button-border-color-hover": {
+        "fallback": true
+      },
+      "--swc-action-button-border-end-end-radius": {
+        "fallback": true
+      },
+      "--swc-action-button-border-end-start-radius": {
+        "fallback": true
+      },
+      "--swc-action-button-border-radius": {
+        "fallback": true
+      },
+      "--swc-action-button-border-start-end-radius": {
+        "fallback": true
+      },
+      "--swc-action-button-border-start-start-radius": {
+        "fallback": true
+      },
+      "--swc-action-button-content-color-default": {
+        "fallback": true
+      },
+      "--swc-action-button-content-color-disabled": {
+        "fallback": true
+      },
+      "--swc-action-button-content-color-down": {
+        "fallback": true
+      },
+      "--swc-action-button-content-color-focus": {
+        "fallback": true
+      },
+      "--swc-action-button-content-color-hover": {
+        "fallback": true
+      },
+      "--swc-action-button-down-state-transform": {
+        "fallback": true
+      },
+      "--swc-action-button-edge-to-text": {
+        "fallback": true
+      },
+      "--swc-action-button-edge-to-visual": {
+        "fallback": true
+      },
+      "--swc-action-button-edge-to-visual-only": {
+        "fallback": true
+      },
+      "--swc-action-button-focus-indicator-color": {
+        "fallback": true
+      },
+      "--swc-action-button-font-size": {
+        "fallback": true
+      },
+      "--swc-action-button-gap": {
+        "fallback": true
+      },
+      "--swc-action-button-icon-block-size": {
+        "fallback": true
+      },
+      "--swc-action-button-icon-inline-size": {
+        "fallback": true
+      },
+      "--swc-action-button-icon-size": {
+        "fallback": true
+      },
+      "--swc-action-button-min-block-size": {
+        "fallback": true
+      },
+      "--swc-base-padding-horizontal-extra-large": {
+        "fallback": false
+      },
+      "--swc-base-padding-horizontal-large": {
+        "fallback": false
+      },
+      "--swc-base-padding-horizontal-medium": {
+        "fallback": false
+      },
+      "--swc-base-padding-horizontal-small": {
+        "fallback": false
+      },
+      "--swc-blue-800": {
+        "fallback": false
+      },
+      "--swc-component-height-100": {
+        "fallback": false
+      },
+      "--swc-component-height-200": {
+        "fallback": false
+      },
+      "--swc-component-height-300": {
+        "fallback": false
+      },
+      "--swc-component-height-50": {
+        "fallback": false
+      },
+      "--swc-component-height-75": {
+        "fallback": false
+      },
+      "--swc-font-size-100": {
+        "fallback": false
+      },
+      "--swc-font-size-200": {
+        "fallback": false
+      },
+      "--swc-font-size-300": {
+        "fallback": false
+      },
+      "--swc-font-size-50": {
+        "fallback": false
+      },
+      "--swc-font-size-75": {
+        "fallback": false
+      },
+      "--swc-gray-100": {
+        "fallback": false
+      },
+      "--swc-gray-200": {
+        "fallback": false
+      },
+      "--swc-gray-400": {
+        "fallback": false
+      },
+      "--swc-gray-800": {
+        "fallback": false
+      },
+      "--swc-gray-900": {
+        "fallback": false
+      },
+      "--swc-pending-inline-size": {
+        "fallback": false
+      },
+      "--swc-sans-font-family-stack": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-1000": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-150": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-400": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-1000": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-200": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-350": {
+        "fallback": false
+      },
+      "--swc-workflow-icon-extra-large": {
+        "fallback": false
+      },
+      "--swc-workflow-icon-extra-small": {
+        "fallback": false
+      },
+      "--swc-workflow-icon-large": {
+        "fallback": false
+      },
+      "--swc-workflow-icon-medium": {
+        "fallback": false
+      },
+      "--swc-workflow-icon-small": {
+        "fallback": false
+      }
+    },
+    "custom": [],
+    "raw": []
+  },
+  "stylesheet": {
+    "rules": [
+      {
+        "selector": ":host",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "inline-block"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "top"
+          }
+        ]
+      },
+      {
+        "selector": "*",
+        "declarations": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton",
+        "declarations": [
+          {
+            "prop": "--_swc-action-button-border-width",
+            "value": "1px"
+          },
+          {
+            "prop": "--_swc-action-button-min-block-size",
+            "value": "var(--swc-action-button-min-block-size, var(--swc-component-height-100))"
+          },
+          {
+            "prop": "--_swc-action-button-border-radius",
+            "value": "var(--swc-action-button-border-radius, 8px)"
+          },
+          {
+            "prop": "-webkit-tap-highlight-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--swc-action-button-gap, 6px)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "min-block-size",
+            "value": "var(--_swc-action-button-min-block-size)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--swc-action-button-edge-to-text, var(--swc-base-padding-horizontal-medium)) - var(--_swc-action-button-border-width))"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--swc-sans-font-family-stack)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--swc-action-button-font-size, var(--swc-font-size-100))"
+          },
+          {
+            "prop": "font-weight",
+            "value": "500"
+          },
+          {
+            "prop": "line-height",
+            "value": "round(down,1.3em,1px)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-default, var(--swc-gray-800))"
+          },
+          {
+            "prop": "text-transform",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-default, var(--swc-gray-100))"
+          },
+          {
+            "prop": "border",
+            "value": "var(--_swc-action-button-border-width) solid var(--swc-action-button-border-color-default, transparent)"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--swc-action-button-border-start-start-radius, var(--_swc-action-button-border-radius))"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--swc-action-button-border-start-end-radius, var(--_swc-action-button-border-radius))"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--swc-action-button-border-end-start-radius, var(--_swc-action-button-border-radius))"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--swc-action-button-border-end-end-radius, var(--_swc-action-button-border-radius))"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "-webkit-user-select",
+            "value": "none"
+          },
+          {
+            "prop": "-moz-user-select",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "cubic-bezier(.45,0,.4,1)"
+          },
+          {
+            "prop": "transition-duration",
+            "value": ".13s"
+          },
+          {
+            "prop": "transition-property",
+            "value": "border-color,color,background-color,transform"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton",
+        "declarations": [
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton:hover",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-hover, var(--swc-gray-900))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-hover, var(--swc-gray-200))"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--swc-action-button-border-color-hover, transparent)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton:focus-visible",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-focus, var(--swc-gray-900))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-focus, var(--swc-gray-200))"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--swc-action-button-border-color-focus, transparent)"
+          },
+          {
+            "prop": "outline",
+            "value": "2px solid var(--swc-action-button-focus-indicator-color, var(--swc-blue-800))"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "2px"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton:active",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-down, var(--swc-gray-900))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-down, var(--swc-gray-200))"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--swc-action-button-border-color-down, transparent)"
+          },
+          {
+            "prop": "transform",
+            "value": "var(--swc-action-button-down-state-transform, perspective(var(--_swc-action-button-min-block-size)) translate3d(0, 0, -2px))"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton:disabled:is(*,:hover)",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ":host([aria-disabled=\"true\"]) .swc-ActionButton:is(*,:hover)",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton-label",
+        "declarations": [
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--hasIcon .swc-ActionButton-label",
+        "declarations": [
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ]
+      },
+      {
+        "selector": "slot[name=icon]::slotted(*),.swc-PendingSpinner",
+        "declarations": [
+          {
+            "prop": "--_swc-action-button-icon-size",
+            "value": "var(--swc-action-button-icon-size, var(--swc-workflow-icon-medium))"
+          },
+          {
+            "prop": "--_swc-action-button-icon-block-size",
+            "value": "var(--swc-action-button-icon-block-size, var(--_swc-action-button-icon-size))"
+          },
+          {
+            "prop": "--_swc-pending-spinner-size",
+            "value": "var(--_swc-action-button-icon-size)"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "align-self",
+            "value": "center"
+          },
+          {
+            "prop": "inline-size",
+            "value": "var(--swc-action-button-icon-inline-size, var(--_swc-action-button-icon-size))"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--_swc-action-button-icon-block-size)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--swc-action-button-edge-to-visual, var(--swc-base-padding-horizontal-medium)) - var(--swc-action-button-edge-to-text, var(--swc-base-padding-horizontal-medium)))"
+          }
+        ]
+      },
+      {
+        "selector": "slot[name=icon]::slotted(*)",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "fill",
+            "value": "currentcolor"
+          }
+        ]
+      },
+      {
+        "selector": "slot[name=icon]::slotted(swc-avatar)",
+        "declarations": [
+          {
+            "prop": "--swc-avatar-size",
+            "value": "var(--_swc-action-button-icon-size)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"xs\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-min-block-size",
+            "value": "var(--swc-component-height-50)"
+          },
+          {
+            "prop": "--swc-action-button-font-size",
+            "value": "var(--swc-font-size-50)"
+          },
+          {
+            "prop": "--swc-action-button-gap",
+            "value": "4px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-text",
+            "value": "8px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual",
+            "value": "8px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual-only",
+            "value": "3px"
+          },
+          {
+            "prop": "--swc-action-button-icon-size",
+            "value": "var(--swc-workflow-icon-extra-small)"
+          },
+          {
+            "prop": "--swc-action-button-border-radius",
+            "value": "6px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"s\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-min-block-size",
+            "value": "var(--swc-component-height-75)"
+          },
+          {
+            "prop": "--swc-action-button-font-size",
+            "value": "var(--swc-font-size-75)"
+          },
+          {
+            "prop": "--swc-action-button-gap",
+            "value": "4px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-text",
+            "value": "var(--swc-base-padding-horizontal-small)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual",
+            "value": "var(--swc-base-padding-horizontal-small)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual-only",
+            "value": "4px"
+          },
+          {
+            "prop": "--swc-action-button-icon-size",
+            "value": "var(--swc-workflow-icon-small)"
+          },
+          {
+            "prop": "--swc-action-button-border-radius",
+            "value": "7px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"l\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-min-block-size",
+            "value": "var(--swc-component-height-200)"
+          },
+          {
+            "prop": "--swc-action-button-font-size",
+            "value": "var(--swc-font-size-200)"
+          },
+          {
+            "prop": "--swc-action-button-gap",
+            "value": "6px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-text",
+            "value": "var(--swc-base-padding-horizontal-large)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual",
+            "value": "var(--swc-base-padding-horizontal-large)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual-only",
+            "value": "10px"
+          },
+          {
+            "prop": "--swc-action-button-icon-size",
+            "value": "var(--swc-workflow-icon-large)"
+          },
+          {
+            "prop": "--swc-action-button-border-radius",
+            "value": "9px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"xl\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-min-block-size",
+            "value": "var(--swc-component-height-300)"
+          },
+          {
+            "prop": "--swc-action-button-font-size",
+            "value": "var(--swc-font-size-300)"
+          },
+          {
+            "prop": "--swc-action-button-gap",
+            "value": "6px"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-text",
+            "value": "var(--swc-base-padding-horizontal-extra-large)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual",
+            "value": "var(--swc-base-padding-horizontal-extra-large)"
+          },
+          {
+            "prop": "--swc-action-button-edge-to-visual-only",
+            "value": "13px"
+          },
+          {
+            "prop": "--swc-action-button-icon-size",
+            "value": "var(--swc-workflow-icon-extra-large)"
+          },
+          {
+            "prop": "--swc-action-button-border-radius",
+            "value": "10px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([quiet])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "transparent"
+          },
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "transparent"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"white\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-focus-indicator-color",
+            "value": "var(--swc-transparent-static-white-1000)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "rgba(255, 255, 255, .12)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-hover",
+            "value": "rgba(255, 255, 255, .16)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-down",
+            "value": "rgba(255, 255, 255, .16)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-focus",
+            "value": "rgba(255, 255, 255, .16)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "var(--swc-transparent-static-white-200)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-default",
+            "value": "rgba(255, 255, 255, .8)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-hover",
+            "value": "rgba(255, 255, 255, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-down",
+            "value": "rgba(255, 255, 255, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-focus",
+            "value": "rgba(255, 255, 255, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-disabled",
+            "value": "var(--swc-transparent-static-white-350)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"white\"][quiet])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "transparent"
+          },
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "rgba(255, 255, 255, 0)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"black\"])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-focus-indicator-color",
+            "value": "var(--swc-transparent-static-black-1000)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "rgba(0, 0, 0, .08)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-hover",
+            "value": "rgba(0, 0, 0, .12)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-down",
+            "value": "rgba(0, 0, 0, .12)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-focus",
+            "value": "rgba(0, 0, 0, .12)"
+          },
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "var(--swc-transparent-static-black-150)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-default",
+            "value": "rgba(0, 0, 0, .8)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-hover",
+            "value": "rgba(0, 0, 0, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-down",
+            "value": "rgba(0, 0, 0, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-focus",
+            "value": "rgba(0, 0, 0, .96)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-disabled",
+            "value": "var(--swc-transparent-static-black-400)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"black\"][quiet])",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "transparent"
+          },
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--iconOnly",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-gap",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--swc-action-button-edge-to-visual-only, 7px) - var(--_swc-action-button-border-width))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--iconOnly slot[name=icon]::slotted(*)",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-edge-to-visual",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--pendingActive",
+        "declarations": [
+          {
+            "prop": "--swc-action-button-down-state-transform",
+            "value": "none"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "inline-size",
+            "value": "var(--swc-pending-inline-size)"
+          },
+          {
+            "prop": "transition",
+            "value": "none"
+          },
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "--swc-action-button-background-color-hover",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "--swc-action-button-background-color-down",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "--swc-action-button-background-color-focus",
+            "value": "var(--swc-action-button-background-color-disabled, var(--swc-gray-100))"
+          },
+          {
+            "prop": "--swc-action-button-border-color-default",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "--swc-action-button-border-color-hover",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "--swc-action-button-border-color-down",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "--swc-action-button-border-color-focus",
+            "value": "var(--swc-action-button-border-color-disabled, transparent)"
+          },
+          {
+            "prop": "--swc-action-button-content-color-default",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          },
+          {
+            "prop": "--swc-action-button-content-color-hover",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          },
+          {
+            "prop": "--swc-action-button-content-color-down",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          },
+          {
+            "prop": "--swc-action-button-content-color-focus",
+            "value": "var(--swc-action-button-content-color-disabled, var(--swc-gray-400))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--pendingActive .swc-ActionButton-label,.swc-ActionButton--pendingActive slot[name=icon]::slotted(*)",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton",
+        "context": [
+          "@media (prefers-reduced-motion:reduce)"
+        ],
+        "declarations": [
+          {
+            "prop": "transition-duration",
+            "value": "0ms"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton",
+        "context": [
+          "@media (forced-colors:active)"
+        ],
+        "declarations": [
+          {
+            "prop": "border-color",
+            "value": "ButtonBorder"
+          }
+        ]
+      },
+      {
+        "selector": ":host([aria-disabled=\"true\"])",
+        "context": [
+          "@media (forced-colors:active)"
+        ],
+        "declarations": [
+          {
+            "prop": "--swc-action-button-background-color-disabled",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "--swc-action-button-content-color-disabled",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-border-color-disabled",
+            "value": "GrayText"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-ActionButton--pendingActive",
+        "context": [
+          "@media (forced-colors:active)"
+        ],
+        "declarations": [
+          {
+            "prop": "--swc-action-button-background-color-default",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "--swc-action-button-background-color-hover",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "--swc-action-button-background-color-down",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "--swc-action-button-background-color-focus",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "--swc-action-button-border-color-default",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-border-color-hover",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-border-color-down",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-border-color-focus",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-content-color-default",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-content-color-hover",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-content-color-down",
+            "value": "GrayText"
+          },
+          {
+            "prop": "--swc-action-button-content-color-focus",
+            "value": "GrayText"
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    ":active",
+    ":disabled",
+    ":focus",
+    ":hover",
+    "[aria-disabled=\"true\"]"
+  ],
+  "queries": [
+    "@media (forced-colors:active)",
+    "@media (prefers-reduced-motion:reduce)"
+  ],
+  "stories": [],
+  "counts": {
+    "props": 10,
+    "attributes": 0,
+    "parts": 2,
+    "tokenReferences": 64,
+    "tokenReferencesWithoutFallback": 33,
+    "raw": 0,
+    "stories": 0,
+    "storiesWithErrors": 0
+  },
+  "provenance": {
+    "hash": "sha256:c9e3a98511ad4ceba3063102b82548408ee1e8927d4b8d2c2f3e1208b19aa680"
+  }
+}

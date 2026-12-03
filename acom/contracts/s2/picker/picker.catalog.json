@@ -1,0 +1,48 @@
+{
+  "id": "s2a.picker",
+  "name": "Picker",
+  "slug": "picker",
+  "tier": "atom",
+  "status": "curated-draft",
+  "description": "Picker, from the S2 Figma library. Adobe ships no web code for it, so this contract is the only code path: the design is the evidence and Milo gets a native select styled to it.",
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "lever": true
+    }
+  ],
+  "parts": [
+    "root",
+    "root.field",
+    "root.value",
+    "root.chevron",
+    "root.help-text"
+  ],
+  "slots": [],
+  "tokens": 74,
+  "a11y": {
+    "role": "combobox",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "1.4.11"
+    ]
+  },
+  "anchors": {
+    "code": {
+      "importPath": "",
+      "export": "",
+      "controller": null,
+      "cssClass": "s2a-picker"
+    },
+    "figma": "10109:92114"
+  },
+  "openDecisions": 3
+}

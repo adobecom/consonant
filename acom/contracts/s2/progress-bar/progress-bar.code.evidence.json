@@ -1,0 +1,1011 @@
+{
+  "$schema": "s2a-code-evidence/1",
+  "extractedAt": "2026-11-30T15:53:14.069Z",
+  "extractor": {
+    "script": "packages/components/scripts/code-evidence.mjs",
+    "version": "1"
+  },
+  "component": {
+    "slug": "progress-bar",
+    "name": "ProgressBar",
+    "cssClass": "swc-LinearProgress",
+    "importPath": "packages/spectrum2/src/progress-bar/progress-bar.js",
+    "exports": [
+      "ProgressBar"
+    ],
+    "render": null,
+    "otherRenders": [],
+    "spec": {
+      "path": "packages/components/src/progress-bar/progress-bar.spec.json",
+      "storybookId": null,
+      "figmaNodeId": null
+    }
+  },
+  "sources": {
+    "packages/spectrum2/src/progress-bar/progress-bar.js": "sha256:ef8a8724efd86d06585f07f326f98fa8ffa6d03fd6e1f76377de32537e00c75d",
+    "packages/spectrum2/src/progress-bar/progress-bar.css": "sha256:c43aadd6faf63fbf221f1d9211cce59b778024c40042c454862f5e727bc53f9b",
+    "packages/spectrum2/src/progress-bar/progress-bar.d.ts": "sha256:edbe86955bf7df2cccbc6ccac9ea3785163cc427c01b30562ee2b3c7f0c7a869"
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "default": "m",
+      "description": "The size of the progress bar."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, the bar runs a looping fill animation and all four `aria-value*` attributes are omitted from the DOM. The visible value text is also omitted."
+    },
+    {
+      "name": "value",
+      "type": "number"
+    },
+    {
+      "name": "minValue",
+      "type": "number"
+    },
+    {
+      "name": "maxValue",
+      "type": "number"
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string"
+    },
+    {
+      "name": "valueLabel",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "formatOptions",
+      "type": "Intl.NumberFormatOptions",
+      "optional": true
+    },
+    {
+      "name": "labelPosition",
+      "type": "enum",
+      "values": [
+        "top",
+        "side"
+      ]
+    },
+    {
+      "name": "staticColor",
+      "type": "enum",
+      "values": [
+        "white",
+        "black"
+      ],
+      "optional": true
+    },
+    {
+      "name": "sanitizedMin",
+      "type": "number"
+    },
+    {
+      "name": "sanitizedMax",
+      "type": "number"
+    },
+    {
+      "name": "clampedValue",
+      "type": "number"
+    },
+    {
+      "name": "fillPercent",
+      "type": "number"
+    },
+    {
+      "name": "formattedValue",
+      "type": "string"
+    },
+    {
+      "name": "hasLabelSlotContent",
+      "type": "boolean"
+    },
+    {
+      "name": "hasDescriptionSlotContent",
+      "type": "boolean"
+    },
+    {
+      "name": "labelContainerId",
+      "type": "string"
+    },
+    {
+      "name": "descriptionContainerId",
+      "type": "string"
+    },
+    {
+      "name": "label",
+      "type": "slot",
+      "description": "Visible label for the progress bar. Referenced via"
+    },
+    {
+      "name": "description",
+      "type": "slot",
+      "description": "Additional description text below the progress bar."
+    }
+  ],
+  "attributes": {
+    "data-theme": {
+      "values": [
+        "dark"
+      ],
+      "dynamic": false,
+      "sources": [
+        "runtime"
+      ],
+      "onRoot": false
+    }
+  },
+  "parts": {
+    "template": [
+      "swc-LinearProgress",
+      "swc-LinearProgress-description",
+      "swc-LinearProgress-fill",
+      "swc-LinearProgress-label",
+      "swc-LinearProgress-track",
+      "swc-LinearProgress-value"
+    ],
+    "stylesheet": [
+      "swc-LinearProgress",
+      "swc-LinearProgress-description",
+      "swc-LinearProgress-fill",
+      "swc-LinearProgress-label",
+      "swc-LinearProgress-track",
+      "swc-LinearProgress-value"
+    ],
+    "runtime": [
+      "c-progress-bar",
+      "c-progress-bar__fill"
+    ],
+    "own": [
+      "swc-LinearProgress",
+      "swc-LinearProgress-description",
+      "swc-LinearProgress-fill",
+      "swc-LinearProgress-label",
+      "swc-LinearProgress-track",
+      "swc-LinearProgress-value"
+    ]
+  },
+  "declarations": {
+    "element": "swc-progress-bar",
+    "slots": [
+      {
+        "name": "label",
+        "description": "Visible label for the progress bar. Referenced via"
+      },
+      {
+        "name": "description",
+        "description": "Additional description text below the progress bar."
+      }
+    ],
+    "cssProps": [
+      "--swc-linear-progress-fill-color",
+      "--swc-linear-progress-font-size",
+      "--swc-linear-progress-text-color",
+      "--swc-linear-progress-thickness",
+      "--swc-linear-progress-top-to-text",
+      "--swc-linear-progress-track-color"
+    ]
+  },
+  "aria": {
+    "roles": [
+      "progressbar"
+    ],
+    "attributes": [
+      "aria-describedby",
+      "aria-label",
+      "aria-labelledby",
+      "aria-valuemax",
+      "aria-valuemin",
+      "aria-valuenow",
+      "aria-valuetext"
+    ],
+    "tags": []
+  },
+  "imports": [
+    "../../stylesheets/_lit-styles/linear-progress-base.js",
+    "./progress-bar.js"
+  ],
+  "tokens": {
+    "references": {
+      "--swc-accent-color-900": {
+        "fallback": false
+      },
+      "--swc-font-size-100": {
+        "fallback": false
+      },
+      "--swc-font-size-200": {
+        "fallback": false
+      },
+      "--swc-font-size-300": {
+        "fallback": false
+      },
+      "--swc-font-size-75": {
+        "fallback": false
+      },
+      "--swc-gray-300": {
+        "fallback": false
+      },
+      "--swc-gray-700": {
+        "fallback": false
+      },
+      "--swc-linear-progress-fill-color": {
+        "fallback": true
+      },
+      "--swc-linear-progress-font-size": {
+        "fallback": true
+      },
+      "--swc-linear-progress-text-color": {
+        "fallback": true
+      },
+      "--swc-linear-progress-thickness": {
+        "fallback": true
+      },
+      "--swc-linear-progress-top-to-text": {
+        "fallback": true
+      },
+      "--swc-linear-progress-track-color": {
+        "fallback": true
+      },
+      "--swc-progress-bar-thickness-extra-large": {
+        "fallback": false
+      },
+      "--swc-progress-bar-thickness-large": {
+        "fallback": false
+      },
+      "--swc-progress-bar-thickness-medium": {
+        "fallback": false
+      },
+      "--swc-progress-bar-thickness-small": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-1000": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-300": {
+        "fallback": false
+      },
+      "--swc-transparent-static-black-950": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-1000": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-300": {
+        "fallback": false
+      },
+      "--swc-transparent-static-white-950": {
+        "fallback": false
+      }
+    },
+    "custom": [],
+    "raw": []
+  },
+  "stylesheet": {
+    "rules": [
+      {
+        "selector": ":host",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "inline-block"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "48px"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "768px"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "top"
+          }
+        ]
+      },
+      {
+        "selector": "*",
+        "declarations": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress",
+        "declarations": [
+          {
+            "prop": "--_swc-linear-progress-corner-radius",
+            "value": "calc(var(--swc-linear-progress-thickness, var(--swc-progress-bar-thickness-medium)) / 2)"
+          },
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "grid-template-areas",
+            "value": "\"label value\" \"track track\" \"description description\""
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "1fr auto"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-label,.swc-LinearProgress-value",
+        "declarations": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--swc-linear-progress-top-to-text, 7px)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "4px"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--swc-linear-progress-font-size, var(--swc-font-size-100))"
+          },
+          {
+            "prop": "line-height",
+            "value": "1.3"
+          },
+          {
+            "prop": "color",
+            "value": "var(--swc-linear-progress-text-color, var(--swc-gray-700))"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "word-wrap",
+            "value": "break-word"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-label:lang(ja), .swc-LinearProgress-label:lang(zh), .swc-LinearProgress-label:lang(ko), .swc-LinearProgress-value:lang(ja), .swc-LinearProgress-value:lang(zh), .swc-LinearProgress-value:lang(ko)",
+        "nestedIn": ".swc-LinearProgress-label,.swc-LinearProgress-value",
+        "declarations": [
+          {
+            "prop": "line-height",
+            "value": "1.5"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-label",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "label"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-value",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "value"
+          },
+          {
+            "prop": "justify-self",
+            "value": "end"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "12px"
+          },
+          {
+            "prop": "font-feature-settings",
+            "value": "\"tnum\""
+          },
+          {
+            "prop": "font-variant-numeric",
+            "value": "tabular-nums"
+          },
+          {
+            "prop": "word-break",
+            "value": "normal"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-track",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "track"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--swc-linear-progress-thickness, var(--swc-progress-bar-thickness-medium))"
+          },
+          {
+            "prop": "background",
+            "value": "var(--swc-linear-progress-track-color, var(--swc-gray-300))"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_swc-linear-progress-corner-radius)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-fill",
+        "declarations": [
+          {
+            "prop": "min-inline-size",
+            "value": "3%"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--swc-linear-progress-thickness, var(--swc-progress-bar-thickness-medium))"
+          },
+          {
+            "prop": "background",
+            "value": "var(--swc-linear-progress-fill-color, var(--swc-accent-color-900))"
+          },
+          {
+            "prop": "border",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_swc-linear-progress-corner-radius)"
+          },
+          {
+            "prop": "transition",
+            "value": "inline-size 1s"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-description",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "description"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "4px"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--swc-linear-progress-font-size, var(--swc-font-size-100))"
+          },
+          {
+            "prop": "line-height",
+            "value": "1.3"
+          },
+          {
+            "prop": "color",
+            "value": "var(--swc-linear-progress-text-color, var(--swc-gray-700))"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"s\"])",
+        "declarations": [
+          {
+            "prop": "--swc-linear-progress-thickness",
+            "value": "var(--swc-progress-bar-thickness-small)"
+          },
+          {
+            "prop": "--swc-linear-progress-font-size",
+            "value": "var(--swc-font-size-75)"
+          },
+          {
+            "prop": "--swc-linear-progress-top-to-text",
+            "value": "4px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"l\"])",
+        "declarations": [
+          {
+            "prop": "--swc-linear-progress-thickness",
+            "value": "var(--swc-progress-bar-thickness-large)"
+          },
+          {
+            "prop": "--swc-linear-progress-font-size",
+            "value": "var(--swc-font-size-200)"
+          },
+          {
+            "prop": "--swc-linear-progress-top-to-text",
+            "value": "10px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"xl\"])",
+        "declarations": [
+          {
+            "prop": "--swc-linear-progress-thickness",
+            "value": "var(--swc-progress-bar-thickness-extra-large)"
+          },
+          {
+            "prop": "--swc-linear-progress-font-size",
+            "value": "var(--swc-font-size-300)"
+          },
+          {
+            "prop": "--swc-linear-progress-top-to-text",
+            "value": "13px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([label-position=\"side\"]) .swc-LinearProgress",
+        "declarations": [
+          {
+            "prop": "grid-template-areas",
+            "value": "\"label track value\" \"description description description\""
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "auto minmax(30%,1fr) auto"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ]
+      },
+      {
+        "selector": ":host([label-position=\"side\"]) .swc-LinearProgress-label",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "label"
+          },
+          {
+            "prop": "margin-block",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "12px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([label-position=\"side\"]) .swc-LinearProgress-value",
+        "declarations": [
+          {
+            "prop": "grid-area",
+            "value": "value"
+          },
+          {
+            "prop": "margin-block",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "12px"
+          },
+          {
+            "prop": "text-align",
+            "value": "end"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"white\"]) .swc-LinearProgress-track",
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "var(--swc-transparent-static-white-300)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"white\"]) .swc-LinearProgress-fill",
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "var(--swc-transparent-static-white-950)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"white\"]) .swc-LinearProgress-label,:host([static-color=\"white\"]) .swc-LinearProgress-value,:host([static-color=\"white\"]) .swc-LinearProgress-description",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-transparent-static-white-1000)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"black\"]) .swc-LinearProgress-track",
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "var(--swc-transparent-static-black-300)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"black\"]) .swc-LinearProgress-fill",
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "var(--swc-transparent-static-black-950)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([static-color=\"black\"]) .swc-LinearProgress-label,:host([static-color=\"black\"]) .swc-LinearProgress-value,:host([static-color=\"black\"]) .swc-LinearProgress-description",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-transparent-static-black-1000)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-fill",
+        "context": [
+          "@media (prefers-reduced-motion:reduce)"
+        ],
+        "declarations": [
+          {
+            "prop": "transition-duration",
+            "value": "0ms"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-track",
+        "context": [
+          "@media (forced-colors:active)"
+        ],
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "ButtonFace"
+          },
+          {
+            "prop": "border",
+            "value": "1px solid ButtonText"
+          },
+          {
+            "prop": "forced-color-adjust",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-LinearProgress-fill",
+        "context": [
+          "@media (forced-colors:active)"
+        ],
+        "declarations": [
+          {
+            "prop": "background",
+            "value": "ButtonText"
+          }
+        ]
+      },
+      {
+        "selector": ":host([indeterminate]) .swc-LinearProgress-fill",
+        "declarations": [
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "left"
+          },
+          {
+            "prop": "transition",
+            "value": "none"
+          },
+          {
+            "prop": "animation",
+            "value": "indeterminate-loop-ltr 1s cubic-bezier(.45,0,.4,1) infinite"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform"
+          }
+        ]
+      },
+      {
+        "selector": ":host([indeterminate]) .swc-LinearProgress-fill:dir(rtl)",
+        "nestedIn": ":host([indeterminate]) .swc-LinearProgress-fill",
+        "declarations": [
+          {
+            "prop": "animation-name",
+            "value": "indeterminate-loop-rtl"
+          }
+        ]
+      },
+      {
+        "selector": "0%",
+        "context": [
+          "@keyframes indeterminate-loop-ltr"
+        ],
+        "declarations": [
+          {
+            "prop": "transform",
+            "value": "translate(-70%) scaleX(.7)"
+          }
+        ]
+      },
+      {
+        "selector": "to",
+        "context": [
+          "@keyframes indeterminate-loop-ltr"
+        ],
+        "declarations": [
+          {
+            "prop": "transform",
+            "value": "translate(100%) scaleX(.7)"
+          }
+        ]
+      },
+      {
+        "selector": "0%",
+        "context": [
+          "@keyframes indeterminate-loop-rtl"
+        ],
+        "declarations": [
+          {
+            "prop": "transform",
+            "value": "translate(100%) scaleX(.7)"
+          }
+        ]
+      },
+      {
+        "selector": "to",
+        "context": [
+          "@keyframes indeterminate-loop-rtl"
+        ],
+        "declarations": [
+          {
+            "prop": "transform",
+            "value": "translate(-70%) scaleX(.7)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([indeterminate]) .swc-LinearProgress-fill",
+        "context": [
+          "@media (prefers-reduced-motion:reduce)"
+        ],
+        "declarations": [
+          {
+            "prop": "animation-duration",
+            "value": "15s"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "linear"
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    ":active"
+  ],
+  "queries": [
+    "@media (forced-colors:active)",
+    "@media (prefers-reduced-motion:reduce)"
+  ],
+  "stories": [
+    {
+      "id": "atoms-progressbar--empty",
+      "name": "Empty",
+      "args": {
+        "progress": 0
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 4
+    },
+    {
+      "id": "atoms-progressbar--quarter",
+      "name": "Quarter",
+      "args": {
+        "progress": 25
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 4
+    },
+    {
+      "id": "atoms-progressbar--half",
+      "name": "Half",
+      "args": {
+        "progress": 50
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 4
+    },
+    {
+      "id": "atoms-progressbar--three-quarters",
+      "name": "Three Quarters",
+      "args": {
+        "progress": 75
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 4
+    },
+    {
+      "id": "atoms-progressbar--complete",
+      "name": "Complete",
+      "args": {
+        "progress": 100
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 4
+    },
+    {
+      "id": "atoms-progressbar--all-steps",
+      "name": "All steps (25 / 50 / 75 / 100)",
+      "args": {
+        "progress": 50
+      },
+      "root": {
+        "tag": "div",
+        "classes": [],
+        "dataset": {}
+      },
+      "attributes": {
+        "data-theme": [
+          "dark"
+        ]
+      },
+      "rootAttributes": {},
+      "classes": [
+        "c-progress-bar",
+        "c-progress-bar__fill"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [],
+      "nodes": 19
+    }
+  ],
+  "counts": {
+    "props": 21,
+    "attributes": 1,
+    "parts": 6,
+    "tokenReferences": 23,
+    "tokenReferencesWithoutFallback": 17,
+    "raw": 0,
+    "stories": 6,
+    "storiesWithErrors": 0
+  },
+  "provenance": {
+    "hash": "sha256:fd74ea9ce2cde818a9c5e17af41c03c2a48623ed6663168a3a05ae4c9ff7be4f"
+  }
+}

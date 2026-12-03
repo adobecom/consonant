@@ -1,0 +1,231 @@
+{
+  "at": "2026-12-03T16:00:26.446Z",
+  "loads": 15,
+  "url": "https://www.adobe.com/",
+  "asAuthored": true,
+  "viewports": {
+    "phone": {
+      "milo": {
+        "n": 15,
+        "heroOnScreen": {
+          "p50": 762.1,
+          "p75": 813
+        },
+        "lcp": {
+          "p50": 784,
+          "p75": 836
+        },
+        "cls": {
+          "p50": 0.233,
+          "p75": 0.233
+        },
+        "fcp": {
+          "p50": 732,
+          "p75": 760
+        },
+        "tbt": {
+          "p50": 327,
+          "p75": 355
+        },
+        "blockReady": {
+          "p50": 649.8,
+          "p75": 672.3
+        },
+        "errors": {
+          "p50": 0,
+          "p75": 0
+        },
+        "lcpElement": "IMG"
+      },
+      "ours": {
+        "n": 15,
+        "heroOnScreen": {
+          "p50": 782,
+          "p75": 811
+        },
+        "lcp": {
+          "p50": 804,
+          "p75": 832
+        },
+        "cls": {
+          "p50": 0.233,
+          "p75": 0.233
+        },
+        "fcp": {
+          "p50": 724,
+          "p75": 748
+        },
+        "tbt": {
+          "p50": 326,
+          "p75": 355
+        },
+        "blockReady": {
+          "p50": 623.4,
+          "p75": 651.6
+        },
+        "errors": {
+          "p50": 0,
+          "p75": 0
+        },
+        "lcpElement": "IMG"
+      },
+      "compare": {
+        "ours vs milo": {
+          "metric": "heroOnScreen",
+          "medianDiff": 20,
+          "ci95": [
+            -57,
+            49
+          ],
+          "p": 0.678,
+          "real": false
+        },
+        "ours vs milo lcp": {
+          "metric": "lcp",
+          "medianDiff": 20,
+          "ci95": [
+            -52,
+            48
+          ],
+          "p": 0.74,
+          "real": false
+        }
+      }
+    },
+    "desktop": {
+      "milo": {
+        "n": 15,
+        "heroOnScreen": {
+          "p50": 518.6,
+          "p75": 592.4
+        },
+        "lcp": {
+          "p50": 556,
+          "p75": 628
+        },
+        "cls": {
+          "p50": 0.05,
+          "p75": 0.05
+        },
+        "fcp": {
+          "p50": 552,
+          "p75": 588
+        },
+        "tbt": {
+          "p50": 37,
+          "p75": 39
+        },
+        "blockReady": {
+          "p50": 502.7,
+          "p75": 539.7
+        },
+        "errors": {
+          "p50": 0,
+          "p75": 0
+        },
+        "lcpElement": "IMG"
+      },
+      "ours": {
+        "n": 15,
+        "heroOnScreen": {
+          "p50": 566.6,
+          "p75": 661.1
+        },
+        "lcp": {
+          "p50": 592,
+          "p75": 692
+        },
+        "cls": {
+          "p50": 0.05,
+          "p75": 0.05
+        },
+        "fcp": {
+          "p50": 560,
+          "p75": 612
+        },
+        "tbt": {
+          "p50": 36,
+          "p75": 37
+        },
+        "blockReady": {
+          "p50": 514.7,
+          "p75": 554.6
+        },
+        "errors": {
+          "p50": 0,
+          "p75": 0
+        },
+        "lcpElement": "IMG"
+      },
+      "compare": {
+        "ours vs milo": {
+          "metric": "heroOnScreen",
+          "medianDiff": 48,
+          "ci95": [
+            -25,
+            126
+          ],
+          "p": 0.419,
+          "real": false
+        },
+        "ours vs milo lcp": {
+          "metric": "lcp",
+          "medianDiff": 36,
+          "ci95": [
+            -28,
+            120
+          ],
+          "p": 0.561,
+          "real": false
+        }
+      }
+    }
+  },
+  "hint": {
+    "at": "2026-12-03",
+    "asAuthored": false,
+    "note": "promo off, resolved text; from loads-run5-fair.json",
+    "phone": {
+      "milo+hint vs milo": {
+        "medianDiff": -409,
+        "ci95": [
+          -559,
+          -230
+        ],
+        "p": 0,
+        "real": true
+      },
+      "ours+hint vs ours": {
+        "medianDiff": -278,
+        "ci95": [
+          -425,
+          -87
+        ],
+        "p": 0.003,
+        "real": true
+      },
+      "miloP75": null
+    },
+    "desktop": {
+      "milo+hint vs milo": {
+        "medianDiff": -43,
+        "ci95": [
+          -225,
+          127
+        ],
+        "p": 0.724,
+        "real": false
+      },
+      "ours+hint vs ours": {
+        "medianDiff": 133,
+        "ci95": [
+          -92,
+          263
+        ],
+        "p": 0.373,
+        "real": false
+      },
+      "miloP75": null
+    }
+  }
+}

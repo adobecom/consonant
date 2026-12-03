@@ -1,0 +1,1 @@
+Product icons for the router marquee fixture, copied 2026-11-30 from the live adobe.com homepage (`https://www.adobe.com/federal/assets/svgs/`). They are Adobe's files, here only so the browser checks run offline. Refresh them from the live page; do not edit.

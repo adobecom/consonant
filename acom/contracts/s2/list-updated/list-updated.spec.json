@@ -1,0 +1,312 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json (not yet published)"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "List updated",
+  "slug": "list-updated",
+  "cssClass": "s2a-list-updated",
+  "figmaNodeId": "15743:28125",
+  "description": "The updated list: S2's Divider, an icon and a title over S2 List view items. S2 has no list title, so the title row belongs to this wrapper.",
+  "variants": {},
+  "props": [],
+  "tokenBindings": {
+    "root-gap": "--swc-spacing-200",
+    "title-font-family": "--swc-sans-font-family-stack",
+    "title-font-size": "--swc-font-size-100",
+    "title-font-weight": "--swc-bold-font-weight",
+    "title-letter-spacing": "--swc-letter-spacing",
+    "title-line-height": "--swc-line-height-font-size-100",
+    "title-color": "--swc-neutral-content-color-default",
+    "title-gap": "--swc-spacing-100",
+    "items-padding-inline-start": "--swc-spacing-400"
+  },
+  "tier": "atom",
+  "composedOf": [
+    "divider",
+    "icon",
+    "list-view-item"
+  ],
+  "a11y": {
+    "role": "list",
+    "wcag": [
+      "1.3.1"
+    ],
+    "keyboard": [],
+    "notes": [
+      "The items stay a real <ul>."
+    ]
+  },
+  "states": [],
+  "anatomy": {
+    "selector": ".s2a-list-updated",
+    "figma": ".root",
+    "element": "div",
+    "layout": {
+      "display": "flex",
+      "direction": "column"
+    },
+    "tokens": {
+      "gap": {
+        "value": "{swc.spacing.200}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.spacing.200}",
+            "cssVar": "--swc-spacing-200",
+            "figma": "swc/spacing/200",
+            "shipped": true,
+            "value": "12px"
+          }
+        ]
+      }
+    },
+    "parts": {
+      "divider": {
+        "selector": ".s2a-list-updated .divider",
+        "figma": "/.divider",
+        "element": "hr",
+        "tokens": {
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "border": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "slot": {
+          "name": "divider",
+          "accepts": [
+            "Divider"
+          ],
+          "acceptsMode": "restrict",
+          "min": 0,
+          "max": 1,
+          "x-options": {
+            "size": "s"
+          }
+        },
+        "x-match": "hr"
+      },
+      "title": {
+        "selector": ".s2a-list-updated .title",
+        "figma": "/.title",
+        "element": "p",
+        "layout": {
+          "display": "flex",
+          "align": "center"
+        },
+        "tokens": {
+          "font-family": {
+            "value": "{swc.sans.font.family.stack}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.sans.font.family.stack}",
+                "cssVar": "--swc-sans-font-family-stack",
+                "figma": "swc/sans/font/family/stack",
+                "shipped": true,
+                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+              }
+            ]
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "font-weight": {
+            "value": "{swc.bold.font.weight}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.bold.font.weight}",
+                "cssVar": "--swc-bold-font-weight",
+                "figma": "swc/bold/font/weight",
+                "shipped": true,
+                "value": "700"
+              }
+            ]
+          },
+          "letter-spacing": {
+            "value": "{swc.letter.spacing}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.letter.spacing}",
+                "cssVar": "--swc-letter-spacing",
+                "figma": "swc/letter/spacing",
+                "shipped": true,
+                "value": "0em"
+              }
+            ]
+          },
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "line-height": {
+            "value": "{swc.line.height.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.line.height.font.size.100}",
+                "cssVar": "--swc-line-height-font-size-100",
+                "figma": "swc/line/height/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+              }
+            ]
+          },
+          "color": {
+            "value": "{swc.neutral.content.color.default}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.neutral.content.color.default}",
+                "cssVar": "--swc-neutral-content-color-default",
+                "figma": "swc/neutral/content/color/default",
+                "shipped": true,
+                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+              }
+            ]
+          },
+          "gap": {
+            "value": "{swc.spacing.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.100}",
+                "cssVar": "--swc-spacing-100",
+                "figma": "swc/spacing/100",
+                "shipped": true,
+                "value": "8px"
+              }
+            ]
+          }
+        },
+        "slot": {
+          "name": "title",
+          "accepts": [
+            "Icon",
+            "kind:text"
+          ],
+          "acceptsMode": "prefer",
+          "x-options": {
+            "size": "l"
+          }
+        },
+        "x-match": "p"
+      },
+      "items": {
+        "selector": ".s2a-list-updated .items",
+        "figma": "/.items",
+        "element": "ul",
+        "tokens": {
+          "list-style": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          },
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "padding-block": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "padding-inline-end": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "padding-inline-start": {
+            "value": "{swc.spacing.400}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.400}",
+                "cssVar": "--swc-spacing-400",
+                "figma": "swc/spacing/400",
+                "shipped": true,
+                "value": "24px"
+              }
+            ]
+          }
+        },
+        "slot": {
+          "name": "items",
+          "accepts": [
+            "List view item"
+          ],
+          "acceptsMode": "restrict",
+          "min": 1,
+          "x-options": {
+            "dividers": "plain"
+          }
+        },
+        "x-match": "ul"
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "kind": "pattern-frame",
+        "nodeId": "15743:28125",
+        "nodeName": "List — updated",
+        "componentSetKey": null,
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": null
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": "",
+        "controller": null,
+        "cssClass": "s2a-list-updated"
+      },
+      "evidence": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "lu-title",
+      "question": "The title is a styled paragraph. Should it be a heading?",
+      "chose": "paragraph, as authored",
+      "status": "open"
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:37a5850e9c693c5d62a2bbca02195af206502c5bd44b0ea9babce1633aa8f138",
+    "codeEvidence": null,
+    "figmaEvidence": null,
+    "generator": "s2a-spec-transform@1"
+  }
+}

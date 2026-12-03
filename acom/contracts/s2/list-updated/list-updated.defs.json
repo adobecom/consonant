@@ -1,0 +1,145 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "List updated",
+  "slug": "list-updated",
+  "status": "curated-draft",
+  "archetype": "list",
+  "tier": "atom",
+  "description": "The updated list: S2's Divider, an icon and a title over S2 List view items. S2 has no list title, so the title row belongs to this wrapper.",
+  "curated": {
+    "by": "written from the S2 Figma evidence, 2026-11-04",
+    "date": "2026-11-04"
+  },
+  "x-authored": {
+    "selector": "div:has(> ul)",
+    "build": "parts",
+    "sample": "<div style=\"width:100%\"><hr><p>{{icon:acrobat-pdf-edit}} Section title</p><ul><li>Feature item 1</li><li>Feature item 2</li><li>Feature item 3</li><li>Feature item 4</li></ul></div>"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+      "kind": "pattern-frame",
+      "nodeId": "15743:28125",
+      "nodeName": "List — updated"
+    },
+    "code": {
+      "importPath": "",
+      "export": "",
+      "cssClass": "s2a-list-updated",
+      "pending": true
+    }
+  },
+  "props": [],
+  "states": [],
+  "anatomy": {
+    "root": {
+      "selector": ".s2a-list-updated",
+      "figma": ".root",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.200}"
+      },
+      "parts": {
+        "divider": {
+          "selector": ".s2a-list-updated .divider",
+          "figma": "/.divider",
+          "element": "hr",
+          "x-match": "hr",
+          "tokens": {
+            "margin": "raw:0",
+            "border": "raw:0"
+          },
+          "slot": {
+            "name": "divider",
+            "accepts": [
+              "Divider"
+            ],
+            "acceptsMode": "restrict",
+            "min": 0,
+            "max": 1,
+            "x-options": {
+              "size": "s"
+            }
+          }
+        },
+        "title": {
+          "selector": ".s2a-list-updated .title",
+          "figma": "/.title",
+          "element": "p",
+          "x-match": "p",
+          "layout": {
+            "display": "flex",
+            "align": "center"
+          },
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.bold.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "margin": "raw:0",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral.content.color.default}",
+            "gap": "{swc.spacing.100}"
+          },
+          "slot": {
+            "name": "title",
+            "accepts": [
+              "Icon",
+              "kind:text"
+            ],
+            "acceptsMode": "prefer",
+            "x-options": {
+              "size": "l"
+            }
+          }
+        },
+        "items": {
+          "selector": ".s2a-list-updated .items",
+          "figma": "/.items",
+          "element": "ul",
+          "x-match": "ul",
+          "tokens": {
+            "list-style": "raw:none",
+            "margin": "raw:0",
+            "padding-block": "raw:0",
+            "padding-inline-end": "raw:0",
+            "padding-inline-start": "{swc.spacing.400}"
+          },
+          "slot": {
+            "name": "items",
+            "accepts": [
+              "List view item"
+            ],
+            "acceptsMode": "restrict",
+            "min": 1,
+            "x-options": {
+              "dividers": "plain"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "list",
+    "wcag": [
+      "1.3.1"
+    ],
+    "keyboard": [],
+    "notes": [
+      "The items stay a real <ul>."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "lu-title",
+      "question": "The title is a styled paragraph. Should it be a heading?",
+      "chose": "paragraph, as authored",
+      "status": "open"
+    }
+  ]
+}
