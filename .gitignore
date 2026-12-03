@@ -112,3 +112,15 @@ packages/spec-dictionary/examples/minimal/out/
 
 # installer backups of the project settings
 /.claude/settings.json.bak*
+
+# Live adobe.com hero media for the router marquee fixture (fetched, never committed)
+acom/src/blocks/router-marquee/fixtures/media/
+
+# Test assets for acom: screenshots for overlaying on Figma, and other scratch files (never committed)
+acom/test-assets/
+
+# acom scorecard: per-run output; the record is acom/scorecard/history.jsonl
+acom/generated/scorecard/
+
+# Private working material (briefs, videos, notes); never committed
+context/private/
