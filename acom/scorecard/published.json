@@ -1,17 +1,17 @@
 {
-  "at": "2026-12-03T00:46:10.656Z",
-  "commit": "2fdb8aa1",
+  "at": "2026-12-03T20:29:52.025Z",
+  "commit": "85d133c0",
   "dirty": true,
-  "branch": "feat/plugin-doc-single-component",
+  "branch": "acom/router-marquee",
   "machine": "darwin arm64, node v24.22.1",
   "runs": 5,
-  "seconds": 773,
+  "seconds": 1528,
   "counts": {
-    "pass": 53,
-    "fail": 3,
-    "info": 57,
-    "notRun": 0,
-    "regressed": 0,
+    "pass": 51,
+    "fail": 5,
+    "info": 47,
+    "notRun": 2,
+    "regressed": 2,
     "errors": 0
   },
   "results": [
@@ -85,11 +85,11 @@
           "label": "Largest contentful paint, real visits, homepage (phone)",
           "unit": "ms",
           "ours": null,
-          "milo": 3518,
+          "milo": 3477,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -106,7 +106,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -123,7 +123,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, poor. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -136,11 +136,11 @@
           "label": "First contentful paint, real visits, homepage (phone)",
           "unit": "ms",
           "ours": null,
-          "milo": 3387,
+          "milo": 3351,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, poor. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -157,7 +157,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -170,11 +170,11 @@
           "label": "Largest contentful paint, real visits, homepage (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 2160,
+          "milo": 2115,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -187,11 +187,11 @@
           "label": "Interaction to next paint, real visits, homepage (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 103,
+          "milo": 104,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -208,7 +208,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -221,11 +221,11 @@
           "label": "First contentful paint, real visits, homepage (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 2050,
+          "milo": 2011,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -242,7 +242,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -255,11 +255,11 @@
           "label": "Largest contentful paint, real visits, all of www.adobe.com (phone)",
           "unit": "ms",
           "ours": null,
-          "milo": 3222,
+          "milo": 3217,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -276,7 +276,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -289,11 +289,11 @@
           "label": "Layout shift, real visits, all of www.adobe.com (phone)",
           "unit": "",
           "ours": null,
-          "milo": 0.08,
+          "milo": 0.07,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -306,11 +306,11 @@
           "label": "First contentful paint, real visits, all of www.adobe.com (phone)",
           "unit": "ms",
           "ours": null,
-          "milo": 3126,
+          "milo": 3121,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, poor. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -327,7 +327,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -340,11 +340,11 @@
           "label": "Largest contentful paint, real visits, all of www.adobe.com (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 2187,
+          "milo": 2172,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -361,7 +361,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -378,7 +378,7 @@
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -391,11 +391,11 @@
           "label": "First contentful paint, real visits, all of www.adobe.com (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 1890,
+          "milo": 1880,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -408,11 +408,11 @@
           "label": "Time to first byte, real visits, all of www.adobe.com (desktop)",
           "unit": "ms",
           "ours": null,
-          "milo": 639,
+          "milo": 638,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "75th percentile, good. 2026-11-03 to 2026-11-30.",
+          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
           "labels": {
             "ours": "Ours (not live)",
             "milo": "adobe.com today"
@@ -421,167 +421,28 @@
         },
         {
           "check": "field",
-          "id": "psi-score-phone",
-          "label": "Lighthouse performance score, remote (phone)",
+          "id": "psi-phone",
+          "label": "Lighthouse on Google's servers (phone)",
           "unit": "",
           "ours": null,
-          "milo": 35,
-          "rule": "info",
+          "milo": null,
+          "rule": "pass",
           "slack": 0,
-          "status": "info",
-          "note": "One simulated load on Google's servers, Lighthouse 13.6.0.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          }
+          "status": "not-run",
+          "note": "not run: PageSpeed Insights 502 <!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 502 (",
+          "previous": null
         },
         {
           "check": "field",
-          "id": "psi-lcp-phone",
-          "label": "Largest contentful paint, remote lab (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 5130,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          }
-        },
-        {
-          "check": "field",
-          "id": "psi-tbt-phone",
-          "label": "Blocking time, remote lab (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 1153,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          }
-        },
-        {
-          "check": "field",
-          "id": "psi-cls-phone",
-          "label": "Layout shift, remote lab (phone)",
+          "id": "psi-desktop",
+          "label": "Lighthouse on Google's servers (desktop)",
           "unit": "",
           "ours": null,
-          "milo": 0.248,
-          "rule": "info",
+          "milo": null,
+          "rule": "pass",
           "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          }
-        },
-        {
-          "check": "field",
-          "id": "psi-bytes-phone",
-          "label": "Page weight, remote lab (phone)",
-          "unit": "KB",
-          "ours": null,
-          "milo": 8236,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          }
-        },
-        {
-          "check": "field",
-          "id": "psi-score-desktop",
-          "label": "Lighthouse performance score, remote (desktop)",
-          "unit": "",
-          "ours": null,
-          "milo": 61,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "One simulated load on Google's servers, Lighthouse 13.6.0.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-lcp-desktop",
-          "label": "Largest contentful paint, remote lab (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 1149,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-tbt-desktop",
-          "label": "Blocking time, remote lab (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 786,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-cls-desktop",
-          "label": "Layout shift, remote lab (desktop)",
-          "unit": "",
-          "ours": null,
-          "milo": 0.054,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-bytes-desktop",
-          "label": "Page weight, remote lab (desktop)",
-          "unit": "KB",
-          "ours": null,
-          "milo": 23851,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
+          "status": "not-run",
+          "note": "not run: PageSpeed Insights 502 <!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 502 (",
           "previous": null
         }
       ]
@@ -640,7 +501,7 @@
           "rule": "pass",
           "slack": 0,
           "status": "pass",
-          "note": "Trim: no difference across 7826 element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS 8881 B to 5473 B gzip.",
+          "note": "Trim: no difference across 7826 element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS 8926 B to 5524 B gzip.",
           "previous": true
         },
         {
@@ -679,7 +540,7 @@
           "rule": "pass",
           "slack": 0,
           "status": "pass",
-          "note": "All 9 adobe.com stories hold inside the full Storybook. Pictures in generated/storybook/.",
+          "note": "All 12 adobe.com stories hold inside the full Storybook. Pictures in generated/storybook/.",
           "previous": true
         }
       ]
@@ -699,8 +560,8 @@
           "rule": "lte",
           "slack": 0,
           "status": "pass",
-          "note": "Lighthouse 13.6.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
-          "previous": 93
+          "note": "Lighthouse 13.7.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
+          "previous": 98
         },
         {
           "check": "lighthouse",
@@ -733,26 +594,26 @@
           "id": "lcp-phone",
           "label": "Largest contentful paint, simulated (phone)",
           "unit": "ms",
-          "ours": 1828,
-          "milo": 1836,
+          "ours": 1832,
+          "milo": 1838,
           "rule": "lte",
           "slack": 184,
           "status": "pass",
           "note": "",
-          "previous": 3180
+          "previous": 1828
         },
         {
           "check": "lighthouse",
           "id": "tbt-phone",
           "label": "Blocking time, simulated (phone)",
           "unit": "ms",
-          "ours": 22,
-          "milo": 11,
+          "ours": 12,
+          "milo": 12,
           "rule": "lte",
           "slack": 20,
           "status": "pass",
           "note": "",
-          "previous": 23
+          "previous": 22
         },
         {
           "check": "lighthouse",
@@ -772,13 +633,13 @@
           "id": "si-phone",
           "label": "Speed index, simulated (phone)",
           "unit": "ms",
-          "ours": 1828,
-          "milo": 1835,
+          "ours": 1832,
+          "milo": 1838,
           "rule": "lte",
           "slack": 184,
           "status": "pass",
           "note": "",
-          "previous": 601
+          "previous": 1828
         },
         {
           "check": "lighthouse",
@@ -790,7 +651,7 @@
           "rule": "lte",
           "slack": 0,
           "status": "pass",
-          "note": "Lighthouse 13.6.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
+          "note": "Lighthouse 13.7.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
           "previous": 100
         },
         {
@@ -825,12 +686,12 @@
           "label": "Largest contentful paint, simulated (desktop)",
           "unit": "ms",
           "ours": 160,
-          "milo": 161,
+          "milo": 160,
           "rule": "lte",
           "slack": 16,
           "status": "pass",
           "note": "",
-          "previous": 772
+          "previous": 160
         },
         {
           "check": "lighthouse",
@@ -864,12 +725,12 @@
           "label": "Speed index, simulated (desktop)",
           "unit": "ms",
           "ours": 160,
-          "milo": 161,
+          "milo": 391,
           "rule": "lte",
-          "slack": 16,
+          "slack": 39,
           "status": "pass",
           "note": "",
-          "previous": 162
+          "previous": 160
         }
       ]
     },
@@ -883,26 +744,27 @@
           "id": "main-thread-desktop",
           "label": "All main-thread work while loading (desktop)",
           "unit": "ms",
-          "ours": 46.7,
-          "milo": 44.4,
+          "ours": 51,
+          "milo": 45,
           "rule": "lte",
-          "slack": 4.4,
-          "status": "pass",
+          "slack": 4.5,
+          "status": "fail",
           "note": "Script, style, layout and everything else the page did until it was ready, plus 1.5 s. The fairest single number.",
-          "previous": 51.3
+          "previous": 46.7,
+          "regressed": "was passing"
         },
         {
           "check": "performance",
           "id": "script-desktop",
           "label": "…of which script (desktop)",
           "unit": "ms",
-          "ours": 2.5,
-          "milo": 3.4,
+          "ours": 2.7,
+          "milo": 3.6,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 2.6
+          "previous": 2.5
         },
         {
           "check": "performance",
@@ -910,12 +772,12 @@
           "label": "Largest contentful paint (desktop)",
           "unit": "ms",
           "ours": 52,
-          "milo": 56,
+          "milo": 52,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
           "note": "",
-          "previous": 56
+          "previous": 52
         },
         {
           "check": "performance",
@@ -928,7 +790,7 @@
           "slack": 0.001,
           "status": "pass",
           "note": "",
-          "previous": 0.2944
+          "previous": 0
         },
         {
           "check": "performance",
@@ -949,7 +811,7 @@
           "label": "Pause control: input to next paint (desktop)",
           "unit": "ms",
           "ours": 56,
-          "milo": 56,
+          "milo": 64,
           "rule": "lte",
           "slack": 16,
           "status": "pass",
@@ -961,39 +823,39 @@
           "id": "render-desktop",
           "label": "Style + layout, whole page (desktop)",
           "unit": "ms",
-          "ours": 16,
+          "ours": 16.5,
           "milo": 11,
           "rule": "lte",
           "slack": 2,
           "status": "fail",
           "note": "",
-          "previous": 18.5
+          "previous": 16
         },
         {
           "check": "performance",
           "id": "style-desktop",
           "label": "…of which style recalculation (desktop)",
           "unit": "ms",
-          "ours": 9.8,
+          "ours": 10.2,
           "milo": 3.3,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 8.7
+          "previous": 9.8
         },
         {
           "check": "performance",
           "id": "layout-desktop",
           "label": "…of which layout (desktop)",
           "unit": "ms",
-          "ours": 6.2,
-          "milo": 7.8,
+          "ours": 6.3,
+          "milo": 7.7,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 9.8
+          "previous": 6.2
         },
         {
           "check": "performance",
@@ -1026,8 +888,8 @@
           "id": "block-bytes",
           "label": "Block JS + CSS, gzip",
           "unit": "B",
-          "ours": 15583,
-          "milo": 14573,
+          "ours": 19363,
+          "milo": 16186,
           "rule": "lte",
           "slack": 0,
           "status": "fail",
@@ -1052,39 +914,40 @@
           "id": "main-thread-phone",
           "label": "All main-thread work while loading (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 171.7,
-          "milo": 162,
+          "ours": 188.8,
+          "milo": 168.9,
           "rule": "lte",
-          "slack": 16.2,
-          "status": "pass",
+          "slack": 16.9,
+          "status": "fail",
           "note": "Script, style, layout and everything else the page did until it was ready, plus 1.5 s. The fairest single number.",
-          "previous": 182.6
+          "previous": 171.7,
+          "regressed": "was passing"
         },
         {
           "check": "performance",
           "id": "script-phone",
           "label": "…of which script (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 8.9,
-          "milo": 11.2,
+          "ours": 10.5,
+          "milo": 12.4,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 9
+          "previous": 8.9
         },
         {
           "check": "performance",
           "id": "lcp-phone",
           "label": "Largest contentful paint (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 128,
-          "milo": 144,
+          "ours": 132,
+          "milo": 140,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
           "note": "",
-          "previous": 152
+          "previous": 128
         },
         {
           "check": "performance",
@@ -1118,7 +981,7 @@
           "label": "Pause control: input to next paint (phone, 4x slower CPU)",
           "unit": "ms",
           "ours": 56,
-          "milo": 56,
+          "milo": 48,
           "rule": "lte",
           "slack": 16,
           "status": "pass",
@@ -1130,39 +993,39 @@
           "id": "render-phone",
           "label": "Style + layout, whole page (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 55.8,
-          "milo": 40.1,
+          "ours": 59,
+          "milo": 43.2,
           "rule": "lte",
-          "slack": 4,
+          "slack": 4.3,
           "status": "fail",
           "note": "",
-          "previous": 61.5
+          "previous": 55.8
         },
         {
           "check": "performance",
           "id": "style-phone",
           "label": "…of which style recalculation (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 35.8,
-          "milo": 12.3,
+          "ours": 37.7,
+          "milo": 13.9,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 29.4
+          "previous": 35.8
         },
         {
           "check": "performance",
           "id": "layout-phone",
           "label": "…of which layout (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 20,
-          "milo": 27.9,
+          "ours": 21.3,
+          "milo": 29.3,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 32.1
+          "previous": 20
         },
         {
           "check": "performance",
@@ -1208,7 +1071,7 @@
           "slack": 0.01,
           "status": "pass",
           "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0.422
+          "previous": 0
         },
         {
           "check": "stability",
@@ -1221,7 +1084,7 @@
           "slack": 0.01,
           "status": "pass",
           "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0.455
+          "previous": 0
         },
         {
           "check": "stability",
@@ -1247,7 +1110,7 @@
           "slack": 0.01,
           "status": "pass",
           "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0.337
+          "previous": 0
         },
         {
           "check": "stability",
@@ -1260,7 +1123,7 @@
           "slack": 0.01,
           "status": "pass",
           "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0.32
+          "previous": 0
         },
         {
           "check": "stability",
@@ -1299,7 +1162,7 @@
           "slack": 0.01,
           "status": "pass",
           "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0.23
+          "previous": 0
         }
       ]
     },
@@ -1326,12 +1189,12 @@
           "id": "styles-bytes",
           "label": "Milo styles.css after the sync, gzip",
           "unit": "B",
-          "ours": 12173,
-          "milo": 10629,
+          "ours": 13674,
+          "milo": 12121,
           "rule": "info",
           "slack": 0,
           "status": "info",
-          "note": "Milo today: 10397 B.",
+          "note": "Milo today: 11889 B.",
           "labels": {
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
@@ -1438,8 +1301,8 @@
           "id": "lcp-desktop",
           "label": "Largest contentful paint (desktop)",
           "unit": "ms",
-          "ours": 56,
-          "milo": 56,
+          "ours": 52,
+          "milo": 52,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
@@ -1455,17 +1318,17 @@
           "id": "style-desktop",
           "label": "Style + layout, whole page (desktop)",
           "unit": "ms",
-          "ours": 11.1,
-          "milo": 11.2,
+          "ours": 11,
+          "milo": 10.9,
           "rule": "lte",
           "slack": 2,
           "status": "pass",
-          "note": "Milo today: 10.4 ms.",
+          "note": "Milo today: 10.3 ms.",
           "labels": {
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
           },
-          "previous": 12.9
+          "previous": 11.1
         },
         {
           "check": "tokens",
@@ -1515,8 +1378,8 @@
           "id": "lcp-tablet",
           "label": "Largest contentful paint (tablet)",
           "unit": "ms",
-          "ours": 52,
-          "milo": 52,
+          "ours": 48,
+          "milo": 48,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
@@ -1525,24 +1388,24 @@
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
           },
-          "previous": 56
+          "previous": 52
         },
         {
           "check": "tokens",
           "id": "style-tablet",
           "label": "Style + layout, whole page (tablet)",
           "unit": "ms",
-          "ours": 11.3,
-          "milo": 10.5,
+          "ours": 10.9,
+          "milo": 10.1,
           "rule": "lte",
           "slack": 2,
           "status": "pass",
-          "note": "Milo today: 10.4 ms.",
+          "note": "Milo today: 10.1 ms.",
           "labels": {
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
           },
-          "previous": 12.5
+          "previous": 11.3
         },
         {
           "check": "tokens",
@@ -1592,34 +1455,34 @@
           "id": "lcp-phone",
           "label": "Largest contentful paint (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 148,
+          "ours": 144,
           "milo": 144,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
-          "note": "Milo today: 144 ms.",
+          "note": "Milo today: 148 ms.",
           "labels": {
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
           },
-          "previous": 156
+          "previous": 148
         },
         {
           "check": "tokens",
           "id": "style-phone",
           "label": "Style + layout, whole page (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 43.4,
-          "milo": 39.6,
+          "ours": 44.1,
+          "milo": 41.4,
           "rule": "lte",
-          "slack": 5.9,
+          "slack": 6.2,
           "status": "pass",
-          "note": "Milo today: 40.1 ms.",
+          "note": "Milo today: 41.3 ms.",
           "labels": {
             "ours": "css/dev 0.0.24",
             "milo": "css/core 0.0.24"
           },
-          "previous": 48.9
+          "previous": 43.4
         },
         {
           "check": "tokens",
