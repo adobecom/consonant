@@ -30,8 +30,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true # context/milo: Milo's own block, loader and token sync
+
+      # Only context/milo (Milo's own block, loader and token sync). A plain
+      # `submodules: true` fails: apps/figma-console-mcp is a gitlink with no
+      # .gitmodules entry (on main since 2026-05).
+      - name: Fetch the Milo submodule
+        run: git submodule update --init --depth=1 context/milo
 
       - uses: actions/setup-node@v4
         with:
