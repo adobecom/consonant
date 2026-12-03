@@ -49,10 +49,17 @@ Spectrum token it points at. On a page, load it after each atom's
   `contracts/acom/category-router/WORKLOG.md`. Scroll-driven CSS on margin and filter (phone layout
   137 ms with motion, 9 without); no reduced-motion rule of its own; reduced desktop freezes the
   starting gaps. Open design call: what our reduced-motion view shows.
-- **Type roles done 2026-12-03, uncommitted** (`contracts/acom/typography/`, `npm run check:typography`,
+- **Type roles done 2026-12-03** (8f7fe429) (`contracts/acom/typography/`, `npm run check:typography`,
   `npm run read:figma-type`): eyebrow, heading-2, body-lg, body-md, label as `--acom-type-*` tokens
   over Spectrum's; heading-2's 56/56/-1.68 is ours. Matches the design in 19 places. Design drift at
   1024 and on phones logged (category router WORKLOG 2). Next: section heading, then elastic card.
+- **Next: one shared Spectrum 2 layer, three tiers** (owner, Mariah on board 2026-12-03): tiers read
+  from @adobe/spectrum-tokens src; a check refuses a name defined twice or a tier pointing the wrong
+  way; one shared sheet in the page head (platform's call). Then the category router proves no repeats.
+- **Page ledger** (`scorecard/ledger.mjs`, FINDINGS 2026-12-03, uncommitted): live homepage CSS by
+  owner with Milo's hero and ours. 107 vs 110 KB gzip; the hero swap frees no Milo site-wide rule;
+  half the page's CSS is the Adobe assistant's (50 KB, 0% used at load, its own Spectrum 2 tokens).
+  `live-swap.mjs` now exports its helpers (run unchanged when called directly).
 - **Shared sheet experiment** (`scorecard/shared-sheet.mjs`, FINDINGS 2026-12-03): block's own CSS
   2.4 KB vs Milo's 2.5; works only linked in the page head. Build unchanged pending platform.
 

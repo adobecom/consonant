@@ -9,11 +9,17 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 3, 2026, evening (Claude Code, Opus 5.5):** shared-sheet experiment committed
-  (8ad512fc); category router started: live Milo recorded, motion and reduced motion (57d46dbf). Both
-  pushed to PR #232. Pick up: the category router's parts (typography and link atoms, section heading,
-  elastic card), and ask the owner and design what our reduced-motion view shows. Details in
-  `acom/STATUS.md` "Now" and `acom/contracts/acom/category-router/WORKLOG.md`.
+- **Latest, December 3, 2026, late evening (Claude Code, Opus 5.5):** type roles for the category
+  router committed and pushed (8f7fe429): `--acom-type-*` tokens, `npm run check:typography`,
+  `read:figma-type`. Page ledger built (`acom/scorecard/ledger.mjs`, FINDINGS 2026-12-03), **uncommitted**,
+  with `live-swap.mjs` now exporting its helpers: live homepage CSS is 107 KB (Milo hero) vs 110 KB
+  (ours); the hero swap frees no Milo site-wide rule; half the page's CSS is the Adobe assistant's
+  (50 KB, 0% used at load, its own Spectrum 2 tokens). Owner: Mariah is on board with one shared
+  Spectrum 2 layer, only what's needed, three tiers. **Pick up:** owner to say "commit" for the
+  ledger; then step 1 of the plan given in chat: sort tokens into tiers from @adobe/spectrum-tokens
+  src (primitive: color-palette/layout/typography; semantic: color-aliases/semantic-color-palette;
+  component: per-component files), add a no-repeats/tier-direction check, then the shared sheet.
+  Platform (head link) and the assistant team (their S2 copy) go through Mariah.
 - **Date:** December 3, 2026, afternoon (Claude Code, Opus 5.5). Branch `acom/router-marquee`, draft PR #232.
   Preview live at https://adobecom.github.io/consonant/pr-preview/pr-232/ (all five pages load).
   Storybook + pause-test work committed and pushed (26814847, 85d133c0); preview rebuilt and the

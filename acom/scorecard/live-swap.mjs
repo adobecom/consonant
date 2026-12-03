@@ -31,34 +31,34 @@ const LOADS = Number(arg('loads', 20));
 const CHECK = process.argv.includes('--check');
 const ONLY = arg('only', null);
 const ARMS = arg('arms', 'milo,ours').split(',');
-const URL_HOME = 'https://www.adobe.com/';
+export const URL_HOME = 'https://www.adobe.com/';
 // --as-authored: the hero exactly as the page authors it (MAS fields, the live promo campaign), in
 // every arm. Needs a block that reads MAS fields and takes the promo row; without the flag both
 // arms get the same resolved text and the promo campaign is left out (see "held equal" above).
 const AS_AUTHORED = process.argv.includes('--as-authored');
 
 const OUR_JS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.js'), 'utf8');
-const OUR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.css'), 'utf8');
+export const OUR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.css'), 'utf8');
 // Milo imports <block>.js and calls its default export with the block element.
 // One file, as it would ship: our bundle, with Milo's entry point added.
-const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default function decorate\b/, 'function decorate')}
+export const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default function decorate\b/, 'function decorate')}
 export default function __acomInit(el) { ${process.env.SWAP_DEBUG ? 'window.__preInit = el.innerHTML; window.__t.initStart = performance.now(); try { el.classList.add("acom-router-marquee"); return decorate(el); } finally { window.__t.initEnd = performance.now(); }' : 'el.classList.add(\'acom-router-marquee\'); return decorate(el);'} }\n`;
 
-const VIEWPORTS = {
+export const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, cpu: 4,
     userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' },
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false, cpu: 1 },
 };
 
 // Outgoing measurement and logging only. Pages, scripts, styles, images and fonts all load.
-const BEACONS = [
+export const BEACONS = [
   /\/experienceedge\/.*\/(collect|interact)/, /\/lana\//, /rum\.hlx\.page/, /\/\.rum\//, /go-mpulse\.net/,
   /forter\.com/, /bfp\.adobe\.com/, /idg\.adobe\.com/, /commerce\.adobe\.com\/amsterdam\/log/,
   /cc-api-data\.adobe\.io\/ingest/, /server\.messaging\.adobe\.com\/core\/v1\/log/, /contentsquare\.net/,
   /demdex\.net/, /omtrdc\.net/, /sstats\.adobe\.com/, /smetrics\.adobe\.com/, /doubleclick\.net/, /facebook\.(com|net)/,
 ];
 
-const PROMO = /\/manifests\/[^?]*(promo|blk-frdy)[^?]*\.json/;
+export const PROMO = /\/manifests\/[^?]*(promo|blk-frdy)[^?]*\.json/;
 
 const OBSERVE = (heroIds) => {
   window.__heroIds = heroIds;
@@ -101,7 +101,7 @@ const OBSERVE = (heroIds) => {
 };
 
 // ---------- content: resolve the live hero once, write it as plain authored rows ----------
-async function resolveContent(browser) {
+export async function resolveContent(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.route(PROMO, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   const page = await ctx.newPage();
@@ -163,7 +163,7 @@ async function resolveContent(browser) {
   return { html, heroIds, hintUrls };
 }
 
-function replaceBlock(html, block) {
+export function replaceBlock(html, block) {
   const start = html.indexOf('<div class="router-marquee"');
   if (start < 0) throw new Error('router-marquee not found in the live page');
   let depth = 0, i = start;
@@ -320,6 +320,8 @@ function compare(x, y) {
 
 // ---------- run ----------
 const pct = (xs, p) => { const s = xs.filter((x) => x != null).sort((a, b) => a - b); if (!s.length) return null; return s[Math.min(s.length - 1, Math.ceil(p * s.length) - 1)]; };
+// Run only when called directly; scorecard/ledger.mjs imports the pieces above.
+if (import.meta.url === `file://${process.argv[1]}`) {
 const browser = await chromium.launch({ headless: false, channel: 'chrome' });
 const content = await resolveContent(browser);
 writeFileSync(join(OUT, 'hero-content.html'), content.html);
@@ -368,4 +370,5 @@ if (!CHECK) {
   // Published for the dashboard (apps/scorecard), next to published.json: this run only, summarized.
   if (!ONLY) writeFileSync(join(HERE, 'live-swap.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(JSON.stringify(summary, null, 2));
+}
 }

@@ -5,6 +5,40 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · page ledger: what the live homepage's CSS is, and what swapping the hero removes
+
+`node scorecard/ledger.mjs` loads live adobe.com (headed Chrome, beacons blocked, promo left out)
+with Milo's hero and with ours, records Chrome's CSS coverage while scrolling the whole page, and
+sorts every stylesheet by owner. Result in `generated/scorecard/ledger.json`. Milo is only read.
+
+| Stylesheet (gzip) | Size | Rules used, desktop / phone |
+|---|---|---|
+| Adobe assistant (cdn.prod.assistant.adobe.com, not Milo) | 50.3 KB | 0% / 0% |
+| Milo site-wide `c2/styles.css` (also holds Milo's 452 tokens) | 11.6 KB | 58% / 51% |
+| Adobe messaging client (not Milo) | 8.6 KB | 4% / 4% |
+| Universal nav (not Milo) | 4.1 KB | 18% / 18% |
+| Other Milo blocks (rich-content 4.7, section-metadata 4.3, footer 3.9, modal 2.6, …) | 25.0 KB | 29% / 19% |
+| Category router (`elastic-carousel.css`) | 3.0 KB | 39% / 55% |
+| Hero: Milo's / ours | 2.4 / 5.4 KB | 45% / 66% (desktop) |
+| **Total** | **107 KB with Milo's hero, 110 KB with ours** | 13% / 11% |
+
+- **Swapping the hero alone frees nothing in Milo's site-wide sheet.** No rule Milo's hero used goes
+  unused with ours; 4 to 5 fewer of Milo's tokens are read. Milo's hero keeps its styles in its own
+  file, which the swap already replaces. So today the page is 3 KB heavier with ours, as the
+  block-to-block comparison said.
+- **The homepage doesn't load Milo's `s2a-tokens.css` or base `styles.css`.** Its tokens are inside
+  `c2/styles.css`. (Corrects a figure given in conversation the same day.)
+- **Half the page's CSS is the Adobe assistant's**, 50 KB, none of it used at load. It carries its
+  own Spectrum 2 token set (939 tokens, `--s2-*` names, scoped to `.leo-ui.spectrum--light`). Not
+  Milo's and not ours; it belongs to the assistant's team. Not yet measured: whether it loads before
+  or after the page is usable.
+- **Where removal could pay, as Milo blocks are replaced:** the blocks' own files go with them; the
+  site-wide sheet shrinks only if its rules are used by nothing else on adobe.com (platform's call).
+- What "unused" means: not matched during this load. Hover, other widths and other pages count as
+  unused here. Candidates, not deletions.
+- Read the "tokens read" column with care: reach is counted by name across all sheets, so a name
+  two sheets share counts once for both.
+
 ## 2026-12-03 · experiment: a shared sheet for the Spectrum 2 parts (not shipped)
 
 `node scorecard/shared-sheet.mjs 11` splits the built block stylesheet on its way to the browser:
