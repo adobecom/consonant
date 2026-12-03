@@ -21,6 +21,10 @@ jobs:
       NX_DAEMON: "false"
     steps:
       - uses: actions/checkout@v4
+      # The token map lists S2A tokens Milo doesn't define, read from context/milo.
+      # Without the submodule that list comes out empty and the map test fails.
+      - name: Fetch the Milo submodule
+        run: git submodule update --init --depth=1 context/milo
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
