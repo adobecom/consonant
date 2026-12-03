@@ -43,6 +43,16 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Category router, started 2026-12-03.** Milo's live block recorded at phone and desktop, motion
+  and reduced motion: `scripts/record-milo-category-router.mjs`, numbers in
+  `src/blocks/category-router/fixtures/milo-scroll.json`, write-up in
+  `contracts/acom/category-router/WORKLOG.md`. Scroll-driven CSS on margin and filter (phone layout
+  137 ms with motion, 9 without); no reduced-motion rule of its own; reduced desktop freezes the
+  starting gaps. Open design call: what our reduced-motion view shows. Next: typography and link
+  atoms, section heading, elastic card, then the block in the homepage page story.
+- **Shared sheet experiment** (`scorecard/shared-sheet.mjs`, FINDINGS 2026-12-03): block's own CSS
+  2.4 KB vs Milo's 2.5; works only linked in the page head. Build unchanged pending platform.
+
 - 2026-12-03 (evening): reference is now Milo main; font stacks unified in the theme. Scorecard
   3 fails (style + layout 51 vs 45 ms phone, 13 vs 11 desktop; download 19.4 vs 16.2 KB). Next levers:
   a shared atoms sheet, the extra start-up style passes, parity with Milo's helpers (work log 37).

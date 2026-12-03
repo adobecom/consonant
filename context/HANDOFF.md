@@ -9,6 +9,11 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Latest, December 3, 2026, evening (Claude Code, Opus 5.5):** shared-sheet experiment committed
+  (8ad512fc); category router started: live Milo recorded, motion and reduced motion (57d46dbf). Both
+  pushed to PR #232. Pick up: the category router's parts (typography and link atoms, section heading,
+  elastic card), and ask the owner and design what our reduced-motion view shows. Details in
+  `acom/STATUS.md` "Now" and `acom/contracts/acom/category-router/WORKLOG.md`.
 - **Date:** December 3, 2026, afternoon (Claude Code, Opus 5.5). Branch `acom/router-marquee`, draft PR #232.
   Preview live at https://adobecom.github.io/consonant/pr-preview/pr-232/ (all five pages load).
   Storybook + pause-test work committed and pushed (26814847, 85d133c0); preview rebuilt and the
@@ -43,7 +48,7 @@ write, keep the other session's entries, and add your own.
   Still failing: style + layout (51 vs 45 ms phone), download (needs the shared atoms sheet).
 - **Shared sheet experiment** (`acom/scorecard/shared-sheet.mjs`, FINDINGS; build not changed): block's own
   CSS 2.4 KB vs Milo's 2.5; shared 3.6 KB; works only linked in the page head (script-loaded shifts 0.497).
-  Needs platform's agreement before `build-blocks.mjs` splits for real. Uncommitted.
+  Needs platform's agreement before `build-blocks.mjs` splits for real. Committed 8ad512fc.
 - **Category router started** (owner: "make it so"): live Milo recorded at phone/desktop, motion and reduced
   motion (`acom/scripts/record-milo-category-router.mjs`, numbers in
   `acom/src/blocks/category-router/fixtures/milo-scroll.json`, write-up `acom/contracts/acom/category-router/WORKLOG.md`).
