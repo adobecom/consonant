@@ -127,4 +127,4 @@ And one adapter: a Spectrum contract's `{swc.*}` references come out as
 6. Record the gaps on the board: checkbox/picker missing upstream; avatar
    styles missing upstream; Milo's own web component; where S2A diverges.
 
-Nothing here is committed. `packages/spectrum2` is untracked.
+Nothing here is committed. `acom/contracts/s2` is untracked.

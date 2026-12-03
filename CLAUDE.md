@@ -54,7 +54,8 @@ If you've been building for a while and haven't pushed yet, just type `/push`. Y
 ## Repo structure
 
 ```
-packages/
+acom/             ← adobe.com's design system on Spectrum 2 — all new work (see acom/README.md)
+packages/         ← S2A, in maintenance since 2026-12-02, plus the shared pipeline
   components/     ← component source (JS + CSS + spec.json)
   tokens/         ← token pipeline (Figma → JSON → CSS)
   fonts/          ← Adobe Clean (not committed — Adobe-internal only)

@@ -5,7 +5,7 @@ It updates `s2a-contract-system-plan.md` (2026-09-17), which still describes the
 pipeline accurately but assumes one design system — ours. Everything specific to
 a second system is new here.
 
-Read this before changing the pipeline, the Contract Book, or `packages/spectrum2`.
+Read this before changing the pipeline, the Contract Book, or `acom/contracts/s2`.
 
 ---
 
@@ -16,6 +16,15 @@ icons and hand-writes nearly everything else: 485 component files, 131 CSS
 modules, about a quarter of its declarations literal hex or pixel values, and 46
 `--s2a-*` token names referenced while our token package is not a dependency and
 the CSS is never loaded — so those references resolve to nothing.
+
+> **Correction, 2026-11-03.** The crawl for the playbook audit
+> (`docs/audits/forge-s2-milo-s2a-audit-2026-11-03.md`) found all 46 of those
+> names in tests, stories and fixtures; production code holds a validation
+> regex and a comment. Forge reads our names off the reviewed adobe.com page
+> at runtime and was never meant to load our CSS. The component count is 226
+> non-test files (the 485 included tests and stories), and the literal share
+> is 30.6% of declarations. Forge's components are React Spectrum S2
+> (`@react-spectrum/s2` 1.4.0, 29 components in 43 files), not only its icons.
 
 The goal is a contract layer that can describe a component from **any** library,
 ours or not, so Forge can be built from contracts rather than from guesses.
@@ -41,7 +50,7 @@ earned its keep repeatedly and must not be relaxed to make a number go green.
 
 ## Where we are
 
-Four Spectrum 2 contracts in `packages/spectrum2`, all passing, all measured
+Four Spectrum 2 contracts in `acom/contracts/s2`, all passing, all measured
 against the implementation rather than asserted:
 
 | component | verified |
@@ -119,12 +128,12 @@ shapes, which is the thing that will not scale.
 
 | | ours | Spectrum 2 |
 | --- | --- | --- |
-| source tree | `packages/components/src` | `packages/spectrum2/src` |
-| token build | `dist/packages/tokens/css/dev` | `packages/spectrum2/tokens` |
+| source tree | `packages/components/src` | `acom/contracts/s2/src` |
+| token build | `dist/packages/tokens/css/dev` | `acom/source/s2/tokens` |
 | contract namespace | `s2a` | `spectrum` |
 | **token namespace** | `s2a` | `swc` |
 | root class | `c-<slug>` | the implementation's own |
-| build command | `npm run specs:build` | `packages/spectrum2/scripts/build.mjs` |
+| build command | `npm run specs:build` | `acom/scripts/build-s2.mjs` |
 
 The contract namespace and the token namespace differ for Spectrum: contracts
 are `spectrum.button`, tokens are `{swc.*}`, because the implementation is
@@ -217,7 +226,7 @@ never touches the rest of the canvas. The toolbar's Theme global drives
 `.swc-theme--light|dark`.
 
 ```bash
-npm run specs:render:spectrum          # or: node packages/spectrum2/scripts/build.mjs (renders after building)
+npm run specs:render:spectrum          # or: node acom/scripts/build-s2.mjs (renders after building)
 ```
 
 Stories land in `apps/storybook/stories/spectrum/` under the `Spectrum/` title;
@@ -358,17 +367,17 @@ Spectrum 2 are the documented override seams; Button already drives them.
 
 ```bash
 npm run contract-book                                   # the Book, port 6007
-node packages/spectrum2/scripts/build.mjs               # build the Spectrum contracts
+node acom/scripts/build-s2.mjs               # build the Spectrum contracts
 node packages/spec-dictionary/scaffold.mjs --slug=avatar --from=code \
-  --root=packages/spectrum2/src --tokens=packages/spectrum2/tokens \
+  --root=acom/contracts/s2/src --tokens=acom/source/s2/tokens \
   --import=@adobe/spectrum-wc/components/avatar [--force]   # draft a contract from the implementation
 npm run pull -w @s2a/spectrum2                          # re-vendor from node_modules
-node packages/spectrum2/scripts/pull-figma.mjs          # design evidence (needs the Book running)
+node acom/source/s2/scripts/pull-figma.mjs          # design evidence (needs the Book running)
 npm run goldens:sheet -- --slug=spectrum:badge          # a golden sheet
 npm run gate                                            # everything
 node packages/components/scripts/validate-defs.mjs \
-  --root=packages/spectrum2/src --tokens=packages/spectrum2/tokens \
-  --ns=swc --assets=packages/spectrum2/assets           # validate another system
+  --root=acom/contracts/s2/src --tokens=acom/source/s2/tokens \
+  --ns=swc --assets=acom/source/s2/assets           # validate another system
 ```
 
-Nothing from this effort is committed. `packages/spectrum2` is untracked.
+Nothing from this effort is committed. `acom/contracts/s2` is untracked.
