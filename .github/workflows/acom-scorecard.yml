@@ -41,6 +41,9 @@ jobs:
       - name: Install
         run: npm install
 
+      - name: Install Spectrum 2 (acom/source/s2)
+        run: npm ci --prefix acom/source/s2
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 

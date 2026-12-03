@@ -36,6 +36,12 @@ jobs:
         if: github.event.action != 'closed'
         run: npm run tokens:build
 
+      # Spectrum 2 as Adobe ships it, pinned in acom/source/s2. Storybook's Spectrum
+      # section and the acom atoms read it from there; it is not in the root install.
+      - name: Install Spectrum 2 (acom/source/s2)
+        if: github.event.action != 'closed'
+        run: npm ci --prefix acom/source/s2
+
       # The preview mirrors the main site: a landing page at pr-preview/pr-N/
       # with storybook/, contract-book/, authoring/ and scorecard/ beside it, so a reviewer
       # sees exactly what merging will publish. Storybook deep links on the old
