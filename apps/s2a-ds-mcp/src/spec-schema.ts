@@ -40,10 +40,10 @@ const AnatomyPartSchema: z.ZodType<unknown> = z.lazy(() =>
     selector: z.string(),
     figma: z.string().optional(),
     element: z.string().optional(),
-    tokens: z.record(z.object({ value: z.string(), raw: z.boolean(), tokens: z.array(z.object({ ref: z.string(), cssVar: z.string(), figma: z.string(), shipped: z.boolean(), value: z.string().optional(), dark: z.string().optional(), sm: z.string().optional() })) })).optional(),
+    tokens: z.record(z.string(), z.object({ value: z.string(), raw: z.boolean(), tokens: z.array(z.object({ ref: z.string(), cssVar: z.string(), figma: z.string(), shipped: z.boolean(), value: z.string().optional(), dark: z.string().optional(), sm: z.string().optional() })) })).optional(),
     slot: z.object({ name: z.string(), accepts: z.array(z.string()), acceptsMode: z.enum(["restrict", "prefer", "open"]), notes: z.string().optional() }).optional(),
     notes: z.string().optional(),
-    parts: z.record(AnatomyPartSchema).optional(),
+    parts: z.record(z.string(), AnatomyPartSchema).optional(),
   }),
 );
 
