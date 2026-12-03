@@ -57,12 +57,13 @@ Spectrum token it points at. On a page, load it after each atom's
   build-tokens enforce tiers, no repeats, no unread component tokens; build-blocks writes
   `milo/styles/acom-shared.css` (head) + each block's own file. Hero like for like: 16,396 vs 16,186 B;
   shared 3,499 B. Head link is platform's call. Next: the category router proves no repeats.
-- **Category router: static card built 2026-12-03** (status draft; WORKLOG entry 4). Milo's
-  elastic-carousel rows, the shared lockup atom, type roles; matches the design at 1440/1024/375;
-  axe clean. For Milo: JS 3,336 vs 3,082 B (lockup atom included), CSS 1,208 vs 3,087 B (no motion
-  yet). Shared sheet +131 B for the second block, no repeats. Heading stays Milo's rich-content
-  (proposed). Next: scroll motion on transform/opacity, keep the widened card in view, checks and
-  scorecard. Open for design: card fill (#f5f5f5 vs #f8f8f8), copy gap, video rewind.
+- **Category router: built with motion 2026-12-03** (status draft; WORKLOG entries 4-5). Milo's
+  elastic-carousel rows, shared lockup atom, type roles; scroll motion on transform and opacity
+  only; `npm run check:category-router-motion` 9/9 against Milo's live recording (one known desktop
+  difference, cause not found, guarded). Scroll cost, lab: phone all main-thread work 185 vs Milo's
+  1,281 ms, desktop 41 vs 71 ms; no slow frames either. For Milo: CSS 1,995 vs 3,087 B, JS 3,336 vs
+  3,082 B. Next: scorecard + ledger, Storybook story. Open for design: card fill, copy gap, video
+  rewind, phone arrow position. Heading stays Milo's rich-content (proposed).
 - **Page ledger** (`scorecard/ledger.mjs`, FINDINGS 2026-12-03, uncommitted): live homepage CSS by
   owner with Milo's hero and ours. 107 vs 110 KB gzip; the hero swap frees no Milo site-wide rule;
   half the page's CSS is the Adobe assistant's (50 KB, 0% used at load, its own Spectrum 2 tokens).

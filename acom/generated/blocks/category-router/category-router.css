@@ -174,3 +174,137 @@
 @media (hover: hover) and (width < 768px) {
   .acom-cr-card:hover { inline-size: auto; }
 }
+
+@media (hover: hover) and (width >= 768px) {
+  .acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:hover) { justify-content: flex-start; }
+  .acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:hover) { justify-content: flex-end; }
+}
+
+.acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:focus-visible) { justify-content: flex-start; }
+.acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:focus-visible) { justify-content: flex-end; }
+
+.acom-cr-item {
+
+  --cr-from: -72px;
+  --cr-sign: 1;
+}
+
+.acom-cr-item:nth-child(2) { --cr-from: 0px;  }
+.acom-cr-item:nth-child(3) { --cr-from: 56px;  }
+.acom-cr-item:nth-child(4) { --cr-from: 92px;  }
+.acom-cr-item:nth-child(5) { --cr-from: 108px;  }
+.acom-cr-item:dir(rtl) { --cr-sign: -1; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (width >= 768px) {
+
+    .acom-cr-item {
+      animation-name: acom-cr-gaps;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .acom-cr-card {
+      animation-name: acom-cr-arrive;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 20% exit 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (width < 768px) {
+    .acom-cr-item {
+      animation-name: acom-cr-stack;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .acom-cr-item:first-child { animation-name: acom-cr-stack-first; }
+
+    .acom-cr-card::after {
+      animation-name: acom-cr-dim;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: --acom-cr-item;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes acom-cr-gaps {
+  0% { transform: translateX(calc(var(--cr-from) * var(--cr-sign))); }
+  40% { transform: none; }
+  100% { transform: none; }
+}
+
+@keyframes acom-cr-arrive {
+  0% { transform: translateX(calc(var(--acom-category-slide-from) * var(--cr-sign))); opacity: 0; }
+  20% { opacity: 1; }
+  40% { transform: none; }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes acom-cr-stack {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: 1; }
+}
+
+@keyframes acom-cr-stack-first {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); opacity: 1; }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: var(--acom-category-card-description-opacity-stack); }
+}
+
+@keyframes acom-cr-dim {
+  0% { opacity: 0; }
+  20% { opacity: 0; }
+  100% { opacity: var(--cr-stack-dim); }
+}
+
+@media (width < 768px) {
+  .acom-cr-list {
+    display: grid;
+    gap: var(--acom-category-stack-gap);
+    overflow: visible;
+  }
+
+  .acom-cr-item {
+    position: sticky;
+    inset-block-start: var(--acom-category-stack-top);
+    transform-origin: top center;
+    view-timeline: --acom-cr-item block;
+
+    --cr-stack-y: 10px;
+    --cr-stack-scale: 0.74;
+    --cr-stack-dim: 1;
+  }
+
+  .acom-cr-item:nth-child(2) { --cr-stack-y: 16px; --cr-stack-scale: 0.8; --cr-stack-dim: 0.75;  }
+  .acom-cr-item:nth-child(3) { --cr-stack-y: 22px; --cr-stack-scale: 0.87; --cr-stack-dim: 0.5;  }
+  .acom-cr-item:nth-child(4) { --cr-stack-y: 28px; --cr-stack-scale: 0.93; --cr-stack-dim: 0.25;  }
+  .acom-cr-item:nth-child(5) { --cr-stack-y: 34px; --cr-stack-scale: 1; --cr-stack-dim: 0;  }
+
+  .acom-cr-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--acom-category-stack-dim);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-cr-item,
+  .acom-cr-card,
+  .acom-cr-card::after {
+    animation: none;
+  }
+}

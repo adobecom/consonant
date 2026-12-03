@@ -190,3 +190,153 @@
 @media (hover: hover) and (width < 768px) {
   .acom-cr-card:hover { inline-size: auto; }
 }
+
+/* Keep the widened card in view (Milo's stick-left / stick-right): the row lines up with its start
+   while one of the first three cards is active, with its end while the last one is. */
+@media (hover: hover) and (width >= 768px) {
+  .acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:hover) { justify-content: flex-start; }
+  .acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:hover) { justify-content: flex-end; }
+}
+
+.acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:focus-visible) { justify-content: flex-start; }
+.acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:focus-visible) { justify-content: flex-end; }
+
+/*
+ * Scroll motion, recorded from Milo's block on live adobe.com (fixtures/milo-scroll.json) and
+ * rebuilt on transform and opacity only. Milo moves margins (layout every frame) and runs a
+ * contrast filter (paint every frame). Scroll-driven, so there is no duration: the scroll is the clock.
+ */
+.acom-cr-item {
+  /* Where each card starts, as Milo's widening gaps (44, 36, 28, 16, 8px each side) closing to
+     4px place it around the row's center: the gaps' extra width summed, less half the total. */
+  --cr-from: -72px; /* hardcoded: Milo's start gaps, see above */
+  --cr-sign: 1;
+}
+
+.acom-cr-item:nth-child(2) { --cr-from: 0px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(3) { --cr-from: 56px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(4) { --cr-from: 92px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(5) { --cr-from: 108px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:dir(rtl) { --cr-sign: -1; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (width >= 768px) {
+    /* Two parts, on two ranges, as Milo's: the gaps close by 40% of the card's pass across the
+       screen; the row slides in from the right and fades in on a range that starts 20% later. */
+    .acom-cr-item {
+      animation-name: acom-cr-gaps;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .acom-cr-card {
+      animation-name: acom-cr-arrive;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 20% exit 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (width < 768px) {
+    .acom-cr-item {
+      animation-name: acom-cr-stack;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .acom-cr-item:first-child { animation-name: acom-cr-stack-first; }
+
+    .acom-cr-card::after {
+      animation-name: acom-cr-dim;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: --acom-cr-item;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes acom-cr-gaps {
+  0% { transform: translateX(calc(var(--cr-from) * var(--cr-sign))); }
+  40% { transform: none; }
+  100% { transform: none; }
+}
+
+@keyframes acom-cr-arrive {
+  0% { transform: translateX(calc(var(--acom-category-slide-from) * var(--cr-sign))); opacity: 0; }
+  20% { opacity: 1; }
+  40% { transform: none; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Phones: Milo's stack. Each card sits a little lower than the one before (10, 16, 22, 28, 34px),
+   moves up 50px as the next covers it, and shrinks (the design draws covered cards smaller); the
+   gray layer stands in for Milo's falling contrast; the first card fades to 20%. */
+@keyframes acom-cr-stack {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: 1; }
+}
+
+@keyframes acom-cr-stack-first {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); opacity: 1; }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: var(--acom-category-card-description-opacity-stack); }
+}
+
+@keyframes acom-cr-dim {
+  0% { opacity: 0; }
+  20% { opacity: 0; }
+  100% { opacity: var(--cr-stack-dim); }
+}
+
+@media (width < 768px) {
+  .acom-cr-list {
+    display: grid;
+    gap: var(--acom-category-stack-gap);
+    overflow: visible;
+  }
+
+  .acom-cr-item {
+    position: sticky;
+    inset-block-start: var(--acom-category-stack-top);
+    transform-origin: top center;
+    view-timeline: --acom-cr-item block;
+    /* Card 1 of 5; Milo's numbers for each (offset, how far its width shrinks out of the card's,
+       how far its contrast falls), with the width as a scale so only transform moves. */
+    --cr-stack-y: 10px; /* hardcoded: Milo's --stack-offset for card 1 */
+    --cr-stack-scale: 0.74; /* hardcoded: Milo's 3rem shrink each side of a 366px card */
+    --cr-stack-dim: 1; /* hardcoded: Milo's contrast 0 */
+  }
+
+  .acom-cr-item:nth-child(2) { --cr-stack-y: 16px; --cr-stack-scale: 0.8; --cr-stack-dim: 0.75; /* hardcoded: Milo's card 2 */ }
+  .acom-cr-item:nth-child(3) { --cr-stack-y: 22px; --cr-stack-scale: 0.87; --cr-stack-dim: 0.5; /* hardcoded: Milo's card 3 */ }
+  .acom-cr-item:nth-child(4) { --cr-stack-y: 28px; --cr-stack-scale: 0.93; --cr-stack-dim: 0.25; /* hardcoded: Milo's card 4 */ }
+  .acom-cr-item:nth-child(5) { --cr-stack-y: 34px; --cr-stack-scale: 1; --cr-stack-dim: 0; /* hardcoded: Milo's card 5 */ }
+
+  /* The gray layer over a covered card; transparent until the motion fades it in. */
+  .acom-cr-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--acom-category-stack-dim);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Reduced motion: the finished state, nothing moves. (Milo's site-wide rule freezes the start
+   instead: wide gaps on desktop.) The phone stack stays: it is scrolling, not motion. */
+@media (prefers-reduced-motion: reduce) {
+  .acom-cr-item,
+  .acom-cr-card,
+  .acom-cr-card::after {
+    animation: none;
+  }
+}

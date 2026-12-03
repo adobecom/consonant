@@ -16,6 +16,7 @@
     "check:blocks": "node scripts/check-blocks-browser.mjs",
     "serve:blocks": "node scripts/check-blocks-browser.mjs --serve",
     "check:motion": "node scripts/check-motion.mjs",
+    "check:category-router-motion": "node scripts/check-category-router-motion.mjs",
     "check:typography": "node scripts/check-typography.mjs",
     "read:figma-type": "node scripts/read-figma-type.mjs",
     "figma:motion": "node scripts/figma-motion-keyframes.mjs",

@@ -634,6 +634,48 @@
       "reason": "Product icon size (design; Milo header img).",
       "tier": "component",
       "part": "category-router"
+    },
+    {
+      "name": "category-slide-from",
+      "value": "200px",
+      "reason": "How far right the row starts before it slides in on desktop (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: --start-margin 200px; recorded live, fixtures/milo-scroll.json).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-stack-gap",
+      "value": "20vh",
+      "reason": "Scroll distance between cards in the phone stack (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: gap 20vh).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-stack-top",
+      "value": "18%",
+      "reason": "Where each card sticks on phones, from the top of the screen (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: top min(18%, …); recorded 152px of 844).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-stack-lift",
+      "value": "50px",
+      "reason": "How far a covered card moves up as the next one covers it (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: --offset-adjuster 50px).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-stack-dim",
+      "ref": "gray-500",
+      "reason": "The gray a covered card fades toward. Milo lowers its contrast with filter: contrast(), which repaints every frame; contrast 0 is mid-gray, so ours fades in a gray layer (opacity only).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-card-description-opacity-stack",
+      "ref": "opacity-350",
+      "reason": "The first phone card fades to 20% as the stack covers it (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: opacity .2). Spectrum's opacity-350 is 0.2.",
+      "tier": "component",
+      "part": "category-router"
     }
   ],
   "notApplied": [

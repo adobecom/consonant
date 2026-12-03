@@ -7,8 +7,10 @@
   --s2-gray-1000: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));
   --s2-gray-25: light-dark(rgb(255, 255, 255), rgb(17, 17, 17));
   --s2-gray-50: light-dark(rgb(248, 248, 248), rgb(27, 27, 27));
+  --s2-gray-500: light-dark(rgb(143, 143, 143), rgb(109, 109, 109));
   --s2-line-height-font-size-100: 18px;
   --s2-line-height-font-size-200: 20px;
+  --s2-opacity-350: 0.2;
   --s2-opacity-800: 0.64;
   --s2-regular-font-weight: 400;
   --s2-spacing-100: 8px;
@@ -31,6 +33,7 @@
   --acom-product-lockup-gap-inline: var(--s2-spacing-200);
   --s2-focus-indicator-color: var(--acom-focus-ring);
   --s2-default-font-family: "Adobe Clean", adobe-clean, "Trebuchet MS", sans-serif;
+  --acom-motion-easing-expressive: cubic-bezier(0.42, 0, 0, 1);
   --s2-corner-radius-800: 16px;
   --s2-corner-radius-full: 50%;
   --s2-focus-indicator-thickness: 2px;
@@ -100,7 +103,6 @@
   --acom-motion-duration-control: var(--s2-animation-duration-600);
   --acom-motion-duration-enter: var(--s2-animation-duration-2000);
   --acom-motion-duration-dwell: 5000ms;
-  --acom-motion-easing-expressive: cubic-bezier(0.42, 0, 0, 1);
   --acom-motion-primitive-easing-linear: cubic-bezier(0, 0, 1, 1);
   --acom-motion-easing-linear: var(--acom-motion-primitive-easing-linear);
   --acom-motion-use-marquee-slide: var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);

@@ -198,7 +198,7 @@ export function checkBindings(o, bindings, label) {
 // ---- theme lint ---------------------------------------------------------------------------------
 // What a value must look like, by the role its name says it plays. Node has no CSS parser, so this is
 // deliberately narrow: anything it cannot classify is a REVIEW, not a pass.
-const LENGTH = /^-?(\d+(\.\d+)?|\.\d+)(px|em|rem|%)$|^0$/;
+const LENGTH = /^-?(\d+(\.\d+)?|\.\d+)(px|em|rem|%|vh|svh|dvh|lvh|vw)$|^0$/;
 const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-sans-serif|ui-serif|ui-monospace|ui-rounded)$/;
 const isColour = (v) => parseColor(v) != null || /^(hsla?|oklch|oklab|lab|lch|color)\(.+\)$/.test(v) || /^(currentColor)$/i.test(v);
 const nonNeg = (v) => LENGTH.test(v) && !v.startsWith('-');

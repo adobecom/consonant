@@ -189,3 +189,43 @@ Not yet: the scroll motion (desktop slide-in and gap close, phone sticky stack) 
 opacity; keeping the widened card in view (Milo's stick-left / stick-right); a long category is
 cut with an ellipsis by the atom at 1024 (Milo wraps it); browser checks and the scorecard against
 Milo's carousel; a Storybook story.
+
+## 5 · 2026-12-03 · the scroll motion
+
+Only transform and opacity move. Milo's carousel moves margins (layout every frame) and runs a
+contrast filter (paint every frame).
+
+- **Desktop:** each card starts where Milo's wide gaps (44, 36, 28, 16, 8px each side) put it and
+  closes in by 40% of its pass across the screen. The row slides in from 200px and fades in on a
+  range starting 20% later, as Milo's does. The widened card is kept in view (Milo's stick-left
+  and stick-right), as `:has()` rules.
+- **Phones:** Milo's sticky stack. Covered cards move up 50px and shrink (a scale, as the design
+  draws them). A gray layer fades in for Milo's falling contrast. The first card fades to 20%.
+- **Reduced motion:** the finished state. Milo's site-wide rule freezes the start (wide gaps).
+- **Test page authored as the live page is** (`parallax-move-up` on the block). Milo's site-wide
+  rule lifts the block as it enters. Without that class the comparison was off by up to 29px.
+- **Check** (`npm run check:category-router-motion`, 9 of 9 hold):
+  - the phone stack ends exactly where Milo's does (−40, −34, −28, −22, −16px; first card 20%);
+  - reduced motion runs nothing;
+  - only transform and opacity animate.
+- **Known difference:** desktop runs about one recorded step ahead of Milo in the middle. The worst
+  is step 2: gaps 22 vs 29px, fade 0.86 vs 0.69. It isn't the card height (tested at Milo's 622px).
+  Cause not found. The check holds it to no worse than today; it doesn't claim a match.
+- **Scroll cost** (`scripts/measure-category-router.mjs`, median of 7, lab, this machine; Milo's
+  own carousel on a twin page with the same content):
+
+| ms over the scroll | Style | Layout | All main-thread work |
+|---|---|---|---|
+| Desktop, ours / Milo | 10.3 / 18.2 | 0.2 / 4.3 | 41.4 / 71.3 |
+| Phone (4× slower CPU), ours / Milo | 49.7 / 765.8 | 0 / 83 | 185.2 / 1,281.1 |
+
+  No frame over 33ms in either. The twin page needs same-site video links: Milo leaves other links
+  as links, and its cards then render 204px tall instead of 481px.
+- **Tokens:** six more (`category-slide-from`, `-stack-gap`, `-stack-top`, `-stack-lift`,
+  `-stack-dim` → gray-500, the first card's fade → opacity-350). The token linter now accepts
+  viewport units (vh, svh, dvh, lvh, vw).
+- **For Milo:** CSS 1,995 B against the carousel's 3,087 B, motion included. JS unchanged
+  (3,336 vs 3,082 B, the lockup atom included).
+
+Next: the scorecard and the live-page ledger, then a Storybook story. Ask design: on phones, the
+arrow in the top row (Milo) or the bottom (ours).

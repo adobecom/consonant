@@ -1,5 +1,5 @@
 {
-  "$comment": "Block contract (defs) for adobe.com's category router, rebuilt on Spectrum 2. Judgment lives here; evidence is read (fixtures/milo-scroll.json, fixtures/live-fragment.plain.html, the Figma frames below). Status draft: static code built (no motion yet).",
+  "$comment": "Block contract (defs) for adobe.com's category router, rebuilt on Spectrum 2. Judgment lives here; evidence is read (fixtures/milo-scroll.json, fixtures/live-fragment.plain.html, the Figma frames below). Status draft: built, with motion.",
   "id": "acom.category-router",
   "tier": "block",
   "slug": "category-router",
@@ -94,9 +94,9 @@
       }
     },
     "open": [
-      "The active card: Milo widens and darkens the hovered or focused card. Which card is active at rest (the design shows the second)? Ask design.",
       "Card fill: #f5f5f5 at 1440/1920, #f8f8f8 at 1024. Which token? Ask design.",
-      "Copy gap 4 at 1440, 2 at 1024 and 1920."
+      "Copy gap 4 at 1440, 2 at 1024 and 1920.",
+      "Phone: arrow in the top row (Milo) or the bottom (ours)? Ask design."
     ]
   },
   "motion": {
@@ -108,10 +108,40 @@
       "hover": "The hovered or focused card widens and plays its video; on leave the video rewinds (setInterval) and reloads."
     },
     "ours": {
-      "rule": "Same look, but only transform and opacity move: translate instead of margin, opacity over a dark layer instead of filter. No timers: the rewind runs on requestAnimationFrame or is dropped (decision for design).",
-      "reduced-motion": "Our own rule. Milo has none on the carousel: only a site-wide one, which freezes the starting (wide) gaps on desktop. Proposed: the finished state, and no video autoplay."
+      "rule": "Only transform and opacity move. Desktop: each card moves where Milo's wide gaps put it and closes in by 40% of its pass across the screen; the row slides in from 200px and fades in on a range that starts 20% later (Milo's two ranges). Phones: Milo's sticky stack; covered cards move up 50px and shrink (scale, as the design draws them); a gray layer fades in for Milo's falling contrast (filter); the first card fades to 20%.",
+      "reduced-motion": "The finished state: 8px gaps, nothing moves, no video. The phone stack stays (it is scrolling, not motion). Milo's site-wide rule freezes the start instead (wide gaps).",
+      "check": "npm run check:category-router-motion (scripts/check-category-router-motion.mjs): 9 lines against fixtures/milo-scroll.json.",
+      "known-difference": "Desktop runs about one recorded step (~20px of scroll) ahead of Milo between the start and the end, worst at step 2: gaps 22 vs 29px, fade 0.86 vs 0.69. Not the card height. Cause not found; the check holds it to no worse than 2026-12-03."
     },
-    "cost-to-beat": "Phone layout 137.5 ms with Milo's motion, 9 ms without; 26 vs 24 slow frames of 375."
+    "cost-to-beat": "Phone layout 137.5 ms with Milo's motion, 9 ms without; 26 vs 24 slow frames of 375.",
+    "measured": {
+      "script": "scripts/measure-category-router.mjs, median of 7, this machine, lab only",
+      "desktop": {
+        "ours": {
+          "style-ms": 10.3,
+          "layout-ms": 0.2,
+          "all-work-ms": 41.4
+        },
+        "milo": {
+          "style-ms": 18.2,
+          "layout-ms": 4.3,
+          "all-work-ms": 71.3
+        }
+      },
+      "phone-4x-cpu": {
+        "ours": {
+          "style-ms": 49.7,
+          "layout-ms": 0,
+          "all-work-ms": 185.2
+        },
+        "milo": {
+          "style-ms": 765.8,
+          "layout-ms": 83,
+          "all-work-ms": 1281.1
+        }
+      },
+      "frames": "No frame over 33ms in either, at either width."
+    }
   },
   "a11y": {
     "floor": [
@@ -158,9 +188,10 @@
       "overrides": []
     },
     "not-yet": [
-      "scroll motion (desktop slide-in and gap close; phone sticky stack) on transform and opacity",
-      "keeping the active card in view when it widens (Milo's stick-left / stick-right)",
-      "browser checks (a11y floor, trim, motion) and the scorecard against Milo's carousel"
+      "the scorecard and the live-page ledger against Milo's carousel",
+      "a Storybook story",
+      "on phones Milo moves the arrow into the card's top row; ours keeps it at the bottom (ask design)",
+      "a long category is cut with an ellipsis by the atom at 1024 (Milo wraps it)"
     ]
   }
 }
