@@ -82,9 +82,14 @@ Checked against Milo's current block on 2026-12-03. Ours does not yet do these:
 - **Our answer:** do what we already do for tokens. Tokens ship once, in a shared sheet
   (`acom/milo/tokens.css`), trimmed to what is used. Ship the shared parts the same way: one sheet
   of Spectrum 2 parts, trimmed to the ones the page uses, and each block ships only its own styles.
-- **What that would do:** the block's own styles are already a little smaller than Milo's.
-  Not built or measured yet.
-- **Platform's call:** whether that sheet is its own file or part of Milo's site-wide stylesheet.
+- **Measured as an experiment (2026-12-03, not shipped):** with the shared parts split out, the
+  block's own styles are 2.4 KB against Milo's 2.5 KB, and the shared sheet is 3.6 KB. Linked in
+  the page head, the page is pixel-identical and nothing shifts. Requested by the block's script
+  instead, the block paints unstyled and jumps, so the head is the only place it works.
+- **The honest cost:** on a page with one block it is slightly more to download, and one more
+  request. The saving starts with the second block that shares the parts.
+- **Platform's call, and the ask:** a Spectrum 2 sheet in the page head, as its own file or as part
+  of Milo's site-wide stylesheet.
 
 ### 6. "Where are Milo's tests?"
 

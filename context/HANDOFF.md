@@ -41,6 +41,9 @@ write, keep the other session's entries, and add your own.
 - **Style + layout fix** (owner: "let's address it"): font stacks unified in `acom/tokens/theme.json`;
   scorecard 5 fails to 3 against Milo main (FINDINGS, work log 37). New tool `acom/scorecard/style-attrib.mjs`.
   Still failing: style + layout (51 vs 45 ms phone), download (needs the shared atoms sheet).
+- **Shared sheet experiment** (`acom/scorecard/shared-sheet.mjs`, FINDINGS; build not changed): block's own
+  CSS 2.4 KB vs Milo's 2.5; shared 3.6 KB; works only linked in the page head (script-loaded shifts 0.497).
+  Needs platform's agreement before `build-blocks.mjs` splits for real. Uncommitted.
 - **Next:** build the full homepage block by block (owner, 2026-12-03); first the
   category router, starting from Milo's live scroll effect and reduced motion.
 

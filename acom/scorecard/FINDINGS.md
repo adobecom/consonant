@@ -5,6 +5,37 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · experiment: a shared sheet for the Spectrum 2 parts (not shipped)
+
+`node scorecard/shared-sheet.mjs 11` splits the built block stylesheet on its way to the browser:
+the block's own rules in one file, the button, action button, progress bar, lockup and tokens in
+another. Nothing in the build changed. Result in `generated/scorecard/shared-sheet.json`.
+
+| Stylesheet, gzip | |
+|---|---|
+| Today, one file | 5,565 B |
+| The block's own rules | 2,356 B (Milo's block: 2,505 B) |
+| The shared parts | 3,640 B |
+
+| 11 loads, medians | Main content, phone / desktop | Layout shift, phone | Style + layout, phone |
+|---|---|---|---|
+| Milo's block | 132 / 48 ms | 0 | 44 ms |
+| Ours today, one file | 124 / 48 ms | 0 | 51 ms |
+| Shared sheet linked in the page head | 132 / 52 ms | 0 | 52 ms |
+| Shared sheet requested by the block's script | 112 / 52 ms | **0.497** | 59 ms |
+
+- With the shared parts out, the block's own stylesheet is a little smaller than Milo's. Like for
+  like, the download gap closes.
+- The shared sheet has to be in the page head. Linked there, the page is pixel-identical to today
+  and nothing shifts. Requested by the block's script, the block paints unstyled first and jumps
+  (layout shift 0.497, poor).
+- Costs, stated plainly: on a page with one block the total is slightly more, not less (two files
+  compress to 5,996 B against 5,565 B) and it is one more request. The 4 to 8 ms differences in main
+  content are within what this local test can tell apart. The saving only starts with the second
+  block that uses the same parts.
+- So this is a page-head change, which is platform's to make. Not built into `build-blocks.mjs`
+  until that is agreed.
+
 ## 2026-12-03 · style and layout: the buttons named fonts adobe.com never loads (fixed)
 
 Traced with `scorecard/style-attrib.mjs` (Chrome's own counters, 11 alternating loads) and a
