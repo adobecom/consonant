@@ -33,7 +33,7 @@ export const MediaControl = {
   name: 'Override: media control',
   render: () => {
     const stage = document.createElement('div');
-    stage.style.cssText = 'padding:48px;border-radius:16px;background:linear-gradient(135deg,#1d3ecf,#eb1000 70%,#ffce2e);display:flex;gap:16px';
+    stage.style.cssText = 'padding:var(--swc-spacing-700, 48px);border-radius:16px;background:linear-gradient(135deg,#1d3ecf,#eb1000 70%,#ffce2e);display:flex;gap:var(--swc-spacing-300, 16px)';
     stage.append(mount(`<button aria-label="Pause video">${ICONS.pause}</button>`, { size: 'l', staticColor: 'white' }, 'media-control'));
     return stage;
   },
@@ -44,7 +44,7 @@ export const CarouselArrow = {
   name: 'Override: carousel arrow',
   render: () => {
     const stage = document.createElement('div');
-    stage.style.cssText = 'padding:48px;border-radius:16px;background:#d9d9d9;display:flex;gap:16px';
+    stage.style.cssText = 'padding:var(--swc-spacing-700, 48px);border-radius:16px;background:#d9d9d9;display:flex;gap:var(--swc-spacing-300, 16px)';
     stage.append(mount(`<button aria-label="Next slide">${ICONS.next}</button>`, { size: 'l' }, 'carousel-arrow'));
     return stage;
   },
@@ -57,7 +57,7 @@ export const SpectrumDefaults = {
   argTypes: { staticColor: { control: 'select', options: ['', 'white', 'black'] } },
   render: ({ label, staticColor, quiet }) => {
     const stage = document.createElement('div');
-    stage.style.cssText = `padding:32px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:${staticColor === 'white' ? '#333' : 'transparent'}`;
+    stage.style.cssText = `padding:var(--swc-spacing-500, 32px);display:flex;gap:var(--swc-spacing-200, 12px);align-items:center;flex-wrap:wrap;background:${staticColor === 'white' ? '#333' : 'transparent'}`;
     for (const size of ['xs', 's', 'm', 'l', 'xl']) stage.append(mount(`<button>${ICONS.edit}${label}</button>`, { size, staticColor: staticColor || undefined, quiet }));
     return stage;
   },

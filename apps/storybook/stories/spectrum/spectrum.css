@@ -2898,11 +2898,7 @@
   inherits: true;
   initial-value: rgb(236, 105, 255);
 }
-@media (color-gamut: p3){
-@property --swc-prompt-field-brand-color {
-  initial-value: color(display-p3 0.86224 0.44237 0.97108);
-}
-}
+/* dropped: an @property without syntax and inherits, which browsers ignore */
 
 @property --_swc-prompt-field-con-hue-opacity {
   syntax: "<percentage>";

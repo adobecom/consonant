@@ -890,6 +890,314 @@
       "kind": "literal-style",
       "detail": "1440px",
       "reason": "Definition in the shipped grid implementation, recorded as source evidence by the grid conformance reports."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ActionButton.stories.js",
+      "property": "border-radius",
+      "kind": "literal-style",
+      "detail": "16px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ActionButton.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "linear-gradient(135deg,#1d3ecf,#eb1000 70%,#ffce2e)",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ActionButton.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "#d9d9d9",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ActionButton.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#333",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ProgressBar.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "#111",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ProgressBar.stories.js",
+      "property": "border-radius",
+      "kind": "literal-style",
+      "detail": "16px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/ProgressBar.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#333",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/RouterMarquee.stories.js",
+      "property": null,
+      "kind": "parse-error",
+      "detail": "Unclosed comment",
+      "reason": "False positive: the '/*' inside an import.meta.glob pattern string, not a CSS comment."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "gap",
+      "kind": "literal-style",
+      "detail": "10px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "font",
+      "kind": "literal-style",
+      "detail": "13px/1.5 system-ui, sans-serif",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "background",
+      "kind": "literal-style",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "font-family",
+      "kind": "literal-font",
+      "detail": "ui-monospace, monospace",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "font-size",
+      "kind": "literal-style",
+      "detail": "12px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Avatar.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#444",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "gap",
+      "kind": "literal-style",
+      "detail": "10px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "font",
+      "kind": "literal-style",
+      "detail": "13px/1.5 system-ui, sans-serif",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "background",
+      "kind": "literal-style",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "font-family",
+      "kind": "literal-font",
+      "detail": "ui-monospace, monospace",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "font-size",
+      "kind": "literal-style",
+      "detail": "12px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Badge.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#444",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "gap",
+      "kind": "literal-style",
+      "detail": "10px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "font",
+      "kind": "literal-style",
+      "detail": "13px/1.5 system-ui, sans-serif",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8c8c8",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "background",
+      "kind": "literal-color",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "background",
+      "kind": "literal-style",
+      "detail": "repeating-conic-gradient(#f4f4f4 0 25%, #fff 0 50%) 0 0 / 24px 24px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "border",
+      "kind": "literal-color",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "1px dashed #c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#c8641e",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "font-family",
+      "kind": "literal-font",
+      "detail": "ui-monospace, monospace",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "font-size",
+      "kind": "literal-style",
+      "detail": "12px",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/spectrum/Button.design.stories.js",
+      "property": "color",
+      "kind": "literal-color",
+      "detail": "#444",
+      "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
     }
   ]
 }

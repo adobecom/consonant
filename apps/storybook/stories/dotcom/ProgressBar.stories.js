@@ -28,7 +28,7 @@ export const MarqueeTimer = {
   render: ({ value, rtl }) => {
     const stage = document.createElement('div');
     stage.dir = rtl ? 'rtl' : 'ltr';
-    stage.style.cssText = 'padding:32px;background:#111;border-radius:16px;width:280px';
+    stage.style.cssText = 'padding:var(--swc-spacing-500, 32px);background:#111;border-radius:16px;width:280px';
     stage.append(mount(`<div role="progressbar" aria-hidden="true" data-size="s" data-treatment="marquee-timer" style="--progress-bar-value:${value}%"><div class="track"><div class="fill"></div></div></div>`));
     return stage;
   },
@@ -41,7 +41,7 @@ export const SpectrumDefault = {
   argTypes: { value: { control: { type: 'range', min: 0, max: 100 } }, size: { control: 'select', options: ['s', 'm', 'l', 'xl'] }, staticColor: { control: 'select', options: ['', 'white', 'black'] } },
   render: ({ value, size, staticColor }) => {
     const stage = document.createElement('div');
-    stage.style.cssText = `padding:32px;width:320px;background:${staticColor === 'white' ? '#333' : 'transparent'}`;
+    stage.style.cssText = `padding:var(--swc-spacing-500, 32px);width:320px;background:${staticColor === 'white' ? '#333' : 'transparent'}`;
     stage.append(mount(`<div role="progressbar" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading" data-size="${size}"${staticColor ? ` data-static-color="${staticColor}"` : ''} style="--progress-bar-value:${value}%"><span class="label">Uploading</span><span class="value">${value}%</span><div class="track"><div class="fill"></div></div></div>`));
     return stage;
   },

@@ -272,7 +272,7 @@ export function runAudit() {
     .filter(
       (f) =>
         /\.(css|js|mjs|mdx)$/.test(f) &&
-        !/\/assets\/|\/icons\/|\/generated\/(analyticsSnapshot|typographyScale)|\/shared\/normalize\.css$|\.test\.|\/app-library\.js$/.test(
+        !/\/assets\/|\/icons\/|\/generated\/(analyticsSnapshot|typographyScale)|\/shared\/normalize\.css$|\/stories\/spectrum\/spectrum\.css$|\.test\.|\/app-library\.js$/.test(
           f,
         ),
     );
@@ -292,6 +292,7 @@ export function runAudit() {
     ],
     excluded: [
       "Vendor normalize.css",
+      "Spectrum 2's own token build (stories/spectrum/spectrum.css, generated from Adobe's shipped package)",
       "SVG/logo artwork and asset modules",
       "Generated analytics and typography source data",
       "Tests",
