@@ -229,3 +229,23 @@ contrast filter (paint every frame).
 
 Next: the scorecard and the live-page ledger, then a Storybook story. Ask design: on phones, the
 arrow in the top row (Milo) or the bottom (ours).
+
+## 6 · 2026-12-03 · on the live page, and in Storybook
+
+- **Live adobe.com:** the ledger and the live swap now answer Milo's `elastic-carousel` files with
+  ours (`scorecard/live-swap.mjs` `CR_*`). It renders with the real pictures and videos at 1440 and
+  390, and the video's URL never reaches the page.
+- **Ledger** (scorecard/FINDINGS, same date): the block's CSS is 2.0 KB vs Milo's 3.0 KB. The whole
+  page is 109.8 vs 107.3 KB with both blocks, because the 3.6 KB shared sheet is paid once. That
+  gap was 3 KB with the hero alone. Milo's site-wide sheet frees no rules: the page gets lighter
+  only when the platform team retires Milo's tokens and rules.
+- **Storybook:** `adobe.com/Blocks/Category router` (content only, live adobe.com, phone). The cards
+  are on `adobe.com/Pages/Homepage` under the hero; the heading is a slot (stays Milo's
+  rich-content, proposed). The live story loads adobe.com's pictures, so it needs a real browser:
+  adobe.com refuses headless ones, as with the hero.
+- **Scorecard:** not run for this block. The scorecard compares the hero's page load; the
+  category router sits below the first screen, so its cost is scrolling.
+  `scripts/measure-category-router.mjs` measures that (entry 5).
+
+Open: owner on Milo's heading; design on card fill, copy gap, video rewind, phone arrow position;
+the desktop timing difference; a long category cut at 1024.

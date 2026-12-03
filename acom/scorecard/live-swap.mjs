@@ -50,6 +50,14 @@ export const withShared = (html) => { const vp = html.match(/<meta[^>]+name="vie
 export const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default function decorate\b/, 'function decorate')}
 export default function __acomInit(el) { ${process.env.SWAP_DEBUG ? 'window.__preInit = el.innerHTML; window.__t.initStart = performance.now(); try { el.classList.add("acom-router-marquee"); return decorate(el); } finally { window.__t.initEnd = performance.now(); }' : 'el.classList.add(\'acom-router-marquee\'); return decorate(el);'} }\n`;
 
+// The category router (Milo's elastic-carousel, in the everything-you-need fragment): Milo's own
+// block files are answered with ours, the same way.
+const CR_JS = readFileSync(join(PKG, 'milo/blocks/acom-category-router/acom-category-router.js'), 'utf8');
+export const CR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-category-router/acom-category-router.css'), 'utf8');
+export const CR_SHIM = `${CR_JS.replace(/export default function decorate\b/, 'function decorate')}
+export default function __acomInit(el) { el.classList.add('acom-category-router'); return decorate(el); }\n`;
+export const CR_FILES = { js: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.js/, css: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.css/ };
+
 export const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, cpu: 4,
     userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' },

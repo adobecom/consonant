@@ -62,7 +62,9 @@ Spectrum token it points at. On a page, load it after each atom's
   only; `npm run check:category-router-motion` 9/9 against Milo's live recording (one known desktop
   difference, cause not found, guarded). Scroll cost, lab: phone all main-thread work 185 vs Milo's
   1,281 ms, desktop 41 vs 71 ms; no slow frames either. For Milo: CSS 1,995 vs 3,087 B, JS 3,336 vs
-  3,082 B. Next: scorecard + ledger, Storybook story. Open for design: card fill, copy gap, video
+  3,082 B. Live page (ledger): block CSS 2.0 vs 3.0 KB; whole page 109.8 vs 107.3 KB
+  with both blocks (3 KB with the hero alone); Milo's site-wide sheet frees nothing, platform's
+  call. Storybook: adobe.com/Blocks/Category router + on the homepage page. Open for design: card fill, copy gap, video
   rewind, phone arrow position. Heading stays Milo's rich-content (proposed).
 - **Page ledger** (`scorecard/ledger.mjs`, FINDINGS 2026-12-03, uncommitted): live homepage CSS by
   owner with Milo's hero and ours. 107 vs 110 KB gzip; the hero swap frees no Milo site-wide rule;

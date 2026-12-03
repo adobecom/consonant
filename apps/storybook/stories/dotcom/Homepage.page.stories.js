@@ -3,9 +3,9 @@
 // outlined slot with the Milo block it replaces, so the page reads as a plan as well as a preview.
 import '../../../../acom/milo/tokens.css';
 import { renderRouterMarquee } from './RouterMarquee.stories.js';
+import { renderCategoryRouter } from './CategoryRouter.stories.js';
 
 const NEXT = [
-  { name: 'Category router', milo: 'rich-content heading + elastic-carousel', note: 'Next. Scroll-driven motion and its reduced-motion version go in the contract.' },
   { name: 'Features', milo: 'rich-content heading + base-card ×3' },
   { name: 'Social proof', milo: 'carousel-c2' },
   { name: 'News', milo: 'news' },
@@ -34,7 +34,7 @@ export default {
   title: 'adobe.com/Pages/Homepage',
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: "The adobe.com homepage on Spectrum 2, built up one block at a time. Built so far: the router marquee, with today's live content and assets from adobe.com. Navigation and footer are the shared ones every adobe.com page loads, outside this rebuild." } },
+    docs: { description: { component: "The adobe.com homepage on Spectrum 2, built up one block at a time. Built so far: the router marquee and the category router's cards, with today's live content and assets from adobe.com. Navigation and footer are the shared ones every adobe.com page loads, outside this rebuild." } },
   },
 };
 
@@ -44,6 +44,10 @@ export const Homepage = {
   render: ({ media }) => {
     const page = document.createElement('main');
     page.append(renderRouterMarquee({ media }));
+    // The category router's heading stays Milo's rich-content for now (proposed 2026-12-03: other
+    // sections use it too), so here it is a slot; the cards below it are ours.
+    page.append(slot({ name: 'Category router heading', milo: 'rich-content', note: "Stays Milo's for now: other sections use it, so rebuilding it here would add bytes without removing any." }));
+    page.append(renderCategoryRouter({ media }));
     for (const section of NEXT) page.append(slot(section));
     return page;
   },

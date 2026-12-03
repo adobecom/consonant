@@ -1,5 +1,6 @@
 // Page ledger: what the live adobe.com homepage downloads in CSS, and how much of it the page uses,
-// with Milo's hero and with ours in its place. Block-against-block comparisons can't show this:
+// with Milo's hero and category router, and with ours in their place (the hero; from 2026-12-03
+// the category router too). Block-against-block comparisons can't show this:
 // Milo's site-wide stylesheets load on every page whatever blocks it has, so swapping a block in
 // adds our bytes without taking theirs away. The ledger shows both sides.
 //
@@ -8,7 +9,7 @@
 // What it measures, per stylesheet the page loads:
 //   - bytes downloaded (gzip) and the share of rules the page used (Chrome's CSS coverage)
 //   - custom properties (tokens) each sheet defines, and how many the page's used rules read
-// And between the two arms: Milo rules the page used with Milo's hero and no longer uses with ours.
+// And between the two arms: Milo rules the page used with Milo's blocks and no longer uses with ours.
 //
 // Read what "unused" means before quoting it: a rule counts as used when it matched something at
 // some point during this load. Rules for hover, other widths, other languages, or other pages
@@ -23,7 +24,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { BEACONS, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
+import { BEACONS, CR_CSS, CR_FILES, CR_SHIM, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'generated/scorecard');
@@ -90,6 +91,9 @@ async function load(browser, arm, vpName, content) {
       const isJs = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.js/.test(url);
       const isCss = /\/libs\/c2\/blocks\/router-marquee\/router-marquee\.css/.test(url);
       if (isJs || isCss) return route.fulfill({ status: 200, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : OUR_CSS });
+      // The category router too (from 2026-12-03): Milo's elastic-carousel files answered with ours.
+      if (CR_FILES.js.test(url)) return route.fulfill({ status: 200, contentType: 'text/javascript', body: CR_SHIM });
+      if (CR_FILES.css.test(url)) return route.fulfill({ status: 200, contentType: 'text/css', body: CR_CSS });
     }
     return route.continue();
   });
@@ -128,7 +132,7 @@ export function summarize(sheets) {
   return { byOwner, total: { ...total, usedShare: Math.round((total.usedBytes / total.bytes) * 100) } };
 }
 
-/** Milo site-wide rules used with Milo's hero and not with ours: what our hero alone stops needing. */
+/** Milo site-wide rules used with Milo's blocks and not with ours: what our blocks stop needing. */
 export function newlyUnused(milo, ours) {
   const rules = (sheets) => new Set(sheets.filter((s) => /^Milo (site-wide|base|tokens)/.test(s.owner)).flatMap((s) => s.used.split(/(?<=\})\s*/).map((r) => r.trim()).filter((r) => r.length > 2)));
   const a = rules(milo), b = rules(ours);
@@ -148,12 +152,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     report.viewports[vp] = { milo: m, ours: o, ourHeroFreesUp: newlyUnused(milo, ours) };
     console.log(`\n${vp}: CSS on the homepage (gzip), share of rules used, tokens read of defined`);
     const owners = [...new Set([...Object.keys(m.byOwner), ...Object.keys(o.byOwner)])];
-    console.log(`${'stylesheet'.padEnd(40)} ${'Milo hero'.padStart(26)} ${'our hero'.padStart(26)}`);
+    console.log(`${'stylesheet'.padEnd(40)} ${'Milo blocks'.padStart(26)} ${'our blocks'.padStart(26)}`);
     const cell = (x) => (x ? `${(x.gzip / 1024).toFixed(1)} KB ${String(x.usedShare).padStart(3)}% ${String(x.tokensRead).padStart(4)}/${x.tokensDefined}` : '—').padStart(26);
     for (const k of owners) console.log(`${k.padEnd(40)} ${cell(m.byOwner[k])} ${cell(o.byOwner[k])}`);
     console.log(`${'total'.padEnd(40)} ${`${(m.total.gzip / 1024).toFixed(1)} KB ${m.total.usedShare}%`.padStart(26)} ${`${(o.total.gzip / 1024).toFixed(1)} KB ${o.total.usedShare}%`.padStart(26)}`);
     const f = report.viewports[vp].ourHeroFreesUp;
-    console.log(`Milo site-wide rules used with Milo's hero but not with ours: ${f.rulesNoLongerUsed} (${(f.bytesNoLongerUsed / 1024).toFixed(1)} KB raw). Newly used: ${f.rulesNewlyUsed}.`);
+    console.log(`Milo site-wide rules used with Milo's blocks but not with ours: ${f.rulesNoLongerUsed} (${(f.bytesNoLongerUsed / 1024).toFixed(1)} KB raw). Newly used: ${f.rulesNewlyUsed}.`);
     for (const e of f.examples) console.log(`   ${e}`);
   }
   await browser.close();

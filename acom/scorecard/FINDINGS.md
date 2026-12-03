@@ -5,6 +5,31 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-03 · page ledger with two blocks: the hero and the category router
+
+The live homepage (`node scorecard/ledger.mjs`): Milo's hero and category router, against ours with
+the shared Spectrum 2 sheet linked in the head. CSS only, gzip. The two screen sizes agree.
+
+| Stylesheet | Milo's blocks | Ours |
+|---|---|---|
+| Category router block | 3.0 KB | 2.0 KB |
+| Hero block | 2.4 KB | 2.5 KB |
+| acom shared Spectrum 2 sheet | — | 3.6 KB |
+| Milo site-wide (c2/styles.css) | 11.6 KB | 11.6 KB |
+| **Whole page** | **107.3 KB** | **109.8 KB** |
+
+- **2.5 KB heavier with both blocks**, down from 3 KB with the hero alone. The shared sheet is paid
+  once; each block after it is lighter than Milo's (the category router by 1.0 KB).
+- **Milo's site-wide sheet frees nothing:** 0 rules stop being used. The rest of the page still
+  uses them, and the sheet loads either way. Our blocks read 5 fewer of Milo's 452 tokens (199 →
+  194).
+- **Where the page gets lighter:** only when Milo's site-wide sheet shrinks. That means retiring
+  its tokens and rules as blocks move over, which is the platform team's call, through Mariah.
+  At about 1 KB saved per block, the shared sheet pays for itself around the fourth block.
+- The category router renders on live adobe.com with the real pictures and videos (checked at
+  1440 and 390); the video's URL never reaches the page.
+- Scripts aren't in this table. The category router's script is 254 B over Milo's.
+
 ## 2026-12-03 · one shared Spectrum 2 layer, three tiers: built
 
 Owner's call, Mariah on board: one shared system, only what's needed, no repeats, three tiers.

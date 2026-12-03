@@ -24,6 +24,11 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-03: adobe.com/Blocks/Category router** (content only, live adobe.com, phone), from the
+  live fragment fixture. The cards are on adobe.com/Pages/Homepage under the hero; the heading above
+  them is a slot (stays Milo's rich-content, proposed). The live story needs a real browser
+  (adobe.com refuses headless ones).
+
 - 2026-12-03 (uncommitted): adobe.com leads the sidebar (Pages, Blocks, Atoms, in `.storybook/preview.js`).
   Router marquee stories: "Content only" (live copy over a flat placeholder) and "Live adobe.com"
   (+ phone), with a `media` none/live control. Live assets come from the committed
