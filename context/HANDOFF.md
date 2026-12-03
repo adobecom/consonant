@@ -114,3 +114,22 @@ write, keep the other session's entries, and add your own.
 4. **The cover.** It says "Leaning Forge", but the work is now a Milo proof first. Reword it.
 5. **Measure kit into `evals/`.** It's the page's performance gate.
 6. **Carried over:** F36, F3, F35. See `packages/spectrum2/STATUS.md` and `context/private/spectrum-theming/`, on this machine only.
+
+## Update 2026-12-03 afternoon: branch, PR and live links
+
+- Branch `acom/router-marquee` (from the old feature branch, merged with origin/main), pushed. Draft PR #232
+  "acom: the homepage router marquee on Spectrum 2, end to end". Preview, once CI passes:
+  `https://adobecom.github.io/consonant/pr-preview/pr-232/` (storybook/, contract-book/, authoring/, scorecard/).
+- Merge fixes: package.json takes main's upgrades + acom deps, lockfile regenerated, spec-schema.ts on Zod 4,
+  schema lock updated, token map regenerated. Storybook build fixed: generator tokenizes story chrome and
+  drops one invalid @property in Spectrum's shipped tokens (minifier refused it); demo backdrops tracked
+  in token-audit-exceptions.json.
+- CI: preview + nightly scorecard now install acom/source/s2; scorecard fetches only context/milo
+  (apps/figma-console-mcp is a stray gitlink on main since May). Authoring checks now fetch context/milo too:
+  the token map's 'missing from Milo' list came out empty in CI and failed the map test (fixed, df950f72).
+  CI rerunning; next risk is the Studio e2e/visual/perf suites (not run locally). Preview 404 until they pass.
+- Left out of the commits: token-pipeline.png (stray), context/private (now gitignored).
+- Video now 10:40 with a checker chapter (refusal, decision records, gates). The refusals were triggered on
+  purpose and the files restored byte for byte.
+- Open: the preview's hero story uses placeholder backgrounds (media is fetched locally, gitignored).
+  `aem-psi-check` fails on the PR; it's an external AEM check, not ours. #168 left as is.

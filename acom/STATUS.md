@@ -43,6 +43,10 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- 2026-12-03: first push. Branch `acom/router-marquee`, draft PR #232 with a preview (Storybook,
+  Contract Book, Studio, scorecard). CI now installs `source/s2` before building. The preview's hero
+  story shows placeholders: fixture media is gitignored.
+
 - **Scorecard dashboard (2026-12-02):** `apps/scorecard`, a D3 page for stakeholders and leadership
   that replaces the Figma panel as the thing to show people. Verdict and tiles, live-homepage Core
   Web Vitals bands, head-to-head diverging bars, widths, trend, open items explained, gates, the
