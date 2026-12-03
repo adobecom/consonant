@@ -71,7 +71,7 @@ const sectionStory = (component) => ({
 });
 
 export default {
-  title: "Pages/Homepage",
+  title: "S2A pages (previous)/Homepage",
   globals: { theme: "light" },
   parameters: {
     layout: "fullscreen",

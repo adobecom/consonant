@@ -1198,6 +1198,20 @@
       "kind": "literal-color",
       "detail": "#444",
       "reason": "Story stage only, not part of any component: a demo backdrop (dark ground for static-white, brand gradient for glass, checkerboard for transparency), caption type, a 16px stage corner or the dashed 'design only' marker. Fixed on purpose so the demo reads the same in light and dark."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/Homepage.page.stories.js",
+      "property": "border",
+      "kind": "literal-style",
+      "detail": "2px dashed currentColor",
+      "reason": "Story stage only, not part of any component: the dashed outline and caption type on a homepage section not built yet."
+    },
+    {
+      "file": "apps/storybook/stories/dotcom/Homepage.page.stories.js",
+      "property": "font-family",
+      "kind": "literal-font",
+      "detail": "adobe-clean, sans-serif",
+      "reason": "Story stage only, not part of any component: the dashed outline and caption type on a homepage section not built yet."
     }
   ]
 }

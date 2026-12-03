@@ -100,5 +100,8 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
 }
 await browser.close();
 writeFileSync(join(OUT, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+// The same slides and each asset's adobe.com address, committed: Storybook's "Live adobe.com" stories
+// load the assets from adobe.com itself, so the preview shows the real hero without committing the files.
+writeFileSync(join(OUT, '..', 'live-homepage.json'), `${JSON.stringify({ ...manifest, note: 'The live homepage hero: copy, buttons, cards and each asset\'s adobe.com address. Committed; the assets themselves are not. Refresh with npm run fetch:media.' }, null, 2)}\n`);
 const total = Object.values(manifest.files).reduce((n, f) => n + f.bytes, 0);
 console.log(`\n${Object.keys(manifest.files).length} files, ${(total / 1e6).toFixed(1)} MB, in src/blocks/router-marquee/fixtures/media/`);

@@ -129,12 +129,13 @@ const preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        // Generated leads: it is the contract pipeline's output and the thing
+        // adobe.com leads: it is the work in progress, page first, then blocks and atoms.
+        // The previous S2A homepage sorts last. Then Generated: it is the contract pipeline's output and the thing
         // we walk people through. Anything not listed falls in alphabetically
         // after these, which is why Generated has to be named explicitly — it
         // was sorting to the bottom, under the component library it is meant
         // to be demonstrating.
-        order: ["Generated", "Spectrum", "Getting Started", "Foundations", ["Start Here", "Color", "Typography", "Spacing", "Border", "Effects", "Responsive", "Icons", "Layout", "Theming", "Grid", ["Overview", ["Overview", "Contract Index"], "Playground", "Figma styles", "Containers", "Column grid", "Grid kinds", "Breakpoints", "Section spacing", "Conformance"]], "Atoms", "Molecules", "Organisms", "Cards"],
+        order: ["adobe.com", ["Pages", "Blocks", "Atoms"], "Generated", "Spectrum", "Getting Started", "Foundations", ["Start Here", "Color", "Typography", "Spacing", "Border", "Effects", "Responsive", "Icons", "Layout", "Theming", "Grid", ["Overview", ["Overview", "Contract Index"], "Playground", "Figma styles", "Containers", "Column grid", "Grid kinds", "Breakpoints", "Section spacing", "Conformance"]], "Atoms", "Molecules", "Organisms", "Cards", "*", "S2A pages (previous)"],
       },
     },
 
