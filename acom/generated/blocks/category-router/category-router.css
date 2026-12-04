@@ -1,16 +1,57 @@
 /* Built by acom/scripts/build-blocks.mjs from src/blocks/category-router/category-router.css. Do not edit. */
+.acom-cr-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  margin: 0 auto var(--acom-category-intro-gap);
+  padding-inline: var(--acom-category-intro-padding);
+  text-align: center;
+  color: var(--acom-category-intro-content);
+}
+
+.acom-cr-heading {
+  max-inline-size: var(--acom-category-heading-width);
+  margin: 0;
+  font-family: var(--acom-type-heading-2-family);
+  font-size: var(--acom-type-heading-2-size);
+  font-weight: var(--acom-type-heading-2-weight);
+  line-height: var(--acom-type-heading-2-line);
+  letter-spacing: var(--acom-type-heading-2-tracking);
+  text-wrap: balance;
+}
+
+.acom-cr-intro-body {
+  max-inline-size: var(--acom-category-intro-body-width);
+  margin: 0;
+  font-family: var(--acom-type-body-lg-family);
+  font-size: var(--acom-type-body-lg-size);
+  font-weight: var(--acom-type-body-lg-weight);
+  line-height: var(--acom-type-body-lg-line);
+  color: var(--acom-category-intro-body-content);
+  text-wrap: pretty;
+}
+
 .acom-cr-list {
   display: flex;
   justify-content: center;
   gap: var(--s2-spacing-100);
   margin: 0;
 
-  padding: var(--s2-spacing-75) 0;
+  padding: 0;
   overflow-x: clip;
   list-style: none;
+
+  container-type: inline-size;
+  --cr-open-row: calc(4 * var(--acom-category-card-width) + var(--acom-category-card-width-active) + 4 * var(--s2-spacing-100));
+  --cr-overflow: max(0px, (var(--cr-open-row) - 100cqw) / 2);
 }
 
-.acom-cr-item { flex-shrink: 0; }
+.acom-cr-item {
+  flex-shrink: 0;
+  translate: calc(var(--cr-overflow) * var(--cr-pin, 0) * var(--cr-sign));
+  transition: translate var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);
+}
 
 .acom-cr-card {
   display: flex;
@@ -23,6 +64,8 @@
   background: var(--acom-category-card-background);
   color: var(--acom-category-card-content);
   text-decoration: none;
+
+  transition: inline-size var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), background-color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);
 }
 
 .acom-cr-card:focus-visible {
@@ -30,7 +73,7 @@
   outline-offset: var(--s2-focus-indicator-thickness);
 }
 
-.acom-cr-card .acom-cr-lockup {
+.acom-cr-lockup {
   gap: var(--s2-spacing-300);
   padding: var(--s2-spacing-400);
 }
@@ -86,6 +129,16 @@
   opacity: var(--acom-category-card-description-opacity);
 }
 
+@media (width >= 1280px) {
+  .acom-cr-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--acom-category-card-description-lines);
+    line-clamp: var(--acom-category-card-description-lines);
+  }
+}
+
 .acom-cr-arrow {
   display: flex;
   position: absolute;
@@ -128,7 +181,7 @@
   .acom-cr-card,
   .acom-cr-copy { inline-size: var(--acom-category-card-width-tablet); }
 
-  .acom-cr-card .acom-cr-lockup,
+  .acom-cr-lockup,
   .acom-cr-copy { padding: var(--s2-spacing-300); }
 
   .acom-cr-arrow {
@@ -140,6 +193,19 @@
   .acom-cr-poster { block-size: var(--acom-category-card-media-height-tablet); }
 
   .acom-cr-card:focus-visible { inline-size: var(--acom-category-card-width-active-tablet); }
+
+  .acom-cr-list { --cr-open-row: calc(4 * var(--acom-category-card-width-tablet) + var(--acom-category-card-width-active-tablet) + 4 * var(--s2-spacing-100)); }
+}
+
+@media (768px <= width < 1280px) {
+  .acom-cr-intro { margin-block-end: var(--acom-category-intro-gap-tablet); }
+}
+
+@media (width < 768px) {
+  .acom-cr-intro {
+    margin-block-end: var(--acom-category-intro-gap-phone);
+    padding-inline: var(--acom-category-intro-padding-phone);
+  }
 }
 
 @media (hover: hover) and (768px <= width < 1280px) {
@@ -168,7 +234,9 @@
   .acom-cr-copy { padding-inline-end: calc(var(--s2-spacing-400) + var(--acom-category-card-icon) + var(--s2-spacing-300)); }
 
   .acom-cr-video,
-  .acom-cr-poster { block-size: auto; border-radius: var(--s2-corner-radius-0); }
+  .acom-cr-poster { block-size: var(--acom-category-card-media-height-phone); border-radius: var(--s2-corner-radius-0); }
+
+  .acom-cr-media { padding-inline: var(--s2-spacing-75); }
 }
 
 @media (hover: hover) and (width < 768px) {
@@ -176,12 +244,14 @@
 }
 
 @media (hover: hover) and (width >= 768px) {
-  .acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:hover) { justify-content: flex-start; }
-  .acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:hover) { justify-content: flex-end; }
+  .acom-cr-list:has(.acom-cr-item:first-child .acom-cr-card:hover) { --cr-pin: 1; }
+  .acom-cr-list:has(.acom-cr-item:last-child .acom-cr-card:hover) { --cr-pin: -1; }
 }
 
-.acom-cr-list:has(.acom-cr-item:nth-child(-n + 3) .acom-cr-card:focus-visible) { justify-content: flex-start; }
-.acom-cr-list:has(.acom-cr-item:nth-child(n + 5) .acom-cr-card:focus-visible) { justify-content: flex-end; }
+@media (width >= 768px) {
+  .acom-cr-list:has(.acom-cr-item:first-child .acom-cr-card:focus-visible) { --cr-pin: 1; }
+  .acom-cr-list:has(.acom-cr-item:last-child .acom-cr-card:focus-visible) { --cr-pin: -1; }
+}
 
 .acom-cr-item {
 
@@ -203,7 +273,7 @@
       animation-fill-mode: both;
       animation-timing-function: var(--acom-motion-easing-expressive);
       animation-timeline: view();
-      animation-range: entry 0% exit 100%;
+      animation-range: entry 0% exit calc(100% + var(--acom-category-motion-range-extra));
     }
 
     .acom-cr-card {
@@ -211,7 +281,8 @@
       animation-fill-mode: both;
       animation-timing-function: var(--acom-motion-easing-expressive);
       animation-timeline: view();
-      animation-range: entry 20% exit 100%;
+
+      animation-range: entry calc(20% + 0.2 * var(--acom-category-motion-range-extra)) exit calc(100% + var(--acom-category-motion-range-extra));
     }
   }
 
@@ -270,14 +341,16 @@
 
 @media (width < 768px) {
   .acom-cr-list {
-    display: grid;
+
+    display: flex;
     gap: var(--acom-category-stack-gap);
     overflow: visible;
   }
 
   .acom-cr-item {
     position: sticky;
-    inset-block-start: var(--acom-category-stack-top);
+
+    inset-block-start: min(var(--acom-category-stack-top), calc(100dvh - var(--cr-h, 0px) - var(--s2-spacing-400)));
     transform-origin: top center;
     view-timeline: --acom-cr-item block;
 
@@ -306,5 +379,6 @@
   .acom-cr-card,
   .acom-cr-card::after {
     animation: none;
+    transition: none;
   }
 }

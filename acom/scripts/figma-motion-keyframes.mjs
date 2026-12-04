@@ -101,7 +101,7 @@ async function applyInFigma({ p, layers, stageId, timeline, componentId, dryRun 
     if (ok) { kept.push(label); return; }
     changed.push(label);
     if (dryRun) return;
-    node.applyManualKeyframeTrack(field, have ? { id: have.id, baseValue: have.baseValue, keyframes: want } : { keyframes: want });
+    node.applyManualKeyframeTrack({ type: 'PROPERTY', name: field }, have ? { id: have.id, baseValue: have.baseValue, keyframes: want } : { keyframes: want });
   };
   const length = (node, seconds, label) => {
     const t = node.timelines[0];

@@ -27,28 +27,32 @@
     "theme: value role unknown: router-card-max: cannot tell what kind of value this is",
     "theme: value role unknown: router-card-icon: cannot tell what kind of value this is",
     "theme: value role unknown: router-reset-blur: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-description-lines: cannot tell what kind of value this is",
+    "theme: value role unknown: category-motion-range-extra: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-width: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-width-active: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-width-tablet: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-width-active-tablet: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-media-height: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-media-height-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: category-card-media-height-phone: cannot tell what kind of value this is",
     "theme: value role unknown: category-card-icon: cannot tell what kind of value this is",
     "theme: value role unknown: category-slide-from: cannot tell what kind of value this is",
     "theme: value role unknown: category-stack-top: cannot tell what kind of value this is",
+    "theme: value role unknown: category-heading-width: cannot tell what kind of value this is",
+    "theme: value role unknown: category-intro-body-width: cannot tell what kind of value this is",
     "theme: value role unknown: category-stack-lift: cannot tell what kind of value this is",
-    "motion recipe parallax: animates filter, which repaints every frame",
-    "semantic tokens no block reads yet (waiting for their block): type-heading-2-family, type-heading-2-size, type-heading-2-line, type-heading-2-weight, type-body-lg-family, type-body-lg-size, type-body-lg-line, type-body-lg-weight, type-heading-2-tracking"
+    "motion recipe parallax: animates filter, which repaints every frame"
   ],
   "counts": {
-    "themeLines": 97,
+    "themeLines": 114,
     "motionRecipes": 5,
     "spectrumTokens": 1771
   },
   "size": {
     "ours": {
-      "bytes": 14398,
-      "gzip": 2922
+      "bytes": 16114,
+      "gzip": 3208
     },
     "spectrumTokensCss": {
       "bytes": 127500,

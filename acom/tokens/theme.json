@@ -291,13 +291,29 @@
       "name": "type-heading-2-size",
       "value": "56px",
       "reason": "Size of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px at every width. Spectrum's scale has no 56: its nearest steps are font-size-1200 (51px) and font-size-1300 (58px). The hero's title at 768 to 1279 is the same 56px (marquee-title-size-md).",
-      "tier": "semantic"
+      "tier": "semantic",
+      "tablet": {
+        "value": "48px",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18202; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      },
+      "phone": {
+        "ref": "font-size-800",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16613; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      }
     },
     {
       "name": "type-heading-2-line",
       "value": "56px",
       "reason": "Line height of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): 56px, solid. Spectrum pairs 58px type with 66px.",
-      "tier": "semantic"
+      "tier": "semantic",
+      "tablet": {
+        "value": "48px",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18202; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      },
+      "phone": {
+        "value": "32px",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16613; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json. Solid, as at every width; Spectrum pairs 32px type with a taller line."
+      }
     },
     {
       "name": "type-heading-2-weight",
@@ -315,13 +331,29 @@
       "name": "type-body-lg-size",
       "ref": "font-size-400",
       "reason": "Size of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's font-size-400 matches it exactly; check-typography.mjs holds it to the design.",
-      "tier": "semantic"
+      "tier": "semantic",
+      "tablet": {
+        "ref": "font-size-300",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18202; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      },
+      "phone": {
+        "ref": "font-size-200",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16613; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      }
     },
     {
       "name": "type-body-lg-line",
       "ref": "line-height-font-size-400",
       "reason": "Line of the final design's text style s2a/typography/body-lg (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json). Spectrum's line-height-font-size-400 matches it exactly; check-typography.mjs holds it to the design.",
-      "tier": "semantic"
+      "tier": "semantic",
+      "tablet": {
+        "ref": "line-height-font-size-400",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18202; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      },
+      "phone": {
+        "ref": "line-height-font-size-200",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16613; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      }
     },
     {
       "name": "type-body-lg-weight",
@@ -381,7 +413,15 @@
       "name": "type-heading-2-tracking",
       "value": "-1.68px",
       "reason": "Letter spacing of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): -1.68px (-3% of 56). Spectrum's headings set none.",
-      "tier": "semantic"
+      "tier": "semantic",
+      "tablet": {
+        "value": "-1.44px",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18202; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      },
+      "phone": {
+        "value": "-0.96px",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16613; the text style is the same at every width, its variables change by breakpoint mode). Read with scripts/figma/read-category-router-type.js into contracts/acom/category-router/category-router.figma.type.json."
+      }
     },
     {
       "name": "marquee-title-size",
@@ -587,6 +627,20 @@
       "part": "category-router"
     },
     {
+      "name": "category-card-description-lines",
+      "value": "2",
+      "reason": "The design clamps the card description to two lines at 1440 and 1920 (textTruncation ENDING, maxLines 2; category-router.figma.type.json).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-motion-range-extra",
+      "value": "45px",
+      "reason": "Milo's category cards are 623 tall (four-line descriptions; fixtures/milo-layout.json), ours 578 with the design's two-line clamp. A scroll range from a card's entry to its exit grows with the card, so ours ends 45px later to keep Milo's pace (check-category-router-motion.mjs).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
       "name": "category-card-width",
       "value": "294px",
       "reason": "Resting card width at 1280 and up (design 1440/1920; Milo --elastic-carousel-item-max-width).",
@@ -629,6 +683,13 @@
       "part": "category-router"
     },
     {
+      "name": "category-card-media-height-phone",
+      "value": "279px",
+      "reason": "Media height on phones (design 375 front card: 351x279, the posters' own 992x788 shape). The posters' built-in side bars are black, as the open card is, so they read as card.",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
       "name": "category-card-icon",
       "value": "24px",
       "reason": "Product icon size (design; Milo header img).",
@@ -653,6 +714,110 @@
       "name": "category-stack-top",
       "value": "18%",
       "reason": "Where each card sticks on phones, from the top of the screen (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: top min(18%, …); recorded 152px of 844).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "panel-radius",
+      "value": "32px",
+      "reason": "The page panel's corners at 768 and up (design Body panel, s2c/spacing/xl, 1024/1440/1920). Spectrum's corner scale stops at 16 (corner-radius-800).",
+      "tier": "component",
+      "part": "panel"
+    },
+    {
+      "name": "panel-radius-phone",
+      "ref": "corner-radius-800",
+      "reason": "The page panel's corners on phones (design 375: 16).",
+      "tier": "component",
+      "part": "panel"
+    },
+    {
+      "name": "panel-background",
+      "ref": "gray-25",
+      "reason": "The page panel's fill: white (design s2a/color/background/default).",
+      "tier": "component",
+      "part": "panel"
+    },
+    {
+      "name": "panel-padding",
+      "value": "128px",
+      "reason": "Room between the page panel's edge and its first and last content (the design's Body frame padding): 128 at 1280 and up (s2a/layout/lg), 80 below (s2c/layout/sm). Spectrum's spacing scale stops at 96 (spacing-1000).",
+      "tablet": {
+        "ref": "spacing-900"
+      },
+      "phone": {
+        "ref": "spacing-900"
+      },
+      "tier": "component",
+      "part": "panel"
+    },
+    {
+      "name": "panel-hero-dim",
+      "ref": "gray-1000",
+      "reason": "The dark the hero fades toward as the panel rolls over it (context/milo/libs/c2/styles/styles.css, .section.parallax-move-up-fast::after: background black, to 0.75). The page is light, where gray-1000 is black.",
+      "tier": "component",
+      "part": "panel"
+    },
+    {
+      "name": "category-intro-content",
+      "ref": "gray-1000",
+      "reason": "Section heading color: black (design s2a/color/content/heading, #000). Spectrum's heading-color is gray-900; the design wins (Figma is the target).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-body-content",
+      "ref": "gray-900",
+      "reason": "Section heading's paragraph (design s2a/color/content/body-strong, #131313 = gray-900).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-heading-width",
+      "value": "984px",
+      "reason": "Widest the section heading runs at 1440 and up (design 8473:17138).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-body-width",
+      "value": "791px",
+      "reason": "Widest the paragraph under it runs at 1440 and up (design 8473:17139).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-padding",
+      "value": "124px",
+      "reason": "Side margin of the section heading at 768 and up (design: Section - Hub Router padding 124 at 1024 and 1440).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-padding-phone",
+      "ref": "spacing-400",
+      "reason": "Side margin on phones (design 375: 24).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-gap",
+      "ref": "spacing-800",
+      "reason": "Heading to cards, 1280 and up (design 1440: 64).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-gap-tablet",
+      "ref": "spacing-600",
+      "reason": "Heading to cards, 768 to 1279 (design 1024: 40).",
+      "tier": "component",
+      "part": "category-router"
+    },
+    {
+      "name": "category-intro-gap-phone",
+      "ref": "spacing-500",
+      "reason": "Heading to cards on phones (design 375: 32).",
       "tier": "component",
       "part": "category-router"
     },

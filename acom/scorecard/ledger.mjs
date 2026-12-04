@@ -24,7 +24,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { BEACONS, CR_CSS, CR_FILES, CR_SHIM, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
+import { BEACONS, CR_CSS, CR_FILES, CR_FRAGMENT, CR_SHIM, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withIntro, withShared } from './live-swap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'generated/scorecard');
@@ -94,6 +94,7 @@ async function load(browser, arm, vpName, content) {
       // The category router too (from 2026-12-03): Milo's elastic-carousel files answered with ours.
       if (CR_FILES.js.test(url)) return route.fulfill({ status: 200, contentType: 'text/javascript', body: CR_SHIM });
       if (CR_FILES.css.test(url)) return route.fulfill({ status: 200, contentType: 'text/css', body: CR_CSS });
+      if (CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: withIntro(await res.text()) }); }
     }
     return route.continue();
   });

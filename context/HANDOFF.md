@@ -9,20 +9,51 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 3, 2026, night (Claude Code, Opus 5.5):** the shared Spectrum 2 layer on three
-  tiers is built and pushed (aa9adc00): `acom/scripts/token-tiers.mjs` (tiers read from
-  @adobe/spectrum-tokens, refuses upward refs, borrowing, values Spectrum ships, unread component
-  tokens); `build-blocks.mjs` writes `acom/milo/styles/acom-shared.css` (head link) plus each
-  block's own file and refuses a name in both. Hero like for like 16,396 vs Milo 16,186 B. Category
-  router contract pushed (c477eed2). **Category router static card built, UNCOMMITTED** (the auto-mode
-  classifier blocked the commit; owner to say "commit"): `acom/src/blocks/category-router/`,
-  12 `category-card-*` tokens, `acom/harness/milo/category-router.html`,
-  `acom/scripts/category-router.test.mjs`; matches design at 1440/1024/375, axe clean; Milo JS
-  3,336 vs 3,082 B, CSS 1,208 vs 3,087 B; shared sheet +131 B, no repeats. WORKLOG entry 4 and
-  acom/STATUS.md have the detail. **Pick up:** commit; then the scroll motion (transform/opacity
-  only, own reduced-motion rule), keep the widened card in view, scorecard + ledger against Milo's
-  carousel, Storybook story. Open: owner on keeping Milo's rich-content heading; design on card
-  fill, copy gap, video rewind; phone style + layout gap (51.6 vs 43.2 ms) is its own look.
+- **Latest, December 4, 2026, late (Claude Code, Opus 5.5), uncommitted:** category router steps
+  2-4 done: overlays with real posters (1440 41/41), centered hover on motion tokens (motion
+  13/13), page panel padding (128/80), phone cards stay on screen (Milo's sticky cap), the hero
+  rolls under the panel (`parallax-move-up-fast` in panel.css). Figma overlay + Motion sections
+  restyled to the board's note cards. Detail: acom/STATUS.md Now, category-router WORKLOG 10-17.
+  Phone videos (Milo vs ours) in the session scratchpad only. Storybook running on 6006.
+  **Pick up:** commit when the owner says; steps 5-6 (speed + ledger, board chapters); design
+  questions listed in acom/STATUS.md.
+- **Latest, December 4, 2026, evening (Claude Code, Opus 5.5), uncommitted:** owner: redo the
+  category router the router marquee's way, against the new design (Home — A.com 8473:16613 /
+  18202 / 17134 / 17667) and live Milo. Step 1 (breakdown) done: design REST + plugin type
+  evidence, live Milo layout, 12 drift entries (WORKLOG 8); our type isn't responsive (bug).
+  Owner decided the rounded white page panel is ours: `acom/src/page/panel.css` in the shared
+  sheet, in both test pages and Storybook. Drafted a status note to Chip in chat (not sent).
+  **Pick up:** step 2: log the panel (defs + WORKLOG 9), then the card with overlays at four
+  widths, row, heading, block; then motion, speed + ledger, board chapters. Commit when the owner says.
+- **Earlier, December 4, 2026 (Claude Code, Opus 5.5), uncommitted:** owner: the category router's
+  heading is ours, not Milo's rich-content. Two type roles (heading-2, body-lg) and
+  `--acom-category-intro-*` tokens; authored as the block's first row; placed just above the
+  block so Milo's parallax-move-up lifts only the cards (motion 9/9 again); JS 2,994 / 3,082 B;
+  live swap moves the heading in (`withIntro`). Figma (branch file, Homepage rebuild):
+  acom/CategoryCard 0.1.0 (16776:202928, cloned from ElasticCard — v2, bound to s2a/router-card/*)
+  and frames at 1440/1024/375 (section 16776:202929); chapter 8 card updated. Detail: category-router
+  WORKLOG 7, acom/STATUS.md, apps/storybook/STATUS.md.
+  **Pick up:** commit (owner says "commit"); design: card padding at 1024 (s2a/router-card/padding
+  24 vs design/code 16), card fill, copy gap, video rewind, phone arrow; the authoring change
+  (heading into the block's first row) to confirm with content authors; the desktop timing
+  difference; a long category cut at 1024.
+- **Earlier, December 3, 2026, late night (Claude Code, Opus 5.5):** the category router (second
+  block) is done on our side and pushed: static card (16b9c570), scroll motion on transform and
+  opacity (edf56b41), live page + Storybook (f634b540). `npm run check:category-router-motion` 9/9
+  against Milo's live recording (one known desktop difference, cause not found, guarded);
+  `scripts/measure-category-router.mjs`: phone scroll work 185 vs Milo's 1,281 ms. Live ledger: block
+  CSS 2.0 vs 3.0 KB, whole page 109.8 vs 107.3 KB with both blocks (the shared sheet is paid once;
+  Milo's site-wide sheet frees nothing). Storybook: adobe.com/Blocks/Category router and on the
+  homepage page. Detail: acom/STATUS.md, category-router WORKLOG entries 3-6, scorecard/FINDINGS.
+  **Pick up:** owner to confirm the heading stays Milo's rich-content (recommended yes, asked
+  last); design questions (card fill, copy gap, video rewind, phone arrow); the desktop timing
+  difference; a long category cut at 1024; then the next block (Features: rich-content heading +
+  base-card x3), or rich-content for every section at once. Platform asks via Mariah: the head link
+  for acom-shared.css, retiring Milo's tokens and rules as blocks move.
+  The shared Spectrum 2 layer on three tiers is in aa9adc00 (token-tiers.mjs, acom-shared.css).
+  Figma board (BbK14RqKK7Cz1NoXl8AVnj, page Homepage rebuild): chapter 8 "The second block: the
+  category router" (header 16767:202599, card 16767:202602); chapter 7's order and the cover TL;DR
+  now say the category router is built.
 - **Earlier, December 3, 2026, late evening (Claude Code, Opus 5.5):** type roles for the category
   router committed and pushed (8f7fe429): `--acom-type-*` tokens, `npm run check:typography`,
   `read:figma-type`. Page ledger built (`acom/scorecard/ledger.mjs`, FINDINGS 2026-12-03), **uncommitted**,

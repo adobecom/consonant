@@ -24,6 +24,19 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-04: the homepage page's hero carries Milo's `parallax-move-up-fast` style**, so it
+  pins and rolls under the white panel (rule in `acom/src/page/panel.css`). The panel now pads its
+  first section (128 desktop, 80 below 1280), so the category router's heading has room above it.
+
+- **2026-12-04: the category router opens the page panel.** Its section carries
+  `rounded-corners-top`; the story imports `acom/src/page/panel.css` and, alone, renders a dark
+  hero stand-in above so the 32px (16 on phones) corners show. Same on the homepage page story.
+
+- **2026-12-04:** the category router story and the homepage page now show the section heading
+  (ours: heading-2 + body-lg), moved from the fragment's rich-content into the block's first row.
+  The homepage's heading slot is gone. `check:storybook` refuses the two live stories only because
+  its headless browser can't load adobe.com's pictures.
+
 - **2026-12-03: adobe.com/Blocks/Category router** (content only, live adobe.com, phone), from the
   live fragment fixture. The cards are on adobe.com/Pages/Homepage under the hero; the heading above
   them is a slot (stays Milo's rich-content, proposed). The live story needs a real browser

@@ -249,3 +249,247 @@ arrow in the top row (Milo) or the bottom (ours).
 
 Open: owner on Milo's heading; design on card fill, copy gap, video rewind, phone arrow position;
 the desktop timing difference; a long category cut at 1024.
+
+## 7 · 2026-12-04 · the heading is ours; the block rebuilt in Figma
+
+- **Owner:** "that should be our values". The heading above the cards ("Everything you need to make
+  anything.") is now ours, with no component: two type roles, `heading-2` and `body-lg`, and
+  `--acom-category-intro-*` tokens (color gray-1000 / gray-900, widths 984 / 791, side margin 124
+  or 24 on phones, gap to the cards 64 / 40 / 32). Matches the design at 1440, 1024 and 375.
+- **Authoring:** the heading is the block's first row, one cell (h2 and p). On the live page it is
+  a separate rich-content block today, so moving it in is the one authoring change. The live swap
+  rewrites the fragment to do this (`withIntro` in scorecard/live-swap.mjs).
+- **Placed just above the block, not inside it.** Inside, Milo's site-wide lift
+  (`parallax-move-up`, authored on the block) moved the heading too and threw the desktop motion
+  off by 22-48 px. Outside, the block holds only the cards and the motion check is back to 9/9
+  at yesterday's numbers.
+- **Script trimmed to fit:** 2,994 B gzip, under Milo's 3,082 (the first version was 3,195 and
+  the build refused it).
+- **Figma** (branch file, page Homepage rebuild): `acom/CategoryCard` 0.1.0 (16776:202928), cloned
+  from ElasticCard — v2, so it keeps its lockup, media and text styles. Width and media height
+  are bound to `s2a/router-card/*`, the same numbers as the code. Variants: default and active
+  (desktop), plus mobile. Three frames at 1440, 1024 and 375 (section 16776:202929): the heading
+  in our text styles, the five live cards with their real icons and pictures, and the responsive
+  mode per frame (lg, md, sm).
+- **Found:** `s2a/router-card/padding` gives 24 at md, while the design frame and the code use 16.
+  Left for design; S2A's variables are in maintenance.
+- **Storybook:** the story and the homepage page show the heading. The smoke check refuses the two
+  live stories because its headless browser can't load adobe.com's pictures (they load in a real
+  browser).
+
+## 8 · 2026-12-04 · step 1 again: the breakdown, design against live Milo
+
+Owner: redo this block the router marquee's way: smallest piece up, overlays against the design
+(Home — A.com, Home — Final: 8473:16613 / 18202 / 17134 / 17667) and against live Milo. Name stays
+"category router" (design: Hub Router / Audience Router; Milo: elastic-carousel + rich-content).
+
+- **Design, read:** `scripts/read-figma-category-router.mjs` (REST) writes
+  `category-router.figma.evidence.json`: every layer at four widths, plus the page panel.
+- **The REST API reports a text style's base size, not the size the design renders.** The design
+  shrinks type through variable modes. So `scripts/figma/read-category-router-type.js` (plugin)
+  reads the rendered sizes into `category-router.figma.type.json`. The heading is 56/48/32 and the
+  paragraph 20/18/16. Ours uses the desktop size at every width: a real bug, now `d-cr-type-responsive`.
+- **Milo, measured:** `scripts/read-milo-category-router.mjs` (headed Chrome) writes
+  `fixtures/milo-layout.json` and screenshots in `test-assets/screenshots/category-router/`
+  (resting, and card 2 hovered). On Milo's page the heading is in its own section above the cards;
+  that section's style (rounded-corners-top) gives the rounded corners.
+- **Rounded corners:** in the design they belong to the page's "Body" panel (32 desktop / 16
+  phone, overlapping the hero), not to the cards. A page-level piece; to decide in step 2.
+- **12 drift entries** in the defs (`drift`), each with design / Milo / ours and a fix. Biggest:
+  responsive type; the description clamps to 2 lines in the design (Milo's narrower 182px copy
+  makes 3-4, cards 623 tall); the tablet cards (Milo keeps desktop cards); the phone deck the
+  design draws vs Milo's sticky stack; three different card grays.
+
+## 9 · 2026-12-04 · step 2: the page panel, then the card, overlaid on the design
+
+- **Page panel (owner: ours).** `src/page/panel.css`, tokens `--acom-panel-radius` (32px),
+  `-radius-phone` (corner-radius-800, 16) and `-background` (gray-25). build-blocks now adds every
+  `src/page/*.css` to the shared sheet. Keyed on Milo's `rounded-corners-top/-bottom` section
+  styles, so authors change nothing; it overlaps the section above by its own radius. Measured on
+  both test pages and in Storybook: 32 / 32 / 16 (Milo's twin: 32 / 22 / 22).
+- **Type by width.** Theme tokens can carry `tablet` (768-1279) and `phone` (<768) values;
+  build-tokens writes them as media blocks. heading-2 48/48/-1.44 and 32/32/-0.96; body-lg 18/24
+  and 16/20, from the plugin readout. (The typography check still reads desktop values only.)
+- **Card.** Description clamped to 2 lines at 1280 and up (`--acom-category-card-description-lines`).
+  The row's 4px top padding is gone: overflow-x: clip leaves the focus ring visible.
+- **Overlay numbers:** `scripts/overlay-category-router.mjs`, card 2 open as the design draws it.
+  1440: 41 of 41 within 1px. 1920: the copy gap only (design 2 there, 4 at 1440). 1024: the
+  design's own differences (heading wraps in Figma only; older tablet text styles; the open card's
+  text). 375: heading and paragraph match; the deck is compared by hand. Screenshots for the Figma
+  overlay: `test-assets/screenshots/category-router/ours-<width>.png`.
+- **Regression caught against Milo:** ours anchored the row to its start whenever an early card
+  opened; Milo (and the design) stay centered where the open row fits (1920). Now anchors only
+  below 1704px.
+- **Motion kept at Milo's pace.** The shorter cards shortened the scroll range (fade 0.21, gaps
+  8.0px: past the guard). `--acom-category-motion-range-extra` (45px, Milo's 623 minus our 578)
+  moves the range's end and the fade's start by Milo's share. 9 of 9 again (gaps 7.1, fade 0.18).
+- New drift: d-cr-row-anchor (fixed), d-cr-copy-gap-1920, d-cr-heading-wrap-1024 (closed),
+  d-cr-tablet-active-copy. Budget: JS 2,994 / 3,082 B, CSS 2,076 / 3,087 B.
+
+## 10 · 2026-12-04 · the layers this block skipped: card and row contracts
+
+Owner: "we're skipping a step". The router marquee was built atom → router card → card row →
+block, each with a contract; this block went straight from the product lockup to the block.
+
+- **S2 fit check first.** Spectrum 2's Card (`s2.card`, swc-card) ruled out: media first, a shadow
+  on hover (no widening, dark state or video), content padding 12/16/20 against the design's 24.
+  Kept from it: its secondary fill is Spectrum gray-50, the design's 1024 card fill; Milo's
+  #f3f3f3 is gray-75. Recorded as the piece's `no-s2-match` proof.
+- **`acom.category-card`** (molecule, built from acom.product-lockup) and **`acom.category-card-row`**
+  (molecule: widths, anchoring, scroll motion). Both derive and pass the golden schema. The
+  block's pieces point at them (`contract`), with a `composition` tree.
+- Code, for the contracts: the lockup rule is `.acom-cr-lockup` (one class, as the card contract
+  names it); the phone row is a flex column (the schema allows flex or inline-flex per
+  breakpoint). No change in behavior: motion 9/9, overlay 41/41 at 1440, budget unchanged.
+- **Figma, acom/CategoryCard 0.2.0:** tablet variants (md mode: 243 / 409, media 325, padding 16,
+  three-line description as the 1024 design); resting desktop description clamped to 2 lines
+  (576 tall); mobile variant is State=active. Tied to the contract in its description.
+- **Board:** "acom: how the category router builds up (2026-12-04)" (16779:5808), beside the
+  chapter 8 rebuild: s2.card (checked, not used) · product lockup · category card · card row ·
+  block. And on "Start here", a card on how long the router marquee took (16779:5450).
+- Open (card drift): d-cc-fill, d-cc-copy-gap, d-cc-tablet-type, d-cc-figma-breakpoint (now
+  closed by 0.2.0), d-cc-figma-mobile-state (closed by 0.2.0).
+
+## 11 · 2026-12-04 · overlays in Figma, and the phone deck
+
+- **Overlays:** "Category router — the design, and our build over it, at each width" (16779:6367),
+  under the rebuild: design · ours at 50% over it · ours, at 1920/1440/1024/375, plus live Milo and
+  ours on a phone, 60% scrolled. The overlay script now shoots the viewport, not the full page: a
+  full-page capture moved the phone's sticky cards (ours-375 showed a gap that isn't there).
+- **The Figma rebuild's 375 frame** (16776:203818) was a plain column of five cards. It is now the
+  design's deck: card 1 in front, the other four behind it, shrunk (259/291/318/337 wide) and
+  faded (opacity 0.04/0.45/0.63/0.81 over white, the design's grays), content hidden.
+- **What the design's 375 frame is:** a single still, no prototype on it. Its section is 696 tall,
+  one card's worth. Milo (and ours) start as a plain column, five cards tall, and build the deck
+  from the cards already passed as you scroll; card 1 is never in front of four others. Open for
+  design: is the deck the resting state (and the section one card tall), or a moment of the
+  scroll? The code is unchanged until that's answered.
+
+## 12 · 2026-12-04 · hover motion in Figma
+
+- **Section** "Category router — hover motion, from the code's layout" (16779:7522), under the
+  overlays. Two frames, 1440 (16779:7526) and 1024 (16779:8614), 7.3s each: card 1 opens, then 2,
+  3, 4, 5, then the pointer leaves. Rendered with export_video and checked frame by frame.
+- **Positions and widths are our code's**, read by focusing each card in turn at both widths
+  (reduced motion). Hover couldn't be used for card 4: when it opens, the row shifts left by 132px,
+  the card moves out from under the pointer, and the test's hover never landed. With a real
+  mouse this may flicker (open, shift, close, shift back). To check by hand, and against Milo.
+- **Timing is Milo's** (elastic-carousel.css: `width .3s var(--paralax-easing)`, `background-color
+  .2s ease`): slot width and position over 0.3s on motion-easing-expressive, the open card fading
+  in over 0.2s ease. Figma can't grow a card inside an instance, so each card is a clipped slot
+  that widens (WIDTH and TRANSLATION_X keyframes) while the resting card crossfades to the open one.
+- **Our code has no transition on the widening**: the card snaps open. Milo animates width,
+  which redoes layout every frame, and our motion recipes refuse layout properties. Open: animate
+  it anyway as Milo does, or find a transform-only way (the media would need to scale or clip).
+- **Fixed in Figma on the way:** acom/CategoryCard 0.2.1 (patch). The tablet variants' title and
+  description weren't wired to the Title and Description properties, so an instance switched to
+  tablet lost its own copy.
+- The keyframe call now takes `{ type: 'PROPERTY', name }` as its field, not a bare string.
+  scripts/figma-motion-keyframes.mjs (router marquee) updated to match.
+
+## 13 · 2026-12-04 · hover grows from the center; scroll in and hover in Figma
+
+- **Matt:** a middle card should grow from its center, pushing the cards on its left left and
+  those on its right right; the first and last cards open fully on screen and push the rest off
+  the far side. Smoothly, on one of our curves. And show the scroll-in motion too.
+- **Live Milo, recorded (mouseenter on each card, 1440 and 1024):** pins the row left for cards
+  1 to 3, centers for 4, pins right for 5 (`stick-left` / `stick-right`), within 4px of our old
+  code. The design draws card 2 open with the row centered. Followed the design (d-cr-row-anchor).
+- **Code:** the row stays centered (`justify-content: center`); the anchoring rules and the
+  hardcoded 1704px query are gone. Items carry `translate: calc(var(--cr-overflow) * var(--cr-pin)
+  * var(--cr-sign))`, where `--cr-overflow` is half of how far the open row runs past the screen
+  (100cqw, the list is an inline-size container) and `--cr-pin` is 1 for the first card, -1 for
+  the last. Width, fill, text color and the shift ease over motion-duration-control on
+  motion-easing-expressive (Milo's curve). Reduced motion: no transitions.
+- **Build:** a transition may move a layout property only with a `layout:` reason on its line;
+  every property in a transition list is checked now, not only the first; `translate`, `scale`
+  and `rotate` count as composited.
+- **Checks:** motion 13 of 13 (new: card 2 grows from its center, the widening eases, card 1 and
+  card 5 open fully on screen; the scroll checks now look at scroll animations only). Overlay
+  compares absolute x at every width: 1440 41/41, 1024 24/41 (was 23), 1920 31/41. Budget: CSS
+  2215 / 3087 B gzip.
+- **Figma:** "Category router — scroll in, then hover, from the code" (16779:11283) replaces the
+  hover section: 1440 (16779:11287) and 1024 (16779:12611), 9.8s each. 0–2.5s a steady scroll
+  (the code's scroll motion sampled at 21 points: rise, slide in, gaps closing, fade); from 3s,
+  cards 1 to 5 open in turn. Rendered and checked frame by frame.
+
+## 14 · 2026-12-04 · the overlay with the real pictures; phone picture crop
+
+- **Matt:** the overlay section (16779:6367) looks off and isn't using the actual assets.
+- **Cause:** the test page carries flat placeholder posters, and the shots predated entry 13.
+- **Real pictures:** `scripts/fetch-category-router-posters.mjs` saves adobe.com's five posters
+  (headed Chrome; adobe.com answers scripted downloads with 403) to
+  test-assets/category-router/posters/ (gitignored). The overlay script hands them to the page
+  from disk and refuses to run without them. Card 2 opens by hover again (it grows from its
+  center now, so it stays under the pointer; focus drew a ring the design doesn't have).
+- **Found by the real pictures:** the posters are 992x788 with black bars built in at the sides,
+  for the wide desktop card. Phones sized the picture to the poster's own shape, so the bars
+  showed. Phones now use Milo's height (--acom-category-card-media-height, 394), which crops
+  them. The design's phone picture (351x279, full-bleed) is a different crop of the artwork:
+  an asset question, with the deck (d-cr-phone).
+- **Figma:** every "ours" image in 16779:6367 replaced (four widths, the 50% overlays, the phone
+  at 60%); caption updated. Overlay 1440 41/41, 1920 31/41, 1024 24/41; motion 13/13.
+- Still off at 1024, design side: the design's older text styles (heading on two lines, card copy
+  sizes), so the 1024 overlay doesn't line up from the heading down.
+
+## 15 · 2026-12-04 · board notes in the board's own style
+
+- **Matt:** the category router sections' notes don't match the style the board settled on.
+- **Did:** the loose heading and caption text in the overlay section (16779:6367) and the motion
+  section (16779:11283) became note cards cloned from the router marquee's motion parity card
+  (16682:10128): eyebrow, title, body, then labeled blocks. The motion section has the "Play me"
+  pill (cloned from 16680:218287). Width and column labels use that card's label and eyebrow
+  text styles. The phone note moved into the overlay card. The motion section moved down 496 so
+  the two don't overlap.
+- Not changed: the build-up tree (16779:5808) and the "Start here" time card were already
+  clones of settled pieces; the rebuild section (16776:202929) has no notes, as the router
+  marquee's rebuild sections have none.
+
+## 16 · 2026-12-04 · room above the heading: the panel's padding
+
+- **Matt:** "Everything you need to make anything." sits right against the top of its section,
+  in Storybook and in the Figma rebuild; the design has room above it.
+- **Design:** the category router is the first section in the "Body" frame (the white panel),
+  which is padded: 128 at 1440 and 1920 (s2a/layout/lg), 80 at 1024 and 375 (s2c/layout/sm).
+  The section frames themselves start at the heading, so the room is the panel's, not the block's.
+- **Code (src/page/panel.css, shared sheet):** the panel's first section gets
+  `padding-block-start: var(--acom-panel-padding)` and its last `padding-block-end`; new token
+  panel-padding (128px, its own value: Spectrum stops at 96; tablet and phone: spacing-900, 80).
+  It replaces the section's own metadata spacing (Milo's spacing-xl-top, 40) rather than adding
+  to it. Measured, Milo test page and Storybook: 128 at 1920 and 1440, 80 at 1024 and 375.
+- **Figma:** the rebuild frames' top padding (16776:202930 / 203374 / 203818) is now bound to
+  the design's own variables: s2a/layout/lg at 1440, s2c/layout/sm at 1024 and 375 (was 64).
+- The overlay shots still crop from the heading's top on purpose: they compare positions from
+  the heading down.
+
+## 17 · 2026-12-04 · phone: cards cut off, and the hero roll-over
+
+- **Matt:** on the phone homepage the cards' bottoms are cut off while scrolling, and the panel
+  doesn't roll over the hero the way Milo's does.
+- **Cards:** we copied Milo's sticky top as a flat 18% and dropped the other half of its rule:
+  `min(18%, 100dvh - card height - 24px)`, so a card never sticks so low its bottom leaves the
+  screen. Put back; the card height comes from a ResizeObserver in the block (as Milo's).
+  Measured stuck at 375×667: every card's bottom at 643 (24 above the screen's bottom).
+  JS 3053 / 3082 B gzip, inside Milo's budget after trimming two comments.
+- **Hero roll-over:** Milo's section style parallax-move-up-fast (authored on the hero's section)
+  pins the hero, raises it 35vh and darkens it to 0.75 over the first 80vh of scroll, under the
+  panel. Storybook doesn't load Milo's site-wide sheet, so nothing did it. Now in our shared
+  sheet (src/page/panel.css), kept by Milo's style name, on our hero-move-up and
+  hero-fade-to-dark recipes (transform and opacity only), off under reduced motion. New token
+  panel-hero-dim. The homepage story marks the hero's section with the style, as authored live.
+- Videos: scratchpad phone-video/phone-scroll-milo-vs-ours(-fixed).mp4 (not kept in the repo).
+
+## 18 · 2026-12-04 · phone cards at the design's size
+
+- **Matt:** the phone cards are far too tall; align them with the contract and the design.
+- **Cause:** entry 14 gave phones Milo's 394px picture to crop the posters' built-in side bars.
+  The design's front card at 375 is 359x464: head 72, picture 351x279 (inset 4 each side, the
+  posters' own shape), copy ~113. Ours was 551-578.
+- **Now:** new token category-card-media-height-phone (279px), the picture inset by spacing-75
+  (4) on phones. Measured at 375: every card 359x463, head 72, picture 351x279, copy 112. The
+  bars stay in the picture; they are black on the black open card. Motion 13/13.
+- **Also found in the recording:** the pinned hero showed behind the homepage story's
+  not-built-yet sections, which had no panel under them. The story now puts them in a
+  `section rounded-corners-bottom` (the panel's closing section), overlapped 1px to close a
+  sub-pixel seam. Story only; on adobe.com those sections are Milo's, on the panel already.
+- Video: scratchpad phone-video/phone-scroll-milo-vs-ours-v4.mp4.

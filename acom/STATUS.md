@@ -43,6 +43,37 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Category router, steps 2-4 done (2026-12-04, uncommitted; category-router WORKLOG 10-17).**
+  Card, row, heading and block overlaid on the design at 375/1024/1440/1920 with adobe.com's real
+  posters (`scripts/fetch-category-router-posters.mjs`, headed Chrome): 1440 41/41 within 1px.
+  Hover follows the design over Milo: a middle card grows from its center, card 1 and 5 open fully
+  on screen, width eases on motion-duration-control + easing-expressive (`--cr-pin`, container
+  query); build-blocks now refuses a transition on a layout property without a `/* layout: */`
+  reason. Motion check 13/13. Page panel: top/bottom padding (token panel-padding, 128 at 1280+,
+  80 below, as the design's Body frame). Phone cards at the design size (359x463, picture 351x279, token category-card-media-height-phone). Phone: the sticky card is capped so its bottom stays 24px
+  on screen (Milo's `min(18%, 100dvh - height - 24px)`, card height from a ResizeObserver; JS
+  3053/3082 B). The hero rolls under the panel: Milo's `parallax-move-up-fast` section style, kept
+  by name in panel.css on our hero-move-up / hero-fade-to-dark recipes (token panel-hero-dim).
+  Figma (branch file, Homepage rebuild page): CategoryCard 0.2.1, rebuild frames with the
+  design's padding variables, overlay section 16779:6367 and scroll+hover Motion section
+  16779:11283, notes in the board's note-card style. **Next:** steps 5-6 (speed scorecard + ledger,
+  board chapters); design questions: phone deck vs Milo's stack, card 2's Firefly panel, 1024's
+  older type, card fill, copy gap, where 80 turns into 128 (we use 1280), the 124 section gap at 1440.
+
+- **Category router, redo the router marquee's way (2026-12-04, uncommitted).** Owner: build it
+  smallest piece up, overlay on the new design (Home — A.com fMKQndDRSNu4yTjDYyiQoN, 8473:16613 /
+  18202 / 17134 / 17667) and on live Milo at each width, motion against Milo, speed + ledger, board
+  chapters. **Step 1 done:** `scripts/read-figma-category-router.mjs` (REST evidence),
+  `scripts/figma/read-category-router-type.js` (plugin; rendered type in
+  `category-router.figma.type.json`: REST reports only the base 56px), `scripts/read-milo-category-router.mjs`
+  (live layout, `fixtures/milo-layout.json`); 12 drift entries in the defs (WORKLOG 8). Bug found:
+  our heading/paragraph/description type is not responsive. **Step 2 started:** the page panel
+  (`src/page/panel.css`, tokens `--acom-panel-*`, built into acom-shared.css by build-blocks from
+  `src/page/*.css`): 32px corners overlapping the section above, 16 on phones, keyed on Milo's
+  `rounded-corners-top/-bottom` styles. Measured on both test pages and in Storybook. **Next:**
+  log the panel in the defs + WORKLOG 9, then the card (responsive type, 2-line clamp) with
+  overlays at 375/1024/1440/1920, then row, heading, whole block.
+
 - **Category router, started 2026-12-03.** Milo's live block recorded at phone and desktop, motion
   and reduced motion: `scripts/record-milo-category-router.mjs`, numbers in
   `src/blocks/category-router/fixtures/milo-scroll.json`, write-up in
@@ -62,7 +93,9 @@ Spectrum token it points at. On a page, load it after each atom's
   only; `npm run check:category-router-motion` 9/9 against Milo's live recording (one known desktop
   difference, cause not found, guarded). Scroll cost, lab: phone all main-thread work 185 vs Milo's
   1,281 ms, desktop 41 vs 71 ms; no slow frames either. For Milo: CSS 1,995 vs 3,087 B, JS 3,336 vs
-  3,082 B. Live page (ledger): block CSS 2.0 vs 3.0 KB; whole page 109.8 vs 107.3 KB
+  3,082 B. 2026-12-04: the heading is ours (heading-2 + body-lg, no component; owner), placed just
+  above the block so Milo's lift moves only the cards; JS 2,994 / 3,082 B; motion 9/9. Figma:
+  acom/CategoryCard 0.1.0 + frames at 1440/1024/375 (WORKLOG 7). Live page (ledger): block CSS 2.0 vs 3.0 KB; whole page 109.8 vs 107.3 KB
   with both blocks (3 KB with the hero alone); Milo's site-wide sheet frees nothing, platform's
   call. Storybook: adobe.com/Blocks/Category router + on the homepage page. Open for design: card fill, copy gap, video
   rewind, phone arrow position. Heading stays Milo's rich-content (proposed).
@@ -269,6 +302,12 @@ Spectrum token it points at. On a page, load it after each atom's
 - Can Spectrum 2's `card` be the frame for the media card and news item?
 
 ## Decisions
+
+- 2026-12-04 (owner): the rounded white panel every section below the hero sits in is ours, one
+  shared page piece (CSS only, in the shared sheet), not part of any block and not Milo's values.
+  The design draws it as one panel over four sections. Authors keep Milo's rounded-corners-top /
+  -bottom section styles; only the values change (32, 16 on phones; Milo 32/22/22). Platform to
+  hear via Mariah. Section spacing stays Milo's for now.
 
 - 2026-12-03: `context/milo` moves from the 2026-10-13 pin to Milo main (9a2df5410, 2026-12-02),
   byte-identical to the live router marquee. Every scorecard comparison is now against what adobe.com

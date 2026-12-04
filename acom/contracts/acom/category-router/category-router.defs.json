@@ -28,19 +28,59 @@
         "a: the video (mp4)"
       ]
     },
-    "must-read-as-authored": "Ours reads the same rows Milo's does, so authors change nothing."
+    "must-read-as-authored": "Ours reads the same rows Milo's does, so authors change nothing.",
+    "intro-row": "Optional first row, one cell: h2 (section heading) and p (its paragraph). Today's live page authors this as a separate rich-content block just before the carousel; moving it into the block is the one authoring change."
   },
   "pieces": [
     {
+      "part": "acom-cr-intro",
+      "what": "The section heading and its paragraph, centered above the cards (optional first row)",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-cr-heading",
+      "what": "Section heading (h2)",
+      "type-role": "heading-2"
+    },
+    {
+      "part": "acom-cr-intro-body",
+      "what": "Paragraph under the section heading",
+      "type-role": "body-lg"
+    },
+    {
       "part": "acom-cr-card",
-      "what": "One card: the whole card is one link to the destination",
-      "source": "milo"
+      "what": "Category card: lockup, media, title, description, arrow; rest and open states",
+      "source": "acom",
+      "bucket": 3,
+      "built-from": [
+        "acom-cr-lockup",
+        "acom-cr-media",
+        "acom-cr-title",
+        "acom-cr-description",
+        "acom-cr-arrow"
+      ],
+      "contract": "acom.category-card",
+      "no-s2-match": {
+        "date": "2026-12-04",
+        "checked": 1,
+        "looked-for": "a card with a header row above its media, that widens and turns dark when open and plays a video",
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc 'swc-card'; contracts/s2/card)",
+        "ruled-out": [
+          {
+            "component": "s2.card",
+            "why": "media comes first, then title and description; hover is a drop shadow, with no widening, dark state or video; content padding 12/16/20 against the design's 24"
+          }
+        ],
+        "recheck": "when Spectrum 2 ships a card with a header slot, or an expanding card"
+      }
     },
     {
       "part": "acom-cr-lockup",
       "what": "Product icon and category, the top row of the card",
       "atom": "product-lockup",
-      "notes": "The shared product-lockup atom, not a fourth copy (Milo rebuilds it per block: .rm-card-icon, .elastic-carousel-item-header img, base-card)."
+      "notes": "The shared product-lockup atom, not a fourth copy (Milo rebuilds it per block: .rm-card-icon, .elastic-carousel-item-header img, base-card).",
+      "bucket": 3,
+      "source": "acom"
     },
     {
       "part": "acom-cr-media",
@@ -61,6 +101,25 @@
       "part": "acom-cr-arrow",
       "what": "Arrow shown on the active card",
       "source": "redesign"
+    },
+    {
+      "part": "acom-cr-list",
+      "what": "Ordered card row: widths at rest and open, where it sits while a card is open, the scroll motion; a sticky stack on phones",
+      "bucket": 4,
+      "source": "milo",
+      "built-from": [
+        "acom-cr-item"
+      ],
+      "contract": "acom.category-card-row"
+    },
+    {
+      "part": "acom-cr-item",
+      "what": "One row slot: carries the card's scroll motion",
+      "bucket": 4,
+      "source": "milo",
+      "built-from": [
+        "acom-cr-card"
+      ]
     }
   ],
   "layout": {
@@ -167,10 +226,11 @@
   },
   "decisions": [
     {
-      "date": "2026-12-03",
-      "by": "Claude Code (proposed, owner to confirm)",
-      "what": "The section heading stays Milo's rich-content for now.",
-      "why": "The page uses rich-content in other sections too, so rebuilding it here adds bytes without removing any. It moves when rich-content moves for every section."
+      "date": "2026-12-04",
+      "by": "owner",
+      "what": "The section heading is ours: our type roles (heading-2, body-lg) and tokens, not Milo's rich-content. No component: it is text styles.",
+      "why": "Owner: 'that should be our values'. The heading is two text styles; rich-content adds nothing the type roles don't already give. Authors put it in the block's first row (one cell); on Milo today it is a separate rich-content block, so the page's fragment moves it in.",
+      "replaces": "2026-12-03 proposal to keep Milo's rich-content"
     }
   ],
   "code": {
@@ -193,5 +253,191 @@
       "on phones Milo moves the arrow into the card's top row; ours keeps it at the bottom (ask design)",
       "a long category is cut with an ellipsis by the atom at 1024 (Milo wraps it)"
     ]
+  },
+  "names": {
+    "code": "category router",
+    "milo": "elastic-carousel (cards) + rich-content (heading)",
+    "design": "Section - Hub Router (1024, 1440, 1920); Section – Audience Router (375)"
+  },
+  "evidence": {
+    "design": "category-router.figma.evidence.json (scripts/read-figma-category-router.mjs, REST: layers, layout, colors, variables, at 375/1024/1440/1920)",
+    "design-type": "category-router.figma.type.json (scripts/figma/read-category-router-type.js, plugin: rendered type sizes; REST reports only the base style)",
+    "milo": "src/blocks/category-router/fixtures/milo-layout.json (scripts/read-milo-category-router.mjs, live adobe.com, resting and card 2 hovered; screenshots in test-assets/screenshots/category-router/)",
+    "milo-motion": "src/blocks/category-router/fixtures/milo-scroll.json"
+  },
+  "drift": [
+    {
+      "id": "d-cr-type-responsive",
+      "what": "Heading, paragraph and card type change size by width",
+      "design": "heading 56/56 (1920, 1440), 48/48 (1024), 32/32 (375); paragraph 20/24, 18/24, 16/20; description 16/20, 14/18.2 at 1024, 16/20",
+      "milo": "heading and paragraph match the design; description 16/20 at every width",
+      "ours": "heading-2 and body-lg change by width (tokens/theme.json tablet/phone values, built into the shared sheet); card text 16/20 at every width",
+      "fix": "ours: type roles get per-width values from category-router.figma.type.json",
+      "status": "fixed 2026-12-04"
+    },
+    {
+      "id": "d-cr-desc-clamp",
+      "what": "Card description length",
+      "design": "2 lines, then an ellipsis, in a 246px column (1440, 1920)",
+      "milo": "182px column (room for the arrow), 3 to 4 lines, so cards are 623 tall",
+      "ours": "clamped to 2 lines at 1280 and up (--acom-category-card-description-lines); cards 578 tall, within 1px of the design at 1440",
+      "fix": "ours: clamp to 2 lines at desktop, as the design",
+      "status": "fixed 2026-12-04"
+    },
+    {
+      "id": "d-cr-card-height",
+      "what": "Card height",
+      "design": "577 (1920, 1440), 510 (1024), 464 front card (375)",
+      "milo": "623 (1920, 1440), 607 (1024)",
+      "ours": "578 at 1440 and 1920; 517 at 1024 (the design's older tablet styles, d-cr-tablet)",
+      "fix": "follows d-cr-desc-clamp",
+      "status": "fixed at desktop 2026-12-04"
+    },
+    {
+      "id": "d-cr-fill",
+      "what": "Resting card fill",
+      "design": "#f6f6f6 'Light' (1920, 1440); #f8f8f8 S2AC/Palette/gray/50 (1024)",
+      "milo": "#f3f3f3",
+      "ours": "background-layer-1-color",
+      "fix": "design to pick one; asked before (card fill)",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-tablet",
+      "what": "Cards at 1024",
+      "design": "243 resting / 409 active, media 325, padding 16, copy gap 2, description 14/18.2 at 56%",
+      "milo": "desktop card kept (292.6 x 607, media 394), padding 16; no widening on hover at 1024",
+      "ours": "243 / 409, media 325, padding 16; desktop type",
+      "fix": "ours: tablet description type (d-cr-type-responsive)",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-heading-gap",
+      "what": "Space from the heading block to the cards",
+      "design": "64 (1920, 1440), 40 (1024), 32 (375)",
+      "milo": "about 34 (1440), 26 (1024): the heading section's bottom padding plus 2",
+      "ours": "64 / 40 / 32; the row's 4px padding is gone (it pushed the cards 4px low)",
+      "fix": "none: ours follows the design",
+      "status": "fixed 2026-12-04"
+    },
+    {
+      "id": "d-cr-heading-measure",
+      "what": "How wide the heading and paragraph run",
+      "design": "heading 984 (1440, 1920), paragraph 791 (1440), 736 (1920), 776 (1024)",
+      "milo": "heading 903, paragraph capped at 680 (1440, 1920), 569 (1024)",
+      "ours": "984 / 791",
+      "fix": "ours: paragraph 736 at 1920 (one value now)",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-panel",
+      "what": "The white panel the section sits in (rounded top corners)",
+      "design": "Body panel: radius 32 desktop / 16 phone, overlaps the hero by 32 / 16, top padding 128 (1920, 1440) / 80 (1024, 375); the section repeats the 32 top radius",
+      "milo": "section style rounded-corners-top: radius 32 (1440, 1920), 22 (1024, 375); top padding 128 / 80 / 40 (375)",
+      "ours": "ours: src/page/panel.css in the shared sheet, keyed on rounded-corners-top/-bottom; 32px, 16 on phones, overlapping the section above",
+      "fix": "decide: page-level piece (Milo section style today) or ours; step 2",
+      "status": "fixed 2026-12-04 (owner: the panel is ours)"
+    },
+    {
+      "id": "d-cr-phone",
+      "what": "Phone layout",
+      "design": "a deck: five cards stacked in a 375x512 frame with a white-to-clear gradient and 24 bottom corners; front card 359x464 black, picture 351x279 inset 4, radius 12, arrow in the top row",
+      "milo": "sticky stack of 351-wide cards, picture 394 tall, no radius on the picture",
+      "ours": "sticky stack (Milo's numbers), dark cards, arrow at the bottom",
+      "fix": "design question: is the deck the resting state of Milo's stack? (motion step)",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-active-copy",
+      "what": "Active card copy at 1440",
+      "design": "copy and arrow side by side, 24 white disc, copy 264 wide",
+      "milo": "copy stays 182 wide",
+      "ours": "copy keeps the resting width, arrow at the end",
+      "fix": "check in the overlay",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-design-copy",
+      "what": "Card text in the design",
+      "design": "placeholder copy (Firefly Pro, Create at the highest level.)",
+      "milo": "live copy",
+      "ours": "live copy",
+      "fix": "none: live content wins; the design is for layout and type",
+      "status": "closed"
+    },
+    {
+      "id": "d-cr-1024-hover",
+      "what": "Hover at 1024",
+      "design": "active card drawn (409 wide)",
+      "milo": "no hover widening at 1024",
+      "ours": "widens on hover at 1024",
+      "fix": "check Milo's media query; design wins if confirmed",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-row-anchor",
+      "what": "Where the row sits with a card open, when the open row is wider than the screen (1440, 1024)",
+      "design": "centered, the first card cut off at the left (x -131 at 1440, -194 at 1024)",
+      "milo": "lines up with its start (x 5 at 1440), so the open card and its neighbours are whole; centered at 1920, where it fits",
+      "ours": "centered while cards 2 to 4 open, so an open card grows from its center (the design); the row shifts by its overflow only for card 1 (to the left edge) and card 5 (to the right edge). Live Milo pins left for cards 1 to 3 (recorded 2026-12-04).",
+      "fix": "2026-12-04, owner: follow the design, not Milo. translate on the items (--cr-pin), no justify-content switch, no 1704px media query.",
+      "status": "fixed 2026-12-04 (design over Milo)"
+    },
+    {
+      "id": "d-cr-copy-gap-1920",
+      "what": "Gap between card title and description",
+      "design": "4 at 1440 (s2a/spacing/2xs), 2 at 1920 and 1024 (s2a/spacing/3xs): cards 577 vs 575",
+      "milo": "",
+      "ours": "4 (spacing-75) at every width",
+      "fix": "design to pick one",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-heading-wrap-1024",
+      "what": "The heading at 1024",
+      "design": "two lines (Figma measures the text 2px wider than its 776 box), so everything below sits 48 lower",
+      "milo": "one line, 774 x 48",
+      "ours": "one line, 774 x 48, as Milo",
+      "fix": "none: font measuring, not intent",
+      "status": "closed"
+    },
+    {
+      "id": "d-cr-tablet-active-copy",
+      "what": "The open card's text at 1024",
+      "design": "widens with the card (349 wide, beside the arrow), 91 tall",
+      "milo": "no open card at 1024",
+      "ours": "keeps the resting width (243) so it never rewraps while the card widens, 136 tall; it sets the row's height (517)",
+      "fix": "design question: rewrap on open, or keep the text still",
+      "status": "open"
+    },
+    {
+      "id": "d-cr-hover-ease",
+      "what": "Card widening on hover",
+      "design": "smooth, on a curve (owner, 2026-12-04)",
+      "milo": "width .3s var(--paralax-easing) = cubic-bezier(0.42, 0, 0, 1); background-color .2s ease; row transform .5s ease",
+      "ours": "width, fill and text color over motion-duration-control (300ms) on motion-easing-expressive; the row shift (translate) the same. Width is a layout transition: allowed by a 'layout:' reason on the line, the build's new exception",
+      "fix": "done 2026-12-04",
+      "status": "fixed"
+    }
+  ],
+  "composition": {
+    "note": "Written 2026-12-04, after the block: the layers the router marquee had and this block skipped.",
+    "tree": {
+      "acom.category-router": [
+        "acom-cr-intro (heading-2 + body-lg type roles)",
+        "acom.category-card-row"
+      ],
+      "acom.category-card-row": [
+        "acom.category-card x5"
+      ],
+      "acom.category-card": [
+        "acom.product-lockup",
+        "media",
+        "title (eyebrow role)",
+        "description (body-md role)",
+        "arrow"
+      ]
+    },
+    "page": "The panel the block opens (rounded-corners-top) is a page piece: src/page/panel.css, not part of this block."
   }
 }

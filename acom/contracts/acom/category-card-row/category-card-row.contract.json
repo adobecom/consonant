@@ -1,0 +1,246 @@
+{
+  "id": "acom.category-card-row",
+  "name": "Category card row",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Five category cards in a row, 8 apart, clipped at the sides. Opening a card widens it (294 to 496 at desktop, 243 to 409 at tablet). Where the open row is wider than the screen it lines up with its start (or its end, for the last card) so the open card stays whole; where it fits it stays centered. On scroll the gaps close and the row arrives, on transform and opacity only, at Milo's pace. Phones stack the cards. Built from acom.category-card. Derived from contracts/acom/category-card-row/category-card-row.defs.json; every value is read from src/blocks/category-router/category-router.css.",
+  "archetype": "none",
+  "semantics": {
+    "element": "ul"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "arrayOf": {
+          "category": "text",
+          "icon": "text",
+          "title": "text",
+          "description": "text",
+          "href": "text",
+          "poster": "text",
+          "video": "text"
+        }
+      },
+      "description": "One entry per card, in authored order.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport. Passed to every card.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The row: centered, 8 between cards, clipped at the sides only (the focus ring still shows above and below). Lines up with its start or end only while the open row is wider than the screen (below 1704px). Code: .acom-cr-list.",
+      "element": "ul",
+      "layout": {
+        "display": "flex",
+        "justify": "center"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.100}"
+      },
+      "literals": {
+        "margin": "0",
+        "padding": "0",
+        "overflow-x": "clip",
+        "list-style": "none"
+      },
+      "tokensByProp": [
+        {
+          "prop": "breakpoint",
+          "map": {
+            "mobile": {
+              "margin-inline": "{swc.spacing.100}",
+              "gap": "{acom.category.stack.gap}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "breakpoint",
+          "map": {
+            "mobile": {
+              "overflow": "visible"
+            }
+          }
+        }
+      ],
+      "layoutByProp": {
+        "prop": "breakpoint",
+        "map": {
+          "mobile": {
+            "direction": "column",
+            "display": "flex"
+          }
+        }
+      },
+      "parts": {
+        "item": {
+          "description": "One per card. Carries the scroll motion: the gaps close (Milo's start gaps 0 / 56 / 92 / 108) and, on phones, the stack lifts. Code: .acom-cr-item.",
+          "element": "li",
+          "literals": {
+            "flex-shrink": "0",
+            "--cr-from": "-72px",
+            "--cr-sign": "1"
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "inset-block-start": "{acom.category.stack.top}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "position": "sticky",
+                  "transform-origin": "top center",
+                  "view-timeline": "--acom-cr-item block",
+                  "--cr-stack-y": "10px",
+                  "--cr-stack-scale": "0.74",
+                  "--cr-stack-dim": "1"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "card": {
+              "description": "One category card. The row owns only its width, resting and open (`only`); the card's contract owns everything else. Code: .acom-cr-card.",
+              "element": "a",
+              "tokens": {
+                "inline-size": "{acom.category.card.width}"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "tablet": {
+                      "inline-size": "{acom.category.card.width.tablet}"
+                    }
+                  }
+                }
+              ],
+              "literalsByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "mobile": {
+                      "inline-size": "auto"
+                    }
+                  }
+                }
+              ],
+              "component": {
+                "id": "acom.category-card",
+                "props": {
+                  "category": "{item.category}",
+                  "icon": "{item.icon}",
+                  "title": "{item.title}",
+                  "description": "{item.description}",
+                  "href": "{item.href}",
+                  "poster": "{item.poster}",
+                  "video": "{item.video}",
+                  "breakpoint": {
+                    "prop": "breakpoint",
+                    "map": {
+                      "desktop": "desktop",
+                      "tablet": "tablet",
+                      "mobile": "mobile"
+                    }
+                  }
+                }
+              },
+              "repeat": {
+                "itemsProp": "items",
+                "keyField": "title",
+                "sample": [
+                  {
+                    "category": "Creativity and design"
+                  },
+                  {
+                    "category": "Content creation"
+                  },
+                  {
+                    "category": "PDF and document essentials"
+                  },
+                  {
+                    "category": "Adobe for Business"
+                  },
+                  {
+                    "category": "Students and teachers"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "A list of links: Tab moves card to card.",
+    "notes": "A list, so assistive tech says how many cards there are. Reduced motion: nothing moves, the cards rest where the motion ends."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/category-router/category-router.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:a32d5e682272a7b846ab6ef0b4e0c43195a96623a1d15b8f8d5fd26a5e5877e0",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:d1061dc0771c8d221b0646a965c18562bd348dbcfae0252c0c441a0447329735"
+    }
+  }
+}

@@ -40,11 +40,15 @@ const measure = (p) => p.evaluate(() => {
   const block = document.querySelector('.acom-category-router');
   const items = [...block.querySelectorAll('.acom-cr-item')];
   const boxes = items.map((li) => { const r = li.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, opacity: +getComputedStyle(li).opacity, transform: getComputedStyle(li).transform }; });
-  const props = new Set(document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-cr-list')).flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k).filter((x) => !['offset', 'easing', 'composite', 'computedOffset'].includes(x)))));
+  // The scroll motion only (CSS animations): a card passing under the parked pointer opens, and
+  // its hover transitions are checked on their own below.
+  const props = new Set(document.getAnimations().filter((a) => a instanceof CSSAnimation && a.effect?.target?.closest?.('.acom-cr-list')).flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k).filter((x) => !['offset', 'easing', 'composite', 'computedOffset'].includes(x)))));
   const cards = [...block.querySelectorAll('.acom-cr-card')].map((c) => ({ opacity: +getComputedStyle(c).opacity }));
-  return { top: block.getBoundingClientRect().top, boxes, cards, props: [...props], running: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-cr-list')).length };
+  // The card row's top, not the block's: the block may open with the section heading (2026-12-04),
+  // and Milo's recording measured its carousel, which holds only the cards.
+  return { top: block.querySelector('.acom-cr-list').getBoundingClientRect().top, boxes, cards, props: [...props], running: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-cr-list')).length };
 });
-const scrollToTop = (p, top) => p.evaluate((t) => { const b = document.querySelector('.acom-category-router'); scrollTo(0, scrollY + b.getBoundingClientRect().top - t); }, top);
+const scrollToTop = (p, top) => p.evaluate((t) => { const b = document.querySelector('.acom-category-router .acom-cr-list'); scrollTo(0, scrollY + b.getBoundingClientRect().top - t); }, top);
 const settle = (p) => p.waitForTimeout(120);
 
 // Desktop, with motion: gaps and fade at every Milo step.
@@ -91,6 +95,25 @@ const settle = (p) => p.waitForTimeout(120);
   hold('phone stack ends where Milo\'s does', worst <= 1, `ours ${ours.map((v) => v.toFixed(0)).join(', ')}; Milo ${theirs.map((v) => v.toFixed(0)).join(', ')}`);
   hold('phone first card fades as Milo\'s does', Math.abs(m.boxes[0].opacity - last.items[0].opacity) <= 0.02, `ours ${m.boxes[0].opacity}, Milo ${last.items[0].opacity}`);
   hold('phone animates only transform and opacity', m.props.every((x) => ['transform', 'opacity'].includes(x)), m.props.join(', '));
+  await ctx.close();
+}
+
+// Hover, with motion: the open card grows from its center (cards 2 to 4), or the row shifts so the
+// first or last card opens fully on screen; the widening eases on motion tokens (design, 2026-12-04).
+{
+  const { p, ctx } = await open({ width: 1440, height: 900 }, 'no-preference');
+  await scrollToTop(p, 200); await settle(p);
+  const at = (i) => p.evaluate((n) => [...document.querySelectorAll('.acom-cr-card')].map((c) => { const r = c.getBoundingClientRect(); return { x: r.x, w: r.width }; }), i);
+  const rest = await at();
+  const focus = async (i) => { await p.evaluate((n) => document.querySelectorAll('.acom-cr-card')[n].focus({ focusVisible: true }), i); await p.waitForTimeout(80); const mid = await p.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.transitionProperty)); await p.waitForTimeout(500); return { end: await at(), mid }; };
+  const two = await focus(1);
+  const center = (c) => c.x + c.w / 2;
+  hold('hover: card 2 grows from its center', Math.abs(center(two.end[1]) - center(rest[1])) <= 1 && two.end[0].x < rest[0].x && two.end[2].x > rest[2].x, `center ${center(rest[1]).toFixed(0)} -> ${center(two.end[1]).toFixed(0)}; card 1 ${rest[0].x.toFixed(0)} -> ${two.end[0].x.toFixed(0)}, card 3 ${rest[2].x.toFixed(0)} -> ${two.end[2].x.toFixed(0)}`);
+  hold('hover: the widening eases (it is not a snap)', ['width', 'background-color'].every((x) => two.mid.includes(x)), two.mid.join(', ') || 'nothing running 80ms in');
+  const one = await focus(0);
+  hold('hover: card 1 opens fully on screen', Math.abs(one.end[0].x) <= 1, `card 1 at ${one.end[0].x.toFixed(1)}`);
+  const five = await focus(4);
+  hold('hover: card 5 opens fully on screen', Math.abs(five.end[4].x + five.end[4].w - 1440) <= 1, `card 5 ends at ${(five.end[4].x + five.end[4].w).toFixed(1)}`);
   await ctx.close();
 }
 

@@ -1,0 +1,175 @@
+{
+  "$comment": "Molecule contract (defs) for the category card row: the category router's row of category cards. Judgment only; every token and literal in the derived contract is read from the block's CSS by selector (scripts/derive-contracts.mjs). Owns the cards' widths (resting and open), where the row sits while one is open, and the scroll motion. Written 2026-12-04.",
+  "id": "acom.category-card-row",
+  "tier": "molecule",
+  "name": "Category card row",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-04, not yet reviewed",
+  "description": "Five category cards in a row, 8 apart, clipped at the sides. Opening a card widens it (294 to 496 at desktop, 243 to 409 at tablet). Where the open row is wider than the screen it lines up with its start (or its end, for the last card) so the open card stays whole; where it fits it stays centered. On scroll the gaps close and the row arrives, on transform and opacity only, at Milo's pace. Phones stack the cards.",
+  "builtFrom": [
+    "acom.category-card"
+  ],
+  "usedBy": [
+    "acom.category-router"
+  ],
+  "code": {
+    "css": "src/blocks/category-router/category-router.css",
+    "js": "src/blocks/category-router/category-router.js",
+    "builder": "the list in init()"
+  },
+  "archetype": "none",
+  "semantics": {
+    "element": "ul"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "arrayOf": {
+          "category": "text",
+          "icon": "text",
+          "title": "text",
+          "description": "text",
+          "href": "text",
+          "poster": "text",
+          "video": "text"
+        }
+      },
+      "description": "One entry per card, in authored order.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport. Passed to every card.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "breakpoint": {
+      "tablet": {
+        "media": "(768px <= width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-cr-list",
+      "element": "ul",
+      "description": "The row: centered, 8 between cards, clipped at the sides only (the focus ring still shows above and below). Lines up with its start or end only while the open row is wider than the screen (below 1704px).",
+      "parts": {
+        "item": {
+          "selector": ".acom-cr-item",
+          "element": "li",
+          "description": "One per card. Carries the scroll motion: the gaps close (Milo's start gaps 0 / 56 / 92 / 108) and, on phones, the stack lifts.",
+          "parts": {
+            "card": {
+              "selector": ".acom-cr-card",
+              "element": "a",
+              "description": "One category card. The row owns only its width, resting and open (`only`); the card's contract owns everything else.",
+              "component": {
+                "id": "acom.category-card",
+                "props": {
+                  "category": "{item.category}",
+                  "icon": "{item.icon}",
+                  "title": "{item.title}",
+                  "description": "{item.description}",
+                  "href": "{item.href}",
+                  "poster": "{item.poster}",
+                  "video": "{item.video}",
+                  "breakpoint": {
+                    "prop": "breakpoint",
+                    "map": {
+                      "desktop": "desktop",
+                      "tablet": "tablet",
+                      "mobile": "mobile"
+                    }
+                  }
+                }
+              },
+              "repeat": {
+                "itemsProp": "items",
+                "keyField": "title",
+                "sample": [
+                  {
+                    "category": "Creativity and design"
+                  },
+                  {
+                    "category": "Content creation"
+                  },
+                  {
+                    "category": "PDF and document essentials"
+                  },
+                  {
+                    "category": "Adobe for Business"
+                  },
+                  {
+                    "category": "Students and teachers"
+                  }
+                ]
+              },
+              "only": [
+                "inline-size",
+                "flex-shrink"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "reference": "Milo's live elastic-carousel (fixtures/milo-scroll.json)",
+    "check": "scripts/check-category-router-motion.mjs (9 of 9, 2026-12-04)",
+    "properties": [
+      "transform",
+      "opacity"
+    ],
+    "note": "The range runs from a card's entry to its exit and grows with the card; ours ends --acom-category-motion-range-extra (45px) later to keep Milo's pace with the design's shorter card."
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "A list of links: Tab moves card to card.",
+    "notes": "A list, so assistive tech says how many cards there are. Reduced motion: nothing moves, the cards rest where the motion ends."
+  },
+  "drift": [
+    {
+      "id": "d-ccr-anchor",
+      "where": "design vs Milo",
+      "what": "With a card open and the row wider than the screen, the design draws it centered and clipped; Milo and ours line up with the start so the open card stays whole. Same as the block's d-cr-row-anchor.",
+      "decider": "owner",
+      "status": "closed: Milo's"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ import '../../../../acom/generated/atoms/product-lockup/product-lockup.css';
 import '../../../../acom/milo/tokens.css';
 import '../../../../acom/generated/blocks/category-router/category-router.tokens.css';
 import '../../../../acom/generated/blocks/category-router/category-router.css';
+// The page panel (ours, shared by every section below the hero): its rounded top opens here.
+import '../../../../acom/src/page/panel.css';
 import init from '../../../../acom/generated/blocks/category-router/category-router.js';
 import FRAGMENT from '../../../../acom/src/blocks/category-router/fixtures/live-fragment.plain.html?raw';
 // The product icons are the fixture's own copies, so the story does not depend on adobe.com.
@@ -49,27 +51,46 @@ function authored(media) {
       cell.innerHTML = `<picture><img src="${src}" alt=""></picture>`;
     }
   }
+  // The heading above the cards is ours too: on the live page it is a rich-content block just
+  // before the carousel; for our block it is the first row, one cell.
+  const heading = doc.querySelector('.rich-content > div > div');
+  if (heading) {
+    const row = doc.createElement('div');
+    row.append(heading.cloneNode(true));
+    carousel.prepend(row);
+  }
   carousel.className = 'category-router';
   return carousel.outerHTML;
 }
 
 export const renderCategoryRouter = ({ media = 'none' } = {}) => {
   const section = document.createElement('div');
-  section.className = 'section';
+  // The first section of the page panel, authored as on the live page (rounded-corners-top).
+  section.className = 'section rounded-corners-top';
   section.innerHTML = authored(media);
   init(section.firstElementChild);
   return section;
+};
+
+/** Alone in a story: a dark stand-in for the hero above, so the panel's rounded top shows. */
+const withHeroAbove = (args) => {
+  const page = document.createElement('main');
+  const hero = document.createElement('div');
+  hero.className = 'section';
+  hero.style.cssText = 'block-size: 240px; background: #000';
+  page.append(hero, renderCategoryRouter(args));
+  return page;
 };
 
 export default {
   title: 'adobe.com/Blocks/Category router',
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: "The homepage's category router: five cards, each one link. The icon and category are the shared product-lockup atom; type is the --acom-type-* roles. Hover or keyboard focus widens a card and plays its video (never under reduced motion). The scroll motion uses only transform and opacity; scroll the canvas to see it." } },
+    docs: { description: { component: "The homepage's category router: the section heading (our heading-2 and body-lg type roles) and five cards, each one link. It opens the page panel: the white panel, rounded at the top, that every section below the hero sits in (ours, in the shared sheet; 32px corners, 16px on phones). The icon and category are the shared product-lockup atom; type is the --acom-type-* roles. Hover or keyboard focus widens a card and plays its video (never under reduced motion). The scroll motion uses only transform and opacity; scroll the canvas to see it." } },
   },
   args: { media: 'none' },
   argTypes: { media: { control: 'inline-radio', options: ['none', 'live'], description: "none: today's content over flat posters. live: the real pictures and videos from adobe.com." } },
-  render: renderCategoryRouter,
+  render: withHeroAbove,
   excludeStories: ['renderCategoryRouter'],
 };
 

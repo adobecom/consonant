@@ -47,7 +47,8 @@ return decorateProductLockup;
  * Contract: contracts/acom/category-router/category-router.defs.json. Built by
  * scripts/build-blocks.mjs, which checks this file against the contract.
  *
- * Authoring is Milo's elastic-carousel, unchanged: one row per card, two cells.
+ * Authoring is Milo's elastic-carousel: one row per card, two cells. Optionally a first row with
+ * one cell, the section's heading and its paragraph (on Milo today a separate rich-content block).
  *   cell 1: [icon] | category | h3 title | description | link to the destination
  *   cell 2: poster picture (its alt is "<video URL> | <description>") and a link to the video
  * Milo may already have turned cell 2 into a video link (data-video-poster) or a <video>; all three
@@ -164,9 +165,16 @@ function stop(card) {
   video.currentTime = 0;
 }
 
+/** The section heading: a row with one cell holding a heading (no card title). Our type roles. */
+const isIntroRow = (row) => row.children.length === 1 && !!row.querySelector('h1, h2') && !row.querySelector('h3');
+
 function init(block) {
-  const cards = [...block.children].map(readRow).filter((c) => c.title);
+  const rows = [...block.children];
+  const introRow = rows.find(isIntroRow);
+  const cards = rows.filter((r) => r !== introRow).map(readRow).filter((c) => c.title);
   const list = el('ul', { class: 'acom-cr-list' });
+  // Card heights, for the phone stack's sticky top.
+  const sized = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--cr-h', `${e.contentRect.height}px`)));
   cards.forEach((card, i) => {
     const item = el('li', { class: 'acom-cr-item' });
     const link = buildCard(card, i);
@@ -175,9 +183,18 @@ function init(block) {
     link.addEventListener('focus', () => play(link));
     link.addEventListener('blur', () => stop(link));
     item.append(link);
+    sized.observe(item);
     list.append(item);
   });
   block.replaceChildren(list);
+  // Above the block, not in it (as Milo's rich-content), so scroll classes lift only the cards.
+  const intro = introRow?.firstElementChild;
+  if (intro) {
+    intro.className = 'acom-cr-intro';
+    intro.querySelector('h1, h2').classList.add('acom-cr-heading');
+    intro.querySelectorAll('p').forEach((p) => p.classList.add('acom-cr-intro-body'));
+    block.before(intro);
+  }
   block.classList.add('acom-cr');
   return block;
 }

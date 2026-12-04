@@ -4,7 +4,9 @@
 // This build copies it to out/blocks/<slug>/ and refuses it when it breaks the contract:
 //   - a CSS value that is not a token and carries no "hardcoded:" reason
 //   - a token nobody defines
-//   - motion that is not a motion token, or that moves anything but transform and opacity
+//   - motion that is not a motion token, or that moves anything but transform and opacity (a
+//     transition may move a layout property only with a "layout:" reason on its line: an
+//     exception the reviewer can see, as "hardcoded:" is for literals)
 //   - no reduced-motion rule
 //   - a piece in the contract the code never names
 //   - JavaScript or CSS heavier than the contract's budget (Milo's own block)
@@ -25,18 +27,19 @@ const gz = (text) => gzipSync(Buffer.from(text), { level: 9 }).length;
 const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
 
 const LITERAL = /(?<![\w-])-?\d*\.?\d+(px|r?em|ms|s|vh|svh|vw)\b|rgba?\(|#[0-9a-f]{3,8}\b/i;
-const COMPOSITED = new Set(['transform', 'opacity']);
+const COMPOSITED = new Set(['transform', 'translate', 'scale', 'rotate', 'opacity']);
 
-/** Every declaration in a stylesheet: { prop, value, reason, keyframes }. Comments kept as reasons. */
+/** Every declaration in a stylesheet: { prop, value, reason, layout, keyframes }. Comments kept as reasons. */
 export function declarations(css) {
   const out = [];
   let keyframes = null, depth = 0, kfDepth = -1;
   for (const raw of css.split('\n')) {
     const reason = /\/\*\s*hardcoded:\s*([^*]+)\*\//.exec(raw)?.[1].trim() ?? null;
+    const layout = /\/\*\s*layout:\s*([^*]+)\*\//.exec(raw)?.[1].trim() ?? null;
     const line = raw.replace(/\/\*.*?\*\//g, '');
     const kf = /@keyframes\s+([\w-]+)/.exec(line);
     if (kf) { keyframes = kf[1]; kfDepth = depth; }
-    for (const m of line.matchAll(/(?:^|[{;])\s*([a-z-]+)\s*:\s*([^;{}]+);/g)) out.push({ prop: m[1], value: m[2].trim(), reason, keyframes });
+    for (const m of line.matchAll(/(?:^|[{;])\s*([a-z-]+)\s*:\s*([^;{}]+);/g)) out.push({ prop: m[1], value: m[2].trim(), reason, layout, keyframes });
     depth += (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length;
     if (keyframes && depth <= kfDepth) keyframes = null;
   }
@@ -63,7 +66,13 @@ export function checkCss(css, { defined, local }) {
       const recipe = tokens.some((t) => t.startsWith('--acom-motion-use-'));
       if (!recipe && !tokens.some((t) => t.startsWith('--acom-motion-duration-'))) refused.push(`${where}: duration is not a motion token`);
       if (!recipe && !tokens.some((t) => t.startsWith('--acom-motion-easing-'))) refused.push(`${where}: easing is not a motion token`);
-      if (d.prop === 'transition' && !COMPOSITED.has(d.value.split(/\s+/)[0])) refused.push(`${where}: transitions ${d.value.split(/\s+/)[0]}, which redoes layout or paint`);
+      if (d.prop === 'transition') {
+        // Every property the transition names, not only the first.
+        const moved = d.value.split(',').map((part) => part.trim().split(/\s+/)[0]);
+        for (const prop of moved.filter((x) => !COMPOSITED.has(x))) {
+          if (!d.layout) refused.push(`${where}: transitions ${prop}, which redoes layout or paint (add a "layout:" reason if it must)`);
+        }
+      }
     }
     if (d.keyframes && !COMPOSITED.has(d.prop)) refused.push(`@keyframes ${d.keyframes} changes ${d.prop}; only transform and opacity may move`);
   }
@@ -244,7 +253,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (r.report.unmeasured.length) console.log(`  not measured yet: ${r.report.unmeasured.join(', ')}`);
   }
   const built = results.filter((r) => !r.refused.length);
-  const shared = sharedSheet(built.map((r) => r.sharedCss));
+  // Page pieces (src/page/*.css): ours, shared by every section, owned by no block, such as the
+  // white panel the sections below the hero sit in. Each goes in the shared sheet once, with the
+  // tokens it reads.
+  const pageDir = join(PKG, 'src/page');
+  const pageCss = existsSync(pageDir) ? readdirSync(pageDir).filter((f) => f.endsWith('.css')).sort().map((f) => readFileSync(join(pageDir, f), 'utf8')).join('\n') : '';
+  const pagePart = pageCss ? trim([{ css: readFileSync(join(PKG, 'milo/tokens.css'), 'utf8'), keep: () => false }, { css: pageCss, keep: () => true }], { roots: [...pageCss.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]) }).css : '';
+  const shared = sharedSheet([...(pagePart ? [pagePart] : []), ...built.map((r) => r.sharedCss)]);
   for (const m of shared.refused) { bad++; console.log(`  REFUSED shared sheet: ${m}`); }
   for (const r of built) for (const x of repeats({ shared: shared.css, block: r.milo[`${r.miloName}.css`] })) { bad++; console.log(`  REFUSED ${r.slug}: ${x.name} is defined in both the shared sheet and the block`); }
   mkdirSync(join(PKG, 'milo/styles'), { recursive: true });

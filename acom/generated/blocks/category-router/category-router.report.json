@@ -5,30 +5,34 @@
   ],
   "milo": {
     "name": "acom-category-router",
-    "js-gzip-bytes": 3336,
-    "css-gzip-bytes": 1995,
-    "css-gzip-bytes-one-file": 2606,
-    "css-gzip-bytes-untrimmed": 4388,
+    "js-gzip-bytes": 3738,
+    "css-gzip-bytes": 2502,
+    "css-gzip-bytes-one-file": 3358,
+    "css-gzip-bytes-untrimmed": 5049,
     "requests": 2,
     "trimmed": {
       "selectors": 26,
       "rules": 16,
-      "properties": 128
+      "properties": 119
     }
   },
   "size": {
-    "js-gzip-bytes": 2655,
-    "css-gzip-bytes": 1818
+    "js-gzip-bytes": 3053,
+    "css-gzip-bytes": 2251
   },
   "budget": {
     "js-gzip-bytes": 3082,
     "css-gzip-bytes": 3087
   },
   "withAtoms": {
-    "js-gzip-bytes": 3664,
-    "css-gzip-bytes": 2620
+    "js-gzip-bytes": 4062,
+    "css-gzip-bytes": 3046
   },
   "unmeasured": [],
-  "own-pieces-without-proof": [],
+  "own-pieces-without-proof": [
+    "acom-cr-lockup",
+    "acom-cr-list",
+    "acom-cr-item"
+  ],
   "refused": []
 }

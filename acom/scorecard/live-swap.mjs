@@ -58,6 +58,16 @@ export const CR_SHIM = `${CR_JS.replace(/export default function decorate\b/, 'f
 export default function __acomInit(el) { el.classList.add('acom-category-router'); return decorate(el); }\n`;
 export const CR_FILES = { js: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.js/, css: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.css/ };
 
+// The heading above the cards is ours too (owner, 2026-12-04): on the live page it is a separate
+// rich-content block just before the carousel, so the ours arm moves it into the block's first row,
+// which is how an author writes it for our block. The fragment is rewritten; nothing else changes.
+export const CR_FRAGMENT = /\/everything-you-need\/everything-you-need(\.plain)?\.html/;
+export function withIntro(html) {
+  const m = html.match(/<div class="rich-content[^"]*">\s*<div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/);
+  if (!m || !/class="elastic-carousel/.test(html)) return html;
+  return html.replace(m[0], '').replace(/(<div class="elastic-carousel[^"]*">)/, `$1<div><div>${m[1]}</div></div>`);
+}
+
 export const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, cpu: 4,
     userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' },

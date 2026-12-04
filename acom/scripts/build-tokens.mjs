@@ -33,7 +33,7 @@ const lightDark = (raw) => (raw.startsWith('light-dark(') ? split(raw.slice(11, 
 
 /** The theme as CSS lines, plus every refusal. Ours are --acom-*; an override keeps Spectrum's name. */
 export function themeLines(theme, spectrum) {
-  const refused = [], lines = [];
+  const refused = [], lines = [], widths = { tablet: [], phone: [] };
   const own = new Set((theme.newTokens ?? []).map((n) => n.name));
   // A target is either one of ours (acom:<name>) or a Spectrum token.
   const ref = (to) => (to.startsWith('acom:') ? (own.has(to.slice(5)) ? `var(--acom-${to.slice(5)})` : null) : (spectrum.has(`--swc-${to}`) ? `var(--swc-${to})` : null));
@@ -43,6 +43,14 @@ export function themeLines(theme, spectrum) {
     const target = n.ref != null ? ref(n.ref) : null;
     if (n.ref != null && !target) { refused.push(`theme: new token ${n.name} points at unknown ${n.ref}`); continue; }
     lines.push(`  --acom-${n.name}: ${n.light != null ? `light-dark(${n.light}, ${n.dark})` : target ?? n.value};`);
+    // Per width (the design's breakpoint variable modes): tablet is 768 to 1279, phone under 768.
+    for (const at of ['tablet', 'phone']) {
+      const v = n[at];
+      if (v == null) continue;
+      const t = v.ref != null ? ref(v.ref) : v.value;
+      if (t == null) { refused.push(`theme: ${n.name} at ${at} points at unknown ${v.ref}`); continue; }
+      widths[at].push(`  --acom-${n.name}: ${t};`);
+    }
   }
   // Overrides: one line per token; a mode-only override keeps Spectrum's value for the other mode.
   const byName = new Map();
@@ -59,7 +67,7 @@ export function themeLines(theme, spectrum) {
   // The value lint is the proof of concept's; it reads role from names written theme-<part>-*.
   const lint = lintTheme({ ...theme, newTokens: (theme.newTokens ?? []).map((n) => ({ ...n, name: `theme-${n.name}` })) });
   for (const f of lint) if (f.level === 'BLOCK') refused.push(`theme: ${f.check}: ${f.what.replace(/theme-/g, '')}`);
-  return { lines, refused, review: lint.filter((f) => f.level !== 'BLOCK').map((f) => ({ ...f, what: f.what.replace(/theme-/g, '') })) };
+  return { lines, widths, refused, review: lint.filter((f) => f.level !== 'BLOCK').map((f) => ({ ...f, what: f.what.replace(/theme-/g, '') })) };
 }
 
 // What a recipe may animate. Compositor-only properties are free; paint-only ones are allowed
@@ -179,7 +187,9 @@ export function build() {
   // Written for Milo. The pipeline's Milo atoms read Spectrum's tokens renamed
   // to --s2-*, each with only the tokens it reaches, so ours use the same names
   // and carry every Spectrum token they point at. Load after the atoms' tokens.
-  const ours = [`:root {\n${theme.lines.join('\n')}\n}`, motion.css].join('\n');
+  const atWidth = [['tablet', '(768px <= width < 1280px)'], ['phone', '(width < 768px)']]
+    .filter(([k]) => theme.widths?.[k]?.length).map(([k, q]) => `@media ${q} {\n  :root {\n${theme.widths[k].map((l) => `  ${l}`).join('\n')}\n  }\n}`);
+  const ours = [`:root {\n${theme.lines.join('\n')}\n}`, ...atWidth, motion.css].join('\n');
   // A token we override in both modes is defined by the theme below; carrying Spectrum's value too
   // would ship a dead declaration and whatever it leans on (default-font-family would bring back
   // the Spectrum variable font's name).
