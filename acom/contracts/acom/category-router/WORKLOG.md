@@ -570,3 +570,25 @@ block, each with a contract; this block went straight from the product lockup to
 - **Open:** both blocks bundle their own copy of the lockup atom, so a page with both loads it
   twice. Against the shared-layer rule (no repeats): the atom's JS could load once, as the
   shared sheet does for CSS.
+
+## 23. On the live page: live swap and ledger (2026-12-05)
+
+- **Who asked:** the owner ("run the live swap and ledger"). Step 5, live half.
+- **The live swap never swapped the category router** (only the ledger did). It does now, the same
+  way as the hero; `--hero-only` and the arm `ours-hero` keep Milo's. `--check` now scrolls to the
+  section, counts whose cards drew and takes pictures.
+- **Live-only bug 1, fixed:** our heading was hidden. The live section authors `background #fff`;
+  Milo draws it as an absolutely positioned layer that covers anything unpositioned (Milo's
+  rich-content has a transform, so it paints above). `.acom-cr-intro` is now `position: relative`;
+  both test pages author the background, so the checks would have caught it.
+- **Live-only bug 2, fixed:** all five posters loaded at page start wherever the block was (a
+  video's poster can't be lazy); Milo's are lazy pictures and load none until near. Posters now
+  wait until the card is within a screen of view (an IntersectionObserver). JS for Milo 2,720 /
+  2,835 B. Checked below the fold: ours 0 then 5, Milo's 0 then 5.
+- **Desktop: ours draws the hero 35 to 60 ms later** in 4 of 5 runs (flagged real in 2). Not the
+  category router: a three-arm run gave ours 528, our hero with Milo's category router 568, Milo
+  493. First paint moves too, so the likeliest cause is the shared sheet in the head. Open;
+  next test: an arm without the head link. Phone: no measurable difference.
+- **Ledger:** whole page 111.0 vs 107.3 KB of CSS; block 2.5 vs 3.0 KB; shared 4.2 KB. Detail and
+  table: scorecard/FINDINGS.md 2026-12-05.
+- Checks: motion 13/13, 16/16, floor holds, Storybook check holds, overlays unchanged.

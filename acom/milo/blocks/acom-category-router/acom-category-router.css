@@ -32,6 +32,7 @@
   --acom-category-card-description-opacity-stack: var(--s2-opacity-350);
 }
 .acom-cr-intro {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -2,7 +2,7 @@
 // many times with ours in its place, interleaved, everything else identical. Answers "does our
 // hero help or hurt the real page", which the test page can't.
 //
-//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,milo+hint,ours+hint] [--check]
+//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,milo+hint,ours+hint] [--check] [--hero-only]
 //
 // --check loads each arm once per viewport, saves screenshots and prints what rendered. Run it
 // first after any change to the block or the live page.
@@ -29,6 +29,8 @@ mkdirSync(OUT, { recursive: true });
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const LOADS = Number(arg('loads', 20));
 const CHECK = process.argv.includes('--check');
+// --hero-only: our hero, Milo's category router (every run before 2026-12-05 was this).
+const HERO_ONLY = process.argv.includes('--hero-only');
 const ONLY = arg('only', null);
 const ARMS = arg('arms', 'milo,ours').split(',');
 export const URL_HOME = 'https://www.adobe.com/';
@@ -249,6 +251,11 @@ async function load(browser, arm, vpName, content, shot) {
       const js = `window.__t = { evalStart: performance.now() };${(await res.text()).replace(/export default (async )?function (\w+)\((\w+)\) \{/, (m0, a1, n, v) => `${m0} window.__preInit = ${v}.innerHTML; window.__t.initStart = performance.now(); queueMicrotask(() => { window.__t.initEnd = performance.now(); });`)}`;
       return route.fulfill({ status: 200, contentType: 'text/javascript', body: js });
     }
+    // The category router's fragment goes through the same interception in every arm (ours rewrites
+    // it to move the heading in; Milo's is passed on unchanged), so the harness's own cost is equal.
+    // Arm 'ours-hero': our hero, Milo's category router, in the same run as the others.
+    const heroOnly = HERO_ONLY || arm === 'ours-hero';
+    if ((heroOnly || !arm.startsWith('ours')) && CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
     if (arm.startsWith('ours')) {
       // Our files travel the same road as Milo's: the real request to adobe.com goes out and comes
       // back, and only then is its body swapped for ours. Same network cost, our bytes.
@@ -266,6 +273,19 @@ async function load(browser, arm, vpName, content, shot) {
         await res.body();
         const headers = Object.fromEntries(Object.entries(res.headers()).filter(([k]) => !/^(content-length|content-encoding|content-type|etag|last-modified)$/i.test(k)));
         return route.fulfill({ status: 200, headers, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : OUR_CSS });
+      }
+      // The category router too (from 2026-12-05; before, only the hero was swapped here, though the
+      // ledger swapped both). Same road: Milo's elastic-carousel files are fetched, then answered with
+      // ours; the fragment's heading moves into the block's first row. --hero-only leaves it Milo's.
+      if (!heroOnly) {
+        const crJs = CR_FILES.js.test(url), crCss = CR_FILES.css.test(url);
+        if (crJs || crCss) {
+          const res = await route.fetch();
+          await res.body();
+          const headers = Object.fromEntries(Object.entries(res.headers()).filter(([k]) => !/^(content-length|content-encoding|content-type|etag|last-modified)$/i.test(k)));
+          return route.fulfill({ status: 200, headers, contentType: crJs ? 'text/javascript' : 'text/css', body: crJs ? CR_SHIM : CR_CSS });
+        }
+        if (CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: withIntro(await res.text()) }); }
       }
     }
     return route.continue();
@@ -311,6 +331,19 @@ async function load(browser, arm, vpName, content, shot) {
       labels: [...(el?.querySelectorAll('.rm-card-label, [class*="card-label"], [class*="label"]') ?? [])].map((n) => n.textContent.trim()).filter(Boolean).slice(0, 12).join(' | '), ours: el?.classList.contains('acom-router-marquee') ?? false };
   }, shot);
   if (shot) await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}.png`) });
+  // The category router, further down: which block drew it (ours swaps in from 2026-12-03), and a picture.
+  if (shot) {
+    const heading = page.locator('#everything-you-need-to-make-anything').first();
+    await heading.scrollIntoViewIfNeeded({ timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(3000);
+    // 150px short of the heading: the sticky nav covers the top of the screen.
+    await heading.evaluate((h) => { h.scrollIntoView({ block: 'start' }); scrollBy(0, -150); }).catch(() => {});
+    await page.waitForTimeout(1500);
+    m.categoryRouter = await page.evaluate(() => ({ ours: document.querySelectorAll('.acom-cr-card').length, milo: document.querySelectorAll('.elastic-carousel-item').length, heading: (() => { const h = document.querySelector('#everything-you-need-to-make-anything'); if (!h) return null; const cs = getComputedStyle(h); const r = h.getBoundingClientRect(); const chain = []; for (let n = h; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (c.opacity !== '1' || c.visibility !== 'visible' || c.transform !== 'none' || c.display === 'none' || c.clipPath !== 'none') chain.push(`${n.tagName}.${[...n.classList].join('.')} op=${c.opacity} vis=${c.visibility} tf=${c.transform} clip=${c.clipPath} anim=${c.animationName}`); } const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const bg = h.closest('.section')?.querySelector(':scope > .section-background, :scope > [class*=background]'); return { onTop: top ? `${top.tagName}.${[...top.classList].join('.')}` : null, bg: bg ? `${bg.tagName}.${[...bg.classList].join('.')} pos=${getComputedStyle(bg).position} z=${getComputedStyle(bg).zIndex}` : null, color: cs.color, font: cs.font, top: Math.round(r.top), h: Math.round(r.height), w: Math.round(r.width), parent: h.parentElement.className, grand: h.parentElement.parentElement.className, chain }; })() }));
+    await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-category-router.png`) });
+    await page.waitForTimeout(4000);
+    await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-category-router-later.png`) });
+  }
   // As authored, also show slide 2, the first slide whose text comes from MAS.
   if (shot && AS_AUTHORED) {
     const card = page.locator(':is(.rm-card, .acom-rm-card):visible').nth(1);
@@ -369,6 +402,7 @@ for (const vp of vps) {
         const r = await load(browser, arm, vp, content, CHECK);
         results.push(r);
         console.log(`${vp} ${String(i + 1).padStart(2)} ${arm.padEnd(9)} hero ${r.heroOnScreen == null ? '—' : Math.round(r.heroOnScreen)} ${r.heroTag ?? ''} lcp ${Math.round(r.lcp)} cls ${r.cls.toFixed(3)} tbt ${Math.round(r.tbt)} block ${Math.round(r.blockReady)} ours ${r.ours} errors ${r.errors} blocked ${r.blocked} promo ${r.promo}${CHECK ? `\n    ${r.labels}` : ''}`);
+        if (CHECK) console.log(`    category router: ${r.categoryRouter ? `our cards ${r.categoryRouter.ours}, Milo's cards ${r.categoryRouter.milo}; heading ${JSON.stringify(r.categoryRouter.heading)}` : 'not reached'}`);
         if (CHECK) console.log(`    MAS links left ${r.masLeft}\n    ${r.slideDump.join('\n    ')}`);
       } catch (e) { console.log(`${vp} ${i + 1} ${arm} failed: ${e.message.split('\n')[0]}`); }
     }
@@ -390,7 +424,7 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
     summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);

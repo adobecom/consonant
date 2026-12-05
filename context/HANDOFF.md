@@ -9,7 +9,14 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 5, 2026 (Claude Code, Opus 5.5):** pushed c875d976 (Storybook check). Then
+- **Latest, December 5, 2026, later (Claude Code, Opus 5.5), uncommitted:** live swap + ledger
+  with both blocks (the live swap had only ever swapped the hero). Fixed two live-only bugs
+  (heading under Milo's section background; posters loading at page start). Desktop: ours 35-60
+  ms later, not the category router (three-arm run), likeliest the shared sheet in the head;
+  phone no difference; ledger 111.0 vs 107.3 KB. Detail: acom/STATUS.md Now, WORKLOG 23,
+  scorecard/FINDINGS.md. **Pick up:** commit when asked; test an arm without the head link;
+  owner's open calls (nodes, hero CSS budget, lockup bundled twice, fetch the media); board chapters.
+- **Earlier, December 5, 2026 (Claude Code, Opus 5.5):** pushed c875d976 (Storybook check). Then
   speed, lab, uncommitted: category router no worse than Milo on scroll, hover and load
   (16/18; DOM nodes 87 vs 56 fail). Fixed the scroll script (parked pointer) and the Milo bundle
   (comments kept, 3,953 → 2,640 B); build-blocks weighs the shipped bundle (JS refuses, CSS warns:

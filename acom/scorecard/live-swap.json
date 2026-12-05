@@ -1,35 +1,35 @@
 {
-  "at": "2026-12-03T16:00:26.446Z",
-  "loads": 15,
+  "at": "2026-12-05T16:58:43.532Z",
+  "loads": 20,
   "url": "https://www.adobe.com/",
-  "asAuthored": true,
+  "asAuthored": false,
   "viewports": {
     "phone": {
       "milo": {
-        "n": 15,
+        "n": 20,
         "heroOnScreen": {
-          "p50": 762.1,
-          "p75": 813
+          "p50": 917,
+          "p75": 1070
         },
         "lcp": {
-          "p50": 784,
-          "p75": 836
+          "p50": 948,
+          "p75": 1100
         },
         "cls": {
-          "p50": 0.233,
-          "p75": 0.233
+          "p50": 0,
+          "p75": 0
         },
         "fcp": {
-          "p50": 732,
-          "p75": 760
+          "p50": 728,
+          "p75": 764
         },
         "tbt": {
-          "p50": 327,
-          "p75": 355
+          "p50": 429,
+          "p75": 433
         },
         "blockReady": {
-          "p50": 649.8,
-          "p75": 672.3
+          "p50": 635.1,
+          "p75": 676
         },
         "errors": {
           "p50": 0,
@@ -38,30 +38,30 @@
         "lcpElement": "IMG"
       },
       "ours": {
-        "n": 15,
+        "n": 20,
         "heroOnScreen": {
-          "p50": 782,
-          "p75": 811
+          "p50": 956.4,
+          "p75": 1068
         },
         "lcp": {
-          "p50": 804,
-          "p75": 832
+          "p50": 972,
+          "p75": 1096
         },
         "cls": {
-          "p50": 0.233,
-          "p75": 0.233
+          "p50": 0,
+          "p75": 0
         },
         "fcp": {
-          "p50": 724,
-          "p75": 748
+          "p50": 712,
+          "p75": 900
         },
         "tbt": {
-          "p50": 326,
-          "p75": 355
+          "p50": 423,
+          "p75": 430
         },
         "blockReady": {
-          "p50": 623.4,
-          "p75": 651.6
+          "p50": 620.9,
+          "p75": 819.8
         },
         "errors": {
           "p50": 0,
@@ -72,160 +72,113 @@
       "compare": {
         "ours vs milo": {
           "metric": "heroOnScreen",
-          "medianDiff": 20,
+          "medianDiff": 47,
           "ci95": [
-            -57,
-            49
+            -120,
+            198
           ],
-          "p": 0.678,
+          "p": 0.516,
           "real": false
         },
         "ours vs milo lcp": {
           "metric": "lcp",
-          "medianDiff": 20,
+          "medianDiff": 40,
           "ci95": [
-            -52,
-            48
+            -122,
+            198
           ],
-          "p": 0.74,
+          "p": 0.552,
           "real": false
         }
       }
     },
     "desktop": {
       "milo": {
-        "n": 15,
+        "n": 20,
         "heroOnScreen": {
-          "p50": 518.6,
-          "p75": 592.4
+          "p50": 455.5,
+          "p75": 501.2
         },
         "lcp": {
-          "p50": 556,
-          "p75": 628
+          "p50": 496,
+          "p75": 536
         },
         "cls": {
-          "p50": 0.05,
-          "p75": 0.05
+          "p50": 0,
+          "p75": 0
         },
         "fcp": {
-          "p50": 552,
-          "p75": 588
+          "p50": 496,
+          "p75": 536
         },
         "tbt": {
-          "p50": 37,
-          "p75": 39
+          "p50": 38,
+          "p75": 40
         },
         "blockReady": {
-          "p50": 502.7,
-          "p75": 539.7
+          "p50": 438.7,
+          "p75": 485.7
         },
         "errors": {
           "p50": 0,
           "p75": 0
         },
-        "lcpElement": "IMG"
+        "lcpElement": "VIDEO"
       },
       "ours": {
-        "n": 15,
+        "n": 20,
         "heroOnScreen": {
-          "p50": 566.6,
-          "p75": 661.1
+          "p50": 511.6,
+          "p75": 579.1
         },
         "lcp": {
-          "p50": 592,
-          "p75": 692
+          "p50": 544,
+          "p75": 612
         },
         "cls": {
-          "p50": 0.05,
-          "p75": 0.05
+          "p50": 0,
+          "p75": 0
         },
         "fcp": {
-          "p50": 560,
+          "p50": 544,
           "p75": 612
         },
         "tbt": {
-          "p50": 36,
-          "p75": 37
+          "p50": 38,
+          "p75": 39
         },
         "blockReady": {
-          "p50": 514.7,
-          "p75": 554.6
+          "p50": 494.9,
+          "p75": 558.9
         },
         "errors": {
           "p50": 0,
           "p75": 0
         },
-        "lcpElement": "IMG"
+        "lcpElement": "VIDEO"
       },
       "compare": {
         "ours vs milo": {
           "metric": "heroOnScreen",
-          "medianDiff": 48,
+          "medianDiff": 58,
           "ci95": [
-            -25,
-            126
+            12,
+            121
           ],
-          "p": 0.419,
-          "real": false
+          "p": 0.017,
+          "real": true
         },
         "ours vs milo lcp": {
           "metric": "lcp",
-          "medianDiff": 36,
+          "medianDiff": 54,
           "ci95": [
-            -28,
-            120
+            8,
+            116
           ],
-          "p": 0.561,
-          "real": false
+          "p": 0.03,
+          "real": true
         }
       }
-    }
-  },
-  "hint": {
-    "at": "2026-12-03",
-    "asAuthored": false,
-    "note": "promo off, resolved text; from loads-run5-fair.json",
-    "phone": {
-      "milo+hint vs milo": {
-        "medianDiff": -409,
-        "ci95": [
-          -559,
-          -230
-        ],
-        "p": 0,
-        "real": true
-      },
-      "ours+hint vs ours": {
-        "medianDiff": -278,
-        "ci95": [
-          -425,
-          -87
-        ],
-        "p": 0.003,
-        "real": true
-      },
-      "miloP75": null
-    },
-    "desktop": {
-      "milo+hint vs milo": {
-        "medianDiff": -43,
-        "ci95": [
-          -225,
-          127
-        ],
-        "p": 0.724,
-        "real": false
-      },
-      "ours+hint vs ours": {
-        "medianDiff": 133,
-        "ci95": [
-          -92,
-          263
-        ],
-        "p": 0.373,
-        "real": false
-      },
-      "miloP75": null
     }
   }
 }

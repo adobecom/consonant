@@ -8,6 +8,9 @@
 /* The section heading: our type roles, centered, as the design sets it (gap 8 between title and
    body; 64 to the cards at desktop, 40 at tablet, 32 on phones). */
 .acom-cr-intro {
+  /* Above the section's background: Milo draws an authored background (the live page's #fff) as
+     an absolutely positioned layer, which covers anything in the section that isn't positioned. */
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -43,6 +43,15 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Category router on the live page (2026-12-05, uncommitted; WORKLOG 23, FINDINGS 2026-12-05).**
+  The live swap now swaps the category router too (it had only ever swapped the hero; arm
+  `ours-hero` / `--hero-only` keep Milo's). Two live-only bugs fixed: heading hidden under Milo's
+  section background layer (test pages now author the live `background #fff`); posters loaded at
+  page start (now within a screen of view, as Milo's lazy pictures). Results: phone no measurable
+  difference; desktop ours 35-60 ms later in 4 of 5 runs, not the category router (three-arm run),
+  first paint moves too, likeliest the shared sheet in the head. Ledger 111.0 vs 107.3 KB.
+  **Next:** an arm without the head link to test that; then board chapters.
+
 - **Category router, speed in the lab (2026-12-05, uncommitted; WORKLOG 22).** Scroll: desktop
   45.9 vs Milo 51.4 ms, phone 393.8 vs 1,720.5; hover (each card opened) 269.5 vs 317.2; page
   load: new scorecard check `category-router-performance`, 16/18 no worse than Milo, bytes

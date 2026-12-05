@@ -5,6 +5,32 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-05 · live swap with both blocks, and the ledger again
+
+The live homepage, 20 loads per arm, interleaved, headed Chrome (`node scorecard/live-swap.mjs`).
+Until today the live swap only ever swapped the hero; it now swaps the category router too
+(`--hero-only` or the arm `ours-hero` keep Milo's).
+
+| Live homepage, median of 20 | Milo's blocks | Ours | Verdict |
+|---|---|---|---|
+| Phone, hero on screen | 917 ms | 956 ms | no measurable difference (range -120 to 198) |
+| Desktop, hero on screen | 456 to 513 ms | 512 to 579 ms | ours 35 to 60 ms later in 4 of 5 runs; flagged real in 2 |
+| Layout shift, both | 0 | 0 | same |
+
+- **Not the category router.** One desktop run with three arms interleaved: Milo's blocks 493 ms,
+  ours 528, our hero with Milo's category router 568. Swapping the category router in made no
+  measurable difference (-34 ms, range -126 to 41).
+- **First paint moves with it** (532 vs 560 ms), so the delay starts before either block draws:
+  the likeliest cause is our shared sheet, linked in the head, which blocks the first paint and
+  costs a round trip. Not yet proven; next: an arm without the head link.
+- **Fixed on the way, both live-only:** the category router's heading was hidden under Milo's
+  section background layer (the live section authors a white background; the test pages now do
+  too); and its five posters loaded at page start wherever the block was, because a video's
+  poster can't wait. They now load within a screen of view, as Milo's lazy pictures do.
+- **Ledger:** 111.0 vs 107.3 KB of CSS on the page (ours 3.7 KB heavier, was 2.5 on
+  2026-12-03). The shared sheet grew to 4.2 KB (the page panel and hero roll-over); the category
+  router block is 2.5 vs Milo's 3.0 KB. Milo's site-wide sheet still frees nothing.
+
 ## 2026-12-03 · page ledger with two blocks: the hero and the category router
 
 The live homepage (`node scorecard/ledger.mjs`): Milo's hero and category router, against ours with

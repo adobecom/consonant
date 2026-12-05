@@ -90,9 +90,10 @@ function buildCard(card, index) {
 
   const media = el('span', { class: 'acom-cr-media' });
   if (card.video) {
-    const video = el('video', { class: 'acom-cr-video', muted: '', playsinline: '', loop: '', preload: 'none', poster: card.poster, 'aria-hidden': 'true', tabindex: '-1' });
+    const video = el('video', { class: 'acom-cr-video', muted: '', playsinline: '', loop: '', preload: 'none', 'aria-hidden': 'true', tabindex: '-1' });
     video.muted = true;
     video.dataset.src = card.video;
+    video.dataset.poster = card.poster ?? '';
     media.append(video);
   } else if (card.poster) {
     media.append(el('img', { class: 'acom-cr-poster', src: card.poster, alt: '', loading: 'lazy' }));
@@ -156,6 +157,13 @@ function init(block) {
     for (const li of list.children) (li === front ? play : stop)(li.firstChild);
   }, { threshold: 0.6 });
   for (const li of list.children) seen.observe(li);
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const v = e.target.querySelector('video');
+    if (v && !v.poster) v.poster = v.dataset.poster;
+    near.unobserve(e.target);
+  }), { rootMargin: '100%' });
+  for (const li of list.children) near.observe(li);
   const intro = introRow?.firstElementChild;
   if (intro) {
     intro.className = 'acom-cr-intro';
