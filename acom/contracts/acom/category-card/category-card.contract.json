@@ -1,0 +1,502 @@
+{
+  "id": "acom.category-card",
+  "name": "Category card",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One card in the category router: a product lockup (app icon, category, chevron) over a poster or video, then a title and a short description. The whole card is one link. Open (hover or keyboard focus) it widens, turns dark, shows an arrow and plays its video; at rest it is light. Phones show it open, always. Built from acom.product-lockup. Derived from contracts/acom/category-card/category-card.defs.json; every value is read from src/blocks/category-router/category-router.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline.",
+  "archetype": "card",
+  "semantics": {
+    "element": "a"
+  },
+  "props": [
+    {
+      "name": "category",
+      "type": "text",
+      "description": "The category ('Creativity and design'). The lockup's label; one line.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "category"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon's image URL. Decoration: the category says the same, so its alt is empty.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The card's title, an h3. 2 lines at most at every width the design draws.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "title"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "One or two short sentences. Two lines at 1280 and up, then an ellipsis (the design's clamp).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card links. The whole card is the link, named by its own text in reading order (WCAG 2.5.3).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "poster",
+      "type": "text",
+      "description": "The picture shown at rest, and before the video loads.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "poster"
+        }
+      }
+    },
+    {
+      "name": "video",
+      "type": "text",
+      "description": "A short loop. Fetched only on first hover or focus; plays only while open, never under reduced motion; back to its start when left.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "video"
+        }
+      }
+    },
+    {
+      "name": "state",
+      "type": {
+        "enum": [
+          "default",
+          "active"
+        ]
+      },
+      "default": "default",
+      "description": "Active while hovered or keyboard-focused (one at a time). Phones show every card active.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "State",
+          "values": {
+            "default": "default",
+            "active": "active"
+          }
+        },
+        "code": {
+          "prop": "state",
+          "values": {
+            "default": "rest",
+            "active": ":hover, :focus-visible"
+          }
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport, not by an author: desktop from 1280px, tablet 768 to 1279, mobile below 768.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The card: rounded, filled, one link. Its width in the row (resting and open) belongs to the row's contract (`except`). Code: .acom-cr-card.",
+      "element": "a",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "border-radius": "{swc.corner.radius.800}",
+        "background": "{acom.category.card.background}",
+        "color": "{acom.category.card.content}"
+      },
+      "literals": {
+        "position": "relative",
+        "block-size": "100%",
+        "overflow": "hidden",
+        "text-decoration": "none",
+        "transition": "inline-size var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), background-color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive)"
+      },
+      "states": {
+        "focus-visible": {
+          "outline-offset": "{swc.focus.indicator.thickness}",
+          "background": "{acom.category.card.background.active}",
+          "color": "{acom.category.card.content.active}"
+        }
+      },
+      "tokensByProp": [
+        {
+          "prop": "state",
+          "map": {
+            "active": {
+              "outline-offset": "{swc.focus.indicator.thickness}",
+              "background": "{acom.category.card.background.active}",
+              "color": "{acom.category.card.content.active}"
+            }
+          }
+        },
+        {
+          "prop": "breakpoint",
+          "map": {
+            "mobile": {
+              "background": "{acom.category.card.background.active}",
+              "color": "{acom.category.card.content.active}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "state",
+          "map": {
+            "active": {
+              "outline": "var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color)"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "lockup": {
+          "description": "adobe.com's product lockup atom: icon, category and chevron. The card sets its padding, gap, icon size and type; the chevron hides while the card is open (the arrow takes over). Code: .acom-cr-lockup.",
+          "element": "span",
+          "tokens": {
+            "gap": "{swc.spacing.300}",
+            "padding": "{swc.spacing.400}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "tablet": {
+                  "padding": "{swc.spacing.300}"
+                }
+              }
+            }
+          ],
+          "component": {
+            "id": "acom.product-lockup",
+            "props": {
+              "label": "{category}",
+              "orientation": "horizontal",
+              "showIconEnd": true
+            }
+          },
+          "parts": {
+            "icon": {
+              "description": "The app icon, 24px. Code: .acom-cr-icon.",
+              "element": "img",
+              "tokens": {
+                "inline-size": "{acom.category.card.icon}",
+                "block-size": "{acom.category.card.icon}"
+              },
+              "literals": {
+                "object-fit": "contain"
+              }
+            },
+            "label": {
+              "description": "The category: the label type role. Code: .acom-cr-label.",
+              "element": "span",
+              "tokens": {
+                "font-family": "{acom.type.label.family}",
+                "font-size": "{acom.type.label.size}",
+                "font-weight": "{acom.type.label.weight}",
+                "line-height": "{acom.type.label.line}"
+              }
+            }
+          }
+        },
+        "media": {
+          "description": "The poster, or the video over it. 394 tall at desktop, 325 at tablet, rounded 16. Code: .acom-cr-media.",
+          "element": "span",
+          "literals": {
+            "display": "block"
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "padding-inline": "{swc.spacing.75}"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "video": {
+              "description": "Muted, looping, aria-hidden, out of the tab order. Code: .acom-cr-video.",
+              "element": "video",
+              "tokens": {
+                "block-size": "{acom.category.card.media.height}",
+                "border-radius": "{swc.corner.radius.800}"
+              },
+              "literals": {
+                "display": "block",
+                "inline-size": "100%",
+                "object-fit": "cover"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "tablet": {
+                      "block-size": "{acom.category.card.media.height.tablet}"
+                    },
+                    "mobile": {
+                      "block-size": "{acom.category.card.media.height.phone}",
+                      "border-radius": "{swc.corner.radius.0}"
+                    }
+                  }
+                }
+              ],
+              "attrs": {
+                "aria-hidden": "true",
+                "tabindex": "-1"
+              }
+            },
+            "poster": {
+              "description": "When there is no video. Code: .acom-cr-poster.",
+              "element": "img",
+              "tokens": {
+                "block-size": "{acom.category.card.media.height}",
+                "border-radius": "{swc.corner.radius.800}"
+              },
+              "literals": {
+                "display": "block",
+                "inline-size": "100%",
+                "object-fit": "cover"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "tablet": {
+                      "block-size": "{acom.category.card.media.height.tablet}"
+                    },
+                    "mobile": {
+                      "block-size": "{acom.category.card.media.height.phone}",
+                      "border-radius": "{swc.corner.radius.0}"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "copy": {
+          "description": "Title and description. Keeps the resting card's width when the card opens, so the text never rewraps while it widens (Milo's rule; the design at 1024 rewraps: d-cr-tablet-active-copy). Code: .acom-cr-copy.",
+          "element": "span",
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.75}",
+            "inline-size": "{acom.category.card.width}",
+            "padding": "{swc.spacing.400}"
+          },
+          "literals": {
+            "box-sizing": "border-box"
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "tablet": {
+                  "inline-size": "{acom.category.card.width.tablet}",
+                  "padding": "{swc.spacing.300}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "inline-size": "auto",
+                  "padding-inline-end": "calc(var(--s2-spacing-400) + var(--acom-category-card-icon) + var(--s2-spacing-300))"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "title": {
+              "description": "The eyebrow type role, no tracking. Code: .acom-cr-title.",
+              "element": "h3",
+              "tokens": {
+                "font-family": "{acom.type.eyebrow.family}",
+                "font-size": "{acom.type.eyebrow.size}",
+                "font-weight": "{acom.type.eyebrow.weight}",
+                "line-height": "{acom.type.eyebrow.line}"
+              },
+              "literals": {
+                "margin": "0",
+                "letter-spacing": "normal"
+              }
+            },
+            "description": {
+              "description": "The body-md type role at the card's description opacity; clamped to 2 lines at 1280 and up. Code: .acom-cr-description.",
+              "element": "span",
+              "tokens": {
+                "font-family": "{acom.type.body.md.family}",
+                "font-size": "{acom.type.body.md.size}",
+                "font-weight": "{acom.type.body.md.weight}",
+                "line-height": "{acom.type.body.md.line}",
+                "opacity": "{acom.category.card.description.opacity}"
+              }
+            }
+          }
+        },
+        "arrow": {
+          "description": "A 24px disc in the card's text color with an arrow. Shown only while open. Decoration. Code: .acom-cr-arrow.",
+          "element": "span",
+          "layout": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center"
+          },
+          "tokens": {
+            "inset-block-end": "{swc.spacing.400}",
+            "inset-inline-end": "{swc.spacing.400}",
+            "inline-size": "{acom.category.card.icon}",
+            "block-size": "{acom.category.card.icon}",
+            "border-radius": "{swc.corner.radius.full}",
+            "background": "{acom.category.card.content.active}",
+            "color": "{acom.category.card.background.active}"
+          },
+          "literals": {
+            "position": "absolute",
+            "opacity": "0"
+          },
+          "literalsByProp": [
+            {
+              "prop": "state",
+              "map": {
+                "active": {
+                  "opacity": "1"
+                }
+              }
+            },
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "opacity": "1"
+                }
+              }
+            }
+          ],
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "tablet": {
+                  "inset-block-end": "{swc.spacing.300}",
+                  "inset-inline-end": "{swc.spacing.300}"
+                }
+              }
+            }
+          ],
+          "attrs": {
+            "aria-hidden": "true"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order. Focus opens it as hover does.",
+    "notes": "Named by its own text (category, title, description), WCAG 2.5.3. The icon, arrow and video are hidden from assistive tech. The video never plays under reduced motion (WCAG 2.2.2)."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "componentSetKey": "7141f68e856653380faef43c9b0afbb1009507f4",
+        "nodeId": "16776:202928"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/category-router/category-router.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:78556c939b3a9b540f624aa7a664a8acd54ada388cad0f21610dc0a9e42fa545",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:8274b0d05d859cc0d682bb97328f208283793aecfc3de96afe6b4335984d4dff"
+    }
+  }
+}

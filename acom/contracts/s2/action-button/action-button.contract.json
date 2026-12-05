@@ -1,0 +1,565 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.action-button",
+  "name": "ActionButton",
+  "version": "2.0.0",
+  "status": "draft",
+  "description": "A compact button for toolbars and icon-first controls: play and pause, previous and next. Layer one: an optional leading icon and a label.",
+  "archetype": "button",
+  "semantics": {
+    "element": "button",
+    "role": "button"
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "xs",
+          "s",
+          "m",
+          "l",
+          "xl"
+        ]
+      },
+      "description": "The size of the button.",
+      "default": "\"m\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "description": "Applies the quiet (low-emphasis) visual treatment.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "quiet"
+        }
+      }
+    },
+    {
+      "name": "staticColor",
+      "type": {
+        "enum": [
+          "white",
+          "black"
+        ]
+      },
+      "description": "Static color treatment for display over colored or image backgrounds.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "staticColor"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Whether the button is disabled. Removes focusability and prevents interaction.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "disabled"
+        }
+      }
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "text",
+      "description": "Accessible label forwarded to the internal `<button>` element as `aria-label`. Required for icon-only buttons, which have no visible text.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "accessibleLabel"
+        }
+      }
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "pending"
+        }
+      }
+    },
+    {
+      "name": "pendingLabel",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "pendingLabel"
+        }
+      }
+    },
+    {
+      "name": "pendingActive",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "pendingActive"
+        }
+      }
+    },
+    {
+      "name": "default",
+      "type": "text",
+      "description": "Visible button label.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "default"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "Optional leading icon displayed before the label.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "active",
+    "focus-visible",
+    "disabled"
+  ],
+  "anatomy": {
+    "root": {
+      "element": "button",
+      "tokens": {
+        "min-block-size": "{swc.component.height.100}",
+        "font-family": "{swc.sans.font.family.stack}",
+        "font-size": "{swc.font.size.100}",
+        "color": "{swc.gray.800}",
+        "background-color": "{swc.gray.100}",
+        "border-start-start-radius": "{swc.corner.radius.medium.size.medium}",
+        "border-start-end-radius": "{swc.corner.radius.medium.size.medium}",
+        "border-end-start-radius": "{swc.corner.radius.medium.size.medium}",
+        "border-end-end-radius": "{swc.corner.radius.medium.size.medium}",
+        "transition-timing-function": "{swc.animation.ease.in.out}",
+        "transition-duration": "{swc.animation.duration.100}"
+      },
+      "literals": {
+        "display": "inline-flex",
+        "vertical-align": "top",
+        "box-sizing": "border-box",
+        "position": "relative",
+        "row-gap": "0",
+        "column-gap": "0",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding-inline": "calc(var(--swc-base-padding-horizontal-medium) - 1px)",
+        "margin-top": "0",
+        "margin-right": "0",
+        "margin-bottom": "0",
+        "margin-left": "0",
+        "font-weight": "500",
+        "line-height": "round(down,1.3em,1px)",
+        "text-transform": "none",
+        "text-decoration": "none",
+        "border-width": "1px",
+        "border-style": "solid",
+        "border-color": "transparent",
+        "overflow": "visible",
+        "cursor": "default",
+        "user-select": "none",
+        "transition-property": "border-color,color,background-color,transform"
+      },
+      "states": {
+        "hover": {
+          "color": "{swc.gray.900}",
+          "background-color": "{swc.gray.200}"
+        },
+        "focus-visible": {
+          "color": "{swc.gray.900}",
+          "background-color": "{swc.gray.200}",
+          "outline-color": "{swc.blue.800}"
+        },
+        "active": {
+          "color": "{swc.gray.900}",
+          "background-color": "{swc.gray.200}"
+        },
+        "disabled": {
+          "color": "{swc.gray.400}",
+          "background-color": "{swc.gray.100}"
+        }
+      },
+      "tokensByProp": [
+        {
+          "prop": "size",
+          "map": {
+            "xs": {
+              "font-size": "{swc.font.size.50}",
+              "min-block-size": "{swc.component.height.50}",
+              "border-start-start-radius": "{swc.corner.radius.medium.size.extra-small}",
+              "border-start-end-radius": "{swc.corner.radius.medium.size.extra-small}",
+              "border-end-start-radius": "{swc.corner.radius.medium.size.extra-small}",
+              "border-end-end-radius": "{swc.corner.radius.medium.size.extra-small}"
+            },
+            "s": {
+              "font-size": "{swc.font.size.75}",
+              "min-block-size": "{swc.component.height.75}",
+              "border-start-start-radius": "{swc.corner.radius.medium.size.small}",
+              "border-start-end-radius": "{swc.corner.radius.medium.size.small}",
+              "border-end-start-radius": "{swc.corner.radius.medium.size.small}",
+              "border-end-end-radius": "{swc.corner.radius.medium.size.small}"
+            },
+            "l": {
+              "font-size": "{swc.font.size.200}",
+              "min-block-size": "{swc.component.height.200}",
+              "border-start-start-radius": "{swc.corner.radius.medium.size.large}",
+              "border-start-end-radius": "{swc.corner.radius.medium.size.large}",
+              "border-end-start-radius": "{swc.corner.radius.medium.size.large}",
+              "border-end-end-radius": "{swc.corner.radius.medium.size.large}"
+            },
+            "xl": {
+              "font-size": "{swc.font.size.300}",
+              "min-block-size": "{swc.component.height.300}",
+              "border-start-start-radius": "{swc.corner.radius.medium.size.extra-large}",
+              "border-start-end-radius": "{swc.corner.radius.medium.size.extra-large}",
+              "border-end-start-radius": "{swc.corner.radius.medium.size.extra-large}",
+              "border-end-end-radius": "{swc.corner.radius.medium.size.extra-large}"
+            }
+          }
+        },
+        {
+          "prop": "staticColor",
+          "map": {
+            "white": {
+              "color": "{swc.transparent.static.white.900}",
+              "background-color": "{swc.transparent.static.white.200}"
+            },
+            "black": {
+              "color": "{swc.transparent.static.black.900}",
+              "background-color": "{swc.transparent.static.black.150}"
+            }
+          }
+        },
+        {
+          "prop": "pendingActive",
+          "map": {
+            "true": {
+              "color": "{swc.gray.400}",
+              "background-color": "{swc.gray.100}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "size",
+          "map": {
+            "xs": {
+              "row-gap": "4px",
+              "column-gap": "4px",
+              "padding-inline": "calc(var(--swc-base-padding-horizontal-extra-small) - 1px)"
+            },
+            "s": {
+              "row-gap": "4px",
+              "column-gap": "4px",
+              "padding-inline": "calc(var(--swc-base-padding-horizontal-small) - 1px)"
+            },
+            "l": {
+              "row-gap": "6px",
+              "column-gap": "6px",
+              "padding-inline": "calc(var(--swc-base-padding-horizontal-large) - 1px)"
+            },
+            "xl": {
+              "row-gap": "6px",
+              "column-gap": "6px",
+              "padding-inline": "calc(var(--swc-base-padding-horizontal-extra-large) - 1px)"
+            }
+          }
+        },
+        {
+          "prop": "pendingActive",
+          "map": {
+            "true": {
+              "border-color": "transparent",
+              "align-items": "center",
+              "justify-content": "center",
+              "transition": "none"
+            }
+          }
+        },
+        {
+          "prop": "quiet",
+          "map": {
+            "true": {
+              "background-color": "transparent"
+            }
+          }
+        }
+      ],
+      "statesByProp": [
+        {
+          "prop": "staticColor",
+          "state": "hover",
+          "map": {
+            "white": {
+              "color": "{swc.transparent.static.white.950}",
+              "background-color": "{swc.transparent.static.white.300}"
+            },
+            "black": {
+              "color": "{swc.transparent.static.black.950}",
+              "background-color": "{swc.transparent.static.black.200}"
+            }
+          }
+        },
+        {
+          "prop": "pendingActive",
+          "state": "hover",
+          "map": {
+            "true": {
+              "color": "{swc.gray.400}",
+              "background-color": "{swc.gray.100}"
+            }
+          }
+        },
+        {
+          "prop": "staticColor",
+          "state": "focus-visible",
+          "map": {
+            "white": {
+              "color": "{swc.transparent.static.white.950}",
+              "background-color": "{swc.transparent.static.white.300}",
+              "outline-color": "{swc.transparent.static.white.1000}"
+            },
+            "black": {
+              "color": "{swc.transparent.static.black.950}",
+              "background-color": "{swc.transparent.static.black.200}",
+              "outline-color": "{swc.transparent.static.black.1000}"
+            }
+          }
+        },
+        {
+          "prop": "pendingActive",
+          "state": "focus-visible",
+          "map": {
+            "true": {
+              "color": "{swc.gray.400}",
+              "background-color": "{swc.gray.100}"
+            }
+          }
+        },
+        {
+          "prop": "staticColor",
+          "state": "active",
+          "map": {
+            "white": {
+              "color": "{swc.transparent.static.white.950}",
+              "background-color": "{swc.transparent.static.white.300}"
+            },
+            "black": {
+              "color": "{swc.transparent.static.black.950}",
+              "background-color": "{swc.transparent.static.black.200}"
+            }
+          }
+        },
+        {
+          "prop": "pendingActive",
+          "state": "active",
+          "map": {
+            "true": {
+              "color": "{swc.gray.400}",
+              "background-color": "{swc.gray.100}"
+            }
+          }
+        },
+        {
+          "prop": "staticColor",
+          "state": "disabled",
+          "map": {
+            "white": {
+              "color": "{swc.transparent.static.white.350}",
+              "background-color": "{swc.transparent.static.white.200}"
+            },
+            "black": {
+              "color": "{swc.transparent.static.black.400}",
+              "background-color": "{swc.transparent.static.black.150}"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "label": {
+          "element": "span",
+          "literals": {
+            "box-sizing": "border-box",
+            "text-align": "center",
+            "pointer-events": "none"
+          },
+          "literalsByProp": [
+            {
+              "prop": "pendingActive",
+              "map": {
+                "true": {
+                  "display": "none"
+                }
+              }
+            }
+          ]
+        },
+        "icon": {
+          "element": "span",
+          "tokens": {
+            "inline-size": "{swc.workflow.icon.medium}",
+            "block-size": "{swc.workflow.icon.medium}"
+          },
+          "literals": {
+            "display": "inline-flex",
+            "flex-shrink": "0",
+            "align-self": "center",
+            "--iconPrimary": "currentColor"
+          },
+          "slot": {
+            "name": "icon",
+            "accepts": [
+              "kind:icon"
+            ],
+            "acceptsMode": "prefer",
+            "min": 0,
+            "max": 1,
+            "defaultContent": [
+              {
+                "id": "spectrum-icons:add-circle"
+              }
+            ]
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "xs": {
+                  "inline-size": "{swc.workflow.icon.extra.small}",
+                  "block-size": "{swc.workflow.icon.extra.small}"
+                },
+                "s": {
+                  "inline-size": "{swc.workflow.icon.small}",
+                  "block-size": "{swc.workflow.icon.small}"
+                },
+                "l": {
+                  "inline-size": "{swc.workflow.icon.large}",
+                  "block-size": "{swc.workflow.icon.large}"
+                },
+                "xl": {
+                  "inline-size": "{swc.workflow.icon.extra.large}",
+                  "block-size": "{swc.workflow.icon.extra.large}"
+                }
+              }
+            }
+          ],
+          "literalsByProp": [
+            {
+              "prop": "pendingActive",
+              "map": {
+                "true": {
+                  "display": "none"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "button",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "2.5.8",
+      "1.4.11"
+    ],
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Activate"
+      },
+      {
+        "key": "Space",
+        "action": "Activate"
+      }
+    ],
+    "notes": [
+      "An icon-only button has no visible text, so it needs an accessible name (accessibleLabel, rendered as aria-label). The build should refuse markup without one.",
+      "2.5.8 Target size: the smallest size (xs, 20px) is under 24px; use s or larger unless the spacing exception applies.",
+      "1.4.11 Non-text contrast: over a photo or video, use staticColor so the control keeps 3:1 against what is behind it."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "@adobe/spectrum-wc/components/action-button",
+        "export": "ActionButton"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:2c0a705a896abcc01d72ae7afff6e254849bad3b26da0ac16f836b0cd002e7b4",
+    "source": {
+      "kind": "code",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:c9e3a98511ad4ceba3063102b82548408ee1e8927d4b8d2c2f3e1208b19aa680"
+    }
+  }
+}

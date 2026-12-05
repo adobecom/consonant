@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.list-updated",
+  "name": "List updated",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "The updated list: S2's Divider, an icon and a title over S2 List view items. S2 has no list title, so the title row belongs to this wrapper.",
+  "semantics": {
+    "element": "div",
+    "role": "list"
+  },
+  "props": [],
+  "anatomy": {
+    "root": {
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.200}"
+      },
+      "parts": {
+        "divider": {
+          "element": "hr",
+          "literals": {
+            "margin": "0",
+            "border": "0"
+          },
+          "slot": {
+            "name": "divider",
+            "accepts": [
+              "Divider"
+            ],
+            "acceptsMode": "restrict",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "title": {
+          "element": "p",
+          "layout": {
+            "display": "flex",
+            "align": "center"
+          },
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.bold.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral.content.color.default}",
+            "gap": "{swc.spacing.100}"
+          },
+          "literals": {
+            "margin": "0"
+          },
+          "slot": {
+            "name": "title",
+            "accepts": [
+              "Icon",
+              "kind:text"
+            ],
+            "acceptsMode": "prefer"
+          }
+        },
+        "items": {
+          "element": "ul",
+          "tokens": {
+            "padding-inline-start": "{swc.spacing.400}"
+          },
+          "literals": {
+            "list-style": "none",
+            "margin": "0",
+            "padding-block": "0",
+            "padding-inline-end": "0"
+          },
+          "slot": {
+            "name": "items",
+            "accepts": [
+              "List view item"
+            ],
+            "acceptsMode": "restrict",
+            "min": 1
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "list",
+    "wcag": [
+      "1.3.1"
+    ],
+    "keyboard": [],
+    "notes": [
+      "The items stay a real <ul>."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "componentSetKey": null,
+        "nodeId": "15743:28125"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": ""
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:37a5850e9c693c5d62a2bbca02195af206502c5bd44b0ea9babce1633aa8f138",
+    "source": {
+      "kind": "design",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:37a5850e9c693c5d62a2bbca02195af206502c5bd44b0ea9babce1633aa8f138"
+    }
+  }
+}

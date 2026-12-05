@@ -1,0 +1,437 @@
+/*
+ * Router marquee — adobe.com block on Spectrum 2 atoms. Contract: router-marquee.block.json.
+ * Values are tokens: --s2-* is Spectrum 2's, --acom-* is adobe.com's thin layer
+ * (acom/tokens). A literal needs a "hardcoded:" reason on its line, and
+ * scripts/build-blocks.mjs refuses one without it. Only transform and opacity move.
+ * Layout values follow Milo's production block until Will signs the layout section.
+ */
+
+.router-marquee {
+  position: relative;
+  overflow: hidden;
+}
+
+.acom-rm-viewport {
+  position: relative;
+  display: flex;
+  /* hardcoded: Chrome treats an image that covers the whole screen as background and never counts
+     it as the page's main content (LCP). A tenth of a pixel short keeps the hero picture counted.
+     Milo's block does the same (MWPW-215812, --rm-lcp-height-offset); checked in Chrome 158. */
+  --acom-rm-lcp-offset: 0.1px;
+  block-size: calc(100vh - var(--acom-rm-lcp-offset)); /* hardcoded: the hero fills the first screen; fallback for browsers without svh */
+  block-size: calc(100svh - var(--acom-rm-lcp-offset)); /* hardcoded: the hero fills the first screen, measured without the mobile browser bars */
+  overflow: hidden;
+  color: var(--s2-transparent-static-white-1000);
+  --rm-rtl: 1;
+  --rm-way: 1;
+  --rm-sign: calc(var(--rm-rtl) * var(--rm-way));
+}
+
+.acom-rm-viewport:dir(rtl) { --rm-rtl: -1; }
+.acom-rm-viewport[data-dir="back"] { --rm-way: -1; }
+
+/* Slides sit on top of each other; one shows. */
+.acom-rm-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.acom-rm-slide.is-active,
+.acom-rm-slide.is-leaving {
+  visibility: visible;
+}
+
+.acom-rm-slide.is-active {
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.acom-rm-background,
+.acom-rm-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.acom-rm-overlay {
+  z-index: 1;
+  background: var(--acom-marquee-overlay-compact);
+}
+
+.acom-rm-viewport:dir(rtl) .acom-rm-overlay { background: var(--acom-marquee-overlay-rtl); }
+
+.acom-rm-background picture {
+  display: block;
+  block-size: 100%;
+}
+
+.acom-rm-background img,
+.acom-rm-background video,
+.acom-rm-foreground img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.acom-rm-foreground { display: none; }
+
+.acom-rm-content-wrapper {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--acom-marquee-max-inline);
+  margin-inline: auto;
+  padding-block-start: calc(var(--acom-marquee-nav-clearance) + var(--acom-marquee-top-gap-compact));
+  padding-inline: var(--acom-marquee-inline-pad-compact);
+}
+
+.acom-rm-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+  max-inline-size: var(--acom-marquee-content-max-compact);
+}
+
+.acom-rm-content a:not(.s2a-button) {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.acom-rm-eyebrow,
+.acom-rm-title,
+.acom-rm-body p {
+  margin: 0;
+}
+
+.acom-rm-eyebrow {
+  font-size: var(--s2-font-size-200);
+  font-weight: var(--s2-bold-font-weight);
+  line-height: var(--s2-line-height-font-size-200);
+  letter-spacing: var(--acom-marquee-eyebrow-tracking);
+}
+
+.acom-rm-title {
+  color: inherit;
+  font-family: var(--acom-display-font-family);
+  font-size: var(--acom-marquee-title-size-sm);
+  font-weight: var(--s2-black-font-weight);
+  line-height: var(--acom-marquee-title-line-sm);
+  letter-spacing: var(--acom-marquee-title-tracking-sm);
+}
+
+.acom-rm-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+  font-size: var(--s2-font-size-200);
+  line-height: var(--s2-line-height-font-size-200);
+}
+
+.acom-rm-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2-spacing-100);
+  margin: var(--s2-spacing-300) 0 0;
+}
+
+/* Light media: no wash, dark text. */
+.router-marquee.light .acom-rm-overlay { background: none; }
+.router-marquee.light .acom-rm-content { color: var(--s2-transparent-static-black-1000); }
+
+/* Controls: the pause button and the row of router cards. */
+/* Hidden until the script has placed them (stacked or not) on the first visible frame, so the
+   switch is never seen and never counts as a layout shift. Hidden, not removed: they keep their room. */
+.acom-rm-controls:not(.is-fitted) {
+  visibility: hidden;
+}
+
+.acom-rm-controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2-spacing-400);
+  max-inline-size: var(--acom-marquee-max-inline);
+  margin-inline: auto;
+  padding-block-end: var(--acom-marquee-controls-bottom);
+  padding-inline-start: var(--acom-marquee-inline-pad-compact);
+  overflow: hidden;
+}
+
+/* A circle: the card row may not squeeze it. */
+.acom-rm-pause-play { flex: none; }
+
+.acom-rm-pause-play.is-paused .acom-rm-icon-pause,
+.acom-rm-pause-play:not(.is-paused) .acom-rm-icon-play {
+  display: none;
+}
+
+.acom-rm-cards {
+  display: flex;
+  gap: var(--s2-spacing-75);
+  inline-size: 100%;
+  transform: translateX(var(--rm-track-x, 0));
+  transition: transform var(--acom-motion-use-marquee-track);
+}
+
+/* The tablist inside the track: lays the tabs out as the track did, so cards size the same. */
+.acom-rm-tabs {
+  display: flex;
+  flex: 1 0 auto;
+  gap: inherit;
+}
+
+.acom-rm-card {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--s2-spacing-200) var(--s2-spacing-200) var(--s2-spacing-300);
+  border-radius: var(--s2-corner-radius-500);
+  background: var(--acom-router-card-background);
+  box-shadow: inset 0 0 0 var(--s2-border-width-100) var(--acom-router-card-edge);
+  -webkit-backdrop-filter: blur(var(--acom-router-card-blur));
+  backdrop-filter: blur(var(--acom-router-card-blur));
+  color: var(--s2-transparent-static-white-1000);
+  text-decoration: none;
+}
+
+.acom-rm-card[aria-selected="true"] {
+  background: var(--s2-transparent-static-white-1000);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(var(--acom-router-card-blur-active));
+  backdrop-filter: blur(var(--acom-router-card-blur-active));
+  color: var(--s2-transparent-static-black-1000);
+}
+
+.acom-rm-card:focus-visible,
+.acom-rm-card-reset:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-transparent-static-white-1000);
+  outline-offset: var(--s2-focus-indicator-thickness);
+  box-shadow: 0 0 0 var(--s2-focus-indicator-thickness) var(--s2-transparent-static-black-1000);
+}
+
+.acom-rm-card-icon {
+  inline-size: var(--acom-router-card-icon);
+  block-size: var(--acom-router-card-icon);
+  object-fit: contain;
+}
+
+/* The product lockup atom lays out the icon, label and chevron, and their gaps
+   (out/atoms/product-lockup). The card only says how big the icon is and how the label reads. */
+.acom-rm-card-lockup {
+  flex: 1;
+}
+
+.acom-rm-card-label {
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-bold-font-weight);
+  line-height: var(--s2-line-height-font-size-100);
+  /* One line, always: the atom ends a long label in an ellipsis so every card keeps the same
+     height, and the script puts the full label in a tooltip when it is cut. */
+  /* The design trims the label to its cap height (Figma: leading trim, cap height), so the tile
+     is 67px, not 76px. Negative margins take the same space out of the layout while the line box
+     keeps its full height; trimming the box itself would let the ellipsis clip cut descenders. */
+  /* Kept as calc(1cap). The scorecard (2026-12-02) showed a fixed -4.4px only moves the work from
+     style to layout: style + layout together are the same either way. */
+  margin-block: calc((1cap - 1lh) / 2);
+}
+
+.acom-rm-viewport:dir(rtl) .acom-rm-card-reset svg { transform: scaleX(-1); }
+
+/* The timer: Spectrum 2's progress bar, pinned to the card's bottom edge. */
+.acom-rm-card-progress {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.acom-rm-card-reset {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  /* As tall as a card, and square: the card's top and bottom padding plus its icon (46px). The
+     design draws it 46 x 46 beside 46px cards; a 48px button stretched every card to 48. */
+  --acom-rm-reset-size: calc(var(--s2-spacing-200) + var(--s2-spacing-300) + var(--acom-router-card-icon));
+  inline-size: var(--acom-rm-reset-size);
+  block-size: var(--acom-rm-reset-size);
+  padding: 0;
+  border: var(--s2-border-width-100) solid var(--acom-router-card-edge);
+  border-radius: var(--s2-corner-radius-500);
+  background: var(--acom-router-reset-background);
+  -webkit-backdrop-filter: blur(var(--acom-router-reset-blur));
+  backdrop-filter: blur(var(--acom-router-reset-blur));
+  color: var(--acom-router-reset-color);
+  cursor: pointer;
+}
+
+.acom-rm-sr-hint {
+  position: absolute;
+  inline-size: 1px; /* hardcoded: visually hidden, still read by screen readers */
+  block-size: 1px; /* hardcoded: visually hidden, still read by screen readers */
+  margin: -1px; /* hardcoded: visually hidden, still read by screen readers */
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Motion. Durations and curves are motion tokens; only transform moves. */
+.acom-rm-slide.is-entering { animation: acom-rm-slide-in var(--acom-motion-use-marquee-slide) both; }
+.acom-rm-slide.is-leaving { animation: acom-rm-slide-out var(--acom-motion-use-marquee-slide) both; }
+
+.acom-rm-viewport[data-dir] .acom-rm-slide.is-active :is(.acom-rm-eyebrow, .acom-rm-title, .acom-rm-body, .acom-rm-ctas) {
+  animation: acom-rm-stagger var(--acom-motion-use-marquee-copy-in) both;
+}
+
+.acom-rm-eyebrow { --rm-i: 0; }
+.acom-rm-title { --rm-i: 1; }
+.acom-rm-body { --rm-i: 2; }
+.acom-rm-ctas { --rm-i: 3; }
+
+/* The timer is also the autoplay clock: the block shows the next slide when this ends. */
+.acom-rm-viewport.is-running .acom-rm-card[aria-selected="true"] .fill {
+  animation: acom-rm-timer var(--acom-motion-use-marquee-timer) both;
+}
+
+@keyframes acom-rm-slide-in {
+  from { transform: translateX(calc(100% * var(--rm-sign))); }
+  to { transform: none; }
+}
+
+@keyframes acom-rm-slide-out {
+  from { transform: none; }
+  to { transform: translateX(calc(-100% * var(--rm-sign))); }
+}
+
+@keyframes acom-rm-stagger {
+  from { transform: translateX(calc((var(--acom-marquee-stagger-base) + var(--rm-i) * var(--acom-marquee-stagger-step)) * var(--rm-sign))); }
+  to { transform: none; }
+}
+
+@keyframes acom-rm-timer {
+  from { transform: translateX(calc(-100% * var(--rm-rtl))); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-rm-slide,
+  .acom-rm-slide *,
+  .acom-rm-cards,
+  .acom-rm-card .fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: an inline image can sit above the copy. */
+@media (width <= 767px) {
+  .acom-rm-content-wrapper:has(.acom-rm-foreground) { padding-block-start: 0; }
+
+  .acom-rm-foreground {
+    position: relative;
+    z-index: 2;
+    display: block;
+    block-size: var(--acom-marquee-foreground-height);
+    margin-inline: calc(-1 * var(--acom-marquee-inline-pad-compact));
+    margin-block-end: var(--s2-spacing-400);
+    overflow: hidden;
+  }
+}
+
+/* Tablet */
+@media (767px < width < 1280px) {
+  .acom-rm-content-wrapper { padding-inline: var(--acom-marquee-inline-pad); }
+  .acom-rm-controls { padding-inline-start: var(--acom-marquee-inline-pad); }
+
+  .acom-rm-title {
+    font-size: var(--acom-marquee-title-size-md);
+    line-height: var(--acom-marquee-title-line-md);
+    letter-spacing: var(--acom-marquee-title-tracking-md);
+  }
+
+  .acom-rm-body {
+    font-size: var(--s2-font-size-300);
+    line-height: var(--s2-line-height-font-size-400);
+  }
+}
+
+/* Desktop: cards share the row, the pause button sits after them. */
+@media (width >= 1280px) {
+  .acom-rm-viewport { block-size: calc(100vh - var(--acom-rm-lcp-offset)); /* hardcoded: desktop browsers have no collapsing bars; matches Milo */ }
+  .acom-rm-overlay { background: var(--acom-marquee-overlay); }
+
+  .acom-rm-content-wrapper {
+    padding-block-start: calc(var(--acom-marquee-nav-clearance) + var(--acom-marquee-top-gap));
+    padding-inline: var(--acom-marquee-inline-pad);
+  }
+
+  .acom-rm-content {
+    gap: var(--s2-spacing-300);
+    max-inline-size: var(--acom-marquee-content-max);
+  }
+
+  .acom-rm-title {
+    font-size: var(--acom-marquee-title-size);
+    line-height: var(--acom-marquee-title-line);
+    letter-spacing: var(--acom-marquee-title-tracking);
+  }
+
+  .acom-rm-body {
+    max-inline-size: var(--acom-marquee-content-max-compact);
+    gap: var(--s2-spacing-500);
+    font-size: var(--s2-font-size-400);
+    line-height: var(--s2-line-height-font-size-400);
+  }
+
+  .acom-rm-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--acom-marquee-inline-pad);
+    overflow: visible;
+  }
+
+  .acom-rm-cards {
+    order: -1;
+    gap: var(--s2-spacing-100);
+    transform: none;
+  }
+
+  .acom-rm-card {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    min-inline-size: var(--acom-router-card-min);
+    max-inline-size: var(--acom-router-card-max);
+  }
+
+  .acom-rm-card-reset { display: none; }
+
+  /* The row does not fit (the script measures it, as Milo does): pause button above the cards. */
+  .acom-rm-controls.is-stacked {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .acom-rm-controls.is-stacked .acom-rm-cards { order: 0; }
+
+  /* The copy would meet the controls: use the tight top gap. */
+  .acom-rm-viewport.is-compact .acom-rm-content-wrapper {
+    padding-block-start: calc(var(--acom-marquee-nav-clearance) + var(--acom-marquee-top-gap-compact));
+  }
+}
+
+/* A promotion slide and its card stay out until merch.js reveals their group (Milo's styles.css has
+   the same rule page-wide; repeated here so this block's own display rules can't override it). */
+.acom-rm-slide.promo-placeholder:not(.promo-resolved),
+.acom-rm-card.promo-placeholder:not(.promo-resolved) { display: none; }

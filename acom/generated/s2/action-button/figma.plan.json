@@ -1,0 +1,175 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "ActionButton",
+  "setName": "ActionButton — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": "button",
+    "bindings": {
+      "min-block-size": [
+        "swc/component/height/100"
+      ],
+      "font-family": [
+        "swc/sans/font/family/stack"
+      ],
+      "font-size": [
+        "swc/font/size/100"
+      ],
+      "color": [
+        "swc/gray/800"
+      ],
+      "background-color": [
+        "swc/gray/100"
+      ],
+      "border-start-start-radius": [
+        "swc/corner/radius/medium/size/medium"
+      ],
+      "border-start-end-radius": [
+        "swc/corner/radius/medium/size/medium"
+      ],
+      "border-end-start-radius": [
+        "swc/corner/radius/medium/size/medium"
+      ],
+      "border-end-end-radius": [
+        "swc/corner/radius/medium/size/medium"
+      ],
+      "transition-timing-function": [
+        "swc/animation/ease/in/out"
+      ],
+      "transition-duration": [
+        "swc/animation/duration/100"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".label",
+        "source": null,
+        "element": "span",
+        "bindings": {},
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".icon",
+        "source": null,
+        "element": "span",
+        "bindings": {
+          "inline-size": [
+            "swc/workflow/icon/medium"
+          ],
+          "block-size": [
+            "swc/workflow/icon/medium"
+          ]
+        },
+        "slot": {
+          "name": "icon",
+          "accepts": [
+            "kind:icon"
+          ],
+          "mode": "prefer"
+        },
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE"
+    },
+    {
+      "name": "active",
+      "figma": "NONE"
+    },
+    {
+      "name": "focus-visible",
+      "figma": "NONE"
+    },
+    {
+      "name": "disabled",
+      "figma": "NONE"
+    }
+  ],
+  "layers": [
+    {
+      "name": ".swc-ActionButton",
+      "selector": ".swc-ActionButton",
+      "bindings": {
+        "min-block-size": [
+          "swc/component/height/100"
+        ],
+        "font-family": [
+          "swc/sans/font/family/stack"
+        ],
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "color": [
+          "swc/gray/800"
+        ],
+        "background-color": [
+          "swc/gray/100"
+        ],
+        "border-start-start-radius": [
+          "swc/corner/radius/medium/size/medium"
+        ],
+        "border-start-end-radius": [
+          "swc/corner/radius/medium/size/medium"
+        ],
+        "border-end-start-radius": [
+          "swc/corner/radius/medium/size/medium"
+        ],
+        "border-end-end-radius": [
+          "swc/corner/radius/medium/size/medium"
+        ],
+        "transition-timing-function": [
+          "swc/animation/ease/in/out"
+        ],
+        "transition-duration": [
+          "swc/animation/duration/100"
+        ]
+      }
+    },
+    {
+      "name": ".swc-ActionButton-label",
+      "selector": ".swc-ActionButton-label",
+      "bindings": {}
+    },
+    {
+      "name": ".swc-ActionButton-icon",
+      "selector": ".swc-ActionButton-icon",
+      "bindings": {
+        "inline-size": [
+          "swc/workflow/icon/medium"
+        ],
+        "block-size": [
+          "swc/workflow/icon/medium"
+        ]
+      },
+      "slot": {
+        "name": "icon",
+        "accepts": [
+          "kind:icon"
+        ],
+        "mode": "prefer"
+      }
+    }
+  ],
+  "textStyles": []
+}

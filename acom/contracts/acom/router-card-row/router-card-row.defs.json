@@ -1,0 +1,189 @@
+{
+  "$comment": "Molecule contract (defs) for the router card row: the router marquee's tablist of router cards. Judgment only; every token and literal in the derived contract is read from the block's CSS by selector (scripts/derive-contracts.mjs). No Figma component: in the redesign the row is a frame inside each hero, so this contract's design side is the cards it repeats.",
+  "id": "acom.router-card-row",
+  "tier": "molecule",
+  "name": "Router card row",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-02, not yet reviewed",
+  "description": "The ordered row of router cards, one per slide, as a tablist. From 1280px the cards share the row (each 131 to 220px wide). Below 1280 the row slides sideways to keep the active card in view, and a 'back to first' button ends it.",
+  "builtFrom": [
+    "acom.router-card"
+  ],
+  "usedBy": [
+    "acom.router-marquee"
+  ],
+  "code": {
+    "css": "src/blocks/router-marquee/router-marquee.css",
+    "js": "src/blocks/router-marquee/router-marquee.js",
+    "builder": "the cards and reset elements in the viewport builder"
+  },
+  "archetype": "tabs",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "arrayOf": {
+          "label": "text",
+          "eyebrow": "text",
+          "icon": "text",
+          "href": "text"
+        }
+      },
+      "description": "One entry per slide, in slide order. Each becomes a router card.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "active",
+      "type": "number",
+      "default": 0,
+      "description": "The index of the active card. Autoplay, a click or the keyboard changes it.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "active"
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "inline",
+          "block"
+        ]
+      },
+      "default": "inline",
+      "description": "Set by the viewport: inline below 1280px (the row slides), block from 1280px (the cards share the row). Passed to every card.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "inline": "width < 1280px",
+            "block": "width >= 1280px"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "orientation": {
+      "block": {
+        "media": "(width >= 1280px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-rm-cards",
+      "element": "div",
+      "description": "The row. Below 1280 it moves as one strip (the block sets --rm-track-x); from 1280 it stays put. It is the track that slides below 1280; it holds the tablist and, after it, the reset button, which is not a tab.",
+      "parts": {
+        "tabs": {
+          "selector": ".acom-rm-tabs",
+          "element": "div",
+          "description": "The tablist: only the cards, so assistive tech counts the tabs right (a tablist may own only tabs). Lays the cards out as the track does.",
+          "attrs": {
+            "role": "tablist"
+          },
+          "parts": {
+            "card": {
+              "selector": ".acom-rm-card",
+              "element": "a",
+              "description": "One router card per item. Its own contract has its values; the row only sets its width from 1280. The row owns only the card's sizing in it (`only`); the card's contract owns everything else.",
+              "component": {
+                "id": "acom.router-card",
+                "props": {
+                  "label": "{item.label}",
+                  "eyebrow": "{item.eyebrow}",
+                  "icon": "{item.icon}",
+                  "href": "{item.href}",
+                  "orientation": {
+                    "prop": "orientation",
+                    "map": {
+                      "inline": "inline",
+                      "block": "block"
+                    }
+                  }
+                }
+              },
+              "repeat": {
+                "itemsProp": "items",
+                "keyField": "label",
+                "sample": [
+                  {
+                    "label": "Creative Cloud Pro"
+                  },
+                  {
+                    "label": "Firefly"
+                  },
+                  {
+                    "label": "Acrobat"
+                  },
+                  {
+                    "label": "Adobe for Business"
+                  },
+                  {
+                    "label": "Education"
+                  }
+                ]
+              },
+              "only": [
+                "flex",
+                "flex-shrink",
+                "min-inline-size",
+                "max-inline-size"
+              ]
+            }
+          }
+        },
+        "reset": {
+          "selector": ".acom-rm-card-reset",
+          "element": "button",
+          "description": "'Back to first' at the end of the row below 1280: as tall as a card, and square. Hidden from 1280.",
+          "visibleWhen": {
+            "prop": "orientation",
+            "equals": "inline"
+          },
+          "attrs": {
+            "type": "button"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Tabs pattern: Left and Right move between cards (reversed in right-to-left), Home and End jump to the ends; focus wraps.",
+    "notes": "From the block's floor: a11y-tabs (role tablist; each slide is a tabpanel labelled by its card). The reset button is named by the block's 'reset' string."
+  },
+  "drift": [
+    {
+      "id": "d-row-no-figma",
+      "where": "figma",
+      "what": "No component for the row: each redesign hero draws it as a frame of RouterCard instances. Gaps (4 below 1280, 8 from 1280) are read from the code.",
+      "decider": "owner",
+      "status": "open"
+    }
+  ],
+  "notes": [
+    "2026-12-02: role=tablist moved from the row to an inner .acom-rm-tabs. The reset button inside the tablist failed axe aria-required-children (critical) at phone width; found by the scorecard."
+  ]
+}

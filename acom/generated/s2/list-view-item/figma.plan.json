@@ -1,0 +1,145 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "List view item",
+  "setName": "List view item",
+  "anatomy": {
+    "name": ".root",
+    "source": "/List view contents",
+    "element": "li",
+    "bindings": {
+      "min-block-size": [
+        "swc/component/height/200"
+      ],
+      "padding-inline": [
+        "swc/list/item/padding/horizontal"
+      ],
+      "padding-block": [
+        "swc/list/item/padding/vertical/regular"
+      ],
+      "border-block-end-width": [
+        "swc/border/width/100"
+      ],
+      "border-block-end-color": [
+        "swc/gray/300"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".label",
+        "source": "/List view contents/Content/Visual + Text + Actions/Visual + Text/Text frame/Text",
+        "element": "span",
+        "bindings": {
+          "font-family": [
+            "swc/sans/font/family/stack"
+          ],
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "font-weight": [
+            "swc/regular/font/weight"
+          ],
+          "letter-spacing": [
+            "swc/letter/spacing"
+          ],
+          "line-height": [
+            "swc/line/height/font/size/100"
+          ],
+          "color": [
+            "swc/neutral-subdued/content/color/default"
+          ],
+          "padding-inline-end": [
+            "swc/list/item/gap/medium"
+          ]
+        },
+        "slot": {
+          "name": "label",
+          "accepts": [
+            "kind:text"
+          ],
+          "mode": "restrict"
+        },
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+    "kind": "component-set",
+    "nodeId": "10108:5873",
+    "nodeName": "List view item",
+    "componentSetKey": "75f7cbc2f4cce63ee78ce50e6dc9409ef120089c",
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [
+    {
+      "name": "Label#69428:2",
+      "type": "TEXT",
+      "forProp": "label"
+    }
+  ],
+  "states": [],
+  "layers": [
+    {
+      "name": "/List view contents",
+      "selector": ".s2a-list-view-item",
+      "bindings": {
+        "min-block-size": [
+          "swc/component/height/200"
+        ],
+        "padding-inline": [
+          "swc/list/item/padding/horizontal"
+        ],
+        "padding-block": [
+          "swc/list/item/padding/vertical/regular"
+        ],
+        "border-block-end-width": [
+          "swc/border/width/100"
+        ],
+        "border-block-end-color": [
+          "swc/gray/300"
+        ]
+      }
+    },
+    {
+      "name": "/List view contents/Content/Visual + Text + Actions/Visual + Text/Text frame/Text",
+      "selector": ".s2a-list-view-item .label",
+      "bindings": {
+        "font-family": [
+          "swc/sans/font/family/stack"
+        ],
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "font-weight": [
+          "swc/regular/font/weight"
+        ],
+        "letter-spacing": [
+          "swc/letter/spacing"
+        ],
+        "line-height": [
+          "swc/line/height/font/size/100"
+        ],
+        "color": [
+          "swc/neutral-subdued/content/color/default"
+        ],
+        "padding-inline-end": [
+          "swc/list/item/gap/medium"
+        ]
+      },
+      "slot": {
+        "name": "label",
+        "accepts": [
+          "kind:text"
+        ],
+        "mode": "restrict"
+      }
+    }
+  ],
+  "textStyles": []
+}

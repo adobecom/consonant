@@ -1,0 +1,129 @@
+{
+  "$comment": "Evidence, read from Figma by scripts/figma-motion-evidence.mjs (node.animations under the stage) on 2026-12-02. Not authored: re-read it after any change to the motion in Figma, and re-export the video beside it.",
+  "file": "s2a x s2 x forge x milo",
+  "read": "2026-12-02",
+  "stage": {
+    "id": "16612:201177",
+    "name": "Router marquee — motion, 1440",
+    "width": 1440,
+    "height": 810,
+    "timelineSeconds": 5.3
+  },
+  "activeCard": {
+    "id": "16612:201239",
+    "x": 520,
+    "y": 662,
+    "width": 220,
+    "height": 68
+  },
+  "tracks": [
+    {
+      "node": "16612:201180",
+      "name": "Copy",
+      "field": "TRANSLATION_X",
+      "timelineDuration": 5.3,
+      "keyframes": [
+        {
+          "t": 5,
+          "value": 0,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 5.3,
+          "value": -1440,
+          "easing": "cubic-bezier(0.42, 0, 0, 1)"
+        }
+      ]
+    },
+    {
+      "node": "16612:201182",
+      "name": "Text 2 Active",
+      "field": "TRANSLATION_X",
+      "timelineDuration": 5.3,
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 60,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 1,
+          "value": 0,
+          "easing": "cubic-bezier(0.42, 0, 0, 1)"
+        }
+      ]
+    },
+    {
+      "node": "16612:201184",
+      "name": "Headline 3",
+      "field": "TRANSLATION_X",
+      "timelineDuration": 5.3,
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 80,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 1,
+          "value": 0,
+          "easing": "cubic-bezier(0.42, 0, 0, 1)"
+        }
+      ]
+    },
+    {
+      "node": "16612:201185",
+      "name": "Body 2",
+      "field": "TRANSLATION_X",
+      "timelineDuration": 5.3,
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 100,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 1,
+          "value": 0,
+          "easing": "cubic-bezier(0.42, 0, 0, 1)"
+        }
+      ]
+    },
+    {
+      "node": "16612:201186",
+      "name": "Frame 2085665348",
+      "field": "TRANSLATION_X",
+      "timelineDuration": 5.3,
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 120,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 1,
+          "value": 0,
+          "easing": "cubic-bezier(0.42, 0, 0, 1)"
+        }
+      ]
+    },
+    {
+      "node": "I16612:201239;16612:198587;16612:202633",
+      "name": ".fill",
+      "field": "WIDTH",
+      "timelineDuration": 5,
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 1,
+          "easing": "cubic-bezier(0.5, 0, 0.5, 1)"
+        },
+        {
+          "t": 5,
+          "value": 220,
+          "easing": "linear"
+        }
+      ]
+    }
+  ]
+}

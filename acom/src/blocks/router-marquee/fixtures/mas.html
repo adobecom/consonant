@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Router marquee — MAS and promotion fixture</title>
+  <!-- Milo's authored markup with merchandising (MAS) fields and a promotion placeholder slide, as merch.js leaves them when the block starts. The script at the end stands in for merch.js (libs/blocks/merch/merch.js, main of 2026-12-02): window.resolveFields() fills the fields, window.resolvePromo() resolves the promotion. -->
+  <link rel="stylesheet" href="/generated/atoms/button/button.tokens.css">
+  <link rel="stylesheet" href="/generated/atoms/button/button.css">
+  <link rel="stylesheet" href="/generated/atoms/action-button/action-button.tokens.css">
+  <link rel="stylesheet" href="/generated/atoms/action-button/action-button.css">
+  <link rel="stylesheet" href="/generated/atoms/progress-bar/progress-bar.tokens.css">
+  <link rel="stylesheet" href="/generated/atoms/progress-bar/progress-bar.css">
+  <link rel="stylesheet" href="/generated/atoms/product-lockup/product-lockup.css">
+  <link rel="stylesheet" href="/milo/tokens.css">
+  <link rel="stylesheet" href="/generated/atoms/button/button.overrides.css">
+  <link rel="stylesheet" href="/generated/atoms/action-button/action-button.overrides.css">
+  <link rel="stylesheet" href="/generated/atoms/progress-bar/progress-bar.overrides.css">
+  <link rel="stylesheet" href="/generated/blocks/router-marquee/router-marquee.tokens.css">
+  <link rel="stylesheet" href="/generated/blocks/router-marquee/router-marquee.css">
+  <style>/* Milo styles.css */ .promo-placeholder:not(.promo-resolved) { display: none; }
+  body { margin: 0; font-family: "Adobe Clean", system-ui, sans-serif; }</style>
+</head>
+<body>
+<main>
+  <div class="section">
+    <div class="router-marquee promo-placeholder-slide-1">
+      <div><div>mobile</div></div>
+      <div>
+        <div>
+          <p>It’s Cyber Monday</p>
+          <h2><mas-field field="cardTitle" data-value="Save 55% or more on Creative Cloud Pro." data-promo="Q4-promo"><span data-role="mas-field-content"></span></mas-field></h2>
+          <p>Ends Dec 6.</p>
+          <p><em><strong><a href="#offers">See offers</a></strong></em></p>
+          <p><img src="icons/creative-cloud.svg" alt="icon"></p>
+          <p><a href="#promo">It’s Cyber Monday</a></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23a22'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+      <div>
+        <div>
+          <p><mas-field field="subtitle" data-value="Creative Cloud Pro"><span data-role="mas-field-content"></span></mas-field></p>
+          <h2><mas-field field="cardTitle" data-value="Save 57% for a year."><span data-role="mas-field-content"></span></mas-field></h2>
+          <p><mas-field field="description" data-value="Get Photoshop, Illustrator, Premiere, and more."><span data-role="mas-field-content"></span></mas-field></p>
+          <p><strong><a href="#save" data-key="k1">Save now</a></strong><em><strong><a href="#save" data-key="k1">Save now</a></strong></em><strong><a href="#save" data-key="k1">Save now</a></strong> <em><strong><mas-field field="ctas[kr]" data-value="" hidden=""><span data-role="mas-field-content"></span></mas-field></strong></em></p>
+          <p><img src="icons/creative-cloud.svg" alt="icon"></p>
+          <p><mas-field field="callout" data-value="Creativity and design"><span data-role="mas-field-content"></span></mas-field></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23345'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+      <div>
+        <div>
+          <p>Firefly</p>
+          <h2>Save up to 60% on Firefly.</h2>
+          <p>Generate images, video and audio.</p>
+          <p><em><strong><mas-field field="ctas[ff]" data-value="Buy now" data-cta="#buy"><span data-role="mas-field-content"></span></mas-field></strong></em></p>
+          <p><img src="icons/firefly-appicon-256.svg" alt="icon"></p>
+          <p><a href="#slide-2">Content creation</a></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23543'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+      <div>
+        <div>
+          <p>Acrobat</p>
+          <h2>Get work done. Faster.</h2>
+          <p>Body copy for slide 4.</p>
+          <p><em><strong><a href="#learn-3">Learn more</a></strong></em> <em><a href="#plans-3">See plans</a></em></p>
+          <p><img src="icons/acrobat-pro.svg" alt="icon"></p>
+          <p><a href="#slide-3">PDF and document essentials</a></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23534'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+      <div>
+        <div>
+          <p>Adobe for Business</p>
+          <h2>Reach the right customer</h2>
+          <p>Body copy for slide 5.</p>
+          <p><em><strong><a href="#learn-4">Learn more</a></strong></em> <em><a href="#plans-4">See plans</a></em></p>
+          <p><img src="icons/experience-cloud-logo.svg" alt="icon"></p>
+          <p><a href="#slide-4">Adobe for Business</a></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23453'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+      <div>
+        <div>
+          <p>Education</p>
+          <h2>Save on the apps you need for school</h2>
+          <p>Body copy for slide 6.</p>
+          <p><em><strong><a href="#learn-5">Learn more</a></strong></em> <em><a href="#plans-5">See plans</a></em></p>
+          <p><img src="icons/creative-cloud.svg" alt="icon"></p>
+          <p><a href="#slide-5">Students and teachers</a></p>
+        </div>
+        <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23354'/%3E%3C/svg%3E" alt=""></picture></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="min-height: 100vh; padding: 48px;"><h2>Next section</h2></div>
+</main>
+<script type="module">
+  // Stands in for merch.js. A field fills its content span and fires mas:ready (it bubbles); a CTA
+  // field in a router marquee is then replaced by its link (merch.js decorateInlineCtas,
+  // selfDecoratesCtas); a promotion field reveals its placeholder group (watchPromoPlaceholders).
+  document.addEventListener('mas:ready', ({ target: mf }) => {
+    if (mf.dataset.promo) {
+      const group = mf.closest('.promo-placeholder')?.dataset.promoGroup;
+      if (group) document.querySelectorAll(`.promo-placeholder[data-promo-group="${group}"]`).forEach((n) => n.classList.add('promo-resolved'));
+    }
+    if (mf.dataset.cta && mf.closest('em, strong')) mf.replaceWith(...mf.querySelector('[data-role="mas-field-content"]').childNodes);
+  });
+  const fill = (mf) => {
+    const content = mf.querySelector('[data-role="mas-field-content"]');
+    if (mf.dataset.cta) content.innerHTML = `<a href="${mf.dataset.cta}">${mf.dataset.value}</a>`;
+    else content.textContent = mf.dataset.value;
+    if (mf.dataset.promo) mf.setAttribute('data-promotion-project', mf.dataset.promo);
+    mf.dispatchEvent(new CustomEvent('mas:ready', { bubbles: true }));
+  };
+  window.resolveFields = () => document.querySelectorAll('.router-marquee mas-field:not([hidden]):not([data-promo])').forEach(fill);
+  window.resolvePromo = () => document.querySelectorAll('.router-marquee mas-field[data-promo]').forEach(fill);
+  import init from '/generated/blocks/router-marquee/router-marquee.js';
+  window.marquee = init(document.querySelector('.router-marquee'));
+</script>
+</body>
+</html>

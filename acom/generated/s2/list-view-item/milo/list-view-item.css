@@ -1,0 +1,37 @@
+/* List view item — atom, generated from list-view-item.contract.json.
+ * Applied by decorateListViewItem() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=list-view-item --target=milo --system=spectrum */
+
+.s2a-list-view-item [hidden],
+.s2a-list-view-item[hidden] {
+  display: none !important;
+}
+
+.s2a-list-view-item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--s2-component-height-200);
+  padding-inline: var(--s2-list-item-padding-horizontal);
+  padding-block: var(--s2-list-item-padding-vertical-regular);
+  border-block-end-width: var(--s2-border-width-100);
+  border-block-end-style: solid;
+  border-block-end-color: var(--s2-gray-300);
+  margin: 0;
+}
+
+.s2a-list-view-item[data-dividers="plain"] {
+  border-block-end-style: none;
+}
+
+.s2a-list-view-item .label {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-subdued-content-color-default);
+  padding-inline-end: var(--s2-list-item-gap-medium);
+  padding-block: 4px; /* hardcoded: contract value, not a token */
+}

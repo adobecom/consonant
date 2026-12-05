@@ -1,0 +1,49 @@
+{
+  "$comment": "adobe.com's overrides for Spectrum 2's progress bar, on the Milo atom the pipeline generates (acom/generated/s2/progress-bar/milo/). inputs: custom properties the page sets at runtime (not tokens). --progress-bar-value is the fill's percentage, set beside aria-valuenow (decision pb-fill-width).",
+  "id": "acom.progress-bar",
+  "tier": "atom",
+  "extends": "s2.progress-bar",
+  "atom": "spectrum.progress-bar",
+  "class": "s2a-progress-bar",
+  "overrides": [
+    {
+      "name": "marquee-timer",
+      "use": "The router marquee's tab timer: how long until the next slide. Decoration, so it is aria-hidden; the pause control carries the meaning.",
+      "evidence": "context/milo/libs/c2/blocks/router-marquee/router-marquee.css:210-227 (.rm-card-progress), router-marquee.js:593-602",
+      "props": {
+        "size": "s"
+      },
+      "set": {
+        "default": {
+          "min-inline-size": "raw:0"
+        }
+      },
+      "parts": {
+        "track": {
+          "default": {
+            "background-color": "raw:transparent"
+          }
+        },
+        "fill": {
+          "default": {
+            "background-color": "{acom.brand-red}",
+            "inline-size": "raw:100%",
+            "min-inline-size": "raw:0",
+            "transform": "raw:translateX(calc(var(--progress-bar-value, 0%) - 100%))"
+          },
+          "rtl": {
+            "transform": "raw:translateX(calc(100% - var(--progress-bar-value, 0%)))"
+          }
+        }
+      },
+      "why": {
+        "fill inline-size": "The fill stays full width and slides, so the value moves it with transform. Spectrum widens the fill instead, which is layout work every frame (decision pb-fill-animates-width).",
+        "fill transform": "The same mapping Milo uses: at 0% the fill sits fully off the track, at 100% it covers it."
+      },
+      "leftToTheBlock": "The 5-second linear run is the marquee block's motion: it moves --progress-bar-value from 0% to 100%, and stops when paused. Milo's block does the same with transform 5000ms linear."
+    }
+  ],
+  "inputs": [
+    "--progress-bar-value"
+  ]
+}

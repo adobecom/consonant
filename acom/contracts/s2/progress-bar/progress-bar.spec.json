@@ -1,0 +1,1559 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json (not yet published)"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "ProgressBar",
+  "slug": "progress-bar",
+  "cssClass": "swc-LinearProgress",
+  "description": "Shows how far along something is, from 0 to 100%. A track with a fill, and an optional label, value and description.",
+  "variants": {},
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "defaultValue": "\"m\"",
+      "description": "The size of the progress bar.",
+      "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "size",
+          "attr": "data-size",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "When true, the bar runs a looping fill animation and all four `aria-value*` attributes are omitted from the DOM. The visible value text is also omitted.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "indeterminate",
+          "attr": "data-indeterminate",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "defaultValue": "0",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "value",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "defaultValue": "0",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "minValue",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "defaultValue": "100",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "maxValue",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "accessibleLabel",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "valueLabel",
+      "type": "string",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "valueLabel",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "formatOptions",
+      "type": "string",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "formatOptions",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "labelPosition",
+      "type": "string",
+      "defaultValue": "\"top\"",
+      "enum": [
+        "top",
+        "side"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "labelPosition",
+          "attr": "data-label-position",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "staticColor",
+      "type": "string",
+      "enum": [
+        "white",
+        "black"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "staticColor",
+          "attr": "data-static-color",
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "sanitizedMin",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "sanitizedMin",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "sanitizedMax",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "sanitizedMax",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "clampedValue",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "clampedValue",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "fillPercent",
+      "type": "number",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "fillPercent",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "formattedValue",
+      "type": "string",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "formattedValue",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "hasLabelSlotContent",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "hasLabelSlotContent",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "hasDescriptionSlotContent",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "hasDescriptionSlotContent",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "labelContainerId",
+      "type": "string",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "labelContainerId",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "descriptionContainerId",
+      "type": "string",
+      "description": "Internal: computed by the element, not set by an author.",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "descriptionContainerId",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label for the progress bar. Referenced via",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "label",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Additional description text below the progress bar.",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "description",
+          "attr": null,
+          "extracted": true,
+          "jsdoc": null
+        }
+      }
+    }
+  ],
+  "tokenBindings": {
+    "label-font-size": "--swc-font-size-100",
+    "label-color": "--swc-gray-700",
+    "label-font-size@size=s": "--swc-font-size-75",
+    "label-font-size@size=l": "--swc-font-size-200",
+    "label-font-size@size=xl": "--swc-font-size-300",
+    "label-color@staticColor=white": "--swc-transparent-static-white-1000",
+    "label-color@staticColor=black": "--swc-transparent-static-black-1000",
+    "value-font-size": "--swc-font-size-100",
+    "value-color": "--swc-gray-700",
+    "value-font-size@size=s": "--swc-font-size-75",
+    "value-font-size@size=l": "--swc-font-size-200",
+    "value-font-size@size=xl": "--swc-font-size-300",
+    "value-color@staticColor=white": "--swc-transparent-static-white-1000",
+    "value-color@staticColor=black": "--swc-transparent-static-black-1000",
+    "track-block-size": "--swc-progress-bar-thickness-medium",
+    "track-background-color": "--swc-gray-300",
+    "track-block-size@size=s": "--swc-progress-bar-thickness-small",
+    "track-block-size@size=l": "--swc-progress-bar-thickness-large",
+    "track-block-size@size=xl": "--swc-progress-bar-thickness-extra-large",
+    "track-background-color@staticColor=white": "--swc-transparent-static-white-300",
+    "track-background-color@staticColor=black": "--swc-transparent-static-black-300",
+    "fill-block-size": "--swc-progress-bar-thickness-medium",
+    "fill-transition-duration": "--swc-animation-duration-2000",
+    "fill-background-color": "--swc-accent-color-900",
+    "fill-block-size@size=s": "--swc-progress-bar-thickness-small",
+    "fill-block-size@size=l": "--swc-progress-bar-thickness-large",
+    "fill-block-size@size=xl": "--swc-progress-bar-thickness-extra-large",
+    "fill-background-color@staticColor=white": "--swc-transparent-static-white-950",
+    "fill-background-color@staticColor=black": "--swc-transparent-static-black-950",
+    "description-font-size": "--swc-font-size-100",
+    "description-color": "--swc-gray-700",
+    "description-font-size@size=s": "--swc-font-size-75",
+    "description-font-size@size=l": "--swc-font-size-200",
+    "description-font-size@size=xl": "--swc-font-size-300",
+    "description-color@staticColor=white": "--swc-transparent-static-white-1000",
+    "description-color@staticColor=black": "--swc-transparent-static-black-1000"
+  },
+  "tier": "atom",
+  "composedOf": [],
+  "a11y": {
+    "role": "progressbar",
+    "requiredAriaAttrs": [
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-valuemax"
+    ],
+    "wcag": [
+      "1.3.1",
+      "4.1.2",
+      "1.4.11"
+    ],
+    "notes": [
+      "Needs a name: aria-label, or aria-labelledby pointing at the label.",
+      "Indeterminate leaves out aria-valuenow.",
+      "1.4.11 Non-text contrast: the fill needs 3:1 against the track, and the track against the page. Over media use staticColor.",
+      "A progress bar that only marks time (the marquee's autoplay timer) is decoration, not status: aria-hidden, with the pause control carrying the meaning."
+    ]
+  },
+  "states": [],
+  "anatomy": {
+    "selector": ".swc-LinearProgress",
+    "element": "div",
+    "tokens": {
+      "display": {
+        "value": "raw:grid",
+        "raw": true,
+        "tokens": []
+      },
+      "inline-size": {
+        "value": "raw:100%",
+        "raw": true,
+        "tokens": []
+      },
+      "min-inline-size": {
+        "value": "raw:48px",
+        "raw": true,
+        "tokens": []
+      },
+      "max-inline-size": {
+        "value": "raw:768px",
+        "raw": true,
+        "tokens": []
+      },
+      "vertical-align": {
+        "value": "raw:top",
+        "raw": true,
+        "tokens": []
+      },
+      "box-sizing": {
+        "value": "raw:border-box",
+        "raw": true,
+        "tokens": []
+      },
+      "position": {
+        "value": "raw:relative",
+        "raw": true,
+        "tokens": []
+      },
+      "grid-template-areas": {
+        "value": "raw:\"label value\" \"track track\" \"description description\"",
+        "raw": true,
+        "tokens": []
+      },
+      "grid-template-columns": {
+        "value": "raw:1fr auto",
+        "raw": true,
+        "tokens": []
+      }
+    },
+    "tokensByProp": [
+      {
+        "prop": "labelPosition",
+        "map": {
+          "side": {
+            "grid-template-areas": {
+              "value": "raw:\"label track value\" \"description description description\"",
+              "raw": true,
+              "tokens": []
+            },
+            "grid-template-columns": {
+              "value": "raw:auto minmax(30%,1fr) auto",
+              "raw": true,
+              "tokens": []
+            },
+            "align-items": {
+              "value": "raw:center",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      }
+    ],
+    "parts": {
+      "label": {
+        "selector": ".swc-LinearProgress-label",
+        "element": "span",
+        "tokens": {
+          "box-sizing": {
+            "value": "raw:border-box",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block-start": {
+            "value": "raw:7px",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block-end": {
+            "value": "raw:4px",
+            "raw": true,
+            "tokens": []
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "line-height": {
+            "value": "raw:1.3",
+            "raw": true,
+            "tokens": []
+          },
+          "color": {
+            "value": "{swc.gray.700}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.gray.700}",
+                "cssVar": "--swc-gray-700",
+                "figma": "swc/gray/700",
+                "shipped": true,
+                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+              }
+            ]
+          },
+          "text-align": {
+            "value": "raw:start",
+            "raw": true,
+            "tokens": []
+          },
+          "word-wrap": {
+            "value": "raw:break-word",
+            "raw": true,
+            "tokens": []
+          },
+          "grid-area": {
+            "value": "raw:label",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "margin-block-start": {
+                  "value": "raw:4px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.75}",
+                      "cssVar": "--swc-font-size-75",
+                      "figma": "swc/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "margin-block-start": {
+                  "value": "raw:10px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.200}",
+                      "cssVar": "--swc-font-size-200",
+                      "figma": "swc/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "margin-block-start": {
+                  "value": "raw:13px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.300}",
+                      "cssVar": "--swc-font-size-300",
+                      "figma": "swc/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "prop": "labelPosition",
+            "map": {
+              "side": {
+                "grid-area": {
+                  "value": "raw:label",
+                  "raw": true,
+                  "tokens": []
+                },
+                "margin-block": {
+                  "value": "raw:0",
+                  "raw": true,
+                  "tokens": []
+                },
+                "margin-inline-end": {
+                  "value": "raw:12px",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          },
+          {
+            "prop": "staticColor",
+            "map": {
+              "white": {
+                "color": {
+                  "value": "{swc.transparent.static.white.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.white.1000}",
+                      "cssVar": "--swc-transparent-static-white-1000",
+                      "figma": "swc/transparent/static/white/1000",
+                      "shipped": true,
+                      "value": "rgb(255, 255, 255)"
+                    }
+                  ]
+                }
+              },
+              "black": {
+                "color": {
+                  "value": "{swc.transparent.static.black.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.black.1000}",
+                      "cssVar": "--swc-transparent-static-black-1000",
+                      "figma": "swc/transparent/static/black/1000",
+                      "shipped": true,
+                      "value": "rgb(0, 0, 0)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "x-match": "span.label"
+      },
+      "value": {
+        "selector": ".swc-LinearProgress-value",
+        "element": "span",
+        "tokens": {
+          "box-sizing": {
+            "value": "raw:border-box",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block-start": {
+            "value": "raw:7px",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block-end": {
+            "value": "raw:4px",
+            "raw": true,
+            "tokens": []
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "line-height": {
+            "value": "raw:1.3",
+            "raw": true,
+            "tokens": []
+          },
+          "color": {
+            "value": "{swc.gray.700}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.gray.700}",
+                "cssVar": "--swc-gray-700",
+                "figma": "swc/gray/700",
+                "shipped": true,
+                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+              }
+            ]
+          },
+          "text-align": {
+            "value": "raw:start",
+            "raw": true,
+            "tokens": []
+          },
+          "word-wrap": {
+            "value": "raw:break-word",
+            "raw": true,
+            "tokens": []
+          },
+          "grid-area": {
+            "value": "raw:value",
+            "raw": true,
+            "tokens": []
+          },
+          "justify-self": {
+            "value": "raw:end",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-inline-start": {
+            "value": "raw:12px",
+            "raw": true,
+            "tokens": []
+          },
+          "font-feature-settings": {
+            "value": "raw:\"tnum\"",
+            "raw": true,
+            "tokens": []
+          },
+          "font-variant-numeric": {
+            "value": "raw:tabular-nums",
+            "raw": true,
+            "tokens": []
+          },
+          "word-break": {
+            "value": "raw:normal",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "margin-block-start": {
+                  "value": "raw:4px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.75}",
+                      "cssVar": "--swc-font-size-75",
+                      "figma": "swc/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "margin-block-start": {
+                  "value": "raw:10px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.200}",
+                      "cssVar": "--swc-font-size-200",
+                      "figma": "swc/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "margin-block-start": {
+                  "value": "raw:13px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "font-size": {
+                  "value": "{swc.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.300}",
+                      "cssVar": "--swc-font-size-300",
+                      "figma": "swc/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "prop": "labelPosition",
+            "map": {
+              "side": {
+                "grid-area": {
+                  "value": "raw:value",
+                  "raw": true,
+                  "tokens": []
+                },
+                "margin-block": {
+                  "value": "raw:0",
+                  "raw": true,
+                  "tokens": []
+                },
+                "margin-inline-start": {
+                  "value": "raw:12px",
+                  "raw": true,
+                  "tokens": []
+                },
+                "text-align": {
+                  "value": "raw:end",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          },
+          {
+            "prop": "staticColor",
+            "map": {
+              "white": {
+                "color": {
+                  "value": "{swc.transparent.static.white.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.white.1000}",
+                      "cssVar": "--swc-transparent-static-white-1000",
+                      "figma": "swc/transparent/static/white/1000",
+                      "shipped": true,
+                      "value": "rgb(255, 255, 255)"
+                    }
+                  ]
+                }
+              },
+              "black": {
+                "color": {
+                  "value": "{swc.transparent.static.black.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.black.1000}",
+                      "cssVar": "--swc-transparent-static-black-1000",
+                      "figma": "swc/transparent/static/black/1000",
+                      "shipped": true,
+                      "value": "rgb(0, 0, 0)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "x-match": "span.value"
+      },
+      "track": {
+        "selector": ".swc-LinearProgress-track",
+        "element": "div",
+        "tokens": {
+          "box-sizing": {
+            "value": "raw:border-box",
+            "raw": true,
+            "tokens": []
+          },
+          "grid-area": {
+            "value": "raw:track",
+            "raw": true,
+            "tokens": []
+          },
+          "inline-size": {
+            "value": "raw:100%",
+            "raw": true,
+            "tokens": []
+          },
+          "block-size": {
+            "value": "{swc.progress.bar.thickness.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.progress.bar.thickness.medium}",
+                "cssVar": "--swc-progress-bar-thickness-medium",
+                "figma": "swc/progress/bar/thickness/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 6px)\n    var(--swc-theme--sizeL, 8px)"
+              }
+            ]
+          },
+          "border-radius": {
+            "value": "raw:calc(var(--swc-progress-bar-thickness-medium) / 2)",
+            "raw": true,
+            "tokens": []
+          },
+          "overflow": {
+            "value": "raw:hidden",
+            "raw": true,
+            "tokens": []
+          },
+          "background-color": {
+            "value": "{swc.gray.300}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.gray.300}",
+                "cssVar": "--swc-gray-300",
+                "figma": "swc/gray/300",
+                "shipped": true,
+                "value": "light-dark(rgb(218, 218, 218), rgb(57, 57, 57))"
+              }
+            ]
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "block-size": {
+                  "value": "{swc.progress.bar.thickness.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.progress.bar.thickness.small}",
+                      "cssVar": "--swc-progress-bar-thickness-small",
+                      "figma": "swc/progress/bar/thickness/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 4px)\n    var(--swc-theme--sizeL, 5px)"
+                    }
+                  ]
+                },
+                "border-radius": {
+                  "value": "raw:calc(var(--swc-progress-bar-thickness-small) / 2)",
+                  "raw": true,
+                  "tokens": []
+                }
+              },
+              "l": {
+                "block-size": {
+                  "value": "{swc.progress.bar.thickness.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.progress.bar.thickness.large}",
+                      "cssVar": "--swc-progress-bar-thickness-large",
+                      "figma": "swc/progress/bar/thickness/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 8px)\n    var(--swc-theme--sizeL, 10px)"
+                    }
+                  ]
+                },
+                "border-radius": {
+                  "value": "raw:calc(var(--swc-progress-bar-thickness-large) / 2)",
+                  "raw": true,
+                  "tokens": []
+                }
+              },
+              "xl": {
+                "block-size": {
+                  "value": "{swc.progress.bar.thickness.extra.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.progress.bar.thickness.extra.large}",
+                      "cssVar": "--swc-progress-bar-thickness-extra-large",
+                      "figma": "swc/progress/bar/thickness/extra/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 13px)"
+                    }
+                  ]
+                },
+                "border-radius": {
+                  "value": "raw:calc(var(--swc-progress-bar-thickness-extra-large) / 2)",
+                  "raw": true,
+                  "tokens": []
+                }
+              }
+            }
+          },
+          {
+            "prop": "staticColor",
+            "map": {
+              "white": {
+                "background-color": {
+                  "value": "{swc.transparent.static.white.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.white.300}",
+                      "cssVar": "--swc-transparent-static-white-300",
+                      "figma": "swc/transparent/static/white/300",
+                      "shipped": true,
+                      "value": "rgba(255, 255, 255, 0.16)"
+                    }
+                  ]
+                }
+              },
+              "black": {
+                "background-color": {
+                  "value": "{swc.transparent.static.black.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.black.300}",
+                      "cssVar": "--swc-transparent-static-black-300",
+                      "figma": "swc/transparent/static/black/300",
+                      "shipped": true,
+                      "value": "rgba(0, 0, 0, 0.16)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "x-match": "div.track",
+        "parts": {
+          "fill": {
+            "selector": ".swc-LinearProgress-fill",
+            "element": "div",
+            "tokens": {
+              "box-sizing": {
+                "value": "raw:border-box",
+                "raw": true,
+                "tokens": []
+              },
+              "min-inline-size": {
+                "value": "raw:3%",
+                "raw": true,
+                "tokens": []
+              },
+              "block-size": {
+                "value": "{swc.progress.bar.thickness.medium}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{swc.progress.bar.thickness.medium}",
+                    "cssVar": "--swc-progress-bar-thickness-medium",
+                    "figma": "swc/progress/bar/thickness/medium",
+                    "shipped": true,
+                    "value": "var(--swc-theme--sizeM, 6px)\n    var(--swc-theme--sizeL, 8px)"
+                  }
+                ]
+              },
+              "border-style": {
+                "value": "raw:none",
+                "raw": true,
+                "tokens": []
+              },
+              "border-radius": {
+                "value": "raw:calc(var(--swc-progress-bar-thickness-medium) / 2)",
+                "raw": true,
+                "tokens": []
+              },
+              "transition-property": {
+                "value": "raw:inline-size",
+                "raw": true,
+                "tokens": []
+              },
+              "transition-duration": {
+                "value": "{swc.animation.duration.2000}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{swc.animation.duration.2000}",
+                    "cssVar": "--swc-animation-duration-2000",
+                    "figma": "swc/animation/duration/2000",
+                    "shipped": true,
+                    "value": "1000ms"
+                  }
+                ]
+              },
+              "inline-size": {
+                "value": "raw:var(--progress-bar-value, 0%)",
+                "raw": true,
+                "tokens": []
+              },
+              "background-color": {
+                "value": "{swc.accent.color.900}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{swc.accent.color.900}",
+                    "cssVar": "--swc-accent-color-900",
+                    "figma": "swc/accent/color/900",
+                    "shipped": true,
+                    "value": "light-dark(rgb(59, 99, 251), rgb(86, 129, 255))"
+                  }
+                ]
+              }
+            },
+            "tokensByProp": [
+              {
+                "prop": "size",
+                "map": {
+                  "s": {
+                    "block-size": {
+                      "value": "{swc.progress.bar.thickness.small}",
+                      "raw": false,
+                      "tokens": [
+                        {
+                          "ref": "{swc.progress.bar.thickness.small}",
+                          "cssVar": "--swc-progress-bar-thickness-small",
+                          "figma": "swc/progress/bar/thickness/small",
+                          "shipped": true,
+                          "value": "var(--swc-theme--sizeM, 4px)\n    var(--swc-theme--sizeL, 5px)"
+                        }
+                      ]
+                    },
+                    "border-radius": {
+                      "value": "raw:calc(var(--swc-progress-bar-thickness-small) / 2)",
+                      "raw": true,
+                      "tokens": []
+                    }
+                  },
+                  "l": {
+                    "block-size": {
+                      "value": "{swc.progress.bar.thickness.large}",
+                      "raw": false,
+                      "tokens": [
+                        {
+                          "ref": "{swc.progress.bar.thickness.large}",
+                          "cssVar": "--swc-progress-bar-thickness-large",
+                          "figma": "swc/progress/bar/thickness/large",
+                          "shipped": true,
+                          "value": "var(--swc-theme--sizeM, 8px)\n    var(--swc-theme--sizeL, 10px)"
+                        }
+                      ]
+                    },
+                    "border-radius": {
+                      "value": "raw:calc(var(--swc-progress-bar-thickness-large) / 2)",
+                      "raw": true,
+                      "tokens": []
+                    }
+                  },
+                  "xl": {
+                    "block-size": {
+                      "value": "{swc.progress.bar.thickness.extra.large}",
+                      "raw": false,
+                      "tokens": [
+                        {
+                          "ref": "{swc.progress.bar.thickness.extra.large}",
+                          "cssVar": "--swc-progress-bar-thickness-extra-large",
+                          "figma": "swc/progress/bar/thickness/extra/large",
+                          "shipped": true,
+                          "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 13px)"
+                        }
+                      ]
+                    },
+                    "border-radius": {
+                      "value": "raw:calc(var(--swc-progress-bar-thickness-extra-large) / 2)",
+                      "raw": true,
+                      "tokens": []
+                    }
+                  }
+                }
+              },
+              {
+                "prop": "staticColor",
+                "map": {
+                  "white": {
+                    "background-color": {
+                      "value": "{swc.transparent.static.white.950}",
+                      "raw": false,
+                      "tokens": [
+                        {
+                          "ref": "{swc.transparent.static.white.950}",
+                          "cssVar": "--swc-transparent-static-white-950",
+                          "figma": "swc/transparent/static/white/950",
+                          "shipped": true,
+                          "value": "rgba(255, 255, 255, 0.96)"
+                        }
+                      ]
+                    }
+                  },
+                  "black": {
+                    "background-color": {
+                      "value": "{swc.transparent.static.black.950}",
+                      "raw": false,
+                      "tokens": [
+                        {
+                          "ref": "{swc.transparent.static.black.950}",
+                          "cssVar": "--swc-transparent-static-black-950",
+                          "figma": "swc/transparent/static/black/950",
+                          "shipped": true,
+                          "value": "rgba(0, 0, 0, 0.96)"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "x-match": "div.fill"
+          }
+        }
+      },
+      "description": {
+        "selector": ".swc-LinearProgress-description",
+        "element": "span",
+        "tokens": {
+          "box-sizing": {
+            "value": "raw:border-box",
+            "raw": true,
+            "tokens": []
+          },
+          "grid-area": {
+            "value": "raw:description",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block-start": {
+            "value": "raw:4px",
+            "raw": true,
+            "tokens": []
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "line-height": {
+            "value": "raw:1.3",
+            "raw": true,
+            "tokens": []
+          },
+          "color": {
+            "value": "{swc.gray.700}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.gray.700}",
+                "cssVar": "--swc-gray-700",
+                "figma": "swc/gray/700",
+                "shipped": true,
+                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+              }
+            ]
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "font-size": {
+                  "value": "{swc.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.75}",
+                      "cssVar": "--swc-font-size-75",
+                      "figma": "swc/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "font-size": {
+                  "value": "{swc.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.200}",
+                      "cssVar": "--swc-font-size-200",
+                      "figma": "swc/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "font-size": {
+                  "value": "{swc.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.300}",
+                      "cssVar": "--swc-font-size-300",
+                      "figma": "swc/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "prop": "staticColor",
+            "map": {
+              "white": {
+                "color": {
+                  "value": "{swc.transparent.static.white.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.white.1000}",
+                      "cssVar": "--swc-transparent-static-white-1000",
+                      "figma": "swc/transparent/static/white/1000",
+                      "shipped": true,
+                      "value": "rgb(255, 255, 255)"
+                    }
+                  ]
+                }
+              },
+              "black": {
+                "color": {
+                  "value": "{swc.transparent.static.black.1000}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.transparent.static.black.1000}",
+                      "cssVar": "--swc-transparent-static-black-1000",
+                      "figma": "swc/transparent/static/black/1000",
+                      "shipped": true,
+                      "value": "rgb(0, 0, 0)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "x-match": "span.description"
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "",
+        "kind": "none",
+        "nodeId": null,
+        "nodeName": null,
+        "componentSetKey": null,
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": null
+    },
+    "code": {
+      "anchors": {
+        "importPath": "@adobe/spectrum-wc/components/progress-bar",
+        "export": "ProgressBar",
+        "controller": null,
+        "cssClass": "swc-LinearProgress"
+      },
+      "evidence": {
+        "hash": "sha256:fd74ea9ce2cde818a9c5e17af41c03c2a48623ed6663168a3a05ae4c9ff7be4f"
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "pb-rule-0",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-label:lang(ja)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-1",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-label:lang(zh)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-2",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-label:lang(ko)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-3",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-value:lang(ja)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-4",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-value:lang(zh)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-5",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `.swc-LinearProgress-value:lang(ko)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.5",
+      "decision": "Left out: line-height 1.5 for Japanese, Chinese and Korean labels. Real, but a language rule, not a prop. Belongs in adobe.com's typography layer, which will set it for every text atom at once."
+    },
+    {
+      "id": "pb-rule-6",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "The rule `:host([indeterminate]) .swc-LinearProgress-fill:dir(rtl)` conditions on something the props do not express (:dir). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "animation-name: indeterminate-loop-rtl",
+      "decision": "Left out with indeterminate (see pb-indeterminate)."
+    },
+    {
+      "id": "pb-conditional-rules",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "4 rules apply only under a condition the contract does not model (@media (prefers-reduced-motion:reduce); @media (forced-colors:active)). They are not in the draft.",
+      "confidence": "high",
+      "fix": "If one carries a real variant, add the prop it keys on; forced-colours and reduced-motion rules are platform behaviour and stay out.",
+      "evidence": "@media (prefers-reduced-motion:reduce) .swc-LinearProgress-fill; @media (forced-colors:active) .swc-LinearProgress-track; @media (forced-colors:active) .swc-LinearProgress-fill; @media (prefers-reduced-motion:reduce) :host([indeterminate]) .swc-LinearProgress-fill",
+      "decision": "Stays out. Reduced motion (transition 0ms) and forced colors are platform behavior; on adobe.com reduced motion comes from acom's tokens."
+    },
+    {
+      "id": "pb-composite-values",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "1 value mix a token with a literal (calc(), a gradient, a shadow) and are kept as raw: calc(var(--swc-linear-progress-thickness, var(--swc-progress-bar-thickness-medium)) / 2).",
+      "chose": "kept raw, unbound",
+      "confidence": "high",
+      "fix": "Name a token that carries the computed value, or accept the literal.",
+      "decision": "The corner radius is half the thickness. Rewritten per size on Spectrum's own thickness tokens: calc(var(--swc-progress-bar-thickness-<size>) / 2)."
+    },
+    {
+      "id": "pb-rules-off-anatomy",
+      "status": "decided",
+      "owner": "Matt",
+      "question": "1 rule style an element that is not the root or a named part and are not in the draft: to.",
+      "confidence": "high",
+      "fix": "If it is a part, name it on the component's class convention.",
+      "decision": "\"to\" is a keyframe of the indeterminate animation, misread as an element; the draft had also put its transform on the root. Both removed."
+    },
+    {
+      "id": "pb-rebuilt-from-code",
+      "status": "decided",
+      "owner": "scaffold",
+      "question": "Drafted from the implementation (@adobe/spectrum-wc/components/progress-bar): 28 rules, 21 declared props, 5 parts. The design file was not consulted.",
+      "chose": "code is the source; design is the check",
+      "confidence": "high",
+      "decision": "For a shipped library the stylesheet and the type declarations are the contract. Every token, condition and state here is read from a rule; nothing is transcribed from the design file's layer tree.",
+      "evidence": "acom/contracts/s2/progress-bar/progress-bar.js, acom/contracts/s2/progress-bar/progress-bar.css, acom/contracts/s2/progress-bar/progress-bar.d.ts"
+    },
+    {
+      "id": "pb-indeterminate",
+      "question": "Indeterminate runs a keyframe animation (indeterminate-loop-ltr/rtl, 1s, infinite). The contract has no place for keyframes, so a Milo render would name an animation nothing defines.",
+      "chose": "left out of the styles; the prop stays",
+      "confidence": "high",
+      "status": "open",
+      "owner": "Matt",
+      "fix": "Either keyframes become part of the contract (the motion recipes in acom are the model), or indeterminate stays Spectrum-element-only. adobe.com's homepage doesn't use it."
+    },
+    {
+      "id": "pb-fill-width",
+      "question": "Spectrum sets the fill's width from value inside its element. A Milo atom has no element logic.",
+      "chose": "the fill reads --progress-bar-value (a percentage), set by whoever sets the value",
+      "confidence": "medium",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "One custom property carries the percentage, beside aria-valuenow. It keeps the atom free of JavaScript."
+    },
+    {
+      "id": "pb-fill-animates-width",
+      "question": "Spectrum animates the fill by transitioning inline-size over 1s. Width is layout, so each frame redoes layout.",
+      "chose": "kept, bound to animation-duration-2000 (1000ms, the same value)",
+      "confidence": "high",
+      "status": "open",
+      "owner": "Matt",
+      "fix": "Fine for occasional jumps (an upload advancing). Anything animating continuously, like the marquee's timer, should move the fill with transform instead; acom's timer look does."
+    },
+    {
+      "id": "pb-host-sizing",
+      "question": "Spectrum's :host sets inline-size 100%, min 48px, max 768px. The draft put them on the root.",
+      "chose": "kept on the root",
+      "confidence": "medium",
+      "status": "decided",
+      "owner": "Matt",
+      "decision": "In Milo the root is the outer element, so the host's sizing belongs there."
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:93a2391cc05bc75f672c0d24c2a19497de958a43db98f558c4e6eab26768dc38",
+    "codeEvidence": "sha256:fd74ea9ce2cde818a9c5e17af41c03c2a48623ed6663168a3a05ae4c9ff7be4f",
+    "figmaEvidence": null,
+    "generator": "s2a-spec-transform@1"
+  }
+}

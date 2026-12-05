@@ -1,0 +1,89 @@
+{
+  "$comment": "adobe.com's type roles: the text styles the final design uses, each a set of --acom-type-<role>-* tokens that point at Spectrum 2's tokens (or ours, where Spectrum has no value). Blocks read the tokens; no stylesheet of classes ships, so a block pays only for the roles it uses. Values are never typed here: they come from Spectrum's tokens, and scripts/check-typography.mjs refuses a role whose tokens differ from the design's evidence (typography.figma.evidence.json, read by scripts/read-figma-type.mjs).",
+  "id": "acom.typography",
+  "tier": "foundation",
+  "name": "Typography",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-03, not yet reviewed",
+  "basis": "Spectrum 2's type scale (@adobe/spectrum-wc dist/typography.css and its tokens). Spectrum ships typography as classes (.swc-Heading--sizeXL and so on), not a component, and its classes name sizes, not roles. adobe.com's design names roles, so the roles live here and point at Spectrum's sizes.",
+  "evidence": "typography.figma.evidence.json",
+  "roles": {
+    "eyebrow": {
+      "figmaStyle": "s2a/typography/eyebrow",
+      "use": "The short line above a heading, and a card's title in the category router.",
+      "tokens": {
+        "family": "type-eyebrow-family",
+        "size": "type-eyebrow-size",
+        "line": "type-eyebrow-line",
+        "weight": "type-eyebrow-weight"
+      }
+    },
+    "heading-2": {
+      "figmaStyle": "s2a/typography/heading-2",
+      "use": "A section's headline, such as \"Everything you need to make anything.\"",
+      "tokens": {
+        "family": "type-heading-2-family",
+        "size": "type-heading-2-size",
+        "line": "type-heading-2-line",
+        "weight": "type-heading-2-weight",
+        "tracking": "type-heading-2-tracking"
+      }
+    },
+    "body-lg": {
+      "figmaStyle": "s2a/typography/body-lg",
+      "use": "The paragraph under a section's headline.",
+      "tokens": {
+        "family": "type-body-lg-family",
+        "size": "type-body-lg-size",
+        "line": "type-body-lg-line",
+        "weight": "type-body-lg-weight"
+      }
+    },
+    "body-md": {
+      "figmaStyle": "s2a/typography/body-md",
+      "use": "A card's description.",
+      "tokens": {
+        "family": "type-body-md-family",
+        "size": "type-body-md-size",
+        "line": "type-body-md-line",
+        "weight": "type-body-md-weight"
+      }
+    },
+    "label": {
+      "figmaStyle": "s2a/typography/label",
+      "use": "A card's category name next to its app icon.",
+      "tokens": {
+        "family": "type-label-family",
+        "size": "type-label-size",
+        "line": "type-label-line",
+        "weight": "type-label-weight"
+      }
+    }
+  },
+  "drift": [
+    {
+      "where": "category router at 1024 (8473:18202)",
+      "what": "Cards use s2c/typography/* styles (label 14/18.2, \"eyebow\" 16/20.8 at -0.16, body-sm 14/18.2 at +0.14) beside the s2a ones every other width uses. The card description is 14px here and 16px everywhere else.",
+      "we": "Follow the s2a styles at every width (body-md for the card description).",
+      "who": "Design",
+      "revisit": "If design says the 1024 card is meant to be denser."
+    },
+    {
+      "where": "category router on phones (8473:16613)",
+      "what": "The stacked cards behind the first are drawn scaled and unstyled; one card uses the retired Desktop/Label, Desktop/Eyebrow and Desktop/Body Medium styles (16/19.2 at -0.16, 16/20.8 at +0.16).",
+      "we": "Follow the s2a styles, as the front card does.",
+      "who": "Design",
+      "revisit": "None needed unless design says otherwise."
+    },
+    {
+      "where": "category router, every width",
+      "what": "Two layers use Desktop/Label (14/16.8), a retired style: the hidden \"Label\" and the \"Explore\" button text.",
+      "we": "The button's label comes from the button atom, not a type role.",
+      "who": "Design",
+      "revisit": "None."
+    }
+  ],
+  "open": [
+    "Heading-2 stays 56px on phones in the design. Milo's section headings step down on phones. Confirm with design before the block ships."
+  ]
+}

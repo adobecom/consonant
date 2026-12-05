@@ -1,0 +1,140 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "action-button",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "size-xs",
+      "name": "size: xs",
+      "args": {
+        "size": "xs"
+      }
+    },
+    {
+      "id": "size-s",
+      "name": "size: s",
+      "args": {
+        "size": "s"
+      }
+    },
+    {
+      "id": "size-m",
+      "name": "size: m",
+      "args": {
+        "size": "m"
+      }
+    },
+    {
+      "id": "size-l",
+      "name": "size: l",
+      "args": {
+        "size": "l"
+      }
+    },
+    {
+      "id": "size-xl",
+      "name": "size: xl",
+      "args": {
+        "size": "xl"
+      }
+    },
+    {
+      "id": "quiet-on",
+      "name": "quiet on",
+      "args": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "quiet-off",
+      "name": "quiet off",
+      "args": {
+        "quiet": false
+      }
+    },
+    {
+      "id": "staticcolor-white",
+      "name": "staticColor: white",
+      "args": {
+        "staticColor": "white"
+      }
+    },
+    {
+      "id": "staticcolor-black",
+      "name": "staticColor: black",
+      "args": {
+        "staticColor": "black"
+      }
+    },
+    {
+      "id": "disabled-on",
+      "name": "disabled on",
+      "args": {
+        "disabled": true
+      }
+    },
+    {
+      "id": "disabled-off",
+      "name": "disabled off",
+      "args": {
+        "disabled": false
+      }
+    },
+    {
+      "id": "pending-on",
+      "name": "pending on",
+      "args": {
+        "pending": true
+      }
+    },
+    {
+      "id": "pending-off",
+      "name": "pending off",
+      "args": {
+        "pending": false
+      }
+    },
+    {
+      "id": "pendingactive-on",
+      "name": "pendingActive on",
+      "args": {
+        "pendingActive": true
+      }
+    },
+    {
+      "id": "pendingactive-off",
+      "name": "pendingActive off",
+      "args": {
+        "pendingActive": false
+      }
+    }
+  ],
+  "existing": [],
+  "deferred": [
+    "size-xs",
+    "size-s",
+    "size-m",
+    "size-l",
+    "size-xl",
+    "quiet-on",
+    "quiet-off",
+    "staticcolor-white",
+    "staticcolor-black",
+    "disabled-on",
+    "disabled-off",
+    "pending-on",
+    "pending-off",
+    "pendingactive-on",
+    "pendingactive-off"
+  ],
+  "extra": [],
+  "matrix": null
+}

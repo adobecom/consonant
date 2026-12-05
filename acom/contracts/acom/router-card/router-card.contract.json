@@ -1,0 +1,282 @@
+{
+  "id": "acom.router-card",
+  "name": "Router card",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One tile in the router marquee's card row: a product lockup (app icon, label, chevron) over a timer bar. It is a tab: choosing it shows its slide. Inline (icon beside the label) below 1280px, block (icon above the label) from 1280px. The active card turns solid white and runs the timer. Built from acom.product-lockup, acom.progress-bar. Derived from contracts/acom/router-card/router-card.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline, box-shadow.",
+  "archetype": "tabs",
+  "semantics": {
+    "element": "a",
+    "role": "tab"
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The product or category name. One line; a long label ends in an ellipsis and its full text goes in a tooltip.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "description": "The slide's eyebrow. Not shown on the card; it leads the card's accessible name ('eyebrow, label').",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "eyebrow"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon's image URL, from the Brand Assets Library. Decoration: the label says the same thing, so its alt is empty.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card links. Without one the card is still a focusable tab (tabindex 0).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      }
+    },
+    {
+      "name": "state",
+      "type": {
+        "enum": [
+          "default",
+          "active"
+        ]
+      },
+      "default": "default",
+      "description": "Active is the card whose slide is showing. The row sets it; there is one at a time.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "State",
+          "values": {
+            "default": "default",
+            "active": "active"
+          }
+        },
+        "code": {
+          "prop": "aria-selected",
+          "values": {
+            "default": "false",
+            "active": "true"
+          }
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "inline",
+          "block"
+        ]
+      },
+      "default": "inline",
+      "description": "Set by the viewport, not by an author: inline below 1280px, block from 1280px.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Orientation",
+          "values": {
+            "inline": "inline",
+            "block": "block"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "inline": "width < 1280px",
+            "block": "width >= 1280px"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The tile: glass over the media, a hairline edge, rounded corners. Its width in the row belongs to the row's contract (`except`). Code: .acom-rm-card.",
+      "element": "a",
+      "layout": {
+        "display": "flex",
+        "align": "center"
+      },
+      "tokens": {
+        "padding-block-start": "{swc.spacing.200}",
+        "padding-inline-end": "{swc.spacing.200}",
+        "padding-block-end": "{swc.spacing.300}",
+        "padding-inline-start": "{swc.spacing.200}",
+        "border-radius": "{swc.corner.radius.500}",
+        "background": "{acom.router.card.background}",
+        "color": "{swc.transparent.static.white.1000}"
+      },
+      "literals": {
+        "position": "relative",
+        "overflow": "hidden",
+        "box-shadow": "inset 0 0 0 var(--s2-border-width-100) var(--acom-router-card-edge)",
+        "backdrop-filter": "blur(var(--acom-router-card-blur))",
+        "text-decoration": "none"
+      },
+      "states": {
+        "focus-visible": {
+          "outline-offset": "{swc.focus.indicator.thickness}"
+        }
+      },
+      "tokensByProp": [
+        {
+          "prop": "state",
+          "map": {
+            "active": {
+              "background": "{swc.transparent.static.white.1000}",
+              "color": "{swc.transparent.static.black.1000}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "state",
+          "map": {
+            "active": {
+              "box-shadow": "none",
+              "backdrop-filter": "blur(var(--acom-router-card-blur-active))"
+            }
+          }
+        }
+      ],
+      "layoutByProp": {
+        "prop": "orientation",
+        "map": {
+          "block": {
+            "direction": "column",
+            "align": "stretch",
+            "justify": "space-between"
+          }
+        }
+      },
+      "parts": {
+        "lockup": {
+          "description": "adobe.com's product lockup atom. It lays out the icon, label and chevron and their gaps; the card only sizes the icon and sets the label's type. Code: .acom-rm-card-lockup.",
+          "element": "span",
+          "literals": {
+            "flex": "1"
+          },
+          "component": {
+            "id": "acom.product-lockup",
+            "props": {
+              "label": "{label}",
+              "orientation": {
+                "prop": "orientation",
+                "map": {
+                  "inline": "horizontal",
+                  "block": "vertical"
+                }
+              },
+              "showIconEnd": true
+            }
+          },
+          "parts": {
+            "icon": {
+              "description": "The app icon, sized by the card. Code: .acom-rm-card-icon.",
+              "element": "span",
+              "tokens": {
+                "inline-size": "{acom.router.card.icon}",
+                "block-size": "{acom.router.card.icon}"
+              },
+              "literals": {
+                "object-fit": "contain"
+              }
+            },
+            "label": {
+              "description": "The label: 14/18 bold, trimmed to its cap height as the design draws it. Code: .acom-rm-card-label.",
+              "element": "span",
+              "tokens": {
+                "font-size": "{swc.font.size.100}",
+                "font-weight": "{swc.bold.font.weight}",
+                "line-height": "{swc.line.height.font.size.100}"
+              },
+              "literals": {
+                "margin-block": "calc((1cap - 1lh) / 2)"
+              }
+            }
+          }
+        },
+        "timer": {
+          "description": "Spectrum 2's progress bar with adobe.com's marquee-timer treatment, pinned to the card's bottom edge. Decoration (aria-hidden); the pause control carries the meaning. It runs only on the active card. Code: .acom-rm-card-progress.",
+          "element": "div",
+          "literals": {
+            "position": "absolute",
+            "inset": "auto 0 0"
+          },
+          "component": {
+            "id": "acom.progress-bar",
+            "props": {
+              "size": "s",
+              "treatment": "marquee-timer"
+            }
+          },
+          "attrs": {
+            "aria-hidden": "true"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "A tab in the row's tablist: the row moves focus with the arrow keys, Home and End.",
+    "notes": "From the block's floor: a11y-tabs (role tab, aria-selected), a11y-tab-name (name is 'eyebrow, label'), a11y-focus-ring. The timer is aria-hidden."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "componentSetKey": "5f25eff15292e4ecad2ffb567a5b382cd25e36bc",
+        "nodeId": "16612:198433"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/router-marquee/router-marquee.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:d2bd38c9d9c8814103891e207f6de21b542bcd962c1ae190a2681f1ca26c26e9",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:4319f0c494ad6feaddb83f8bacfb570f2c64340cb1caf2cf457c57da63ba365e"
+    }
+  }
+}

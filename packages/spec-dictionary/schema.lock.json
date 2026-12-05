@@ -1,0 +1,8 @@
+{
+  "note": "Hashes of the vendored contract schemas. A change here is deliberate: validate every spec and defs against the new schema (npm run gate), then npm run gate:lock.",
+  "updated": "2026-12-03",
+  "files": {
+    "apps/s2a-ds-mcp/src/spec-schema.ts": "sha256:8de7a0bb4558f912a5c9d0d351029acff873dcd1c30dffac78f01b55f7a79065",
+    "packages/components/defs.schema.json": "sha256:3e5d1d3616912179bb2c7b5a7ae1ee0c19fcc208769b9f574a2a4b642a4efd9d"
+  }
+}

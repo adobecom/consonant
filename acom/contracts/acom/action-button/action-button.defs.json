@@ -1,0 +1,87 @@
+{
+  "$comment": "adobe.com's overrides for Spectrum 2's action button, on the Milo atom the pipeline generates (acom/generated/s2/action-button/milo/). An override picks Spectrum's own props first, then changes only what adobe.com does differently, and only with tokens. Read from Milo's redesign blocks.",
+  "id": "acom.action-button",
+  "tier": "atom",
+  "extends": "s2.action-button",
+  "atom": "spectrum.action-button",
+  "class": "s2a-action-button",
+  "overrides": [
+    {
+      "name": "media-control",
+      "use": "Pause and play over video: the router marquee and media cards.",
+      "evidence": "context/milo/libs/c2/blocks/router-marquee/router-marquee.css:233-270 (.rm-pause-play)",
+      "props": {
+        "size": "l",
+        "staticColor": "white"
+      },
+      "iconOnly": true,
+      "set": {
+        "default": {
+          "inline-size": "{s2.component.height.200}",
+          "padding-inline": "raw:0",
+          "border-radius": "{s2.corner.radius.full}",
+          "background-color": "{acom.media-control-background}",
+          "--s2a-action-button-bc": "{acom.media-control-border-color}",
+          "backdrop-filter": "raw:blur(var(--acom-media-control-blur))",
+          "color": "{s2.transparent.static.white.1000}"
+        },
+        "hover": {
+          "background-color": "{acom.media-control-background-hover}"
+        },
+        "focus-visible": {
+          "background-color": "{acom.media-control-background}"
+        },
+        "active": {
+          "background-color": "{acom.media-control-background-hover}"
+        }
+      },
+      "why": {
+        "inline-size": "Milo's control is a 40px circle; Spectrum's l is 40px tall, so the width matches the height.",
+        "padding-inline": "A square icon button. Spectrum does this with its icon-only class, which the contract can't express yet (decision ab-rule-2).",
+        "backdrop-filter": "Milo blurs what's behind the control. Spectrum has no blur token, so the length is ours (--acom-media-control-blur)."
+      },
+      "a11y": [
+        "Needs an accessible name that says what it does now (Pause video / Play video), switched with the state.",
+        "2.2.2 Pause, Stop, Hide: this control is how a visitor stops the autoplaying video."
+      ]
+    },
+    {
+      "name": "carousel-arrow",
+      "use": "Previous and next in the social proof carousel.",
+      "evidence": "context/milo/libs/c2/blocks/carousel-c2/carousel-c2.css:171-245",
+      "props": {
+        "size": "l"
+      },
+      "iconOnly": true,
+      "set": {
+        "default": {
+          "inline-size": "{s2.component.height.200}",
+          "padding-inline": "raw:0",
+          "border-radius": "{s2.corner.radius.full}",
+          "background-color": "{s2.transparent.static.white.1000}",
+          "color": "{s2.transparent.static.black.1000}"
+        },
+        "hover": {
+          "background-color": "{s2.transparent.static.black.1000}",
+          "color": "{s2.transparent.static.white.1000}"
+        },
+        "focus-visible": {
+          "background-color": "{s2.transparent.static.black.1000}",
+          "color": "{s2.transparent.static.white.1000}"
+        },
+        "active": {
+          "background-color": "{s2.transparent.static.black.1000}",
+          "color": "{s2.transparent.static.white.1000}"
+        }
+      },
+      "why": {
+        "background-color": "White in both modes: Milo uses --s2a-color-gray-25, which is #fff everywhere. Spectrum's gray-25 flips in dark, so the static token is the match.",
+        "color": "Black arrow on white, inverted on hover, as Milo does."
+      },
+      "a11y": [
+        "Accessible names Previous slide and Next slide."
+      ],
+      "leftToTheBlock": "Milo slides a second arrow in on hover (.arrow-default / .arrow-hover). That's the carousel block's motion, not the button's."
+    }
+  ]
+}
