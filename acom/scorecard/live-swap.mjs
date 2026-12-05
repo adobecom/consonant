@@ -240,6 +240,9 @@ async function load(browser, arm, vpName, content, shot) {
         const vp = body.match(/<meta[^>]+name="viewport"[^>]*>/)?.[0];
         const tag = `<style>${SHARED_CSS}</style>`;
         body = vp ? body.replace(vp, `${vp}${tag}`) : body.replace('<head>', `<head>${tag}`);
+      } else if (arm === 'ours-onefile') {
+        // No head link: the shared sheet travels inside the hero's own CSS file (below), which Milo
+        // waits for before showing the page anyway.
       } else if (arm.startsWith('ours') || arm === 'milo+head') body = withShared(body);
       if (arm.endsWith('+hint')) {
         // What a page build that knows the first slide could write into the head: fetch the hero's
@@ -284,7 +287,7 @@ async function load(browser, arm, vpName, content, shot) {
         const res = await route.fetch();
         await res.body();
         const headers = Object.fromEntries(Object.entries(res.headers()).filter(([k]) => !/^(content-length|content-encoding|content-type|etag|last-modified)$/i.test(k)));
-        return route.fulfill({ status: 200, headers, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : OUR_CSS });
+        return route.fulfill({ status: 200, headers, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : (arm === 'ours-onefile' ? `${SHARED_CSS}\n${OUR_CSS}` : OUR_CSS) });
       }
       // The category router too (from 2026-12-05; before, only the hero was swapped here, though the
       // ledger swapped both). Same road: Milo's elastic-carousel files are fetched, then answered with
@@ -406,12 +409,17 @@ console.log('hero media:', content.heroIds.join(', '), '| hint:', JSON.stringify
 const vps = ONLY ? [ONLY] : ['phone', 'desktop'];
 const results = [];
 const n = CHECK ? 1 : LOADS;
+// A network error inside a request handler (adobe.com timing out) is not caught by the load's own
+// try: log it, and the load is dropped below, instead of the whole run stopping (2026-12-05).
+process.on('unhandledRejection', (e) => console.log(`request handler failed: ${String(e?.message ?? e).split('\n')[0]}`));
 for (const vp of vps) {
   for (let i = 0; i < n; i++) {
     const order = ARMS.map((_, k) => ARMS[(k + i) % ARMS.length]);
     for (const arm of order) {
       try {
         const r = await load(browser, arm, vp, content, CHECK);
+        // A load where the hero never drew (the page didn't arrive) measures nothing: dropped.
+        if (r.heroOnScreen == null && !CHECK) { console.log(`${vp} ${i + 1} ${arm} dropped: the hero never drew`); continue; }
         results.push(r);
         console.log(`${vp} ${String(i + 1).padStart(2)} ${arm.padEnd(9)} hero ${r.heroOnScreen == null ? '—' : Math.round(r.heroOnScreen)} ${r.heroTag ?? ''} lcp ${Math.round(r.lcp)} cls ${r.cls.toFixed(3)} tbt ${Math.round(r.tbt)} block ${Math.round(r.blockReady)} ours ${r.ours} errors ${r.errors} blocked ${r.blocked} promo ${r.promo}${CHECK ? `\n    ${r.labels}` : ''}`);
         if (CHECK) console.log(`    category router: ${r.categoryRouter ? `our cards ${r.categoryRouter.ours}, Milo's cards ${r.categoryRouter.milo}; heading ${JSON.stringify(r.categoryRouter.heading)}` : 'not reached'}`);
@@ -436,7 +444,7 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours-onefile', 'milo'], ['ours', 'ours-onefile'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
     summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);

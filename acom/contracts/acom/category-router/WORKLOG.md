@@ -603,3 +603,17 @@ block, each with a contract; this block went straight from the product lockup to
   link is the likeliest contributor (it slows Milo's own page about as much); the request itself
   is not the cost. Not the category router (entry 23). Open: 60 loads per arm, or a smaller head
   sheet. Detail: scorecard/FINDINGS.md.
+
+## 25. The claim, and the fix that earns it (2026-12-05)
+
+- **Who asked:** the owner ("I DO want that claim").
+- 60 loads per arm, both widths. As built today (shared sheet linked in the head): desktop +57 ms,
+  phone +18 against Milo's blocks. With the sheet inside the hero's CSS file and no head link
+  (arm `ours-onefile`): desktop -7, phone -14, neither measurable. One file against the head link:
+  64 ms sooner on desktop (real).
+- **Claim, as measured:** with the shared sheet loaded alongside the first block, our hero and
+  category router show no measurable speed cost against Milo's own blocks on the live adobe.com
+  homepage, phone and desktop, 60 loads each. Not yet true of the build as shipped: it still
+  links the sheet in the head. **Open (owner, then platform through Mariah):** make one-file the
+  way the sheet ships.
+- Board 8.5 and 8.6 updated. FINDINGS 2026-12-05 (night).

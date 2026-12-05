@@ -9,11 +9,14 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 5, 2026, evening (Claude Code, Opus 5.5), uncommitted:** head-link test
-  (live-swap arms `milo+head`, `ours-inline`): desktop gap at the edge of 20 loads; the head link
-  likeliest (slows Milo's own page +42 ms, p 0.058), the request isn't the cost. FINDINGS +
-  WORKLOG 24. **Pick up:** commit when asked; owner: 60-load run or a smaller head sheet; then
-  board chapters; owner's open calls in acom/STATUS.md Now.
+- **Latest, December 5, 2026, night (Claude Code, Opus 5.5), uncommitted:** board chapter 8 as
+  8.1-8.6. The claim: with the shared sheet inside the hero's CSS (arm `ours-onefile`), no
+  measurable speed cost against Milo's blocks on the live homepage, phone and desktop, 60 loads
+  each; the head link was the desktop gap (+57 ms). The build still ships the head link.
+  FINDINGS (night), WORKLOG 25, board 8.5/8.6. **Pick up:** commit when asked; owner decides
+  whether the build ships the sheet with the first block; then the platform ask through Mariah.
+- **Earlier, December 5, 2026, evening (Claude Code, Opus 5.5), committed 15e06f8d:** head-link test
+  (arms `milo+head`, `ours-inline`), FINDINGS + WORKLOG 24.
 - **Earlier, December 5, 2026, later (Claude Code, Opus 5.5), committed d48a5a55:** live swap + ledger
   with both blocks (the live swap had only ever swapped the hero). Fixed two live-only bugs
   (heading under Milo's section background; posters loading at page start). Desktop: ours 35-60

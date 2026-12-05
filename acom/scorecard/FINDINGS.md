@@ -5,6 +5,31 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-05 (night) · the claim: no measurable speed cost on the live homepage
+
+The live homepage, 60 loads per arm, arms interleaved, headed Chrome, both blocks swapped.
+Three arms: Milo's blocks; ours with the shared sheet linked in the head (as built today); ours
+with the shared sheet carried inside the hero's own CSS file and no head link (`ours-onefile`).
+
+| Hero on screen, median of 60 | Milo's blocks | Ours, head link | Ours, one file |
+|---|---|---|---|
+| Desktop | 504 ms | 553 ms (+57) | 499 ms (-7) |
+| Phone (4x slower CPU) | 771 ms | 787 ms (+18) | 753 ms (-14) |
+| Layout shift, both | 0 | 0 | 0 |
+
+- **One file: no measurable difference from Milo's blocks at either width** (desktop range -46
+  to 50 ms, phone -78 to 26). This is the claim, for this setup.
+- **The head link was the desktop gap.** One file against the head link: 64 ms sooner on
+  desktop (range 2 to 108, real), 32 sooner on phone (edge). First paint moves the same way.
+- **Why:** a sheet linked in the head is one more file the browser must have before it draws
+  anything. Milo already waits for the first block's own CSS before showing the page, so CSS
+  inside that file adds no wait.
+- **What it changes:** the ask to the platform team is no longer "link our sheet in the head",
+  but "load the shared sheet with the first block on the page". Open: pages whose first block
+  isn't ours, and blocks after the first (the sheet must be there once, before any of them).
+- Tooling: `live-swap.mjs` survives a network error inside a request and drops loads where the
+  page never drew. One earlier phone run (load 28 blank) was discarded.
+
 ## 2026-12-05 (evening) · is it the shared sheet's head link?
 
 Desktop, 20 loads per arm, four arms interleaved (`--arms=milo,ours,milo+head,ours-inline`).
