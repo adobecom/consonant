@@ -19,7 +19,15 @@ import iconExperienceCloud from '../../../../acom/src/blocks/router-marquee/fixt
 const ICONS = { 'creative-cloud.svg': iconCreativeCloud, 'firefly-appicon-256.svg': iconFirefly, 'acrobat-pro.svg': iconAcrobat, 'experience-cloud-logo.svg': iconExperienceCloud };
 // Where the fragment lives on adobe.com: its pictures and videos are addressed from here.
 const BASE = 'https://www.adobe.com/homepage/fragments/loggedout/redesign/default/everything-you-need/';
-const FLAT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='992' height='788'%3E%3Crect width='992' height='788' fill='%23d5d5d5'/%3E%3C/svg%3E";
+// A local copy of the pictures and videos (node scripts/fetch-category-router-posters.mjs in acom,
+// gitignored) is used when present; otherwise each loads from adobe.com, which is how the hosted
+// Storybook and the PR preview show it. check:storybook needs the copy: adobe.com refuses headless.
+const MEDIA = import.meta.glob('../../../../acom/src/blocks/category-router/fixtures/media/*.{mp4,png}', { eager: true, query: '?url&no-inline', import: 'default' });
+const liveUrl = (rel) => {
+  const name = rel.split('?')[0].split('/').pop();
+  return Object.entries(MEDIA).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? new URL(rel.split('?')[0], BASE).href;
+};
+const FLAT ="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='992' height='788'%3E%3Crect width='992' height='788' fill='%23d5d5d5'/%3E%3C/svg%3E";
 
 /**
  * The carousel's rows as an author writes them, with one change for Storybook: the picture and the
@@ -41,10 +49,10 @@ function authored(media) {
     const poster = cell?.querySelector('img');
     const video = cell?.querySelector('a[href$=".mp4"]');
     if (!cell || !poster) continue;
-    const src = media === 'live' ? new URL(poster.getAttribute('src').split('?')[0], BASE).href : FLAT;
+    const src = media === 'live' ? liveUrl(poster.getAttribute('src')) : FLAT;
     if (media === 'live' && video) {
       const link = doc.createElement('a');
-      link.href = new URL(video.getAttribute('href'), BASE).href;
+      link.href = liveUrl(video.getAttribute('href'));
       link.dataset.videoPoster = `<picture><img src="${src}" alt=""></picture>`;
       cell.replaceChildren(link);
     } else {

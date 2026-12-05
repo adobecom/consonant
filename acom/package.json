@@ -26,6 +26,7 @@
     "check:milo-trim": "node scripts/check-milo-trim.mjs",
     "decisions": "node scripts/decisions.mjs",
     "check:storybook": "node scripts/check-storybook.mjs",
+    "check:category-router-storybook": "node scripts/check-category-router-storybook.mjs",
     "fetch:media": "node scripts/fetch-milo-media.mjs",
     "shoot:slides": "node scripts/shoot-slides.mjs",
     "shoot:milo": "node scripts/shoot-milo.mjs",

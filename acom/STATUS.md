@@ -43,7 +43,18 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
-- **Category router, steps 2-4 done (2026-12-04, uncommitted; category-router WORKLOG 10-17).**
+- **Category router, phone autoplay + Storybook check (2026-12-04; WORKLOG 20-21).** Committed and
+  pushed 82052e67: on phones the frontmost card at least 60% on screen plays its video (Milo's
+  behavior), covered cards stop and rewind, never under reduced motion; the JS build drops
+  whole-line comments, budgets re-measured from Milo the same way (category router 2223/2835,
+  router marquee 7976/10382). Uncommitted: `npm run check:category-router-storybook` (story vs
+  test page at four widths, 45/46 the same; the one known difference is Milo's section spacing
+  `spacing-xs-bottom`, which Storybook doesn't load). The live story now prefers a local copy of
+  the media (`src/blocks/category-router/fixtures/media/`, gitignored), saved by
+  `fetch-category-router-posters.mjs`. **Open:** the owner runs that script (headed Chrome; the
+  auto-mode permission check blocked it), then check:storybook should pass 15/15.
+
+- **Category router, steps 2-4 done (2026-12-04, committed 77384bbb; category-router WORKLOG 10-17).**
   Card, row, heading and block overlaid on the design at 375/1024/1440/1920 with adobe.com's real
   posters (`scripts/fetch-category-router-posters.mjs`, headed Chrome): 1440 41/41 within 1px.
   Hover follows the design over Milo: a middle card grows from its center, card 1 and 5 open fully

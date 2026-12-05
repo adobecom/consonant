@@ -24,6 +24,13 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-04: the category router's live stories prefer a local copy of the media**
+  (`acom/src/blocks/category-router/fixtures/media/`, gitignored; `node scripts/fetch-category-router-posters.mjs`
+  in acom), falling back to adobe.com as before. Not fetched yet, so check:storybook still refuses
+  the Live adobe.com and Homepage stories. New `npm run check:category-router-storybook` (acom):
+  the story draws the block as the Milo test page does (45/46; Milo's section bottom spacing is
+  the known difference).
+
 - **2026-12-04: the homepage page's hero carries Milo's `parallax-move-up-fast` style**, so it
   pins and rolls under the white panel (rule in `acom/src/page/panel.css`). The panel now pads its
   first section (128 desktop, 80 below 1280), so the category router's heading has room above it.

@@ -527,3 +527,20 @@ block, each with a contract; this block went straight from the product lockup to
   files the same way (37a5f8e5a): category router 2835 (was 3082 with comments), router marquee
   10382 (was 12163). Ours: 2223 and 7976. check:blocks, check:motion 16/16, category router
   motion 13/13.
+
+## 21. Storybook against the test page (2026-12-04)
+
+- **Who asked:** the owner ("do the Storybook check").
+- **New check:** `npm run check:category-router-storybook` measures the "Content only" story and
+  the Milo test page at 1920, 1440, 1024 and 375, at rest and with card 2 hovered: panel padding
+  and corners, heading, paragraph, each card, and the type each one draws in. 45 of 46 the same at
+  every width (within 1px; the fonts are identical).
+- **One known difference:** the panel is 32px taller on the test page (24px at 1024 and below).
+  The live page authors the section `spacing-xs-bottom`, Milo's section spacing from its
+  site-wide sheet, which Storybook does not load. Recorded in the check, not copied into the story.
+- **Found by check:storybook:** the "Live adobe.com" story and the Homepage page story were
+  refused. Their pictures load from adobe.com, which answers headless browsers with 403. The
+  story now uses a local copy when present (`src/blocks/category-router/fixtures/media/`,
+  gitignored, as the hero's), and adobe.com otherwise, so the hosted Storybook is unchanged.
+  `scripts/fetch-category-router-posters.mjs` now saves that copy too. **Open:** the owner runs
+  it (headed Chrome); then check:storybook should pass all 15.

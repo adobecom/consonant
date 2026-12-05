@@ -9,7 +9,14 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 4, 2026, late (Claude Code, Opus 5.5), uncommitted:** category router steps
+- **Latest, December 4, 2026, night (Claude Code, Opus 5.5):** committed + pushed 82052e67 (phone
+  autoplay like Milo, comment-free JS build with Milo-measured budgets, live-Milo overlay). Then
+  the Storybook check, uncommitted: `npm run check:category-router-storybook` (45/46 the same as
+  the test page; the gap is Milo's section spacing), live story prefers local media (gitignored).
+  Detail: acom/STATUS.md Now, category-router WORKLOG 20-21. Storybook on 6006.
+  **Pick up:** owner runs `node scripts/fetch-category-router-posters.mjs` in acom (headed Chrome),
+  then rerun check:storybook (expect 15/15); commit when asked; then speed + ledger, board chapters.
+- **Earlier, December 4, 2026, late (Claude Code, Opus 5.5), uncommitted:** category router steps
   2-4 done: overlays with real posters (1440 41/41), centered hover on motion tokens (motion
   13/13), page panel padding (128/80), phone cards stay on screen (Milo's sticky cap), the hero
   rolls under the panel (`parallax-move-up-fast` in panel.css). Committed + pushed 77384bbb. Then: phone cards at the design size, and the overlay against live Milo (WORKLOG 18-19, uncommitted). Figma overlay + Motion sections
