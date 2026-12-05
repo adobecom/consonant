@@ -43,6 +43,16 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Category router, speed in the lab (2026-12-05, uncommitted; WORKLOG 22).** Scroll: desktop
+  45.9 vs Milo 51.4 ms, phone 393.8 vs 1,720.5; hover (each card opened) 269.5 vs 317.2; page
+  load: new scorecard check `category-router-performance`, 16/18 no worse than Milo, bytes
+  5,154 vs 6,146 B. Fixed: the scroll script's parked pointer opened cards mid-scroll (both arms);
+  the Milo bundle kept its comments (3,953 B, now 2,640); build-blocks now weighs the bundle a
+  Milo page loads (JS refuses, CSS warns). **Open for the owner:** DOM nodes 87 vs 56 (design
+  structure); hero shipped CSS 2,572 vs Milo 2,385 (warn or refuse); the lockup atom bundled
+  twice on a page with both blocks. **Next:** live page swap + ledger (headed Chrome; auto mode
+  may block adobe.com, then the owner runs them), board chapters.
+
 - **Category router, phone autoplay + Storybook check (2026-12-04; WORKLOG 20-21).** Committed and
   pushed 82052e67: on phones the frontmost card at least 60% on screen plays its video (Milo's
   behavior), covered cards stop and rewind, never under reduced motion; the JS build drops

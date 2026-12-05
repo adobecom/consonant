@@ -16,6 +16,12 @@ export const PAGES = {
   milo: { file: 'milo.html', block: '.router-marquee', own: '/libs/c2/blocks/router-marquee/', pause: '.rm-pause-play' },
   ours: { file: 'ours.html', block: '.acom-router-marquee', own: '/blocks/acom-router-marquee/', shared: '/styles/acom-shared.css', pause: '.acom-rm-pause-play' },
 };
+/** The two pages of the category router: Milo's own elastic-carousel and ours, same content. No
+ * pause control: ready is the first card, and the interaction is a keyboard focus on it. */
+export const CR_PAGES = {
+  milo: { file: 'category-router-milo.html', block: '.elastic-carousel', own: '/libs/c2/blocks/elastic-carousel/', ready: '.elastic-carousel-item' },
+  ours: { file: 'category-router.html', block: '.acom-category-router', own: '/blocks/acom-category-router/', shared: '/styles/acom-shared.css', ready: '.acom-cr-card' },
+};
 // Phone runs at 4x slower CPU, roughly a mid-range phone; desktop runs unthrottled.
 export const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };
 
@@ -54,14 +60,15 @@ export async function load(browser, base, page, viewport, { keep = false, intera
     new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__m.events.push(e.duration); }).observe({ type: 'event', durationThreshold: 16, buffered: true });
   });
   await p.goto(`${base}/${page.file}`);
-  const pause = p.locator(`${page.block} ${page.pause} >> visible=true`).first();
+  const pause = p.locator(`${page.block} ${page.pause ?? page.ready} >> visible=true`).first();
   await pause.waitFor({ timeout: 30000 });
   await p.waitForTimeout(1500);
   const counters = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
   const loaded = await p.evaluate(() => ({ ...window.__m }));
   let interaction = null;
   if (interact) {
-    await pause.click();
+    if (page.pause) await pause.click();
+    else { await pause.focus(); await p.keyboard.press('Shift'); }
     await p.waitForTimeout(400);
     interaction = Math.max(0, ...(await p.evaluate(() => window.__m.events)));
   }

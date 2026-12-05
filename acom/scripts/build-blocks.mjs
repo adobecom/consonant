@@ -183,17 +183,22 @@ export function build() {
       const body = src.replace(/^export default function/m, 'function').replace(/^export const/gm, 'const');
       if (!fn || /^(import|export) /m.test(body)) refused.push(`atom ${a} has imports or exports the bundle does not understand`);
       const as = new RegExp(`^import (\\w+) from '\\.\\./\\.\\./\\.\\./generated/atoms/${a}/${a}\\.js';$`, 'm').exec(js)?.[1];
-      return `const ${as} = (() => {\n${body.trim()}\nreturn ${fn};\n})();`;
+      return `const ${as} = (() => {\n${stripJsComments(body).trim()}\nreturn ${fn};\n})();`;
     });
-    const blockBody = js.replace(/^import .*\n/gm, '').replace(/^export default function/m, 'function').replace(/^export (const|function)/gm, '$1');
+    const blockBody = stripJsComments(js).replace(/^import .*\n/gm, '').replace(/^export default function/m, 'function').replace(/^export (const|function)/gm, '$1');
     if (/^(import|export) /m.test(blockBody)) refused.push('the block has imports or exports the bundle does not understand');
     const milo = {
       [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\nexport default function decorate(el) {\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
       [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}'s own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */\n${blockCss}\n`,
     };
+    // What a Milo page loads is what is weighed: the bundle, atoms included, against Milo's file.
+    // JS refuses. CSS warns for now (2026-12-05): the hero's shipped CSS is over Milo's file, an
+    // open call for the owner (router-marquee WORKLOG); refuse it too once that is settled.
+    const warnings = [];
+    for (const k of ['js', 'css']) { const n = gz(milo[`${name}.${k}`]); const max = budget[`${k}-gzip-bytes`]?.max; if (max != null && n > max) (k === 'js' ? refused : warnings).push(`the ${k.toUpperCase()} a Milo page loads (${name}.${k}, atoms included) is ${n} B gzip, over the budget of ${max}`); }
     const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-one-file': gz(trimmed.css), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
     results.push({
-      slug, refused, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
+      slug, refused, warnings, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
       report: { slug, atoms, milo: { name, ...miloSize }, size, budget: Object.fromEntries(Object.keys(size).map((k) => [k, budget[k]?.max ?? null])), withAtoms: { 'js-gzip-bytes': size['js-gzip-bytes'] + atomJs, 'css-gzip-bytes': size['css-gzip-bytes'] + atomCss + gz(tokensCss) }, unmeasured: Object.entries(budget).filter(([, b]) => b.max == null).map(([k]) => k), 'own-pieces-without-proof': unproven(contract.pieces), refused },
     });
   }
@@ -241,6 +246,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const results = build();
   for (const r of results) {
     if (r.refused.length) { bad++; r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`)); continue; }
+    (r.warnings ?? []).forEach((m) => console.log(`  WARN ${r.slug}: ${m}`));
     const dir = join(PKG, 'generated/blocks', r.slug);
     mkdirSync(dir, { recursive: true });
     for (const [name, text] of Object.entries(r.files)) writeFileSync(join(dir, name), text);

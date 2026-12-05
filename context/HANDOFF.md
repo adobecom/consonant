@@ -9,7 +9,14 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 4, 2026, night (Claude Code, Opus 5.5):** committed + pushed 82052e67 (phone
+- **Latest, December 5, 2026 (Claude Code, Opus 5.5):** pushed c875d976 (Storybook check). Then
+  speed, lab, uncommitted: category router no worse than Milo on scroll, hover and load
+  (16/18; DOM nodes 87 vs 56 fail). Fixed the scroll script (parked pointer) and the Milo bundle
+  (comments kept, 3,953 → 2,640 B); build-blocks weighs the shipped bundle (JS refuses, CSS warns:
+  hero CSS 2,572 vs 2,385). Detail: acom/STATUS.md Now, category-router WORKLOG 22.
+  **Pick up:** owner answers nodes / hero CSS / lockup bundled twice; owner runs
+  `node scripts/fetch-category-router-posters.mjs`; then live swap + ledger, board chapters.
+- **Earlier, December 4, 2026, night (Claude Code, Opus 5.5):** committed + pushed 82052e67 (phone
   autoplay like Milo, comment-free JS build with Milo-measured budgets, live-Milo overlay). Then
   the Storybook check, uncommitted: `npm run check:category-router-storybook` (45/46 the same as
   the test page; the gap is Milo's section spacing), live story prefers local media (gitignored).

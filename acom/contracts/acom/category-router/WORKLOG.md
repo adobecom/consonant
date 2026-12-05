@@ -544,3 +544,29 @@ block, each with a contract; this block went straight from the product lockup to
   gitignored, as the hero's), and adobe.com otherwise, so the hosted Storybook is unchanged.
   `scripts/fetch-category-router-posters.mjs` now saves that copy too. **Open:** the owner runs
   it (headed Chrome); then check:storybook should pass all 15.
+
+## 22. Speed, lab (2026-12-05)
+
+- **Who asked:** the owner ("start the speed test"). Step 5, lab half; the live page and ledger
+  are next.
+- **Scroll cost** (`scripts/measure-category-router.mjs`, median of 7): desktop 45.9 vs Milo's
+  51.4 ms of main-thread work; phone (4x slower CPU) 393.8 vs 1,720.5. No slow frames in either.
+  The phone number is higher than 2026-12-03's 185 because this machine is slower today: the
+  2026-12-03 build measures 406 today.
+- **Fixed in the script:** it parked the pointer at the top-left, so a card scrolling under it
+  opened mid-scroll, in both arms. That was half our desktop number (and Milo's). Scroll is now
+  measured with no pointer; **hover** is its own number: opening each card in turn, 269.5 vs
+  Milo's 317.2 ms. `--no-video` refuses video files in both arms (no difference: video is not
+  the cost).
+- **Page load** (new scorecard check `category-router-performance`, median of 7): 16 of 18 lines
+  no worse than Milo's at both widths. Fails: DOM nodes, 87 vs 56. That is the design's card (one
+  link, the lockup with its chevron, a video, the arrow); Milo builds its video only on hover.
+  Open for the owner: accept as known, or trim.
+- **Bug found, fixed:** the JS comment stripping (entry 20) applied to `generated/` but not to
+  the file Milo loads (`milo/blocks/`, the block plus the lockup atom bundled in). That file was
+  3,953 B, over Milo's 2,835; now 2,640. The build now weighs the bundle a Milo page loads:
+  JS over budget refuses; CSS over budget warns, because the hero's shipped CSS is 2,572 vs
+  Milo's 2,385 (open, router-marquee).
+- **Open:** both blocks bundle their own copy of the lockup atom, so a page with both loads it
+  twice. Against the shared-layer rule (no repeats): the atom's JS could load once, as the
+  shared sheet does for CSS.

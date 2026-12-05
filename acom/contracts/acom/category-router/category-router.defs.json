@@ -174,31 +174,45 @@
     },
     "cost-to-beat": "Phone layout 137.5 ms with Milo's motion, 9 ms without; 26 vs 24 slow frames of 375.",
     "measured": {
-      "script": "scripts/measure-category-router.mjs, median of 7, this machine, lab only",
+      "script": "scripts/measure-category-router.mjs, median of 7, this machine, lab only, 2026-12-05. No pointer over the page (before 2026-12-05 a parked pointer opened cards mid-scroll, in both arms).",
       "desktop": {
         "ours": {
-          "style-ms": 10.3,
-          "layout-ms": 0.2,
-          "all-work-ms": 41.4
+          "style-ms": 12.2,
+          "layout-ms": 0,
+          "all-work-ms": 45.9
         },
         "milo": {
-          "style-ms": 18.2,
-          "layout-ms": 4.3,
-          "all-work-ms": 71.3
+          "style-ms": 9.5,
+          "layout-ms": 2.2,
+          "all-work-ms": 51.4
         }
       },
       "phone-4x-cpu": {
         "ours": {
-          "style-ms": 49.7,
+          "style-ms": 124.1,
           "layout-ms": 0,
-          "all-work-ms": 185.2
+          "all-work-ms": 393.8
         },
         "milo": {
-          "style-ms": 765.8,
-          "layout-ms": 83,
-          "all-work-ms": 1281.1
+          "style-ms": 949,
+          "layout-ms": 130.7,
+          "all-work-ms": 1720.5
         }
       },
+      "hover-desktop": {
+        "note": "each card opened in turn, then left",
+        "ours": {
+          "style-ms": 78.5,
+          "layout-ms": 15.6,
+          "all-work-ms": 269.5
+        },
+        "milo": {
+          "style-ms": 82.3,
+          "layout-ms": 18.3,
+          "all-work-ms": 317.2
+        }
+      },
+      "load": "scorecard check category-router-performance, median of 7: 16 of 18 lines pass (main-thread work, LCP, CLS, blocking time, keyboard, style+layout, bytes 5154 vs 6146 B gzip as a Milo page loads them). DOM nodes 87 vs 56 fail: the design structure (one link, lockup with chevron, video, arrow); open for the owner.",
       "frames": "No frame over 33ms in either, at either width."
     }
   },
