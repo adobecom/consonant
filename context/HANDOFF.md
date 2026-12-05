@@ -9,7 +9,12 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 5, 2026, later (Claude Code, Opus 5.5), uncommitted:** live swap + ledger
+- **Latest, December 5, 2026, evening (Claude Code, Opus 5.5), uncommitted:** head-link test
+  (live-swap arms `milo+head`, `ours-inline`): desktop gap at the edge of 20 loads; the head link
+  likeliest (slows Milo's own page +42 ms, p 0.058), the request isn't the cost. FINDINGS +
+  WORKLOG 24. **Pick up:** commit when asked; owner: 60-load run or a smaller head sheet; then
+  board chapters; owner's open calls in acom/STATUS.md Now.
+- **Earlier, December 5, 2026, later (Claude Code, Opus 5.5), committed d48a5a55:** live swap + ledger
   with both blocks (the live swap had only ever swapped the hero). Fixed two live-only bugs
   (heading under Milo's section background; posters loading at page start). Desktop: ours 35-60
   ms later, not the category router (three-arm run), likeliest the shared sheet in the head;

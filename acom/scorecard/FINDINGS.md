@@ -5,6 +5,27 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-05 (evening) · is it the shared sheet's head link?
+
+Desktop, 20 loads per arm, four arms interleaved (`--arms=milo,ours,milo+head,ours-inline`).
+
+| Arm | Hero on screen, median | Against Milo's blocks |
+|---|---|---|
+| Milo's blocks | 448 ms | — |
+| Ours (shared sheet linked in the head) | 473 ms | +21 ms, no measurable difference (range -33 to 88) |
+| Milo's blocks + our head link | 486 ms | +42 ms, at the edge (range -4 to 94, p 0.058) |
+| Ours, shared sheet written into the head (no request) | 464 ms | +25 ms, no measurable difference |
+
+- **In this run nothing is a measurable difference**, ours included. Across today's six desktop
+  runs ours was 21 to 60 ms later; the gap is at the edge of what 20 loads can resolve.
+- **The head link is the likeliest contributor:** adding it to Milo's own page slowed Milo's hero
+  by about as much as the gap (42 ms), close to measurable.
+- **The download isn't the cost:** writing the sheet into the head made no difference against
+  linking it (-4 ms). If the sheet costs anything, it is its 4.2 KB of CSS before first paint, not
+  the round trip.
+- **To settle it:** more loads (60 per arm narrows the range to about ±30 ms), or a smaller
+  sheet in the head (only what the first screen needs).
+
 ## 2026-12-05 · live swap with both blocks, and the ledger again
 
 The live homepage, 20 loads per arm, interleaved, headed Chrome (`node scorecard/live-swap.mjs`).

@@ -233,7 +233,14 @@ async function load(browser, arm, vpName, content, shot) {
     if (req.resourceType() === 'document' && url.split('?')[0] === URL_HOME) {
       const res = await route.fetch();
       let body = AS_AUTHORED ? await res.text() : replaceBlock(await res.text(), content.html);
-      if (arm.startsWith('ours')) body = withShared(body);
+      // The shared sheet's cost, tested from both sides (2026-12-05): 'milo+head' is Milo's blocks
+      // with our head link added; 'ours-inline' is ours with the sheet written into the head as a
+      // <style> (no request).
+      if (arm === 'ours-inline') {
+        const vp = body.match(/<meta[^>]+name="viewport"[^>]*>/)?.[0];
+        const tag = `<style>${SHARED_CSS}</style>`;
+        body = vp ? body.replace(vp, `${vp}${tag}`) : body.replace('<head>', `<head>${tag}`);
+      } else if (arm.startsWith('ours') || arm === 'milo+head') body = withShared(body);
       if (arm.endsWith('+hint')) {
         // What a page build that knows the first slide could write into the head: fetch the hero's
         // first picture first. Not something a Milo block can do on its own.
@@ -256,6 +263,11 @@ async function load(browser, arm, vpName, content, shot) {
     // Arm 'ours-hero': our hero, Milo's category router, in the same run as the others.
     const heroOnly = HERO_ONLY || arm === 'ours-hero';
     if ((heroOnly || !arm.startsWith('ours')) && CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
+    if (arm === 'milo+head' && url.split('?')[0].endsWith(SHARED_PATH)) {
+      const res = await route.fetch();
+      await res.body();
+      return route.fulfill({ status: 200, contentType: 'text/css', body: SHARED_CSS });
+    }
     if (arm.startsWith('ours')) {
       // Our files travel the same road as Milo's: the real request to adobe.com goes out and comes
       // back, and only then is its body swapped for ours. Same network cost, our bytes.
@@ -424,7 +436,7 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
     summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);

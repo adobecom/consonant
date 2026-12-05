@@ -592,3 +592,14 @@ block, each with a contract; this block went straight from the product lockup to
 - **Ledger:** whole page 111.0 vs 107.3 KB of CSS; block 2.5 vs 3.0 KB; shared 4.2 KB. Detail and
   table: scorecard/FINDINGS.md 2026-12-05.
 - Checks: motion 13/13, 16/16, floor holds, Storybook check holds, overlays unchanged.
+
+## 24. The desktop delay: the head link? (2026-12-05)
+
+- **Who asked:** the owner ("test without the head link").
+- Two arms in `scorecard/live-swap.mjs`: `milo+head` (Milo's blocks plus our shared-sheet link)
+  and `ours-inline` (the sheet written into the head, no request). Desktop, 20 loads, four arms.
+- **Result:** Milo 448, ours 473 (+21, noise), Milo + our link 486 (+42, p 0.058), ours inline
+  464 (+25, noise; -4 against linked). The gap is at the edge of what 20 loads resolve. The head
+  link is the likeliest contributor (it slows Milo's own page about as much); the request itself
+  is not the cost. Not the category router (entry 23). Open: 60 loads per arm, or a smaller head
+  sheet. Detail: scorecard/FINDINGS.md.

@@ -50,7 +50,10 @@ Spectrum token it points at. On a page, load it after each atom's
   page start (now within a screen of view, as Milo's lazy pictures). Results: phone no measurable
   difference; desktop ours 35-60 ms later in 4 of 5 runs, not the category router (three-arm run),
   first paint moves too, likeliest the shared sheet in the head. Ledger 111.0 vs 107.3 KB.
-  **Next:** an arm without the head link to test that; then board chapters.
+  Committed d48a5a55. Then (uncommitted, WORKLOG 24): arms `milo+head` and `ours-inline`. Desktop
+  20 loads: Milo 448, ours 473 (noise), Milo + our head link 486 (+42, p 0.058), ours inline 464.
+  The gap is at the edge of 20 loads; the head link is the likeliest contributor, not the
+  request. **Open:** 60 loads per arm, or a smaller head sheet (owner). **Next:** board chapters.
 
 - **Category router, speed in the lab (2026-12-05, uncommitted; WORKLOG 22).** Scroll: desktop
   45.9 vs Milo 51.4 ms, phone 393.8 vs 1,720.5; hover (each card opened) 269.5 vs 317.2; page
