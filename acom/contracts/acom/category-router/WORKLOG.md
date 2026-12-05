@@ -617,3 +617,15 @@ block, each with a contract; this block went straight from the product lockup to
   links the sheet in the head. **Open (owner, then platform through Mariah):** make one-file the
   way the sheet ships.
 - Board 8.5 and 8.6 updated. FINDINGS 2026-12-05 (night).
+
+## 26. The shared sheet ships with the first block (2026-12-05)
+
+- **Who asked:** the owner ("ship the sheet with the first block").
+- The hero's Milo CSS carries the sheet; every block's decorate checks for `--acom-shared` and loads
+  the standalone file once if no block brought it. Test pages, live swap and ledger dropped the
+  head link; arm `ours+head` keeps the old setup to compare.
+- This block's Milo JS is exactly at budget (2835 B) after `splitAlt` became `altVideo`.
+- Live, 60 loads, as built: desktop 568 against Milo's 586 ms, phone 862 against 915; neither
+  measurable. The claim holds for what ships. FINDINGS 2026-12-05 (late night).
+- Open: the hero's CSS-budget warning now reads its own styles only (2572 / 2385); with the sheet
+  the file is 6303 B gzip. Whether the budget should count the carried sheet is the owner's call.

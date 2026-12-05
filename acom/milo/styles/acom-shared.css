@@ -1,4 +1,5 @@
-/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. Link it in the page head, before any acom block. */
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. The first block on the page carries it in its own CSS; any other block loads this file once if it isn't there. */
+:root { --acom-shared: 1; }
 :root {
   --s2-corner-radius-800: 16px;
   --s2-gray-1000: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));

@@ -29,11 +29,8 @@ function el(tag, attrs = {}, html = '') {
   return node;
 }
 
-/** "https://…/x.mp4 | A woman runner…" -> { video: 'https://…/x.mp4', text: 'A woman runner…' } */
-export function splitAlt(alt = '') {
-  const [first, ...rest] = alt.split(' | ');
-  return /\.mp4(\?|$)/.test(first.trim()) ? { video: first.trim(), text: rest.join(' | ').trim() } : { video: null, text: alt.trim() };
-}
+/** "https://…/x.mp4 | A woman runner…" -> 'https://…/x.mp4'; an alt with no video URL -> null. */
+export const altVideo = (alt = '') => /^\s*(\S+\.mp4(\?\S*)?)\s*(\||$)/.exec(alt)?.[1] ?? null;
 
 /** One authored row -> the parts of a card. Pure: reads, never changes the row. */
 export function readRow(row) {
@@ -51,7 +48,6 @@ export function readRow(row) {
   const posterLink = right?.querySelector('a[data-video-poster]');
   const posterHtml = posterLink ? Object.assign(document.createElement('template'), { innerHTML: posterLink.dataset.videoPoster }).content : null;
   const img = right?.querySelector('img') ?? posterHtml?.querySelector('img');
-  const alt = splitAlt(img?.getAttribute('alt') ?? '');
   return {
     icon: iconImg?.getAttribute('src') ?? iconLink?.getAttribute('href') ?? null,
     category: before.map((p) => p.textContent.trim()).join(' ').trim(),
@@ -60,7 +56,7 @@ export function readRow(row) {
     href: linkP?.querySelector('a')?.getAttribute('href') ?? null,
     poster: video?.getAttribute('poster') ?? img?.getAttribute('src') ?? null,
     video: video?.dataset.videoSource ?? video?.querySelector('source')?.getAttribute('src')
-      ?? right?.querySelector('a[href$=".mp4"]')?.getAttribute('href') ?? alt.video,
+      ?? right?.querySelector('a[href$=".mp4"]')?.getAttribute('href') ?? altVideo(img?.getAttribute('alt')),
   };
 }
 

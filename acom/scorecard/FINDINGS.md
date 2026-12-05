@@ -5,6 +5,23 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-05 (late night) · the sheet ships with the first block; the claim holds for the build
+
+Owner's call: the shared sheet ships inside the hero's CSS (defs milo["carries-shared-sheet"]),
+with no head link; every block checks for it and loads /styles/acom-shared.css once if missing.
+Live homepage, 60 loads per arm, the build as shipped:
+
+| Hero on screen, median of 60 | Milo's blocks | Ours, as built |
+|---|---|---|
+| Desktop | 586 ms | 568 ms (range -59 to 27) |
+| Phone (4x slower CPU) | 915 ms | 862 ms (range -107 to 15) |
+| Layout shift | 0 | 0 |
+
+- **No measurable difference at either width.** The claim now describes what ships.
+- Category router JS for Milo is exactly at budget (2835 / 2835 B): the guard cost about 140 B;
+  splitAlt became altVideo (the alt's text was never used) to make room.
+- The live test's shim had to accept `async` decorate; the first check drew nothing of ours.
+
 ## 2026-12-05 (night) · the claim: no measurable speed cost on the live homepage
 
 The live homepage, 60 loads per arm, arms interleaved, headed Chrome, both blocks swapped.

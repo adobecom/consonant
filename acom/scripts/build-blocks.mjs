@@ -25,6 +25,11 @@ const PKG = fileURLToPath(new URL('../', import.meta.url));
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const gz = (text) => gzipSync(Buffer.from(text), { level: 9 }).length;
 /** Whole-line JS comments out: block comments that start a line and line comments alone on a line. */
+// The shared sheet ships with the first block on the page (2026-12-05, owner; scorecard FINDINGS):
+// the block whose defs say milo["carries-shared-sheet"] (the hero) starts its CSS file with it, and
+// every block checks for it before drawing, loading the standalone file once when no block brought
+// it (a page without the hero). The sheet marks itself with --acom-shared.
+export const SHARED_GUARD = "const acomShared=()=>getComputedStyle(document.body).getPropertyValue('--acom-shared')||(window.acomShared??=new Promise(r=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('../../styles/acom-shared.css',import.meta.url),onload:r,onerror:r}))));";
 export const stripJsComments = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\n{3,}/g, '\n\n');
 const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
 
@@ -188,7 +193,7 @@ export function build() {
     const blockBody = stripJsComments(js).replace(/^import .*\n/gm, '').replace(/^export default function/m, 'function').replace(/^export (const|function)/gm, '$1');
     if (/^(import|export) /m.test(blockBody)) refused.push('the block has imports or exports the bundle does not understand');
     const milo = {
-      [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\nexport default function decorate(el) {\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
+      [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\n${SHARED_GUARD}\n\nexport default async function decorate(el) {\n  await acomShared();\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
       [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}'s own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */\n${blockCss}\n`,
     };
     // What a Milo page loads is what is weighed: the bundle, atoms included, against Milo's file.
@@ -198,7 +203,7 @@ export function build() {
     for (const k of ['js', 'css']) { const n = gz(milo[`${name}.${k}`]); const max = budget[`${k}-gzip-bytes`]?.max; if (max != null && n > max) (k === 'js' ? refused : warnings).push(`the ${k.toUpperCase()} a Milo page loads (${name}.${k}, atoms included) is ${n} B gzip, over the budget of ${max}`); }
     const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-one-file': gz(trimmed.css), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
     results.push({
-      slug, refused, warnings, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
+      slug, carriesShared: !!contract.milo?.['carries-shared-sheet'], refused, warnings, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
       report: { slug, atoms, milo: { name, ...miloSize }, size, budget: Object.fromEntries(Object.keys(size).map((k) => [k, budget[k]?.max ?? null])), withAtoms: { 'js-gzip-bytes': size['js-gzip-bytes'] + atomJs, 'css-gzip-bytes': size['css-gzip-bytes'] + atomCss + gz(tokensCss) }, unmeasured: Object.entries(budget).filter(([, b]) => b.max == null).map(([k]) => k), 'own-pieces-without-proof': unproven(contract.pieces), refused },
     });
   }
@@ -237,7 +242,7 @@ export function sharedSheet(parts) {
       root.set(name, value);
     }
   }
-  const css = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. Link it in the page head, before any acom block. */\n:root {\n${[...root].map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n${rules.join('\n')}\n`;
+  const css = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. The first block on the page carries it in its own CSS; any other block loads this file once if it isn't there. */\n:root {\n${[...root].map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n${rules.join('\n')}\n`;
   return { css, refused };
 }
 
@@ -273,7 +278,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const m of shared.refused) { bad++; console.log(`  REFUSED shared sheet: ${m}`); }
   for (const r of built) for (const x of repeats({ shared: shared.css, block: r.milo[`${r.miloName}.css`] })) { bad++; console.log(`  REFUSED ${r.slug}: ${x.name} is defined in both the shared sheet and the block`); }
   mkdirSync(join(PKG, 'milo/styles'), { recursive: true });
-  writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), shared.css);
+  const marked = shared.css.replace(/^(\/\*[\s\S]*?\*\/\n)/, '$1:root { --acom-shared: 1; }\n');
+  writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), marked);
+  // The block that is always first on a page carries the shared sheet at the top of its own CSS file:
+  // Milo waits for that file before showing the page anyway, so the sheet adds no wait of its own
+  // (a link in the head did: desktop +57 ms, live, 60 loads).
+  for (const r of built.filter((b) => b.carriesShared)) {
+    const file = join(PKG, 'milo/blocks', r.miloName, `${r.miloName}.css`);
+    const own = readFileSync(file, 'utf8');
+    writeFileSync(file, `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${r.miloName} carries adobe.com's shared Spectrum 2 sheet first (the first block on the page brings it; the others check for it), then its own styles. */\n${marked.replace(/^\/\*[\s\S]*?\*\/\n/, '')}\n${own}`);
+    console.log(`  ${r.miloName}.css carries the shared sheet: ${gz(readFileSync(file, 'utf8'))} B gzip in all`);
+  }
   const sharedGz = gz(shared.css);
   writeFileSync(join(PKG, 'generated/blocks/shared.report.json'), `${JSON.stringify({ 'css-gzip-bytes': sharedGz, blocks: built.map((r) => r.slug) }, null, 2)}\n`);
   console.log(`SHARED milo/styles/acom-shared.css  ${sharedGz} B gzip, for ${built.length} block(s)`);

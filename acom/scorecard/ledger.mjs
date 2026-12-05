@@ -84,7 +84,7 @@ async function load(browser, arm, vpName, content) {
     if (req.resourceType() === 'document' && url.split('?')[0] === URL_HOME) {
       const res = await route.fetch();
       const body = replaceBlock(await res.text(), content.html);
-      return route.fulfill({ response: res, body: arm === 'ours' ? withShared(body) : body });
+      return route.fulfill({ response: res, body });
     }
     if (arm === 'ours' && url.split('?')[0].endsWith(SHARED_PATH)) return route.fulfill({ status: 200, contentType: 'text/css', body: SHARED_CSS });
     if (arm === 'ours') {

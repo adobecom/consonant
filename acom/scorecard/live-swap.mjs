@@ -41,6 +41,9 @@ const AS_AUTHORED = process.argv.includes('--as-authored');
 
 const OUR_JS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.js'), 'utf8');
 export const OUR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-router-marquee/acom-router-marquee.css'), 'utf8');
+// The hero's CSS as built carries the shared sheet first (2026-12-05); its own styles alone, for the
+// arms that test the earlier setups (sheet linked in the head, or written into it).
+export const OUR_OWN_CSS = OUR_CSS.slice(OUR_CSS.indexOf('/* Built', 10));
 // adobe.com's shared Spectrum 2 layer, linked in the head as it must be (scorecard/FINDINGS 2026-12-03).
 export const SHARED_CSS = readFileSync(join(PKG, 'milo/styles/acom-shared.css'), 'utf8');
 export const SHARED_PATH = '/acom/styles/acom-shared.css';
@@ -49,14 +52,14 @@ export const SHARED_LINK = `<link rel="stylesheet" href="${SHARED_PATH}">`;
 export const withShared = (html) => { const vp = html.match(/<meta[^>]+name="viewport"[^>]*>/)?.[0]; return vp ? html.replace(vp, `${vp}${SHARED_LINK}`) : html.replace('<head>', `<head>${SHARED_LINK}`); };
 // Milo imports <block>.js and calls its default export with the block element.
 // One file, as it would ship: our bundle, with Milo's entry point added.
-export const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default function decorate\b/, 'function decorate')}
+export const SHIM = `${process.env.SWAP_DEBUG ? 'window.__t = { evalStart: performance.now() };' : ''}${OUR_JS.replace(/export default (async )?function decorate\b/, "$1function decorate")}
 export default function __acomInit(el) { ${process.env.SWAP_DEBUG ? 'window.__preInit = el.innerHTML; window.__t.initStart = performance.now(); try { el.classList.add("acom-router-marquee"); return decorate(el); } finally { window.__t.initEnd = performance.now(); }' : 'el.classList.add(\'acom-router-marquee\'); return decorate(el);'} }\n`;
 
 // The category router (Milo's elastic-carousel, in the everything-you-need fragment): Milo's own
 // block files are answered with ours, the same way.
 const CR_JS = readFileSync(join(PKG, 'milo/blocks/acom-category-router/acom-category-router.js'), 'utf8');
 export const CR_CSS = readFileSync(join(PKG, 'milo/blocks/acom-category-router/acom-category-router.css'), 'utf8');
-export const CR_SHIM = `${CR_JS.replace(/export default function decorate\b/, 'function decorate')}
+export const CR_SHIM = `${CR_JS.replace(/export default (async )?function decorate\b/, "$1function decorate")}
 export default function __acomInit(el) { el.classList.add('acom-category-router'); return decorate(el); }\n`;
 export const CR_FILES = { js: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.js/, css: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.css/ };
 
@@ -233,17 +236,15 @@ async function load(browser, arm, vpName, content, shot) {
     if (req.resourceType() === 'document' && url.split('?')[0] === URL_HOME) {
       const res = await route.fetch();
       let body = AS_AUTHORED ? await res.text() : replaceBlock(await res.text(), content.html);
-      // The shared sheet's cost, tested from both sides (2026-12-05): 'milo+head' is Milo's blocks
-      // with our head link added; 'ours-inline' is ours with the sheet written into the head as a
-      // <style> (no request).
+      // How the shared sheet loads. 'ours' is as built: the hero's CSS carries it, no head link.
+      // Earlier setups, kept to compare (2026-12-05): 'ours+head' links it in the head, as built
+      // before; 'ours-inline' writes it into the head as a <style>; 'milo+head' is Milo's blocks with
+      // our head link added.
       if (arm === 'ours-inline') {
         const vp = body.match(/<meta[^>]+name="viewport"[^>]*>/)?.[0];
         const tag = `<style>${SHARED_CSS}</style>`;
         body = vp ? body.replace(vp, `${vp}${tag}`) : body.replace('<head>', `<head>${tag}`);
-      } else if (arm === 'ours-onefile') {
-        // No head link: the shared sheet travels inside the hero's own CSS file (below), which Milo
-        // waits for before showing the page anyway.
-      } else if (arm.startsWith('ours') || arm === 'milo+head') body = withShared(body);
+      } else if (arm === 'ours+head' || arm === 'milo+head') body = withShared(body);
       if (arm.endsWith('+hint')) {
         // What a page build that knows the first slide could write into the head: fetch the hero's
         // first picture first. Not something a Milo block can do on its own.
@@ -287,7 +288,7 @@ async function load(browser, arm, vpName, content, shot) {
         const res = await route.fetch();
         await res.body();
         const headers = Object.fromEntries(Object.entries(res.headers()).filter(([k]) => !/^(content-length|content-encoding|content-type|etag|last-modified)$/i.test(k)));
-        return route.fulfill({ status: 200, headers, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : (arm === 'ours-onefile' ? `${SHARED_CSS}\n${OUR_CSS}` : OUR_CSS) });
+        return route.fulfill({ status: 200, headers, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SHIM : (arm === 'ours+head' || arm === 'ours-inline' ? OUR_OWN_CSS : OUR_CSS) });
       }
       // The category router too (from 2026-12-05; before, only the hero was swapped here, though the
       // ledger swapped both). Same road: Milo's elastic-carousel files are fetched, then answered with
@@ -444,7 +445,7 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours-onefile', 'milo'], ['ours', 'ours-onefile'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+head', 'milo'], ['ours', 'ours+head'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
     summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);

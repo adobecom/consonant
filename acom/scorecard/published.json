@@ -1,739 +1,20 @@
 {
-  "at": "2026-12-03T20:29:52.025Z",
-  "commit": "85d133c0",
+  "at": "2026-12-05T20:16:33.589Z",
+  "commit": "5ce9fc5f",
   "dirty": true,
   "branch": "acom/router-marquee",
   "machine": "darwin arm64, node v24.22.1",
   "runs": 5,
-  "seconds": 1528,
+  "seconds": 43,
   "counts": {
-    "pass": 51,
-    "fail": 5,
-    "info": 47,
-    "notRun": 2,
-    "regressed": 2,
+    "pass": 16,
+    "fail": 2,
+    "info": 7,
+    "notRun": 0,
+    "regressed": 0,
     "errors": 0
   },
   "results": [
-    {
-      "id": "accessibility",
-      "title": "Accessibility",
-      "what": "axe-core WCAG 2.2 A/AA on the block, at both widths. Rule: no serious or critical problems, and no more problems than Milo's own block.",
-      "metrics": [
-        {
-          "check": "accessibility",
-          "id": "axe-severe-desktop",
-          "label": "Serious or critical problems (desktop)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "zero",
-          "slack": 0,
-          "status": "pass",
-          "note": "",
-          "previous": 0
-        },
-        {
-          "check": "accessibility",
-          "id": "axe-all-desktop",
-          "label": "All axe problems (desktop)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0,
-          "status": "pass",
-          "note": "ours: none · Milo: none",
-          "previous": 0
-        },
-        {
-          "check": "accessibility",
-          "id": "axe-severe-phone",
-          "label": "Serious or critical problems (phone)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "zero",
-          "slack": 0,
-          "status": "pass",
-          "note": "",
-          "previous": 0
-        },
-        {
-          "check": "accessibility",
-          "id": "axe-all-phone",
-          "label": "All axe problems (phone)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0,
-          "status": "pass",
-          "note": "ours: none · Milo: none",
-          "previous": 0
-        }
-      ]
-    },
-    {
-      "id": "field",
-      "title": "Live adobe.com homepage: field and remote lab (Milo today)",
-      "what": "Real Chrome visits from the Chrome UX Report (75th percentile, 28 days) and Lighthouse run by PageSpeed Insights on Google's servers. Milo as it ships, whole page. The baseline the rebuild must beat once live; tracked, not judged.",
-      "metrics": [
-        {
-          "check": "field",
-          "id": "largest_contentful_paint-home-phone",
-          "label": "Largest contentful paint, real visits, homepage (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 3477,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "interaction_to_next_paint-home-phone",
-          "label": "Interaction to next paint, real visits, homepage (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 253,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "cumulative_layout_shift-home-phone",
-          "label": "Layout shift, real visits, homepage (phone)",
-          "unit": "",
-          "ours": null,
-          "milo": 0.28,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "first_contentful_paint-home-phone",
-          "label": "First contentful paint, real visits, homepage (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 3351,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "experimental_time_to_first_byte-home-phone",
-          "label": "Time to first byte, real visits, homepage (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 834,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "largest_contentful_paint-home-desktop",
-          "label": "Largest contentful paint, real visits, homepage (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 2115,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "interaction_to_next_paint-home-desktop",
-          "label": "Interaction to next paint, real visits, homepage (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 104,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "cumulative_layout_shift-home-desktop",
-          "label": "Layout shift, real visits, homepage (desktop)",
-          "unit": "",
-          "ours": null,
-          "milo": 0.05,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "first_contentful_paint-home-desktop",
-          "label": "First contentful paint, real visits, homepage (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 2011,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "experimental_time_to_first_byte-home-desktop",
-          "label": "Time to first byte, real visits, homepage (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 462,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "largest_contentful_paint-origin-phone",
-          "label": "Largest contentful paint, real visits, all of www.adobe.com (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 3217,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "interaction_to_next_paint-origin-phone",
-          "label": "Interaction to next paint, real visits, all of www.adobe.com (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 243,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "cumulative_layout_shift-origin-phone",
-          "label": "Layout shift, real visits, all of www.adobe.com (phone)",
-          "unit": "",
-          "ours": null,
-          "milo": 0.07,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "first_contentful_paint-origin-phone",
-          "label": "First contentful paint, real visits, all of www.adobe.com (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 3121,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, poor. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "experimental_time_to_first_byte-origin-phone",
-          "label": "Time to first byte, real visits, all of www.adobe.com (phone)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 1226,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "largest_contentful_paint-origin-desktop",
-          "label": "Largest contentful paint, real visits, all of www.adobe.com (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 2172,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "interaction_to_next_paint-origin-desktop",
-          "label": "Interaction to next paint, real visits, all of www.adobe.com (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 107,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "cumulative_layout_shift-origin-desktop",
-          "label": "Layout shift, real visits, all of www.adobe.com (desktop)",
-          "unit": "",
-          "ours": null,
-          "milo": 0.05,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "first_contentful_paint-origin-desktop",
-          "label": "First contentful paint, real visits, all of www.adobe.com (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 1880,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, needs improvement. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "experimental_time_to_first_byte-origin-desktop",
-          "label": "Time to first byte, real visits, all of www.adobe.com (desktop)",
-          "unit": "ms",
-          "ours": null,
-          "milo": 638,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "75th percentile, good. 2026-11-04 to 2026-12-01.",
-          "labels": {
-            "ours": "Ours (not live)",
-            "milo": "adobe.com today"
-          },
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-phone",
-          "label": "Lighthouse on Google's servers (phone)",
-          "unit": "",
-          "ours": null,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "not-run",
-          "note": "not run: PageSpeed Insights 502 <!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 502 (",
-          "previous": null
-        },
-        {
-          "check": "field",
-          "id": "psi-desktop",
-          "label": "Lighthouse on Google's servers (desktop)",
-          "unit": "",
-          "ours": null,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "not-run",
-          "note": "not run: PageSpeed Insights 502 <!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 502 (",
-          "previous": null
-        }
-      ]
-    },
-    {
-      "id": "gates",
-      "title": "Existing checks",
-      "what": "The checks acom already runs, each pass or fail.",
-      "metrics": [
-        {
-          "check": "gates",
-          "id": "contracts",
-          "label": "Contracts derive and match the golden schema",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "SKIP   acom.router-marquee (tier block: the defs are the contract)",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "unit-tests",
-          "label": "acom unit tests",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "ℹ pass 47, ℹ fail 0",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "floor",
-          "label": "Accessibility and behavior floor: 10 items kept from production",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "Router marquee: all 10 floor items hold at both widths.",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "trim",
-          "label": "Trimmed CSS paints the same as untrimmed (hover, press, focus, light, dark)",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "Trim: no difference across 7826 element snapshots (rest, a slide change, and hover, press and keyboard focus on four controls; 2 widths; light and dark). CSS 8926 B to 5524 B gzip.",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "motion",
-          "label": "Every motion value is a token and matches Figma",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "Motion: 16 of 16 hold.",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "atoms",
-          "label": "adobe.com atom overrides match Milo, light and dark",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "Every override matches Milo, in light and dark.",
-          "previous": true
-        },
-        {
-          "check": "gates",
-          "id": "storybook",
-          "label": "Every adobe.com story renders inside the full Storybook",
-          "unit": "",
-          "ours": true,
-          "milo": null,
-          "rule": "pass",
-          "slack": 0,
-          "status": "pass",
-          "note": "All 12 adobe.com stories hold inside the full Storybook. Pictures in generated/storybook/.",
-          "previous": true
-        }
-      ]
-    },
-    {
-      "id": "lighthouse",
-      "title": "Lighthouse on our machine (local lab)",
-      "what": "Google Lighthouse, run here on both harness pages, simulated slow phone and desktop, median of 5. Rule: our score no lower than Milo's own, within 3 points; timings no worse, within 10%.",
-      "metrics": [
-        {
-          "check": "lighthouse",
-          "id": "score-phone",
-          "label": "Performance score (phone)",
-          "unit": "",
-          "ours": 98,
-          "milo": 98,
-          "rule": "lte",
-          "slack": 0,
-          "status": "pass",
-          "note": "Lighthouse 13.7.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
-          "previous": 98
-        },
-        {
-          "check": "lighthouse",
-          "id": "a11y-phone",
-          "label": "Accessibility score (phone)",
-          "unit": "",
-          "ours": 100,
-          "milo": 94,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Higher is better.",
-          "previous": 100
-        },
-        {
-          "check": "lighthouse",
-          "id": "bp-phone",
-          "label": "Best-practices score (phone)",
-          "unit": "",
-          "ours": 96,
-          "milo": 96,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Higher is better. Both pages carry the same harness errors.",
-          "previous": 96
-        },
-        {
-          "check": "lighthouse",
-          "id": "lcp-phone",
-          "label": "Largest contentful paint, simulated (phone)",
-          "unit": "ms",
-          "ours": 1832,
-          "milo": 1838,
-          "rule": "lte",
-          "slack": 184,
-          "status": "pass",
-          "note": "",
-          "previous": 1828
-        },
-        {
-          "check": "lighthouse",
-          "id": "tbt-phone",
-          "label": "Blocking time, simulated (phone)",
-          "unit": "ms",
-          "ours": 12,
-          "milo": 12,
-          "rule": "lte",
-          "slack": 20,
-          "status": "pass",
-          "note": "",
-          "previous": 22
-        },
-        {
-          "check": "lighthouse",
-          "id": "cls-phone",
-          "label": "Layout shift (phone)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Lighthouse desktop is 1350px wide, between our usual widths.",
-          "previous": 0
-        },
-        {
-          "check": "lighthouse",
-          "id": "si-phone",
-          "label": "Speed index, simulated (phone)",
-          "unit": "ms",
-          "ours": 1832,
-          "milo": 1838,
-          "rule": "lte",
-          "slack": 184,
-          "status": "pass",
-          "note": "",
-          "previous": 1828
-        },
-        {
-          "check": "lighthouse",
-          "id": "score-desktop",
-          "label": "Performance score (desktop)",
-          "unit": "",
-          "ours": 100,
-          "milo": 100,
-          "rule": "lte",
-          "slack": 0,
-          "status": "pass",
-          "note": "Lighthouse 13.7.0. Higher is better. Rule: no lower than Milo's own, within 3 points.",
-          "previous": 100
-        },
-        {
-          "check": "lighthouse",
-          "id": "a11y-desktop",
-          "label": "Accessibility score (desktop)",
-          "unit": "",
-          "ours": 100,
-          "milo": 100,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Higher is better.",
-          "previous": 100
-        },
-        {
-          "check": "lighthouse",
-          "id": "bp-desktop",
-          "label": "Best-practices score (desktop)",
-          "unit": "",
-          "ours": 96,
-          "milo": 96,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Higher is better. Both pages carry the same harness errors.",
-          "previous": 96
-        },
-        {
-          "check": "lighthouse",
-          "id": "lcp-desktop",
-          "label": "Largest contentful paint, simulated (desktop)",
-          "unit": "ms",
-          "ours": 160,
-          "milo": 160,
-          "rule": "lte",
-          "slack": 16,
-          "status": "pass",
-          "note": "",
-          "previous": 160
-        },
-        {
-          "check": "lighthouse",
-          "id": "tbt-desktop",
-          "label": "Blocking time, simulated (desktop)",
-          "unit": "ms",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 20,
-          "status": "pass",
-          "note": "",
-          "previous": 0
-        },
-        {
-          "check": "lighthouse",
-          "id": "cls-desktop",
-          "label": "Layout shift (desktop)",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Lighthouse desktop is 1350px wide, between our usual widths.",
-          "previous": 0
-        },
-        {
-          "check": "lighthouse",
-          "id": "si-desktop",
-          "label": "Speed index, simulated (desktop)",
-          "unit": "ms",
-          "ours": 160,
-          "milo": 391,
-          "rule": "lte",
-          "slack": 39,
-          "status": "pass",
-          "note": "",
-          "previous": 160
-        }
-      ]
-    },
     {
       "id": "performance",
       "title": "Performance",
@@ -744,40 +25,39 @@
           "id": "main-thread-desktop",
           "label": "All main-thread work while loading (desktop)",
           "unit": "ms",
-          "ours": 51,
-          "milo": 45,
+          "ours": 50.2,
+          "milo": 49.8,
           "rule": "lte",
-          "slack": 4.5,
-          "status": "fail",
+          "slack": 5,
+          "status": "pass",
           "note": "Script, style, layout and everything else the page did until it was ready, plus 1.5 s. The fairest single number.",
-          "previous": 46.7,
-          "regressed": "was passing"
+          "previous": 51.3
         },
         {
           "check": "performance",
           "id": "script-desktop",
           "label": "…of which script (desktop)",
           "unit": "ms",
-          "ours": 2.7,
-          "milo": 3.6,
+          "ours": 2.8,
+          "milo": 3.8,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 2.5
+          "previous": 2.9
         },
         {
           "check": "performance",
           "id": "lcp-desktop",
           "label": "Largest contentful paint (desktop)",
           "unit": "ms",
-          "ours": 52,
-          "milo": 52,
+          "ours": 56,
+          "milo": 60,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
           "note": "",
-          "previous": 52
+          "previous": 56
         },
         {
           "check": "performance",
@@ -810,8 +90,8 @@
           "id": "interaction-desktop",
           "label": "Pause control: input to next paint (desktop)",
           "unit": "ms",
-          "ours": 56,
-          "milo": 64,
+          "ours": 48,
+          "milo": 56,
           "rule": "lte",
           "slack": 16,
           "status": "pass",
@@ -823,39 +103,39 @@
           "id": "render-desktop",
           "label": "Style + layout, whole page (desktop)",
           "unit": "ms",
-          "ours": 16.5,
-          "milo": 11,
+          "ours": 14.5,
+          "milo": 12.4,
           "rule": "lte",
           "slack": 2,
           "status": "fail",
           "note": "",
-          "previous": 16
+          "previous": 14.8
         },
         {
           "check": "performance",
           "id": "style-desktop",
           "label": "…of which style recalculation (desktop)",
           "unit": "ms",
-          "ours": 10.2,
-          "milo": 3.3,
+          "ours": 11.5,
+          "milo": 3.9,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 9.8
+          "previous": 11.7
         },
         {
           "check": "performance",
           "id": "layout-desktop",
           "label": "…of which layout (desktop)",
           "unit": "ms",
-          "ours": 6.3,
-          "milo": 7.7,
+          "ours": 3.1,
+          "milo": 8.4,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 6.2
+          "previous": 3.1
         },
         {
           "check": "performance",
@@ -888,13 +168,26 @@
           "id": "block-bytes",
           "label": "Block JS + CSS, gzip",
           "unit": "B",
-          "ours": 19363,
+          "ours": 15574,
           "milo": 16186,
           "rule": "lte",
           "slack": 0,
-          "status": "fail",
-          "note": "Not like for like yet. Ours carries its own button, action button, progress bar and lockup CSS and the tokens they use. Milo's block leans on button and token CSS in Milo's global styles.css, which every page already loads and this line does not count.",
-          "previous": 15583
+          "status": "pass",
+          "note": "The block's own files, like for like: Spectrum 2, the shared parts (button, action button, progress bar, lockup) and the semantic layer are in the shared sheet below, as Milo's block leans on Milo's site-wide styles.css. Neither shared file is counted here.",
+          "previous": 15574
+        },
+        {
+          "check": "performance",
+          "id": "shared-bytes",
+          "label": "Shared Spectrum 2 sheet, gzip",
+          "unit": "B",
+          "ours": null,
+          "milo": null,
+          "rule": "info",
+          "slack": 0,
+          "status": "info",
+          "note": "acom-shared.css, linked in the page head, written once for every acom block. Milo's equivalent is its site-wide c2/styles.css (11.6 KB gzip on the live homepage, scorecard/ledger.mjs), which the page loads either way.",
+          "previous": null
         },
         {
           "check": "performance",
@@ -914,40 +207,39 @@
           "id": "main-thread-phone",
           "label": "All main-thread work while loading (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 188.8,
-          "milo": 168.9,
+          "ours": 217.6,
+          "milo": 199.8,
           "rule": "lte",
-          "slack": 16.9,
-          "status": "fail",
+          "slack": 20,
+          "status": "pass",
           "note": "Script, style, layout and everything else the page did until it was ready, plus 1.5 s. The fairest single number.",
-          "previous": 171.7,
-          "regressed": "was passing"
+          "previous": 212.8
         },
         {
           "check": "performance",
           "id": "script-phone",
           "label": "…of which script (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 10.5,
-          "milo": 12.4,
+          "ours": 11.8,
+          "milo": 15.4,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 8.9
+          "previous": 11.7
         },
         {
           "check": "performance",
           "id": "lcp-phone",
           "label": "Largest contentful paint (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 132,
-          "milo": 140,
+          "ours": 164,
+          "milo": 172,
           "rule": "lte",
           "slack": 50,
           "status": "pass",
           "note": "",
-          "previous": 128
+          "previous": 144
         },
         {
           "check": "performance",
@@ -980,8 +272,8 @@
           "id": "interaction-phone",
           "label": "Pause control: input to next paint (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 56,
-          "milo": 48,
+          "ours": 64,
+          "milo": 56,
           "rule": "lte",
           "slack": 16,
           "status": "pass",
@@ -993,39 +285,39 @@
           "id": "render-phone",
           "label": "Style + layout, whole page (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 59,
-          "milo": 43.2,
+          "ours": 60.4,
+          "milo": 52.6,
           "rule": "lte",
-          "slack": 4.3,
+          "slack": 5.3,
           "status": "fail",
           "note": "",
-          "previous": 55.8
+          "previous": 59.3
         },
         {
           "check": "performance",
           "id": "style-phone",
           "label": "…of which style recalculation (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 37.7,
-          "milo": 13.9,
+          "ours": 47.1,
+          "milo": 17.8,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 35.8
+          "previous": 47.5
         },
         {
           "check": "performance",
           "id": "layout-phone",
           "label": "…of which layout (phone, 4x slower CPU)",
           "unit": "ms",
-          "ours": 21.3,
-          "milo": 29.3,
+          "ours": 13.3,
+          "milo": 34.7,
           "rule": "info",
           "slack": 0,
           "status": "info",
           "note": "",
-          "previous": 20
+          "previous": 11.8
         },
         {
           "check": "performance",
@@ -1052,513 +344,6 @@
           "status": "pass",
           "note": "Both pages: Cannot read properties of null (reading 'insertAdjacentHTML'); error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js. Ours only: none.",
           "previous": 0
-        }
-      ]
-    },
-    {
-      "id": "stability",
-      "title": "Layout shift at every width",
-      "what": "Median layout shift of 5 loads at 8 widths from phone to wide desktop, for both blocks. Rule: ours under 0.1 (Google's \"good\") at every width, and no worse than Milo's own.",
-      "metrics": [
-        {
-          "check": "stability",
-          "id": "cls-390",
-          "label": "Layout shift at 390px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-768",
-          "label": "Layout shift at 768px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1024",
-          "label": "Layout shift at 1024px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1280",
-          "label": "Layout shift at 1280px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1350",
-          "label": "Layout shift at 1350px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1440",
-          "label": "Layout shift at 1440px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1600",
-          "label": "Layout shift at 1600px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        },
-        {
-          "check": "stability",
-          "id": "cls-1920",
-          "label": "Layout shift at 1920px",
-          "unit": "",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 0.01,
-          "status": "pass",
-          "note": "Median of 5. Worst load: ours 0, Milo's 0.",
-          "previous": 0
-        }
-      ]
-    },
-    {
-      "id": "tokens",
-      "title": "Current Milo: the S2A token sets (Rares's claim, MWPW-206973)",
-      "what": "About Milo as it is today, not acom (acom is Spectrum 2's tokens plus its own --acom-* layer). What Milo's own token sync would ship from each S2A set: bytes, tokens, page speed, pixels, and which value changes reach code Milo has. Rule: the full set no worse than the minimal set.",
-      "metrics": [
-        {
-          "check": "tokens",
-          "id": "sync-note",
-          "label": "How Milo's sync treats the 768px breakpoint",
-          "unit": "",
-          "ours": null,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "It moves the tablet tokens from the 1024 block to the 768 block in styles.css (the tablet fix). Its warning \"No matching @media rule in target for deps breakpoint 768px\" comes from its second pass, over s2a-tokens.css, which has no 768 block.",
-          "previous": null
-        },
-        {
-          "check": "tokens",
-          "id": "styles-bytes",
-          "label": "Milo styles.css after the sync, gzip",
-          "unit": "B",
-          "ours": 13674,
-          "milo": 12121,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Milo today: 11889 B.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 12173
-        },
-        {
-          "check": "tokens",
-          "id": "token-declarations",
-          "label": "Token declarations in styles.css",
-          "unit": "",
-          "ours": 727,
-          "milo": 496,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Milo today: 477.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 727
-        },
-        {
-          "check": "tokens",
-          "id": "changed-core",
-          "label": "Values that change from Milo today (css/core)",
-          "unit": "",
-          "ours": 1,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": ".dark --s2a-color-content-eyebrow: var(--s2a-color-transparent-white-48) → var(--s2a-color-transparent-white-64) (read in 1 place in Milo)",
-          "previous": 1
-        },
-        {
-          "check": "tokens",
-          "id": "changed-reached-core",
-          "label": "…of those, read by Milo's code (css/core)",
-          "unit": "",
-          "ours": 1,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "--s2a-color-content-eyebrow (1)",
-          "previous": 1
-        },
-        {
-          "check": "tokens",
-          "id": "added-core",
-          "label": "Tokens added over Milo today (css/core)",
-          "unit": "",
-          "ours": 32,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "24 of them read anywhere in Milo's code. A token nothing reads is never resolved by the browser.",
-          "previous": 32
-        },
-        {
-          "check": "tokens",
-          "id": "changed-dev",
-          "label": "Values that change from Milo today (css/dev)",
-          "unit": "",
-          "ours": 1,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": ".dark --s2a-color-content-eyebrow: var(--s2a-color-transparent-white-48) → var(--s2a-color-transparent-white-64) (read in 1 place in Milo)",
-          "previous": 1
-        },
-        {
-          "check": "tokens",
-          "id": "changed-reached-dev",
-          "label": "…of those, read by Milo's code (css/dev)",
-          "unit": "",
-          "ours": 1,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "--s2a-color-content-eyebrow (1)",
-          "previous": 1
-        },
-        {
-          "check": "tokens",
-          "id": "added-dev",
-          "label": "Tokens added over Milo today (css/dev)",
-          "unit": "",
-          "ours": 169,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "24 of them read anywhere in Milo's code. A token nothing reads is never resolved by the browser.",
-          "previous": 169
-        },
-        {
-          "check": "tokens",
-          "id": "lcp-desktop",
-          "label": "Largest contentful paint (desktop)",
-          "unit": "ms",
-          "ours": 52,
-          "milo": 52,
-          "rule": "lte",
-          "slack": 50,
-          "status": "pass",
-          "note": "Milo today: 52 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 56
-        },
-        {
-          "check": "tokens",
-          "id": "style-desktop",
-          "label": "Style + layout, whole page (desktop)",
-          "unit": "ms",
-          "ours": 11,
-          "milo": 10.9,
-          "rule": "lte",
-          "slack": 2,
-          "status": "pass",
-          "note": "Milo today: 10.3 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 11.1
-        },
-        {
-          "check": "tokens",
-          "id": "tbt-desktop",
-          "label": "Blocking time while loading (desktop)",
-          "unit": "ms",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 20,
-          "status": "pass",
-          "note": "Milo today: 0 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-dev-core-desktop",
-          "label": "Pixels that differ between css/dev and css/core (desktop)",
-          "unit": "%",
-          "ours": 0,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "The claim under test: does the full set change what people see, compared with the minimal one?",
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-core-now-desktop",
-          "label": "Pixels that change from Milo today with css/core (desktop)",
-          "unit": "%",
-          "ours": 0,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Any change here comes with the minimal set too (the tablet fix, the dark eyebrow).",
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "lcp-tablet",
-          "label": "Largest contentful paint (tablet)",
-          "unit": "ms",
-          "ours": 48,
-          "milo": 48,
-          "rule": "lte",
-          "slack": 50,
-          "status": "pass",
-          "note": "Milo today: 52 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 52
-        },
-        {
-          "check": "tokens",
-          "id": "style-tablet",
-          "label": "Style + layout, whole page (tablet)",
-          "unit": "ms",
-          "ours": 10.9,
-          "milo": 10.1,
-          "rule": "lte",
-          "slack": 2,
-          "status": "pass",
-          "note": "Milo today: 10.1 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 11.3
-        },
-        {
-          "check": "tokens",
-          "id": "tbt-tablet",
-          "label": "Blocking time while loading (tablet)",
-          "unit": "ms",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 20,
-          "status": "pass",
-          "note": "Milo today: 0 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-dev-core-tablet",
-          "label": "Pixels that differ between css/dev and css/core (tablet)",
-          "unit": "%",
-          "ours": 0,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "The claim under test: does the full set change what people see, compared with the minimal one?",
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-core-now-tablet",
-          "label": "Pixels that change from Milo today with css/core (tablet)",
-          "unit": "%",
-          "ours": 0.356,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Any change here comes with the minimal set too (the tablet fix, the dark eyebrow).",
-          "previous": 0.356
-        },
-        {
-          "check": "tokens",
-          "id": "lcp-phone",
-          "label": "Largest contentful paint (phone, 4x slower CPU)",
-          "unit": "ms",
-          "ours": 144,
-          "milo": 144,
-          "rule": "lte",
-          "slack": 50,
-          "status": "pass",
-          "note": "Milo today: 148 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 148
-        },
-        {
-          "check": "tokens",
-          "id": "style-phone",
-          "label": "Style + layout, whole page (phone, 4x slower CPU)",
-          "unit": "ms",
-          "ours": 44.1,
-          "milo": 41.4,
-          "rule": "lte",
-          "slack": 6.2,
-          "status": "pass",
-          "note": "Milo today: 41.3 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 43.4
-        },
-        {
-          "check": "tokens",
-          "id": "tbt-phone",
-          "label": "Blocking time while loading (phone, 4x slower CPU)",
-          "unit": "ms",
-          "ours": 0,
-          "milo": 0,
-          "rule": "lte",
-          "slack": 20,
-          "status": "pass",
-          "note": "Milo today: 0 ms.",
-          "labels": {
-            "ours": "css/dev 0.0.24",
-            "milo": "css/core 0.0.24"
-          },
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-dev-core-phone",
-          "label": "Pixels that differ between css/dev and css/core (phone)",
-          "unit": "%",
-          "ours": 0,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "The claim under test: does the full set change what people see, compared with the minimal one?",
-          "previous": 0
-        },
-        {
-          "check": "tokens",
-          "id": "pixels-core-now-phone",
-          "label": "Pixels that change from Milo today with css/core (phone)",
-          "unit": "%",
-          "ours": 0,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Any change here comes with the minimal set too (the tablet fix, the dark eyebrow).",
-          "previous": 0
-        }
-      ]
-    },
-    {
-      "id": "visual",
-      "title": "Visual parity",
-      "what": "Ours against Milo's own block, paused on slide 1, pixel diff at both widths. Tracked over time; the run flags a change of more than 1 point from the last run.",
-      "metrics": [
-        {
-          "check": "visual",
-          "id": "diff-desktop",
-          "label": "Pixels that differ from Milo's own block (desktop)",
-          "unit": "%",
-          "ours": 0.73,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Same size. Pictures: visual/ours-desktop.png, visual/milo-desktop.png, visual/diff-desktop.png",
-          "previous": 0.73
-        },
-        {
-          "check": "visual",
-          "id": "diff-phone",
-          "label": "Pixels that differ from Milo's own block (phone)",
-          "unit": "%",
-          "ours": 2.52,
-          "milo": null,
-          "rule": "info",
-          "slack": 0,
-          "status": "info",
-          "note": "Same size. Pictures: visual/ours-phone.png, visual/milo-phone.png, visual/diff-phone.png",
-          "previous": 2.52
         }
       ]
     }

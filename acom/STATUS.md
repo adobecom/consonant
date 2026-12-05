@@ -50,12 +50,13 @@ Spectrum token it points at. On a page, load it after each atom's
   page start (now within a screen of view, as Milo's lazy pictures). Results: phone no measurable
   difference; desktop ours 35-60 ms later in 4 of 5 runs, not the category router (three-arm run),
   first paint moves too, likeliest the shared sheet in the head. Ledger 111.0 vs 107.3 KB.
-  Committed d48a5a55, 15e06f8d. Then, uncommitted (WORKLOG 25, FINDINGS 2026-12-05 night): 60
-  loads per arm, both widths. Shared sheet linked in the head (as built): desktop +57 ms, phone +18.
-  Sheet inside the hero's CSS, no head link (arm `ours-onefile`): desktop -7, phone -14, neither
-  measurable; 64 ms sooner than the head link on desktop. **The claim holds for one-file; the build
-  still ships the head link.** Open (owner, then platform through Mariah): ship the shared sheet
-  with the first block. Board: chapter 8 as 8.1-8.6 (16828:5673 speed, 16828:5703 decisions).
+  Committed 5ce9fc5f (the live claim). Then, uncommitted (WORKLOG 26, FINDINGS late night): the
+  shared sheet ships with the first block. router-marquee defs milo["carries-shared-sheet"]: true;
+  the build writes the sheet (marked --acom-shared) at the top of the hero's Milo CSS; every block
+  loads /styles/acom-shared.css once if the marker is missing (SHARED_GUARD). Category router JS
+  2835 / 2835 B (splitAlt became altVideo). Live, 60 loads, as built: desktop 568 vs 586 ms, phone
+  862 vs 915, neither measurable: **the claim holds for what ships.** Board 8.5/8.6 updated.
+  Open: whether the hero's CSS budget counts the carried sheet.
 
 - **Category router, speed in the lab (2026-12-05, uncommitted; WORKLOG 22).** Scroll: desktop
   45.9 vs Milo 51.4 ms, phone 393.8 vs 1,720.5; hover (each card opened) 269.5 vs 317.2; page

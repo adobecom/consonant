@@ -8,7 +8,9 @@
   "milo": {
     "name": "router-marquee",
     "foundation": "c2",
-    "path": "libs/c2/blocks/router-marquee"
+    "path": "libs/c2/blocks/router-marquee",
+    "carries-shared-sheet": true,
+    "carries-shared-sheet-why": "Always the first block on the homepage. Milo waits for the first block's CSS before showing the page, so the shared sheet inside it adds no wait; linked in the head it cost the desktop hero 57 ms (live, 60 loads, 2026-12-05, scorecard FINDINGS). Owner decision 2026-12-05."
   },
   "pieces": [
     {
