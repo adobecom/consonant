@@ -12,7 +12,7 @@ write, keep the other session's entries, and add your own.
 - **Latest, December 4, 2026, late (Claude Code, Opus 5.5), uncommitted:** category router steps
   2-4 done: overlays with real posters (1440 41/41), centered hover on motion tokens (motion
   13/13), page panel padding (128/80), phone cards stay on screen (Milo's sticky cap), the hero
-  rolls under the panel (`parallax-move-up-fast` in panel.css). Figma overlay + Motion sections
+  rolls under the panel (`parallax-move-up-fast` in panel.css). Committed + pushed 77384bbb. Then: phone cards at the design size, and the overlay against live Milo (WORKLOG 18-19, uncommitted). Figma overlay + Motion sections
   restyled to the board's note cards. Detail: acom/STATUS.md Now, category-router WORKLOG 10-17.
   Phone videos (Milo vs ours) in the session scratchpad only. Storybook running on 6006.
   **Pick up:** commit when the owner says; steps 5-6 (speed + ledger, board chapters); design

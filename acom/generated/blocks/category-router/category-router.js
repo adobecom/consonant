@@ -1,23 +1,4 @@
 /* Built by acom/scripts/build-blocks.mjs from src/blocks/category-router/category-router.js. Do not edit. */
-/*
- * Category router: adobe.com block on Spectrum 2.
- * Contract: contracts/acom/category-router/category-router.defs.json. Built by
- * scripts/build-blocks.mjs, which checks this file against the contract.
- *
- * Authoring is Milo's elastic-carousel: one row per card, two cells. Optionally a first row with
- * one cell, the section's heading and its paragraph (on Milo today a separate rich-content block).
- *   cell 1: [icon] | category | h3 title | description | link to the destination
- *   cell 2: poster picture (its alt is "<video URL> | <description>") and a link to the video
- * Milo may already have turned cell 2 into a video link (data-video-poster) or a <video>; all three
- * shapes are read.
- *
- * What differs from Milo, on purpose:
- *   - The icon and category are the shared product-lockup atom, not a fourth copy of it.
- *   - Each card is one link, named by its own text; the icon, arrow and video are hidden from it.
- *   - The video's URL in the alt text is never put on the page.
- *   - The video plays only while the card is hovered or focused, never under reduced motion,
- *     and goes back to its start when left. No timer: Milo's rewind runs on setInterval.
- */
 import decorateProductLockup from '../../atoms/product-lockup/product-lockup.js';
 
 const ARROW = '<svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4h6M4.5 1.5 7 4 4.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -30,13 +11,11 @@ function el(tag, attrs = {}, html = '') {
   return node;
 }
 
-/** "https://…/x.mp4 | A woman runner…" -> { video: 'https://…/x.mp4', text: 'A woman runner…' } */
 export function splitAlt(alt = '') {
   const [first, ...rest] = alt.split(' | ');
   return /\.mp4(\?|$)/.test(first.trim()) ? { video: first.trim(), text: rest.join(' | ').trim() } : { video: null, text: alt.trim() };
 }
 
-/** One authored row -> the parts of a card. Pure: reads, never changes the row. */
 export function readRow(row) {
   const [left, right] = row.children;
   const parts = [...(left?.children ?? [])];
@@ -48,7 +27,6 @@ export function readRow(row) {
   const iconImg = iconP?.querySelector('img');
   const iconLink = iconP?.querySelector('a[href$=".svg"]');
   const video = right?.querySelector('video');
-  // Milo turns a picture whose alt starts with a video URL into <a href="….mp4" data-video-poster="<picture>…">.
   const posterLink = right?.querySelector('a[data-video-poster]');
   const posterHtml = posterLink ? Object.assign(document.createElement('template'), { innerHTML: posterLink.dataset.videoPoster }).content : null;
   const img = right?.querySelector('img') ?? posterHtml?.querySelector('img');
@@ -69,13 +47,9 @@ function buildCard(card, index) {
   const link = el('a', {
     class: 'acom-cr-card',
     href: card.href,
-    // Named by its own text, in reading order: category, title, description (as Milo's is). A
-    // shorter name fails WCAG 2.5.3 Label in Name: someone using speech says the words they see.
     'daa-ll': `${card.category.slice(0, 20)}-${index + 1}--${card.title.slice(0, 20)}`,
   });
 
-  // The shared product lockup atom: icon and category. The icon repeats nothing the card says
-  // aloud (its name is the title), so the atom makes it decoration.
   const lockup = el('span', { class: 'acom-cr-lockup' });
   if (card.icon) lockup.append(el('img', { src: card.icon, alt: '', loading: 'lazy', width: '24', height: '24' }));
   lockup.append(card.category);
@@ -83,7 +57,6 @@ function buildCard(card, index) {
   lockup.querySelector('.acom-product-lockup-icon')?.classList.add('acom-cr-icon');
   lockup.querySelector('.acom-product-lockup-label').classList.add('acom-cr-label');
 
-  // Poster now; the video file only when the card is first hovered or focused.
   const media = el('span', { class: 'acom-cr-media' });
   if (card.video) {
     const video = el('video', { class: 'acom-cr-video', muted: '', playsinline: '', loop: '', preload: 'none', poster: card.poster, 'aria-hidden': 'true', tabindex: '-1' });
@@ -123,7 +96,6 @@ function stop(card) {
   video.currentTime = 0;
 }
 
-/** The section heading: a row with one cell holding a heading (no card title). Our type roles. */
 export const isIntroRow = (row) => row.children.length === 1 && !!row.querySelector('h1, h2') && !row.querySelector('h3');
 
 export default function init(block) {
@@ -131,7 +103,6 @@ export default function init(block) {
   const introRow = rows.find(isIntroRow);
   const cards = rows.filter((r) => r !== introRow).map(readRow).filter((c) => c.title);
   const list = el('ul', { class: 'acom-cr-list' });
-  // Card heights, for the phone stack's sticky top.
   const sized = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--cr-h', `${e.contentRect.height}px`)));
   cards.forEach((card, i) => {
     const item = el('li', { class: 'acom-cr-item' });
@@ -145,7 +116,15 @@ export default function init(block) {
     list.append(item);
   });
   block.replaceChildren(list);
-  // Above the block, not in it (as Milo's rich-content), so scroll classes lift only the cards.
+  const phone = matchMedia('(width < 768px)');
+  const shown = new Set();
+  const seen = new IntersectionObserver((es) => {
+    if (!phone.matches) return;
+    es.forEach((e) => shown[e.isIntersecting ? 'add' : 'delete'](e.target));
+    const front = [...list.children].findLast((li) => shown.has(li));
+    for (const li of list.children) (li === front ? play : stop)(li.firstChild);
+  }, { threshold: 0.6 });
+  for (const li of list.children) seen.observe(li);
   const intro = introRow?.firstElementChild;
   if (intro) {
     intro.className = 'acom-cr-intro';

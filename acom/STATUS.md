@@ -56,7 +56,7 @@ Spectrum token it points at. On a page, load it after each atom's
   by name in panel.css on our hero-move-up / hero-fade-to-dark recipes (token panel-hero-dim).
   Figma (branch file, Homepage rebuild page): CategoryCard 0.2.1, rebuild frames with the
   design's padding variables, overlay section 16779:6367 and scroll+hover Motion section
-  16779:11283, notes in the board's note-card style. **Next:** steps 5-6 (speed scorecard + ledger,
+  16779:11283, notes in the board's note-card style. Against live Milo: `scripts/overlay-category-router-milo.mjs` (WORKLOG 19, Figma section 16792:16220); every difference is a named design choice except a 2.4px row offset at 1440/1920. **Next:** steps 5-6 (speed scorecard + ledger,
   board chapters); design questions: phone deck vs Milo's stack, card 2's Firefly panel, 1024's
   older type, card fill, copy gap, where 80 turns into 128 (we use 1280), the 124 section gap at 1440.
 

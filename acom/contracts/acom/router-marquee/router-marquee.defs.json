@@ -563,8 +563,8 @@
     "policy": "Budget = Milo's router-marquee as shipped. Ours must be equal or lower on every line.",
     "budget": {
       "js-gzip-bytes": {
-        "max": 12163,
-        "measured-from": "router-marquee.js @ e524fd090, gzip -9"
+        "max": 10382,
+        "measured-from": "context/milo/libs/c2/blocks/router-marquee/router-marquee.js @ 37a5f8e5a, whole-line comments stripped as ours are (build-blocks stripJsComments), gzip -9, 2026-12-04. Was 12163 with comments, @ e524fd090."
       },
       "css-gzip-bytes": {
         "max": 2385,

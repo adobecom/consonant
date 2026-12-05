@@ -55,11 +55,11 @@ return decorateProductLockup;
  * shapes are read.
  *
  * What differs from Milo, on purpose:
- *   - The icon and category are the shared product-lockup atom, not a fourth copy of it.
- *   - Each card is one link, named by its own text; the icon, arrow and video are hidden from it.
+ *   - The icon and category are the shared product-lockup atom.
+ *   - Each card is one link, named by its own text; icon, arrow and video are hidden from it.
  *   - The video's URL in the alt text is never put on the page.
- *   - The video plays only while the card is hovered or focused, never under reduced motion,
- *     and goes back to its start when left. No timer: Milo's rewind runs on setInterval.
+ *   - Video plays on hover or focus (phones: in view), never under reduced motion, and rewinds
+ *     when left. No timer: Milo's rewind runs on setInterval.
  */
 
 const ARROW = '<svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4h6M4.5 1.5 7 4 4.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -187,6 +187,17 @@ function init(block) {
     list.append(item);
   });
   block.replaceChildren(list);
+  // Phones have no hover: the frontmost card at least 60% on screen plays, as Milo's; a card the
+  // next one covers stops and rewinds.
+  const phone = matchMedia('(width < 768px)');
+  const shown = new Set();
+  const seen = new IntersectionObserver((es) => {
+    if (!phone.matches) return;
+    es.forEach((e) => shown[e.isIntersecting ? 'add' : 'delete'](e.target));
+    const front = [...list.children].findLast((li) => shown.has(li));
+    for (const li of list.children) (li === front ? play : stop)(li.firstChild);
+  }, { threshold: 0.6 });
+  for (const li of list.children) seen.observe(li);
   // Above the block, not in it (as Milo's rich-content), so scroll classes lift only the cards.
   const intro = introRow?.firstElementChild;
   if (intro) {

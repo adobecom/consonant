@@ -24,6 +24,8 @@ import { SYSTEMS } from '../../packages/spec-dictionary/systems.mjs';
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const gz = (text) => gzipSync(Buffer.from(text), { level: 9 }).length;
+/** Whole-line JS comments out: block comments that start a line and line comments alone on a line. */
+export const stripJsComments = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\n{3,}/g, '\n\n');
 const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
 
 const LITERAL = /(?<![\w-])-?\d*\.?\d+(px|r?em|ms|s|vh|svh|vw)\b|rgba?\(|#[0-9a-f]{3,8}\b/i;
@@ -119,7 +121,9 @@ export function build() {
     if (/setTimeout\(|setInterval\(/.test(js.replace(/FIRST_FRAME_FALLBACK_MS\)/g, '')) && !/requestIdleCallback \?\? setTimeout/.test(js)) refused.push('uses a timer; motion and autoplay run on CSS and its events');
     if (/\.style\.(transition|animation)/.test(js)) refused.push('sets transition or animation from JavaScript; motion belongs to the stylesheet and its tokens');
 
-    const outJs = `/* Built by acom/scripts/build-blocks.mjs from src/blocks/${slug}/${slug}.js. Do not edit. */\n${js.replaceAll("'../../../generated/atoms/", "'../../atoms/")}`;
+    // What ships is what is weighed, as for CSS: whole-line comments are dropped (the reasons stay in
+    // the source); code and comments after code are left alone. Milo's file is weighed the same way.
+    const outJs = `/* Built by acom/scripts/build-blocks.mjs from src/blocks/${slug}/${slug}.js. Do not edit. */\n${stripJsComments(js).replaceAll("'../../../generated/atoms/", "'../../atoms/")}`;
     const tokensCss = `/* Built by acom/scripts/build-blocks.mjs. Spectrum 2 tokens ${slug} reaches that its atoms don't define. Do not edit. */\n${subset}\n`;
     const budget = contract.performance?.budget ?? {};
     // What ships is what is weighed: the built CSS drops its comments (the reasons stay in the source).

@@ -493,3 +493,37 @@ block, each with a contract; this block went straight from the product lockup to
   `section rounded-corners-bottom` (the panel's closing section), overlapped 1px to close a
   sub-pixel seam. Story only; on adobe.com those sections are Milo's, on the panel already.
 - Video: scratchpad phone-video/phone-scroll-milo-vs-ours-v4.mp4.
+
+## 19 · 2026-12-04 · ours against live Milo
+
+- **Matt:** overlay ours against Milo at each width.
+- **Script:** `scripts/overlay-category-router-milo.mjs` compares ours (Milo test page, real
+  posters) with Milo's live measurements (fixtures/milo-layout.json, recorded this morning),
+  both from the white panel's top edge, resting and with card 2 hovered. Differences chosen on
+  purpose are named in the script; anything else is printed. Poster helper moved to
+  `scripts/category-router-posters.mjs` (shared with the design overlay).
+- **Result:** 1920 47/82 within 1px, 1440 42/82, 1024 22/82, 375 9/26; every other difference
+  is the design over Milo: cards 64 below the intro (Milo 32); desktop card 576 tall (Milo
+  stretches its copy to 157); the tablet card at 1024 (Milo keeps the desktop card); phone panel
+  padding 80 (Milo 40) and picture 279 (Milo 394); centered hover.
+- **Open:** at 1440 and 1920 our whole row sits 2.4px left of Milo's (widths and gaps match).
+  Likely Milo's scroll motion not fully settled in the recording; not chased.
+- **Figma:** section "Category router — ours against live Milo, at each width" below the motion
+  section: note card, then Milo | 50% overlay | ours at 1920, 1440, 1440 hovered, 1024, 375.
+
+## 20 · 2026-12-04 · phone videos autoplay, as Milo's
+
+- **Matt:** autoplay the phone videos like Milo.
+- **Milo (elastic-carousel.js handleMobileAutoplay):** below 768, a card plays once 60% of it is
+  on screen and the next card isn't covering it; it rewinds when the next card covers it, and
+  plays again when uncovered.
+- **Ours:** one IntersectionObserver (threshold 0.6) over the cards; on phones the frontmost card
+  at least 60% on screen plays, every other card stops and rewinds. play() still refuses under
+  reduced motion and loads the video file only then. Desktop stays hover and focus.
+  Checked in Storybook (live media): card 1, 2, 3 each play when in front with the rest paused
+  at 0; nothing plays under reduced motion; nothing plays on desktop without the pointer.
+- **Size:** the JS build now drops whole-line comments, as the CSS build already did ("what ships
+  is what is weighed"); the reasons stay in the source. Both JS budgets re-measured from Milo's
+  files the same way (37a5f8e5a): category router 2835 (was 3082 with comments), router marquee
+  10382 (was 12163). Ours: 2223 and 7976. check:blocks, check:motion 16/16, category router
+  motion 13/13.

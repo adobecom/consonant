@@ -179,7 +179,8 @@
         "position": "relative",
         "block-size": "100%",
         "overflow": "hidden",
-        "text-decoration": "none"
+        "text-decoration": "none",
+        "transition": "inline-size var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), background-color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive)"
       },
       "states": {
         "focus-visible": {
@@ -275,6 +276,16 @@
           "literals": {
             "display": "block"
           },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "padding-inline": "{swc.spacing.75}"
+                }
+              }
+            }
+          ],
           "parts": {
             "video": {
               "description": "Muted, looping, aria-hidden, out of the tab order. Code: .acom-cr-video.",
@@ -296,17 +307,8 @@
                       "block-size": "{acom.category.card.media.height.tablet}"
                     },
                     "mobile": {
+                      "block-size": "{acom.category.card.media.height.phone}",
                       "border-radius": "{swc.corner.radius.0}"
-                    }
-                  }
-                }
-              ],
-              "literalsByProp": [
-                {
-                  "prop": "breakpoint",
-                  "map": {
-                    "mobile": {
-                      "block-size": "auto"
                     }
                   }
                 }
@@ -336,17 +338,8 @@
                       "block-size": "{acom.category.card.media.height.tablet}"
                     },
                     "mobile": {
+                      "block-size": "{acom.category.card.media.height.phone}",
                       "border-radius": "{swc.corner.radius.0}"
-                    }
-                  }
-                }
-              ],
-              "literalsByProp": [
-                {
-                  "prop": "breakpoint",
-                  "map": {
-                    "mobile": {
-                      "block-size": "auto"
                     }
                   }
                 }
@@ -499,11 +492,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:97e9435a937118efdcb4384a05837d5077f01890e1bab18e942b85b16361ead9",
+    "canonicalRevision": "sha256:78556c939b3a9b540f624aa7a664a8acd54ada388cad0f21610dc0a9e42fa545",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:d1061dc0771c8d221b0646a965c18562bd348dbcfae0252c0c441a0447329735"
+      "revision": "sha256:ce16bcd63379ab2c5efe1bb12318e255dc939355b2035891a75c03c6b44daa8f"
     }
   }
 }

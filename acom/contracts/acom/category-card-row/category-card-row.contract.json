@@ -74,8 +74,24 @@
         "margin": "0",
         "padding": "0",
         "overflow-x": "clip",
-        "list-style": "none"
+        "list-style": "none",
+        "container-type": "inline-size",
+        "--cr-open-row": "calc(4 * var(--acom-category-card-width) + var(--acom-category-card-width-active) + 4 * var(--s2-spacing-100))",
+        "--cr-overflow": "max(0px, (var(--cr-open-row) - 100cqw) / 2)"
       },
+      "literalsByProp": [
+        {
+          "prop": "breakpoint",
+          "map": {
+            "tablet": {
+              "--cr-open-row": "calc(4 * var(--acom-category-card-width-tablet) + var(--acom-category-card-width-active-tablet) + 4 * var(--s2-spacing-100))"
+            },
+            "mobile": {
+              "overflow": "visible"
+            }
+          }
+        }
+      ],
       "tokensByProp": [
         {
           "prop": "breakpoint",
@@ -83,16 +99,6 @@
             "mobile": {
               "margin-inline": "{swc.spacing.100}",
               "gap": "{acom.category.stack.gap}"
-            }
-          }
-        }
-      ],
-      "literalsByProp": [
-        {
-          "prop": "breakpoint",
-          "map": {
-            "mobile": {
-              "overflow": "visible"
             }
           }
         }
@@ -112,25 +118,18 @@
           "element": "li",
           "literals": {
             "flex-shrink": "0",
+            "translate": "calc(var(--cr-overflow) * var(--cr-pin, 0) * var(--cr-sign))",
+            "transition": "translate var(--acom-motion-duration-control) var(--acom-motion-easing-expressive)",
             "--cr-from": "-72px",
             "--cr-sign": "1"
           },
-          "tokensByProp": [
-            {
-              "prop": "breakpoint",
-              "map": {
-                "mobile": {
-                  "inset-block-start": "{acom.category.stack.top}"
-                }
-              }
-            }
-          ],
           "literalsByProp": [
             {
               "prop": "breakpoint",
               "map": {
                 "mobile": {
                   "position": "sticky",
+                  "inset-block-start": "min(var(--acom-category-stack-top), calc(100dvh - var(--cr-h, 0px) - var(--s2-spacing-400)))",
                   "transform-origin": "top center",
                   "view-timeline": "--acom-cr-item block",
                   "--cr-stack-y": "10px",
@@ -236,11 +235,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:a32d5e682272a7b846ab6ef0b4e0c43195a96623a1d15b8f8d5fd26a5e5877e0",
+    "canonicalRevision": "sha256:8653d93f6a3392491f881a578ec9c25ea924376be685053827ed02ede04f3d43",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:d1061dc0771c8d221b0646a965c18562bd348dbcfae0252c0c441a0447329735"
+      "revision": "sha256:ce16bcd63379ab2c5efe1bb12318e255dc939355b2035891a75c03c6b44daa8f"
     }
   }
 }

@@ -214,8 +214,8 @@
   "performance": {
     "budget": {
       "js-gzip-bytes": {
-        "max": 3082,
-        "measured-from": "context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.js, gzip -9, 2026-12-03"
+        "max": 2835,
+        "measured-from": "context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.js @ 37a5f8e5a, whole-line comments stripped as ours are (build-blocks stripJsComments), gzip -9, 2026-12-04. Was 3082 with comments."
       },
       "css-gzip-bytes": {
         "max": 3087,
@@ -418,6 +418,13 @@
       "ours": "width, fill and text color over motion-duration-control (300ms) on motion-easing-expressive; the row shift (translate) the same. Width is a layout transition: allowed by a 'layout:' reason on the line, the build's new exception",
       "fix": "done 2026-12-04",
       "status": "fixed"
+    },
+    {
+      "id": "d-cr-phone-autoplay",
+      "where": "milo vs ours",
+      "what": "Phones have no hover. Milo plays a card's video once it is 60% on screen and uncovered, and rewinds it when the next card covers it. Ours does the same (one observer, the frontmost card plays), never under reduced motion.",
+      "decider": "owner",
+      "status": "closed 2026-12-04 (as Milo)"
     }
   ],
   "composition": {
