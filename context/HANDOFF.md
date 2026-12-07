@@ -34,11 +34,20 @@ write, keep the other session's entries, and add your own.
   1920/1440/1024/375 (section 16865:13762), measured against the code (110/112 at 1440; misses are
   Figma's line wraps). `block-build` now includes the Figma rebuild step. CMux installed; brief for
   a separate authoring-research session in `inbox/authoring-research-brief.md`, running as a background agent at handoff; its output goes to `docs/future-notes/authoring-research.md`. **Pick up:** push when asked; read the research; stage 5, speed.
-  **Then: teardown and composition** (uncommitted). New skill `block-teardown` (stage 1b). Every
-  acom molecule and block has `composition` (builtFrom and the router's tree moved in; schema field
-  extended); `npm run check:composition` checks it. What's New retrofitted: `acom.whats-new-card`
-  and `acom.whats-new-card-row` contracts, derived and valid. Authoring research done:
-  `docs/future-notes/authoring-research.md` (uncommitted). acom tests 73/73, pipeline 93/93.
+  **Then: teardown and composition**, committed c8e8701a (not pushed): skill `block-teardown`
+  (stage 1b); `composition` on every acom molecule and block, `npm run check:composition`; What's
+  New's `acom.whats-new-card` + `acom.whats-new-card-row` contracts; authoring research note.
+  **Then: stage 5, speed for What's New** (uncommitted). Lab done (WORKLOG 9): less work than Milo's
+  four blocks on load, scroll and hover; 5.3 KB vs 9.7 KB; one fail, DOM nodes 75 vs 69 (owner call:
+  chevrons in CSS would put us under). New: `whats-new-performance` check, `WN_PAGES` in
+  scorecard/lib.mjs, `scripts/measure-block.mjs --slug=` (was measure-category-router.mjs),
+  live-swap's What's New arm (`withWhatsNew`, tested) with arms milo / ours / ours-two.
+  Live run, 60 loads per arm per width, done (WORKLOG 10; results in
+  `acom/generated/scorecard/live-swap/whats-new-2026-12-07/`, gitignored): no measurable speed cost,
+  phone and desktop; blocking time no difference. Desktop only: hero ~40 ms sooner with our What's
+  New, range excludes zero, cause unproven (suspected Milo's extra early requests). **Pick up:**
+  isolate that gap with an arm before quoting it; FINDINGS entry; owner calls the node count
+  (chevrons in CSS); board chapter (stage 6); commit when asked.
 - **Earlier, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
   (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
   build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +

@@ -22,6 +22,13 @@ export const CR_PAGES = {
   milo: { file: 'category-router-milo.html', block: '.elastic-carousel', own: '/libs/c2/blocks/elastic-carousel/', ready: '.elastic-carousel-item' },
   ours: { file: 'category-router.html', block: '.acom-category-router', own: '/blocks/acom-category-router/', shared: '/styles/acom-shared.css', ready: '.acom-cr-card' },
 };
+/** The two pages of What's New. Milo's is four blocks in three sections (rich-content and
+ * base-card x4), so its own files are both blocks' and its DOM is counted over all of them. Ready is
+ * the featured card's pause control, and the interaction clicks it, as on the router marquee. */
+export const WN_PAGES = {
+  milo: { file: 'whats-new-milo.html', block: '.rich-content, .base-card', own: ['/libs/c2/blocks/rich-content/', '/libs/c2/blocks/base-card/'], pause: '.play-pause-button' },
+  ours: { file: 'whats-new.html', block: '.acom-whats-new', own: '/blocks/acom-whats-new/', shared: '/styles/acom-shared.css', pause: '.acom-wn-pause' },
+};
 // Phone runs at 4x slower CPU, roughly a mid-range phone; desktop runs unthrottled.
 export const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };
 
@@ -48,7 +55,7 @@ export async function load(browser, base, page, viewport, { keep = false, intera
   p.on('response', async (r) => {
     const path = new URL(r.url()).pathname;
     const body = await r.body().catch(() => Buffer.alloc(0));
-    if (path.startsWith(page.own)) files.push({ path, bytes: gz(body) });
+    if ([page.own].flat().some((o) => path.startsWith(o))) files.push({ path, bytes: gz(body) });
     if (page.shared && path === page.shared) sharedBytes = gz(body);
     if (path.endsWith('.css')) cssBytes += gz(body);
   });
@@ -60,7 +67,7 @@ export async function load(browser, base, page, viewport, { keep = false, intera
     new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__m.events.push(e.duration); }).observe({ type: 'event', durationThreshold: 16, buffered: true });
   });
   await p.goto(`${base}/${page.file}`);
-  const pause = p.locator(`${page.block} ${page.pause ?? page.ready} >> visible=true`).first();
+  const pause = p.locator(`:is(${page.block}) ${page.pause ?? page.ready} >> visible=true`).first();
   await pause.waitFor({ timeout: 30000 });
   await p.waitForTimeout(1500);
   const counters = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
@@ -72,7 +79,7 @@ export async function load(browser, base, page, viewport, { keep = false, intera
     await p.waitForTimeout(400);
     interaction = Math.max(0, ...(await p.evaluate(() => window.__m.events)));
   }
-  const after = await p.evaluate((s) => ({ cls: window.__m.cls, nodes: document.querySelector(s)?.querySelectorAll('*').length ?? 0 }), page.block);
+  const after = await p.evaluate((s) => ({ cls: window.__m.cls, nodes: [...document.querySelectorAll(s)].reduce((n, b) => n + b.querySelectorAll('*').length, 0) }), page.block);
   const result = {
     lcp: loaded.lcp, cls: after.cls, tbt: loaded.tbt, interaction,
     styleMs: (counters.RecalcStyleDuration ?? 0) * 1000, layoutMs: (counters.LayoutDuration ?? 0) * 1000,

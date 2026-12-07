@@ -269,3 +269,76 @@ The homepage's third block ("Explore what's new."), rebuilt with the block-rebui
   and the card row. `npm run check:composition` prints the tree and checks it.
 - **"One block" still stands** (d-wn-one-block): one table for authors. The teardown is about what
   the block is made of, not how many tables an author writes.
+
+## 9. Speed, lab (2026-12-07)
+
+All lab, this machine, the two test pages (harness/milo/whats-new.html and whats-new-milo.html),
+same content, same Milo loader. Phone at 4x slower CPU. Milo's side is its four blocks:
+rich-content and base-card x4.
+
+**Load** (`scorecard/run.mjs --only=whats-new-performance --runs=7`, medians):
+
+| | desktop ours | desktop Milo | phone ours | phone Milo |
+|---|---|---|---|---|
+| All main-thread work | 97.6 ms | 101 ms | 406.4 ms | 424.6 ms |
+| Style + layout, whole page | 14.7 ms | 17.4 ms | 61 ms | 80.9 ms |
+| Layout shift / blocking time | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Click on the featured pause, to next paint | 72 ms | 56 ms | 64 ms | 64 ms |
+| DOM nodes in the block | 75 | 69 | 75 | 69 |
+
+- **Weight:** 5,282 B in 2 requests against Milo's 9,666 B in 4 (gzip, the block's own JS + CSS;
+  the shared sheet is counted once, on the router marquee's lines).
+- **Largest paint:** not comparable here. The block starts below the first screen, as on the live
+  homepage, so neither page paints its largest element on load. The live swap measures the page.
+- **Interaction, desktop:** 72 against 56, inside the check's 16 ms allowance, so it passes. One
+  load each is noisy at this size; watch it, not a finding yet.
+- **Nodes, the one fail:** +6. What ours has that Milo's doesn't: the link chevrons as inline SVG
+  (8 nodes), the product icon as an image (Milo leaves it a link), a span per link so the text trims
+  to its capitals, and a second video element on the featured card (one per screen size; the other
+  stays unloaded). Milo has 8 more paragraphs and 4 more links. A chevron drawn in CSS would put us
+  6 under; that is a code change for the owner to call.
+
+**Scroll and hover** (`scripts/measure-block.mjs --slug=whats-new --runs=7`, all main-thread work,
+ms; no frame over 33 ms in any run):
+
+| | ours | Milo | video refused: ours | Milo |
+|---|---|---|---|---|
+| Scroll, desktop | 45.7 | 56.3 | 47.1 | 61 |
+| Scroll, phone | 98.2 | 132.3 | 95.9 | 132 |
+| Hover each card, desktop | 70.3 | 93.1 | 70.2 | 93.7 |
+
+The video costs nothing measurable while scrolling in either arm; the difference is the blocks' own.
+
+**Scripts:** `measure-category-router.mjs` became `measure-block.mjs --slug=` (the third block; the
+profile's rule). It now scrolls the block's own span rather than the section around it, so the
+category router's phone numbers read higher in both arms than in its WORKLOG (ours 361 vs Milo's
+1,829 ms today, against 185 vs 1,281 before); desktop is unchanged (45.6 vs 45.9). Ours is still a
+fifth of Milo's.
+
+## 10. Speed, live (2026-12-07)
+
+The real adobe.com homepage, 60 loads per arm per width, arms interleaved, cold profile per load,
+beacons blocked, headed Chrome, phone at 4x slower CPU (`scorecard/live-swap.mjs --loads=60
+--arms=milo,ours,ours-two`). Arms: **milo** (all Milo), **ours** (router marquee, category router
+and What's New ours), **ours-two** (the first two ours, What's New Milo's), so ours vs ours-two is
+What's New's own cost. No load dropped. Results kept in
+`generated/scorecard/live-swap/whats-new-2026-12-07/` (gitignored). Median difference, 95% range:
+
+| | desktop | phone |
+|---|---|---|
+| ours vs milo, hero on screen | -34 ms [-52, -10], real | -48 ms [-107, 11], none measurable |
+| ours vs ours-two, hero on screen | -46 ms [-68, -22], real | +29 ms [-49, 69], none measurable |
+| ours-two vs milo, hero on screen | +13 ms [-11, 40], none | -77 ms [-121, 9], none measurable |
+| blocking time, every pair | 0 to 1 ms, none | 0 to 1 ms, none |
+
+Largest paint follows the hero in every row (the hero is the largest element).
+
+- **Phone:** no measurable difference anywhere. Our What's New costs nothing measurable.
+- **Desktop:** no blocking-time cost, but with our What's New the hero shows about 40 ms sooner.
+  What's New sits far below the first screen, so it can't be our block's own drawing. Suspected:
+  Milo's version requests rich-content, base-card and video files early, which compete with the
+  hero's; ours is one JS and one CSS file. **Not proven:** isolate with an arm (Milo's blocks, its
+  extra requests answered empty) before saying anything about it.
+- **Claim that holds now** (approved wording): "With all three blocks ours, What's New shows no
+  measurable speed cost against Milo's own blocks on the live adobe.com homepage, phone and desktop
+  (60 loads each, lab conditions)." Not "faster".

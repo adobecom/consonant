@@ -1,7 +1,7 @@
 // Speed and weight of the category router: Milo's own elastic-carousel against ours, same content,
 // same Milo loader, same machine (harness/milo/category-router-milo.html and category-router.html).
 // The median of several loads at each width; the phone runs at 4x slower CPU. Scroll and hover
-// cost are measured by scripts/measure-category-router.mjs (they need a scroll, not a load).
+// cost are measured by scripts/measure-block.mjs --slug=category-router (they need a scroll, not a load).
 import { CR_PAGES, VIEWPORTS, load, median, metric, serve } from '../lib.mjs';
 
 export default {

@@ -14,7 +14,7 @@ recording): 13/13 — settle, rise, picture settle, hover, reduced motion. Fixed
 `overflow: clip` (hidden broke the pictures' view timelines), the video no longer scales, the rise
 timed over Milo's section tail, Milo's hover curve (`motion-easing-media-hover`). Known: phone
 settle up to 9% sooner (Milo's card is 38 taller), corner grow (design). Figma motion study 9.4,
-section 16865:6973. Rebuilt in Figma: `acom/WhatsNewCard` 0.1.1 + frames at four widths (section 16865:13762), within 1px of the code but for line wraps. Torn down (stage 1b, retrofitted): contracts `acom.whats-new-card` and `acom.whats-new-card-row`. Next: stage 5, speed. Design calls: 4 (`whats-new.decisions.md`). `WORKLOG.md` 1–8.
+section 16865:6973. Rebuilt in Figma: `acom/WhatsNewCard` 0.1.1 + frames at four widths (section 16865:13762), within 1px of the code but for line wraps. Torn down (stage 1b, retrofitted): contracts `acom.whats-new-card` and `acom.whats-new-card-row`. Stage 5, speed, in progress: lab done (`WORKLOG.md` 9: less work than Milo on load, scroll and hover, half the bytes; DOM nodes 75 vs 69 is the one fail, an owner call); live swap, 60 loads per arm per width (`WORKLOG.md` 10): no measurable speed cost on phone or desktop; on desktop the hero shows ~40 ms sooner with our What's New, cause unproven, to isolate before anyone quotes it. Design calls: 4 (`whats-new.decisions.md`). `WORKLOG.md` 1–10.
 Next: motion (`block-motion`), including the phone mid-scroll comparison. Authors must write
 `spacing-3xl`, not `spacing-3xl-top, spacing-3xl-bottom` (Milo ignores both together).
 

@@ -174,7 +174,7 @@
     },
     "cost-to-beat": "Phone layout 137.5 ms with Milo's motion, 9 ms without; 26 vs 24 slow frames of 375.",
     "measured": {
-      "script": "scripts/measure-category-router.mjs, median of 7, this machine, lab only, 2026-12-05. No pointer over the page (before 2026-12-05 a parked pointer opened cards mid-scroll, in both arms).",
+      "script": "scripts/measure-block.mjs --slug=category-router, median of 7, this machine, lab only, 2026-12-05. No pointer over the page (before 2026-12-05 a parked pointer opened cards mid-scroll, in both arms).",
       "desktop": {
         "ours": {
           "style-ms": 12.2,

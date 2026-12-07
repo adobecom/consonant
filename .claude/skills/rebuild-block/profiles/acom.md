@@ -57,7 +57,7 @@ speed are still the category router's.
 | build | `npm run build`, `node --test scripts/<slug>.test.mjs`, `npm test`, `scripts/pieces.mjs`, `scripts/decisions.mjs`, `npm run derive:contracts` | atoms first (`scripts/own-atom.mjs` for a part S2 lacks). Figma rebuild: `scripts/shoot-whats-new-media.mjs` (pictures per width), `scripts/measure-whats-new-code.mjs` (code boxes to compare); components go in "acom — S2 wrappers" (16612:198389), frames in a section on the board page |
 | overlay | `scripts/overlay-category-router.mjs` (design), `scripts/overlay-category-router-milo.mjs` (live Milo), `npm run check:category-router-storybook`, `npm run check:storybook` | Figma overlay: design · ours at 50% · ours, per width |
 | motion | `scripts/record-milo-category-router.mjs`, `npm run check:category-router-motion`, `npm run check:motion` (Figma keyframes + video + code), `scripts/figma-motion-evidence.mjs`, `scripts/figma-motion-keyframes.mjs` | |
-| speed | `scripts/measure-category-router.mjs [--no-video]`, `scorecard/checks/<slug>-performance.mjs`, `npm run scorecard`, `node scorecard/live-swap.mjs --check` then `--loads=60 --only=desktop|phone --arms=milo,ours`, `node scorecard/ledger.mjs` | the `scorecard` skill runs the routine |
+| speed | `scripts/measure-block.mjs --slug=<slug> [--no-video]`, `scorecard/checks/<slug>-performance.mjs`, `npm run scorecard`, `node scorecard/live-swap.mjs --check` then `--loads=60 --only=desktop|phone --arms=milo,ours`, `node scorecard/ledger.mjs` | the `scorecard` skill runs the routine |
 | board | figma-console `figma_execute` + `figma_capture_screenshot` | |
 
 ## Board

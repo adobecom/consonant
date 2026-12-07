@@ -2,7 +2,8 @@
 // many times with ours in its place, interleaved, everything else identical. Answers "does our
 // hero help or hurt the real page", which the test page can't.
 //
-//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,milo+hint,ours+hint] [--check] [--hero-only]
+//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,ours-two,milo+hint,ours+hint] [--check] [--hero-only]
+//   Arms: milo (all Milo), ours (hero, category router and What's New ours), ours-two (hero and category router ours, What's New Milo's).
 //
 // --check loads each arm once per viewport, saves screenshots and prints what rendered. Run it
 // first after any change to the block or the live page.
@@ -71,6 +72,39 @@ export function withIntro(html) {
   const m = html.match(/<div class="rich-content[^"]*">\s*<div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/);
   if (!m || !/class="elastic-carousel/.test(html)) return html;
   return html.replace(m[0], '').replace(/(<div class="elastic-carousel[^"]*">)/, `$1<div><div>${m[1]}</div></div>`);
+}
+
+// What's New (from 2026-12-07). On the live page it is four Milo blocks in three sections of the
+// explore-whats-new fragment (rich-content, base-card featured, three base-cards). Ours is one block,
+// authored as one table: the heading row, then each card's rows in order (how an author writes it for
+// our block; the test page harness/milo/whats-new.html is authored the same way). The fragment is
+// rewritten into that; Milo loads acom-whats-new from <codeRoot>/blocks/, a request that goes out to
+// adobe.com (a 404 today) and is answered with our built files, the same road as the shared sheet.
+export const WN_FRAGMENT = /\/explore-whats-new\/explore-whats-new(\.plain)?\.html/;
+export const WN_FILES = /\/blocks\/acom-whats-new\/acom-whats-new\.(js|css)(\?|$)/;
+const WN_JS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.js'), 'utf8');
+const WN_CSS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.css'), 'utf8');
+/** The element starting at `from` (an index of '<div'), as [start, end] with end past its '</div>'. */
+function divAt(html, from) {
+  const tag = /<(\/?)div\b[^>]*>/g;
+  tag.lastIndex = from;
+  let depth = 0, t;
+  while ((t = tag.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return [from, tag.lastIndex]; }
+  return null;
+}
+const inner = (html, [a, b]) => html.slice(html.indexOf('>', a) + 1, b - '</div>'.length);
+/** Milo's three What's New sections → our one block. Returns the html unchanged if the shape isn't the one we know. */
+export function withWhatsNew(html) {
+  const intro = html.match(/<div class="rich-content[^"]*">\s*<div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/);
+  const cards = [...html.matchAll(/<div class="base-card[^"]*">/g)].map((m) => divAt(html, m.index));
+  if (!intro || cards.length < 2 || cards.some((c) => !c)) return html;
+  const block = `<div class="acom-whats-new"><div><div>${intro[1]}</div></div>${cards.map((c) => inner(html, c)).join('')}</div>`;
+  const meta = '<div class="section-metadata"><div><div>style</div><div>spacing-3xl</div></div><div><div>background</div><div>#fff</div></div></div>';
+  // The sections are the fragment's top-level divs: from the intro's, walk them until one holds the last card.
+  const first = html.lastIndexOf('<div>', intro.index);
+  let end = first;
+  while (end < cards.at(-1)[1]) { const d = divAt(html, html.indexOf('<div', end)); if (!d) return html; end = d[1]; }
+  return `${html.slice(0, first)}<div>${block}${meta}</div>${html.slice(end)}`;
 }
 
 export const VIEWPORTS = {
@@ -267,6 +301,16 @@ async function load(browser, arm, vpName, content, shot) {
     // Arm 'ours-hero': our hero, Milo's category router, in the same run as the others.
     const heroOnly = HERO_ONLY || arm === 'ours-hero';
     if ((heroOnly || !arm.startsWith('ours')) && CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
+    // What's New: ours only in the 'ours' arm (all three blocks ours). 'ours-two' is ours without
+    // What's New, so ours vs ours-two is What's New's own cost. Every other arm passes it on unchanged.
+    const wnOurs = arm === 'ours' && !HERO_ONLY;
+    if (WN_FRAGMENT.test(url)) { const res = await route.fetch(); const body = await res.text(); return route.fulfill({ response: res, body: wnOurs ? withWhatsNew(body) : body }); }
+    if (wnOurs && WN_FILES.test(url)) {
+      const res = await route.fetch();
+      await res.body();
+      const isJs = url.split('?')[0].endsWith('.js');
+      return route.fulfill({ status: 200, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? WN_JS : WN_CSS });
+    }
     if (arm === 'milo+head' && url.split('?')[0].endsWith(SHARED_PATH)) {
       const res = await route.fetch();
       await res.body();
@@ -360,6 +404,17 @@ async function load(browser, arm, vpName, content, shot) {
     await page.waitForTimeout(4000);
     await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-category-router-later.png`) });
   }
+  // What's New, further down still: which block drew it, and a picture of its heading and featured card.
+  if (shot) {
+    const h = page.locator('#explore-whats-new').first();
+    await h.evaluate((e) => { e.scrollIntoView({ block: 'start' }); scrollBy(0, -150); }).catch(() => {});
+    await page.waitForTimeout(3500);
+    m.whatsNew = await page.evaluate(() => ({ ours: document.querySelectorAll('.acom-wn-card').length, milo: document.querySelectorAll('.base-card').length, heading: !!document.querySelector('#explore-whats-new')?.checkVisibility(), errors: document.querySelectorAll('[data-failed]').length }));
+    await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-whats-new.png`) });
+    await page.evaluate(() => scrollBy(0, innerHeight * 0.8));
+    await page.waitForTimeout(2500);
+    await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-whats-new-cards.png`) });
+  }
   // As authored, also show slide 2, the first slide whose text comes from MAS.
   if (shot && AS_AUTHORED) {
     const card = page.locator(':is(.rm-card, .acom-rm-card):visible').nth(1);
@@ -424,6 +479,7 @@ for (const vp of vps) {
         results.push(r);
         console.log(`${vp} ${String(i + 1).padStart(2)} ${arm.padEnd(9)} hero ${r.heroOnScreen == null ? '—' : Math.round(r.heroOnScreen)} ${r.heroTag ?? ''} lcp ${Math.round(r.lcp)} cls ${r.cls.toFixed(3)} tbt ${Math.round(r.tbt)} block ${Math.round(r.blockReady)} ours ${r.ours} errors ${r.errors} blocked ${r.blocked} promo ${r.promo}${CHECK ? `\n    ${r.labels}` : ''}`);
         if (CHECK) console.log(`    category router: ${r.categoryRouter ? `our cards ${r.categoryRouter.ours}, Milo's cards ${r.categoryRouter.milo}; heading ${JSON.stringify(r.categoryRouter.heading)}` : 'not reached'}`);
+        if (CHECK) console.log(`    What's New: ${r.whatsNew ? `our cards ${r.whatsNew.ours}, Milo's cards ${r.whatsNew.milo}, heading shown ${r.whatsNew.heading}, failed blocks ${r.whatsNew.errors}` : 'not reached'}`);
         if (CHECK) console.log(`    MAS links left ${r.masLeft}\n    ${r.slideDump.join('\n    ')}`);
       } catch (e) { console.log(`${vp} ${i + 1} ${arm} failed: ${e.message.split('\n')[0]}`); }
     }
@@ -445,12 +501,12 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+head', 'milo'], ['ours', 'ours+head'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-two', 'milo'], ['ours', 'ours-two'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+head', 'milo'], ['ours', 'ours+head'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
-    summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp'].map((k) => {
+    summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp', 'tbt'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);
       const y = results.filter((r) => r.vp === vp && r.arm === c).map((r) => r[k]).filter((v) => v != null);
-      return [k === 'heroOnScreen' ? `${a} vs ${c}` : `${a} vs ${c} lcp`, { metric: k, ...compare(x, y) }];
+      return [k === 'heroOnScreen' ? `${a} vs ${c}` : `${a} vs ${c} ${k}`, { metric: k, ...compare(x, y) }];
     })));
   }
   writeFileSync(join(OUT, 'summary.json'), JSON.stringify(summary, null, 2));
