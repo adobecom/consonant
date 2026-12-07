@@ -22,6 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The What's New and homepage stories read Milo's own page stylesheet from the submodule
+      # (context/milo/libs/c2/styles/styles.css). `submodules: true` fails here: see acom-scorecard.yml.
+      - name: Fetch the Milo submodule
+        if: github.event.action != 'closed'
+        run: git submodule update --init --depth=1 context/milo
+
       - name: Setup Node
         if: github.event.action != 'closed'
         uses: actions/setup-node@v4
