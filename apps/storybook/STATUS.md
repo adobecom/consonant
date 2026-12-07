@@ -44,6 +44,10 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
   The homepage's heading slot is gone. `check:storybook` refuses the two live stories only because
   its headless browser can't load adobe.com's pictures.
 
+- **2026-12-06: adobe.com/Blocks/What's New** (content only, live adobe.com, phone), from the live
+  fragment, authored as one block. Uses the local media copy when present (gitignored), adobe.com
+  otherwise. Not yet on the Homepage page story.
+
 - **2026-12-03: adobe.com/Blocks/Category router** (content only, live adobe.com, phone), from the
   live fragment fixture. The cards are on adobe.com/Pages/Homepage under the hero; the heading above
   them is a slot (stays Milo's rich-content, proposed). The live story needs a real browser

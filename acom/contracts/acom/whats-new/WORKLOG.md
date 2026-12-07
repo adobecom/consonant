@@ -95,3 +95,43 @@ The homepage's third block ("Explore what's new."), rebuilt with the block-rebui
 - **Working defaults for the design questions** (entry 2), until design answers: type follows
   Milo's steps at 1024 and phone; keep Milo's 1.03 picture zoom on the three cards; don't build
   the hidden heading buttons. Each goes in the contract's `decisions` as pending, design deciding.
+
+## 4. Contract and build (2026-12-06)
+
+- **Who asked:** the owner ("hit it": commit, then stage 2).
+- **Contract:** `whats-new.defs.json`: pieces, layout per width, motion, a11y, must-keep, budget,
+  drift. Pending calls are in the decision sheet (`whats-new.decisions.md`): owner 2, design 3.
+- **One block** (`acom-whats-new`): the heading, the featured card and the three cards, authored
+  as one section, as the category router took in its heading. Milo's viewport rows (Mobile,
+  Tablet) still work: the featured card has a phone video and a wide one, and only the one on
+  screen loads. Pending: owner (d-wn-one-block).
+- **Type answered by the design:** a plugin read of the rendered sizes
+  (`whats-new.figma.type.json`) shows card titles 24 / 20 / 18 and the paragraph 20 / 18 / 16, the
+  same steps as Milo's. Entry 2's type question is closed. New type role **heading-5** (24/24,
+  -0.48, black), checked against the design by `check-typography.mjs` (6 roles, 41 matches).
+- **Reused:** the type roles; the action button with the hero's media-control treatment for the
+  pause control. **New:** the card (no Spectrum 2 match: `s2.card` is a filled surface with its own
+  padding; no link component in Spectrum 2). Make it an atom when Social proof or News needs it.
+- **Motion** (transform only): the featured card settles from the window's width; pictures
+  scale 1.1 to 1; the three cards rise 72 / 156 / 264px, left first, at 768 and up; picture zoom
+  1.03 on hover and keyboard focus. Reduced motion: nothing moves and the video doesn't autoplay.
+  Not built: Milo's corner grow (a clip-path, repainted each frame); pending design
+  (d-wn-corner-grow).
+- **Budget (provisional, d-wn-budget):** what a Milo page loads for the block, against Milo's
+  base-card + rich-content: **JS 3183 / 3746 B gzip, CSS 1887 / 5617 B**. Against base-card alone
+  (713 / 989 B) it would be refused; Milo's card leans on page-wide files for its video, button
+  and motion. Owner's call.
+- **Test pages:** `harness/milo/whats-new.html` (ours) and `whats-new-milo.html` (Milo's), same
+  content, local media (`/media/whats-new/`, a new route in `serve-milo.mjs`). Ours at 1440:
+  featured 1192 wide, cards 392, as the design.
+- **Story:** `adobe.com/Blocks/What's New` (content only, live, phone). Renders at 1440 and 390
+  with no errors.
+- **Tests:** `scripts/whats-new.test.mjs`, 6 (every authoring shape, the live fragment end to end);
+  `npm test` 66 of 66.
+- **Fixed on the way:** the pause control sat at the media's left: the shared sheet loads after the
+  block's CSS on a page without the hero, and the action button's own `position: relative` won.
+  Our rule now uses two classes. (Pitfall added to `block-build`.)
+- **Open:** Milo's arm on the test page shows posters, not video: Milo turns an alt into a video
+  only for trusted hosts. Fix before the speed stage. `read-milo-block` rest timing still
+  mid-stagger (entry 2). Premiere's icon is a stand-in locally.
+- **Next:** owner signs off, then overlays (`block-overlay`).

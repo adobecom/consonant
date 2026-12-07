@@ -14,6 +14,7 @@ const PAGE = 'Home — Final (8450:13352)';
 // One frame per section per width. Add a section here when its block is built.
 const SECTIONS = {
   'category-router': { 375: '8473:16613', 1024: '8473:18202', 1440: '8473:17134', 1920: '8473:17667' },
+  'whats-new': { 375: '8473:16727', 1024: '8473:18328', 1440: '8473:17209', 1920: '8473:17744' },
 };
 
 const envFile = join(PKG, '..', '.env');

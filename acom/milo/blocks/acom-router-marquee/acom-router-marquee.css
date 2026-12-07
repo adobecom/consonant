@@ -130,6 +130,14 @@
   --acom-motion-use-marquee-track: var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);
   --s2-border-width-100: 1px;
   --s2-corner-radius-500: 8px;
+  --acom-type-heading-5-family: var(--acom-display-font-family);
+  --acom-type-heading-5-size: 24px;
+  --acom-type-heading-5-line: var(--s2-line-height-font-size-400);
+  --acom-type-heading-5-weight: var(--s2-black-font-weight);
+  --acom-type-heading-5-tracking: -0.48px;
+  --acom-motion-duration-media: 750ms;
+  --acom-motion-primitive-easing-standard: cubic-bezier(0.45, 0.05, 0.25, 0.95);
+  --acom-motion-easing-standard: var(--acom-motion-primitive-easing-standard);
 }
 @media (768px <= width < 1280px) {
   :root {
@@ -665,6 +673,28 @@ main .section.rounded-corners-bottom + .section::before {
 }
 .s2a-progress-bar[data-size="s"][data-treatment="marquee-timer"]:dir(rtl) .fill {
   transform: translateX(calc(100% - var(--progress-bar-value, 0%)));
+}
+@media (768px <= width < 1280px) {
+  :root {
+    --acom-type-heading-2-size: 48px;
+    --acom-type-heading-2-line: 48px;
+    --acom-type-body-lg-size: var(--s2-font-size-300);
+    --acom-type-body-lg-line: var(--s2-line-height-font-size-400);
+    --acom-type-heading-2-tracking: -1.44px;
+    --acom-type-heading-5-size: var(--s2-font-size-400);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
+  }
+}
+@media (width < 768px) {
+  :root {
+    --acom-type-heading-2-size: var(--s2-font-size-800);
+    --acom-type-heading-2-line: 32px;
+    --acom-type-body-lg-size: var(--s2-font-size-200);
+    --acom-type-body-lg-line: var(--s2-line-height-font-size-200);
+    --acom-type-heading-2-tracking: -0.96px;
+    --acom-type-heading-5-size: var(--s2-font-size-300);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
+  }
 }
 
 /* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-router-marquee's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */

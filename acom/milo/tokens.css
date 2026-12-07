@@ -88,6 +88,11 @@
   --acom-type-label-line: var(--s2-line-height-font-size-100);
   --acom-type-label-weight: var(--s2-bold-font-weight);
   --acom-type-heading-2-tracking: -1.68px;
+  --acom-type-heading-5-family: var(--acom-display-font-family);
+  --acom-type-heading-5-size: 24px;
+  --acom-type-heading-5-line: var(--s2-line-height-font-size-400);
+  --acom-type-heading-5-weight: var(--s2-black-font-weight);
+  --acom-type-heading-5-tracking: -0.48px;
   --acom-marquee-title-size: 80px;
   --acom-marquee-title-line: 76px;
   --acom-marquee-title-tracking: -3.2px;
@@ -147,6 +152,21 @@
   --acom-category-stack-lift: 50px;
   --acom-category-stack-dim: var(--s2-gray-500);
   --acom-category-card-description-opacity-stack: var(--s2-opacity-350);
+  --acom-whats-new-width: 1480px;
+  --acom-whats-new-padding: 124px;
+  --acom-whats-new-padding-tablet: 88px;
+  --acom-whats-new-padding-phone: var(--s2-spacing-400);
+  --acom-whats-new-gap: var(--s2-spacing-800);
+  --acom-whats-new-gap-tablet: var(--s2-spacing-600);
+  --acom-whats-new-gap-phone: var(--s2-spacing-500);
+  --acom-whats-new-card-gap-phone: var(--s2-spacing-600);
+  --acom-whats-new-heading-width: 984px;
+  --acom-whats-new-intro-body-width: 736px;
+  --acom-whats-new-content: var(--s2-gray-1000);
+  --acom-whats-new-content-strong: var(--s2-gray-900);
+  --acom-whats-new-subtle-opacity: var(--s2-opacity-800);
+  --acom-whats-new-featured-description-width: 468px;
+  --acom-whats-new-icon: 24px;
   --s2-neutral-background-color-default: var(--s2-gray-1000);
   --s2-neutral-background-color-down: var(--s2-gray-1000);
   --s2-neutral-background-color-hover: var(--s2-transparent-neutral-800);
@@ -165,6 +185,8 @@
     --acom-type-body-lg-size: var(--s2-font-size-300);
     --acom-type-body-lg-line: var(--s2-line-height-font-size-400);
     --acom-type-heading-2-tracking: -1.44px;
+    --acom-type-heading-5-size: var(--s2-font-size-400);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
     --acom-panel-padding: var(--s2-spacing-900);
   }
 }
@@ -175,6 +197,8 @@
     --acom-type-body-lg-size: var(--s2-font-size-200);
     --acom-type-body-lg-line: var(--s2-line-height-font-size-200);
     --acom-type-heading-2-tracking: -0.96px;
+    --acom-type-heading-5-size: var(--s2-font-size-300);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
     --acom-panel-padding: var(--s2-spacing-900);
   }
 }

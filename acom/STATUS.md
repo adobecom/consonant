@@ -1,9 +1,12 @@
 # acom: status
 
-**What's New, the third block (2026-12-06), stage 1 of 7 (evidence) done.** Milo measured live at
-four widths and its scroll motion recorded; the design read; breakdown and design questions in
-`contracts/acom/whats-new/WORKLOG.md` 1–2. Evidence scripts now take `--slug` (`scripts/blocks.mjs`).
-Live fragment and media saved (WORKLOG 3; working defaults for the design questions). Next: owner sign-off, then block-build.
+**What's New, the third block (2026-12-06), stage 2 of 7 (build) done.** One block
+(`acom-whats-new`): heading, featured card with video and pause control, three cards; motion on
+transform only. Milo bundle JS 3183 / CSS 1887 B gzip against a provisional budget of base-card +
+rich-content (3746 / 5617; base-card alone is 713 / 989, owner's call d-wn-budget). New type role
+heading-5. Test pages `harness/milo/whats-new{,-milo}.html`, story `adobe.com/Blocks/What's New`,
+`scripts/whats-new.test.mjs` (6). Decision sheet: owner 2, design 3. `WORKLOG.md` 1–4. Next: owner
+sign-off, then overlays. Open: Milo's arm shows posters locally (trusted-host video), fix before speed.
 
 **Block-rebuild skills (2026-12-06).** The method both blocks went through is now seven skills in
 `.claude/skills/` (`rebuild-block` + one per stage), team-neutral: a profile per team holds what

@@ -424,6 +424,52 @@
       }
     },
     {
+      "name": "type-heading-5-family",
+      "ref": "acom:display-font-family",
+      "reason": "Family of the final design's text style s2a/typography/heading-5 (a card's title in What's New). Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-heading-5-size",
+      "value": "24px",
+      "reason": "Size of s2a/typography/heading-5 at 1280 and up: 24px. Spectrum's scale has no 24 (font-size-500 is 22, font-size-600 25). Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
+      "tier": "semantic",
+      "tablet": {
+        "ref": "font-size-400",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18328; the style is the same at every width, its variables change by breakpoint mode). Read with the figma-console plugin into contracts/acom/whats-new/whats-new.figma.type.json. 20px."
+      },
+      "phone": {
+        "ref": "font-size-300",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16727). Read with the figma-console plugin into contracts/acom/whats-new/whats-new.figma.type.json. 18px."
+      }
+    },
+    {
+      "name": "type-heading-5-line",
+      "ref": "line-height-font-size-400",
+      "reason": "Line height of s2a/typography/heading-5: 24px, solid, which is Spectrum's line-height-font-size-400. Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
+      "tier": "semantic",
+      "tablet": {
+        "ref": "line-height-font-size-200",
+        "reason": "Rendered by the final design at 1024 (Home — A.com 8473:18328; the style is the same at every width, its variables change by breakpoint mode). Read with the figma-console plugin into contracts/acom/whats-new/whats-new.figma.type.json. 20px."
+      },
+      "phone": {
+        "ref": "line-height-font-size-200",
+        "reason": "Rendered by the final design at 375 (Home — A.com 8473:16727). Read with the figma-console plugin into contracts/acom/whats-new/whats-new.figma.type.json. 20px."
+      }
+    },
+    {
+      "name": "type-heading-5-weight",
+      "ref": "black-font-weight",
+      "reason": "Weight of s2a/typography/heading-5. Spectrum's black-font-weight matches it exactly. Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-heading-5-tracking",
+      "value": "-0.48px",
+      "reason": "Letter spacing of s2a/typography/heading-5: -0.48px at every width (the design binds it as a fixed value). Spectrum's headings set none. Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
+      "tier": "semantic"
+    },
+    {
       "name": "marquee-title-size",
       "value": "80px",
       "reason": "Hero title at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:526). Spectrum's scale tops out at 73px; the typography atom decides the final scale.",
@@ -841,6 +887,111 @@
       "reason": "The first phone card fades to 20% as the stack covers it (context/milo/libs/c2/blocks/elastic-carousel/elastic-carousel.css: opacity .2). Spectrum's opacity-350 is 0.2.",
       "tier": "component",
       "part": "category-router"
+    },
+    {
+      "name": "whats-new-width",
+      "value": "1480px",
+      "reason": "Widest the content gets (Design: Home — Final, Section - What's New 8473:17744 at 1920: 1480, 220 each side). With the 124 side padding it gives 1192 at 1440 (8473:17209). Milo: 1600.",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-padding",
+      "value": "124px",
+      "reason": "Side padding at 1280 and up (Design: Home — Final, Section - What's New 1440: 124; Spectrum's spacing scale stops at 80).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-padding-tablet",
+      "value": "88px",
+      "reason": "Side padding at 768 to 1279 (Design: Home — Final, Section - What's New 8473:18328 at 1024: 88).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-padding-phone",
+      "ref": "spacing-400",
+      "reason": "Side padding on phones (Design: Home — Final, Section - What's New 8473:16727 at 375: 24).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-gap",
+      "ref": "spacing-800",
+      "reason": "Heading to featured card, and featured card to the row, at 1280 and up (Design: Home — Final, Section - What's New: 64).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-gap-tablet",
+      "ref": "spacing-600",
+      "reason": "The same gaps at 768 to 1279 (Design: Home — Final, Section - What's New 1024: 40).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-gap-phone",
+      "ref": "spacing-500",
+      "reason": "Heading to the first card on phones (Design: Home — Final, Section - What's New 375: 32).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-card-gap-phone",
+      "ref": "spacing-600",
+      "reason": "Between stacked cards on phones (Design: Home — Final, Section - What's New 375: 40).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-heading-width",
+      "value": "984px",
+      "reason": "The heading's box (Design: Home — Final, Section - What's New 1440: 984, centered).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-intro-body-width",
+      "value": "736px",
+      "reason": "The heading's paragraph box (Design: Home — Final, Section - What's New 1440: 736, centered).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-content",
+      "ref": "gray-1000",
+      "reason": "Heading, card titles and links: black (Design: Home — Final, Section - What's New: s2a/color/content/heading and content/label, #000).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-content-strong",
+      "ref": "gray-900",
+      "reason": "The heading's paragraph (Design: Home — Final, Section - What's New: s2a/color/content/body-strong, #131313 = gray-900).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-subtle-opacity",
+      "ref": "opacity-800",
+      "reason": "Eyebrow and card descriptions: black at 64% (Design: Home — Final, Section - What's New: content/eyebrow and content/body-subtle, #000000a3).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-featured-description-width",
+      "value": "468px",
+      "reason": "The featured card's description box at 768 and up (Design: Home — Final, Section - What's New 1440 and 1024: 468; 567 at 1920, see the contract's layout.open).",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-icon",
+      "value": "24px",
+      "reason": "Product icon (Design: Home — Final, Section - What's New: 24x24 at every width).",
+      "tier": "component",
+      "part": "whats-new"
     }
   ],
   "notApplied": [

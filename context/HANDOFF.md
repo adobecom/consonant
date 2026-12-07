@@ -9,16 +9,20 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 6, 2026 (Claude Code, Opus 5.5):** committed b3b26f65, the block-rebuild skills
-  (`.claude/skills/rebuild-block` + six stage skills, team-neutral, profile per team; acom filled
-  in). Then, uncommitted: **What's New (third block) stage 1, evidence, done** with them. Milo
-  measured and recorded live; design read; breakdown and questions in
-  `acom/contracts/acom/whats-new/WORKLOG.md` 1–2. Evidence scripts now take `--slug`
-  (`acom/scripts/blocks.mjs` + `fetch-block-fragment`, `read-figma-block`, `read-milo-block`,
-  `record-milo-block`). **Pick up:** owner runs `node scripts/fetch-block-fragment.mjs
-  --slug=whats-new` in acom (auto mode blocks the download); owner sign-off on the design
-  questions; then `block-build`. Fix read-milo-block's rest timing (mid-stagger) before overlays.
-  Commit when asked.
+- **Latest, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
+  (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
+  build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +
+  three cards), contract `acom/contracts/acom/whats-new/whats-new.defs.json`, new type role
+  heading-5 (design's rendered sizes read via plugin: `whats-new.figma.type.json`), test pages
+  `acom/harness/milo/whats-new{,-milo}.html` (new `/media/whats-new/` route in serve-milo), story
+  `adobe.com/Blocks/What's New`, `acom/scripts/whats-new.test.mjs` (6; npm test 66/66). Milo bundle
+  JS 3183 / CSS 1887 B gzip vs provisional base-card + rich-content budget 3746 / 5617. WORKLOG 4.
+  **Pick up:** owner says "commit"; owner calls d-wn-one-block and d-wn-budget (decision sheet
+  `whats-new.decisions.md`; design has 3); then `block-overlay`. Before speed: Milo's arm shows
+  posters locally (Milo makes video only for trusted hosts). Fix read-milo-block rest timing
+  (mid-stagger) before overlays. Harness server runs on 6020, Storybook on 6006.
+- **Earlier, December 6, 2026:** committed b3b26f65, the block-rebuild skills (team-neutral,
+  profile per team); What's New stage 1 (evidence).
 - **Earlier, December 5, 2026, late night:** the shared sheet ships with the first block
   (2ed82971); live claim holds for what ships.
 - **Earlier, December 5, 2026, evening (Claude Code, Opus 5.5), committed 15e06f8d:** head-link test

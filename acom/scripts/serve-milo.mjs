@@ -13,10 +13,12 @@ const ROUTES = [
   ['/blocks/', join(PKG, 'milo/blocks/')],
   ['/styles/', join(PKG, 'milo/styles/')],
   ['/fixtures/', join(PKG, 'src/blocks/router-marquee/fixtures/')],
+  // Each block's fetched media (gitignored): /media/<slug>/<file>.
+  ['/media/whats-new/', join(PKG, 'src/blocks/whats-new/fixtures/media/')],
   ['/scripts/', join(PKG, 'harness/milo/')],
   ['/', join(PKG, 'harness/milo/')],
 ];
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 
 // overrides: { '/libs/c2/styles/styles.css': '<css text>' } serves that text in place of the file
 // (the scorecard's token-overhead check swaps in what Milo's own token sync would produce).

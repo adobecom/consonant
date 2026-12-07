@@ -41,3 +41,8 @@ Read the profile and `rebuild-block/rules.md` first.
 - Wrapping code (live-swap shims, harness wrappers) can depend on the block's export shape; change
   the shape (e.g. `async decorate`) and the wrappers too.
 - At budget means at budget: the next addition is refused until something else goes.
+- The shared sheet may load after the block's own CSS (a page without the block that carries it,
+  where the guard adds it late): an atom's rule of equal specificity then wins over the block's.
+  Scope the block's settings on an atom with two classes.
+- A design text style can render different sizes per width (breakpoint modes); REST reports only
+  the base. Read rendered sizes with the design tool's plugin before calling it a design question.

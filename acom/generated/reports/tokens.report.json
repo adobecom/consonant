@@ -14,6 +14,7 @@
     "theme: value role unknown: marquee-stagger-step: cannot tell what kind of value this is",
     "theme: value role unknown: type-heading-2-line: cannot tell what kind of value this is",
     "theme: value role unknown: type-heading-2-tracking: cannot tell what kind of value this is",
+    "theme: value role unknown: type-heading-5-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-line: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-size-md: cannot tell what kind of value this is",
@@ -42,17 +43,22 @@
     "theme: value role unknown: category-heading-width: cannot tell what kind of value this is",
     "theme: value role unknown: category-intro-body-width: cannot tell what kind of value this is",
     "theme: value role unknown: category-stack-lift: cannot tell what kind of value this is",
+    "theme: value role unknown: whats-new-width: cannot tell what kind of value this is",
+    "theme: value role unknown: whats-new-heading-width: cannot tell what kind of value this is",
+    "theme: value role unknown: whats-new-intro-body-width: cannot tell what kind of value this is",
+    "theme: value role unknown: whats-new-featured-description-width: cannot tell what kind of value this is",
+    "theme: value role unknown: whats-new-icon: cannot tell what kind of value this is",
     "motion recipe parallax: animates filter, which repaints every frame"
   ],
   "counts": {
-    "themeLines": 114,
+    "themeLines": 134,
     "motionRecipes": 5,
     "spectrumTokens": 1771
   },
   "size": {
     "ours": {
-      "bytes": 16114,
-      "gzip": 3208
+      "bytes": 17349,
+      "gzip": 3360
     },
     "spectrumTokensCss": {
       "bytes": 127500,

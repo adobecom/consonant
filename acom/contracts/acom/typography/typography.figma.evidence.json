@@ -1,6 +1,6 @@
 {
   "$schema": "acom-figma-type-evidence/1",
-  "extractedAt": "2026-12-03T21:24:56.201Z",
+  "extractedAt": "2026-12-07T02:03:52.343Z",
   "extractor": {
     "script": "acom/scripts/read-figma-type.mjs",
     "version": "1"
@@ -792,6 +792,669 @@
         ],
         "unstyledText": 0,
         "unstyledSamples": []
+      }
+    },
+    "whats-new": {
+      "375": {
+        "node": "8473:16727",
+        "frame": "Section – What's New",
+        "styles": [
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16729"
+            ],
+            "samples": [
+              "Features and Releases"
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16732"
+            ],
+            "samples": [
+              "Discover the latest product features and news fr"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-5",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 24,
+            "line": 24,
+            "tracking": -0.48,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16739",
+              "8473:16749",
+              "8473:16769"
+            ],
+            "samples": [
+              "Upscale images instantly with AI.",
+              "Work smarter than ever with documents.",
+              "Blend images seamlessly with Harmonize."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16740",
+              "8473:16750",
+              "8473:16760",
+              "8473:16770"
+            ],
+            "samples": [
+              "Improve resolution, clarity, and sharpness while",
+              "Trusted PDF tools, now with AI for editing, insi",
+              "Access Gemini 3.1 (with Nano Banana 2), GPT Imag"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:16742",
+              "8473:16752",
+              "8473:16762",
+              "8473:16772"
+            ],
+            "samples": [
+              "Explore Firefly",
+              "Explore Acrobat",
+              "Get started"
+            ]
+          }
+        ],
+        "unstyledText": 2,
+        "unstyledSamples": [
+          {
+            "node": "8473:16731",
+            "sample": "Explore what’s new",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 32,
+            "line": 32,
+            "tracking": -0.96
+          },
+          {
+            "node": "8473:16759",
+            "sample": "Generate with top AI models in one place.",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 18,
+            "line": 20,
+            "tracking": -0.48
+          }
+        ]
+      },
+      "1024": {
+        "node": "8473:18328",
+        "frame": "Section - What's New",
+        "styles": [
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18331"
+            ],
+            "samples": [
+              "Features and Releases"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18332"
+            ],
+            "samples": [
+              "Explore what’s new."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18333"
+            ],
+            "samples": [
+              "Discover the latest product features from Adobe."
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:18335;1513:26841",
+              "I8473:18336;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-5",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 24,
+            "line": 24,
+            "tracking": -0.48,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18342",
+              "8473:18353",
+              "8473:18363",
+              "8473:18373"
+            ],
+            "samples": [
+              "Upscale images instantly with AI.",
+              "Work smarter than ever with documents.",
+              "Generate with top AI models in one place."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18343",
+              "8473:18354",
+              "8473:18364",
+              "8473:18374"
+            ],
+            "samples": [
+              "Improve resolution, clarity, and sharpness while",
+              "Trusted PDF tools, now with AI for editing, insi",
+              "Access Gemini 3.1 (with Nano Banana 2), GPT Imag"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:18345",
+              "8473:18356",
+              "8473:18366",
+              "8473:18376"
+            ],
+            "samples": [
+              "Explore Firefly",
+              "Explore Acrobat",
+              "Get started"
+            ]
+          }
+        ],
+        "unstyledText": 0,
+        "unstyledSamples": []
+      },
+      "1440": {
+        "node": "8473:17209",
+        "frame": "Section - What's New",
+        "styles": [
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17212"
+            ],
+            "samples": [
+              "Features and Releases"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-2",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17213"
+            ],
+            "samples": [
+              "Explore what’s new."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17214"
+            ],
+            "samples": [
+              "Discover the latest product features from Adobe."
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:17216;1513:26841",
+              "I8473:17217;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-5",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 24,
+            "line": 24,
+            "tracking": -0.48,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17223",
+              "8473:17234",
+              "8473:17244",
+              "8473:17254"
+            ],
+            "samples": [
+              "Upscale images instantly with AI.",
+              "Work smarter than ever with documents.",
+              "Generate with top AI models in one place."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17224",
+              "8473:17235",
+              "8473:17245",
+              "8473:17255"
+            ],
+            "samples": [
+              "Improve resolution, clarity, and sharpness while",
+              "Trusted PDF tools, now with AI for editing, insi",
+              "Access Gemini 3.1 (with Nano Banana 2), GPT Imag"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17226",
+              "8473:17237",
+              "8473:17247",
+              "8473:17257"
+            ],
+            "samples": [
+              "Explore Firefly",
+              "Explore Acrobat",
+              "Get started"
+            ]
+          }
+        ],
+        "unstyledText": 0,
+        "unstyledSamples": []
+      },
+      "1920": {
+        "node": "8473:17744",
+        "frame": "Section - What's New",
+        "styles": [
+          {
+            "style": "s2a/typography/eyebrow",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17747"
+            ],
+            "samples": [
+              "Features and Releases"
+            ]
+          },
+          {
+            "style": "s2a/typography/body-lg",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 20,
+            "line": 24,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17749"
+            ],
+            "samples": [
+              "Discover the latest product features from Adobe."
+            ]
+          },
+          {
+            "style": "Desktop/Label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 16.8,
+            "tracking": 0,
+            "boundVariables": [
+              "fills"
+            ],
+            "nodes": [
+              "I8473:17751;1513:26841",
+              "I8473:17752;1513:26869"
+            ],
+            "samples": [
+              "Label",
+              "Label"
+            ]
+          },
+          {
+            "style": "s2a/typography/heading-5",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 24,
+            "line": 24,
+            "tracking": -0.48,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17758",
+              "8473:17769",
+              "8473:17779",
+              "8473:17789"
+            ],
+            "samples": [
+              "Upscale images instantly with AI.",
+              "Work smarter than ever with documents.",
+              "Generate with top AI models in one place."
+            ]
+          },
+          {
+            "style": "s2a/typography/body-md",
+            "family": "Adobe Clean",
+            "weight": 400,
+            "size": 16,
+            "line": 20,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17759",
+              "8473:17770",
+              "8473:17780",
+              "8473:17790"
+            ],
+            "samples": [
+              "Improve resolution, clarity, and sharpness while",
+              "Trusted PDF tools, now with AI for editing, insi",
+              "Access Gemini 3.1 (with Nano Banana 2), GPT Imag"
+            ]
+          },
+          {
+            "style": "s2a/typography/label",
+            "family": "Adobe Clean",
+            "weight": 700,
+            "size": 14,
+            "line": 18,
+            "tracking": 0,
+            "boundVariables": [
+              "fills",
+              "fontFamily",
+              "fontSize",
+              "fontStyle",
+              "letterSpacing",
+              "lineHeight"
+            ],
+            "nodes": [
+              "8473:17761",
+              "8473:17772",
+              "8473:17782",
+              "8473:17792"
+            ],
+            "samples": [
+              "Explore Firefly",
+              "Explore Acrobat",
+              "Explore Firefly"
+            ]
+          }
+        ],
+        "unstyledText": 1,
+        "unstyledSamples": [
+          {
+            "node": "8473:17748",
+            "sample": "Explore what’s new.",
+            "family": "Adobe Clean Display",
+            "weight": 900,
+            "size": 56,
+            "line": 56,
+            "tracking": -1.68
+          }
+        ]
       }
     }
   }
