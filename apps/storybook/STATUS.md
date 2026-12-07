@@ -44,6 +44,10 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
   The homepage's heading slot is gone. `check:storybook` refuses the two live stories only because
   its headless browser can't load adobe.com's pictures.
 
+- **2026-12-07, evening: What's New on the homepage story** (under the category router, Milo's three
+  sections with our code). Token audit fixes: `import.meta.glob` takes an array of plain globs (a
+  `{mp4,png}` brace glob reads as CSS to `audit-tokens.mjs`, and broke `storybook:build` since
+  c875d976); a CSS-looking template literal is joined from parts. `npm run storybook:build` passes.
 - **2026-12-07, later: What's New's story is the drop-in** (C2-6): Milo's three sections (rich-content
   heading, featured base-card, three-up base-cards) with our rich-content and cards, under Milo's own
   c2 stylesheet scoped to the story's `<main>` (`@scope`; @font-face, @property and @keyframes lifted

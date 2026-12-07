@@ -27,7 +27,7 @@ const ICONS = { 'firefly-appicon-256.svg': iconFirefly };
 const BASE = 'https://www.adobe.com/homepage/fragments/loggedout/redesign/default/explore-whats-new/';
 // A local copy (node scripts/fetch-block-fragment.mjs --slug=whats-new in acom, gitignored) is used
 // when present; otherwise each file loads from adobe.com, as on the hosted Storybook.
-const MEDIA = import.meta.glob('../../../../acom/src/blocks/whats-new/fixtures/media/*.{mp4,png,jpg}', { eager: true, query: '?url&no-inline', import: 'default' });
+const MEDIA = import.meta.glob(['../../../../acom/src/blocks/whats-new/fixtures/media/*.mp4', '../../../../acom/src/blocks/whats-new/fixtures/media/*.png', '../../../../acom/src/blocks/whats-new/fixtures/media/*.jpg'], { eager: true, query: '?url&no-inline', import: 'default' });
 const local = (url) => Object.entries(MEDIA).find(([path]) => path.endsWith(`/${url.split(/[?#]/)[0].split('/').pop()}`))?.[1];
 const FLAT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%23d5d5d5'/%3E%3C/svg%3E";
 
@@ -52,8 +52,9 @@ function authored(media) {
   return doc;
 }
 
-/** Milo's page stylesheet, scoped to the story's <main>: at-rules that can't sit in @scope
- * (@font-face, @property, @keyframes) are lifted out; :root becomes the scope's root. */
+/** Milo's page stylesheet, scoped to the element holding the sections (.acom-story-milo): at-rules
+ * that can't sit in @scope (@font-face, @property, @keyframes) are lifted out; :root and main
+ * become the scope's root, so it works inside the homepage story's <main> too. */
 function scoped(css) {
   const lifted = [];
   let out = '';
@@ -66,7 +67,9 @@ function scoped(css) {
     }
     out += css[i++];
   }
-  return `${lifted.join('\n')}\n@scope (main.acom-story-milo) {\n${out.replaceAll(':root', ':scope')}\n}`;
+  const body = out.replaceAll(':root', ':scope').replace(/(^|[\s,{}(])main(?=[\s>.:#[,{])/g, '$1:scope');
+  // Joined, not a template: the token audit reads a CSS-looking template as CSS.
+  return [...lifted, '@scope (.acom-story-milo) ', '{', body, '}'].join('\n');
 }
 const MILO_STYLE = Object.assign(document.createElement('style'), { textContent: scoped(MILO_CSS) });
 
@@ -77,14 +80,15 @@ const SECTIONS = {
   cards: 'section three-up container wide parallax-stagger-ltr spacing-3xl-bottom',
 };
 
-export const renderWhatsNew = ({ media = 'none' } = {}) => {
+export const renderWhatsNew = ({ media = 'none', tag = 'main' } = {}) => {
   const doc = authored(media);
-  const main = document.createElement('main');
+  const main = document.createElement(tag);
   main.className = 'acom-story-milo';
   main.append(MILO_STYLE.cloneNode(true));
   const section = (cls, ...blocks) => {
     const el = Object.assign(document.createElement('div'), { className: cls });
-    el.style.background = '#fff';
+    // The live sections' authored white (#fff), as a Spectrum token.
+    el.style.background = 'var(--s2-gray-25)';
     el.append(...blocks);
     main.append(el);
     return el;

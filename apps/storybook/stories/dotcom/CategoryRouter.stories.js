@@ -22,7 +22,7 @@ const BASE = 'https://www.adobe.com/homepage/fragments/loggedout/redesign/defaul
 // A local copy of the pictures and videos (node scripts/fetch-category-router-posters.mjs in acom,
 // gitignored) is used when present; otherwise each loads from adobe.com, which is how the hosted
 // Storybook and the PR preview show it. check:storybook needs the copy: adobe.com refuses headless.
-const MEDIA = import.meta.glob('../../../../acom/src/blocks/category-router/fixtures/media/*.{mp4,png}', { eager: true, query: '?url&no-inline', import: 'default' });
+const MEDIA = import.meta.glob(['../../../../acom/src/blocks/category-router/fixtures/media/*.mp4', '../../../../acom/src/blocks/category-router/fixtures/media/*.png'], { eager: true, query: '?url&no-inline', import: 'default' });
 const liveUrl = (rel) => {
   const name = rel.split('?')[0].split('/').pop();
   return Object.entries(MEDIA).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? new URL(rel.split('?')[0], BASE).href;

@@ -26,6 +26,9 @@ that come up along the way.
 
 - [ ] C2-10 idea: One token set on the page. When adobe.com moves to Spectrum 2, our tokens move into Milo's page stylesheet and Milo's s2a tokens (~3.3 KB) go; our shared sheet drops its 1.7 KB token section. Deciders: Mariah, Milo engineering. (Dec 7)
 
+- [ ] C2-11 idea: What's New section layout (d-wn-section-layout): keep Milo's sections (ask design/authors for spacing styles that give the design's gaps; widths are Milo's grid) or have our code set the design's widths and gaps. At 1440 cards are up to 4 px off; heading to featured 32 (design 64); three cards ~92 closer. Owner call. (Dec 7)
+- [ ] C2-12 chore: Questions for Will (owner takes them): phone heading-to-paragraph gap 4 vs 8 (d-rc-phone-gap); two-line heading at 1024 (d-rc-heading-wrap-1024); section-heading paragraph width 680 / 791 / 736 (C2-9); plus d-wn-section-layout if design should set the gaps. (Dec 7)
+
 ## Done
 
 - [x] C2-8 feature, opus: rich-content as our own drop-in block on Spectrum 2 (contract in acom/contracts, a Figma component), swapped for all 6 homepage uses; brings back the design's heading type. (Dec 7) (Done Dec 7: section heading ours, other shapes fall back to Milo; overlays 0 fail; acom/SectionHeading 0.1.0; live: no measurable speed cost. Open for Will: d-rc-phone-gap, d-rc-heading-wrap-1024, C2-9.)
