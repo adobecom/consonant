@@ -3,7 +3,7 @@
   "name": "Router card",
   "version": "0.1.0",
   "status": "draft",
-  "description": "One tile in the router marquee's card row: a product lockup (app icon, label, chevron) over a timer bar. It is a tab: choosing it shows its slide. Inline (icon beside the label) below 1280px, block (icon above the label) from 1280px. The active card turns solid white and runs the timer. Built from acom.product-lockup, acom.progress-bar. Derived from contracts/acom/router-card/router-card.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline, box-shadow.",
+  "description": "One tile in the router marquee's card row: a product lockup (app icon, label, chevron) over a timer bar. It is a tab: choosing it shows its slide. Inline (icon beside the label) below 1280px, block (icon above the label) from 1280px. The active card turns solid white and runs the timer. Composed of acom.product-lockup, acom.progress-bar. Derived from contracts/acom/router-card/router-card.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline, box-shadow.",
   "archetype": "tabs",
   "semantics": {
     "element": "a",
@@ -272,7 +272,7 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:d2bd38c9d9c8814103891e207f6de21b542bcd962c1ae190a2681f1ca26c26e9",
+    "canonicalRevision": "sha256:3fa60461b50dcfcd53b221114d27b752cc77b4f692d7e3b5eb0ebb3aa60ef507",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",

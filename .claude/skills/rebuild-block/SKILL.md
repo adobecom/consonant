@@ -24,6 +24,7 @@ Read the profile and `rules.md` once per session before any stage.
 | # | Stage | Skill | Done when |
 |---|---|---|---|
 | 1 | Evidence: what the reference does, what the design draws | `block-evidence` | reference measured at the profile's widths, design read from its source, breakdown in the work log |
+| 1b | Teardown: what the block is composed of | `block-teardown` | composition tree on the block and every molecule, each new molecule's contract written, the base library checked first, `check:composition` passes, owner signed off the tree |
 | 2 | Contract and build, shared parts first | `block-build` | judgment written, block builds within budget, test page + story, tests pass |
 | 3 | Overlays against the design and the reference | `block-overlay` | every piece within 1px or named KNOWN at every width; the story matches the test page |
 | 4 | Motion parity | `block-motion` | scroll, hover and reduced-motion checks pass against the reference's recording |

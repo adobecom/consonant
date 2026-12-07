@@ -3,7 +3,7 @@
   "name": "Router card row",
   "version": "0.1.0",
   "status": "draft",
-  "description": "The ordered row of router cards, one per slide, as a tablist. From 1280px the cards share the row (each 131 to 220px wide). Below 1280 the row slides sideways to keep the active card in view, and a 'back to first' button ends it. Built from acom.router-card. Derived from contracts/acom/router-card-row/router-card-row.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css.",
+  "description": "The ordered row of router cards, one per slide, as a tablist. From 1280px the cards share the row (each 131 to 220px wide). Below 1280 the row slides sideways to keep the active card in view, and a 'back to first' button ends it. Composed of acom.router-card. Derived from contracts/acom/router-card-row/router-card-row.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css.",
   "archetype": "tabs",
   "semantics": {
     "element": "div",
@@ -253,7 +253,7 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:e408b0367c19658516f91dae4ad10fabdf820a92e5e0efd3882adb3c9edbc647",
+    "canonicalRevision": "sha256:6fad42278cd7ab65da7dad107ed3687cf1811d02d12ebdb5aa1bb0f4657a81e6",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",

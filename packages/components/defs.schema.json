@@ -243,7 +243,7 @@
     },
     "composition": {
       "type": "array",
-      "description": "What this component is built from, and whether each dependency needs a contract of its own. The design file is crawled for nested instances; this is where the judgment about each one is recorded. One entry per distinct Figma component or set name, exactly as the evidence reports it. Replaces inferring intent from decision prose, which could only ever guess.",
+      "description": "What this component is built from, and whether each dependency needs a contract of its own. The design file is crawled for nested instances; this is where the judgment about each one is recorded. One entry per distinct Figma component or set name, exactly as the evidence reports it. Replaces inferring intent from decision prose, which could only ever guess. acom molecules and blocks use the same field, by contract id (acom/scripts/composition.mjs checks it).",
       "items": {
         "type": "object",
         "required": [
@@ -271,6 +271,25 @@
           "why": {
             "type": "string",
             "description": "Required for internal: why this is not a component in its own right."
+          },
+          "id": {
+            "type": "string",
+            "description": "The contract this part is, as a full id (acom.product-lockup, s2.action-button), for treatment contract. acom contracts name parts by id; S2A contracts by slug."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "How many: a whole number, or words ('one per slide'). Default one."
+          },
+          "role": {
+            "type": "string",
+            "description": "The type role of a text part (heading-5, body-md), for treatment internal."
+          },
+          "note": {
+            "type": "string",
+            "description": "Anything else worth knowing: the variant used, when it shows."
           }
         }
       }

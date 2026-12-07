@@ -209,6 +209,61 @@
       "contract": "acom.router-card-row"
     }
   ],
+  "composition": [
+    {
+      "name": "background",
+      "treatment": "internal",
+      "why": "each slide's picture or video, per viewport: plain picture and video elements"
+    },
+    {
+      "name": "overlay",
+      "treatment": "internal",
+      "why": "a gradient over the media so white text passes contrast; decoration"
+    },
+    {
+      "name": "eyebrow",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (S2 font size 200, bold; tracking --acom-marquee-eyebrow-tracking), not a shared type role"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (display face, --acom-marquee-title-size-*), not a shared type role"
+    },
+    {
+      "name": "body",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (S2 font size 200), not a shared type role"
+    },
+    {
+      "name": "call to action",
+      "treatment": "contract",
+      "id": "acom.button",
+      "count": 2,
+      "note": "primary and secondary"
+    },
+    {
+      "name": "pause and play",
+      "treatment": "contract",
+      "id": "acom.action-button",
+      "note": "the media-control treatment"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.router-card-row"
+    },
+    {
+      "name": "screen-reader hint",
+      "treatment": "internal",
+      "why": "visually hidden text that says autoplay is on"
+    },
+    {
+      "name": "back to first",
+      "treatment": "internal",
+      "why": "a reset button at the row's end below 1280; plain button, no S2 component fits"
+    }
+  ],
   "layout": {
     "signoff": {
       "owner": "Will",

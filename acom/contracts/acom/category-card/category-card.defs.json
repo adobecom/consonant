@@ -6,8 +6,33 @@
   "status": "draft",
   "curated": "Claude Code, 2026-12-04, not yet reviewed",
   "description": "One card in the category router: a product lockup (app icon, category, chevron) over a poster or video, then a title and a short description. The whole card is one link. Open (hover or keyboard focus) it widens, turns dark, shows an arrow and plays its video; at rest it is light. Phones show it open, always.",
-  "builtFrom": [
-    "acom.product-lockup"
+  "composition": [
+    {
+      "name": "product lockup",
+      "treatment": "contract",
+      "id": "acom.product-lockup",
+      "note": "icon, category and chevron"
+    },
+    {
+      "name": "media",
+      "treatment": "internal",
+      "why": "the poster, or a video over it: plain picture and video elements (Milo's media pattern); Spectrum 2 has no media component"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "eyebrow"
+    },
+    {
+      "name": "description",
+      "treatment": "internal",
+      "role": "body-md"
+    },
+    {
+      "name": "arrow",
+      "treatment": "icon",
+      "note": "shows while the card is open"
+    }
   ],
   "usedBy": [
     "acom.category-card-row"

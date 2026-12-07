@@ -1,0 +1,117 @@
+{
+  "$comment": "Molecule contract (defs) for the What's New card row: the three cards under the featured one. Judgment only; values are read from the block's CSS by selector. Owns the cards' widths and the rise on scroll. Written 2026-12-07 by the teardown.",
+  "id": "acom.whats-new-card-row",
+  "tier": "molecule",
+  "name": "What's New card row",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-07, not yet reviewed",
+  "description": "Three What's New cards side by side, 8 apart, each a third of the width; stacked 40 apart on phones. From 768, on scroll, the cards rise into place left first, on transform only, at Milo's pace; nothing moves under reduced motion.",
+  "composition": [
+    {
+      "name": "card",
+      "treatment": "contract",
+      "id": "acom.whats-new-card",
+      "count": 3,
+      "note": "layout stacked"
+    }
+  ],
+  "usedBy": [
+    "acom.whats-new"
+  ],
+  "code": {
+    "css": "src/blocks/whats-new/whats-new.css",
+    "js": "src/blocks/whats-new/whats-new.js",
+    "builder": "the row in init()"
+  },
+  "archetype": "none",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "arrayOf": {
+          "title": "text",
+          "description": "text",
+          "link": "text",
+          "href": "text",
+          "icon": "text",
+          "product": "text",
+          "picture": "text",
+          "video": "text"
+        }
+      },
+      "description": "One entry per card, in authored order (cards 2 to 4 of the block).",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport. Passed to every card.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "breakpoint": {
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-wn-row",
+      "element": "div",
+      "description": "The row: three columns 8 apart; one column, 40 apart, on phones. Carries the stagger's timeline.",
+      "parts": {
+        "card": {
+          "selector": ".acom-wn-card",
+          "element": "div",
+          "description": "One What's New card, stacked. The card's contract owns it.",
+          "component": {
+            "id": "acom.whats-new-card",
+            "props": {
+              "layout": "stacked"
+            }
+          },
+          "only": []
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Each card's link in order, left to right (top to bottom on phones).",
+    "notes": "The rise is decoration and stops under reduced motion (WCAG 2.3.3)."
+  },
+  "drift": []
+}

@@ -3,7 +3,7 @@
   "name": "Category card row",
   "version": "0.1.0",
   "status": "draft",
-  "description": "Five category cards in a row, 8 apart, clipped at the sides. Opening a card widens it (294 to 496 at desktop, 243 to 409 at tablet). Where the open row is wider than the screen it lines up with its start (or its end, for the last card) so the open card stays whole; where it fits it stays centered. On scroll the gaps close and the row arrives, on transform and opacity only, at Milo's pace. Phones stack the cards. Built from acom.category-card. Derived from contracts/acom/category-card-row/category-card-row.defs.json; every value is read from src/blocks/category-router/category-router.css.",
+  "description": "Five category cards in a row, 8 apart, clipped at the sides. Opening a card widens it (294 to 496 at desktop, 243 to 409 at tablet). Where the open row is wider than the screen it lines up with its start (or its end, for the last card) so the open card stays whole; where it fits it stays centered. On scroll the gaps close and the row arrives, on transform and opacity only, at Milo's pace. Phones stack the cards. Composed of acom.category-card. Derived from contracts/acom/category-card-row/category-card-row.defs.json; every value is read from src/blocks/category-router/category-router.css.",
   "archetype": "none",
   "semantics": {
     "element": "ul"
@@ -235,7 +235,7 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:8653d93f6a3392491f881a578ec9c25ea924376be685053827ed02ede04f3d43",
+    "canonicalRevision": "sha256:1880ac80fab0c3d26cbfa3865ed057f8c5026d85d553888a4cbac2296212d2e1",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",

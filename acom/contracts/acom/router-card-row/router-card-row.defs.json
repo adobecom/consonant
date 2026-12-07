@@ -6,8 +6,13 @@
   "status": "draft",
   "curated": "Claude Code, 2026-12-02, not yet reviewed",
   "description": "The ordered row of router cards, one per slide, as a tablist. From 1280px the cards share the row (each 131 to 220px wide). Below 1280 the row slides sideways to keep the active card in view, and a 'back to first' button ends it.",
-  "builtFrom": [
-    "acom.router-card"
+  "composition": [
+    {
+      "name": "card",
+      "treatment": "contract",
+      "id": "acom.router-card",
+      "count": "one per slide"
+    }
   ],
   "usedBy": [
     "acom.router-marquee"

@@ -9,6 +9,8 @@ Read the profile and `rebuild-block/rules.md` first.
 
 ## Steps
 
+0. **The teardown is signed off** (`block-teardown`): the block's composition tree and each new
+   molecule's contract exist. Build the molecules first, then the block from them.
 1. **The judgment file** (profile: *System → Judgment*). From the evidence, not from memory:
    - `pieces`: each part by the class the code will give it; base-library match or proof there is
      none (where you looked, in which library); parts flattened into others, with why.

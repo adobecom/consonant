@@ -1,0 +1,463 @@
+{
+  "id": "acom.whats-new-card",
+  "name": "What's New card",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A product update: media on top (a picture, or a muted looping video with a pause button), the product's icon over the media's corner, then a title, a short description and a text link with a chevron. The whole card is the link's target. Stacked: the copy under the media, 4:3. Featured (the block's first card): full width, wide media, and from 768 up the title and description sit left with the link at the right on their baseline. Hover or keyboard focus zooms the picture to 103%. Composed of acom.action-button. Derived from contracts/acom/whats-new-card/whats-new-card.defs.json; every value is read from src/blocks/whats-new/whats-new.css. Raw values in a state stay in the code only (the golden schema has no place for them): root.copy.link focus-visible: outline.",
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "stacked",
+          "featured"
+        ]
+      },
+      "default": "stacked",
+      "description": "Featured is the block's first card; the rest are stacked. Set by position, not by the author.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Layout",
+          "values": {
+            "stacked": "stacked",
+            "featured": "featured"
+          }
+        },
+        "code": {
+          "prop": "position",
+          "values": {
+            "stacked": "cards 2 to 4",
+            "featured": "the first card"
+          }
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "tablet": "tablet",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The card's title, an h3. One line at desktop, two at most below.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "title"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "One or two short sentences.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Description"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "link",
+      "type": "text",
+      "description": "The link's text ('Explore Firefly'). Names the card for assistive tech.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Link"
+        },
+        "code": {
+          "prop": "link"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card goes.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The product icon's image URL.",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Icon"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "product",
+      "type": "text",
+      "description": "The product's name, the icon's alt text.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "product"
+        }
+      }
+    },
+    {
+      "name": "picture",
+      "type": "text",
+      "description": "The picture, per screen size (phone, and 768 up).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "picture"
+        }
+      }
+    },
+    {
+      "name": "video",
+      "type": "text",
+      "description": "A video file instead of the picture; its poster is the picture. Shows the pause button (Figma: Show Pause).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "video"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The card: a column, media then copy. Its width belongs to the row or the block. Code: .acom-wn-card.",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "literals": {
+        "position": "relative"
+      },
+      "parts": {
+        "media": {
+          "description": "Rounded 16, clipped (overflow: clip, so the pictures' scroll timelines still see the page). 4:3; featured about 2.2:1 from 768. Code: .acom-wn-media.",
+          "element": "div",
+          "tokens": {
+            "border-radius": "{swc.corner.radius.800}"
+          },
+          "literals": {
+            "position": "relative",
+            "overflow": "clip",
+            "aspect-ratio": "4 / 3"
+          },
+          "literalsByProp": [
+            {
+              "prop": "layout",
+              "map": {
+                "featured": {
+                  "aspect-ratio": "1480 / 670"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "frame": {
+              "description": "One per screen size; the other screen's stays hidden and unloaded. Code: .acom-wn-frame.",
+              "element": "span",
+              "literals": {
+                "display": "block",
+                "block-size": "100%"
+              }
+            },
+            "video": {
+              "description": "Muted, looping, inline, preload none; plays only near the screen and never under reduced motion. Code: .acom-wn-video.",
+              "element": "video",
+              "literals": {
+                "display": "block",
+                "inline-size": "100%",
+                "block-size": "100%",
+                "object-fit": "cover"
+              },
+              "attrs": {
+                "aria-hidden": "true"
+              }
+            },
+            "icon": {
+              "description": "The product icon, 24px, 24 in from the corner (16 below 1280). Code: .acom-wn-icon.",
+              "element": "img",
+              "tokens": {
+                "inset-block-start": "{swc.spacing.400}",
+                "inset-inline-start": "{swc.spacing.400}",
+                "inline-size": "{acom.whats.new.icon}",
+                "block-size": "{acom.whats.new.icon}"
+              },
+              "literals": {
+                "position": "absolute"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "tablet": {
+                      "inset-block-start": "{swc.spacing.300}",
+                      "inset-inline-start": "{swc.spacing.300}"
+                    }
+                  }
+                }
+              ]
+            },
+            "pause": {
+              "description": "Pause and play. S2's action button, size l, static white; 32 in from the corner, 24 below 1280, 16 on phones. Code: .acom-wn-media .acom-wn-pause.",
+              "element": "button",
+              "tokens": {
+                "inset-block-end": "{swc.spacing.500}",
+                "inset-inline-end": "{swc.spacing.500}"
+              },
+              "literals": {
+                "position": "absolute",
+                "z-index": "1"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "breakpoint",
+                  "map": {
+                    "tablet": {
+                      "inset-block-end": "{swc.spacing.400}",
+                      "inset-inline-end": "{swc.spacing.400}"
+                    },
+                    "mobile": {
+                      "inset-block-end": "{swc.spacing.300}",
+                      "inset-inline-end": "{swc.spacing.300}"
+                    }
+                  }
+                }
+              ],
+              "component": {
+                "id": "acom.action-button",
+                "props": {
+                  "size": "l",
+                  "staticColor": "white"
+                }
+              }
+            }
+          }
+        },
+        "copy": {
+          "description": "Title and description, then the link. Featured from 768: one row, the link on the title's baseline. Code: .acom-wn-copy.",
+          "element": "div",
+          "layout": {
+            "display": "flex",
+            "direction": "column",
+            "align": "start"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.400}"
+          },
+          "literals": {
+            "padding": "var(--s2-spacing-400) var(--s2-spacing-400) 0"
+          },
+          "layoutByProp": {
+            "prop": "layout",
+            "map": {
+              "featured": {
+                "direction": "row",
+                "justify": "space-between",
+                "align": "baseline"
+              }
+            }
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "tablet": {
+                  "padding-inline": "{swc.spacing.300}"
+                }
+              }
+            }
+          ],
+          "parts": {
+            "text": {
+              "description": "Title over description. Code: .acom-wn-text.",
+              "element": "div",
+              "layout": {
+                "display": "flex",
+                "direction": "column"
+              },
+              "tokens": {
+                "gap": "{swc.spacing.100}"
+              },
+              "literals": {
+                "inline-size": "100%"
+              }
+            },
+            "title": {
+              "description": "heading-5. Code: .acom-wn-title.",
+              "element": "h3",
+              "tokens": {
+                "font-family": "{acom.type.heading.5.family}",
+                "font-size": "{acom.type.heading.5.size}",
+                "font-weight": "{acom.type.heading.5.weight}",
+                "line-height": "{acom.type.heading.5.line}",
+                "letter-spacing": "{acom.type.heading.5.tracking}"
+              },
+              "literals": {
+                "margin": "0"
+              }
+            },
+            "description": {
+              "description": "body-md; featured caps it at 467 wide. Code: .acom-wn-description.",
+              "element": "p",
+              "tokens": {
+                "font-family": "{acom.type.body.md.family}",
+                "font-size": "{acom.type.body.md.size}",
+                "font-weight": "{acom.type.body.md.weight}",
+                "line-height": "{acom.type.body.md.line}",
+                "opacity": "{acom.whats.new.subtle.opacity}"
+              },
+              "literals": {
+                "margin": "0"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "layout",
+                  "map": {
+                    "featured": {
+                      "max-inline-size": "{acom.whats.new.featured.description.width}"
+                    }
+                  }
+                }
+              ]
+            },
+            "link": {
+              "description": "label type, with a chevron; its ::before covers the card, so the whole card is one target. Code: .acom-wn-link.",
+              "element": "a",
+              "layout": {
+                "display": "inline-flex",
+                "align": "center"
+              },
+              "tokens": {
+                "gap": "{swc.spacing.100}",
+                "font-family": "{acom.type.label.family}",
+                "font-size": "{acom.type.label.size}",
+                "font-weight": "{acom.type.label.weight}",
+                "line-height": "{acom.type.label.line}"
+              },
+              "literals": {
+                "color": "inherit",
+                "text-decoration": "none"
+              },
+              "states": {
+                "focus-visible": {
+                  "outline-offset": "{swc.focus.indicator.thickness}"
+                }
+              },
+              "literalsByProp": [
+                {
+                  "prop": "layout",
+                  "map": {
+                    "featured": {
+                      "flex-shrink": "0"
+                    }
+                  }
+                }
+              ],
+              "parts": {
+                "link-text": {
+                  "description": "The text, trimmed to its capitals (text-box), as the design draws it. Code: .acom-wn-link-text.",
+                  "element": "span",
+                  "literals": {
+                    "text-box": "trim-both cap alphabetic"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order, plus the pause button when there is a video.",
+    "notes": "Named by the link's text (WCAG 2.4.4). The video is decoration (aria-hidden) and can be paused (WCAG 2.2.2); it never plays under reduced motion. The icon's alt names the product."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "componentSetKey": "a34ba8c1fb7393fc6c5a72cea6f423603d7810a0",
+        "nodeId": "16865:13727"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/whats-new/whats-new.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:af2e111cf60d3f7ff81ae2248d9ac8552be564a78d5f3c8c46e80c440d0d5659",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:6280b439682332bb8be7bbb6207804d6fa54401b3f3e6f01c1d6ef2dcf3405ec"
+    }
+  }
+}

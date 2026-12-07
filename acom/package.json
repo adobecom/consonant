@@ -32,6 +32,7 @@
     "shoot:milo": "node scripts/shoot-milo.mjs",
     "derive:contracts": "node scripts/derive-contracts.mjs",
     "check:contracts": "node scripts/derive-contracts.mjs --check",
+    "check:composition": "node scripts/composition.mjs",
     "scorecard": "node scorecard/run.mjs"
   }
 }

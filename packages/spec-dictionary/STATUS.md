@@ -176,3 +176,7 @@ by the golden-sheet and variant-golden scripts in `evals/`.
 
 - 2026-11-03: `specs:render:check` reports four stale Lit files (Checkbox.js, Checkbox.stories.js, Collapsible.css, MerchCardSelectPromo.css). Same list with and without the token map change, so it predates it.
 - 2026-11-10: `lib/token-map.json` is stale in this working folder; `npm run tokens:map -- --check` and the token-map test fail. On the pushed branch `poc/spectrum-theming` the map was regenerated without the merch-card components and the test passes. Run `npm run tokens:map` here before the next commit of this folder.
+
+- 2026-12-07: `composition` items in `packages/components/defs.schema.json` gain optional `id`,
+  `count`, `role` and `note`, so acom's molecules and blocks use the same field (checked by
+  `acom/scripts/composition.mjs`). Nothing else changed; 93 pipeline tests pass.

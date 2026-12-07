@@ -251,3 +251,21 @@ The homepage's third block ("Explore what's new."), rebuilt with the block-rebui
 - **Found:** our test page shows the Creative Cloud icon for the two Premiere cards; the live page
   uses premiere-pro.svg. The Figma rebuild uses the live icons. Harness to fix.
 - **Method:** `block-build` now has the Figma rebuild as a step, so the next block gets one.
+
+## 8. Torn down: the card and the row get contracts (2026-12-07)
+
+- **Who asked:** the owner: "the what's new section is just a bunch of cards ... most of these
+  contracts should have a composes section". The block had been built as one piece; its cards
+  existed only as `pieces` inside it (and as acom/WhatsNewCard in Figma, so Figma was ahead).
+- **New contracts:** `acom.whats-new-card` (layout stacked | featured, breakpoint; props bound to
+  acom/WhatsNewCard's Layout, Breakpoint, Title, Description, Link and Icon) and
+  `acom.whats-new-card-row` (three cards). Both derive and pass the golden schema; the featured
+  layout's values (wide media, one-row copy on its baseline, the 467 description) are read from the
+  CSS. The code keeps building the card in `buildCard()`, as the category card's code does.
+- **S2 checked first:** Spectrum 2's quiet card has the same order (media, title, description, no
+  fill) but no icon over the media, no pause, no featured layout, and its own spacing and type
+  sizes. Ours, recorded as `s2Fit`.
+- **Composition:** the block is eyebrow, heading and intro paragraph (type roles), the featured card
+  and the card row. `npm run check:composition` prints the tree and checks it.
+- **"One block" still stands** (d-wn-one-block): one table for authors. The teardown is about what
+  the block is made of, not how many tables an author writes.

@@ -3,7 +3,7 @@
   "name": "Category card",
   "version": "0.1.0",
   "status": "draft",
-  "description": "One card in the category router: a product lockup (app icon, category, chevron) over a poster or video, then a title and a short description. The whole card is one link. Open (hover or keyboard focus) it widens, turns dark, shows an arrow and plays its video; at rest it is light. Phones show it open, always. Built from acom.product-lockup. Derived from contracts/acom/category-card/category-card.defs.json; every value is read from src/blocks/category-router/category-router.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline.",
+  "description": "One card in the category router: a product lockup (app icon, category, chevron) over a poster or video, then a title and a short description. The whole card is one link. Open (hover or keyboard focus) it widens, turns dark, shows an arrow and plays its video; at rest it is light. Phones show it open, always. Composed of acom.product-lockup. Derived from contracts/acom/category-card/category-card.defs.json; every value is read from src/blocks/category-router/category-router.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline.",
   "archetype": "card",
   "semantics": {
     "element": "a"
@@ -492,7 +492,7 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:78556c939b3a9b540f624aa7a664a8acd54ada388cad0f21610dc0a9e42fa545",
+    "canonicalRevision": "sha256:196a72d72ca4e6a41181341b6cf84bcceccc7a7bd6f050937ff7e446f4e241ac",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",

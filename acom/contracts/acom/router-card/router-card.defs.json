@@ -6,9 +6,18 @@
   "status": "draft",
   "curated": "Claude Code, 2026-12-02, not yet reviewed",
   "description": "One tile in the router marquee's card row: a product lockup (app icon, label, chevron) over a timer bar. It is a tab: choosing it shows its slide. Inline (icon beside the label) below 1280px, block (icon above the label) from 1280px. The active card turns solid white and runs the timer.",
-  "builtFrom": [
-    "acom.product-lockup",
-    "acom.progress-bar"
+  "composition": [
+    {
+      "name": "product lockup",
+      "treatment": "contract",
+      "id": "acom.product-lockup"
+    },
+    {
+      "name": "timer",
+      "treatment": "contract",
+      "id": "acom.progress-bar",
+      "note": "on the active card only"
+    }
   ],
   "usedBy": [
     "acom.router-card-row"

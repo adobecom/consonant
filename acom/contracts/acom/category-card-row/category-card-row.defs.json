@@ -6,8 +6,13 @@
   "status": "draft",
   "curated": "Claude Code, 2026-12-04, not yet reviewed",
   "description": "Five category cards in a row, 8 apart, clipped at the sides. Opening a card widens it (294 to 496 at desktop, 243 to 409 at tablet). Where the open row is wider than the screen it lines up with its start (or its end, for the last card) so the open card stays whole; where it fits it stays centered. On scroll the gaps close and the row arrives, on transform and opacity only, at Milo's pace. Phones stack the cards.",
-  "builtFrom": [
-    "acom.category-card"
+  "composition": [
+    {
+      "name": "card",
+      "treatment": "contract",
+      "id": "acom.category-card",
+      "count": 5
+    }
   ],
   "usedBy": [
     "acom.category-router"

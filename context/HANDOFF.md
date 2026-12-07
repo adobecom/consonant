@@ -34,6 +34,11 @@ write, keep the other session's entries, and add your own.
   1920/1440/1024/375 (section 16865:13762), measured against the code (110/112 at 1440; misses are
   Figma's line wraps). `block-build` now includes the Figma rebuild step. CMux installed; brief for
   a separate authoring-research session in `inbox/authoring-research-brief.md`, running as a background agent at handoff; its output goes to `docs/future-notes/authoring-research.md`. **Pick up:** push when asked; read the research; stage 5, speed.
+  **Then: teardown and composition** (uncommitted). New skill `block-teardown` (stage 1b). Every
+  acom molecule and block has `composition` (builtFrom and the router's tree moved in; schema field
+  extended); `npm run check:composition` checks it. What's New retrofitted: `acom.whats-new-card`
+  and `acom.whats-new-card-row` contracts, derived and valid. Authoring research done:
+  `docs/future-notes/authoring-research.md` (uncommitted). acom tests 73/73, pipeline 93/93.
 - **Earlier, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
   (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
   build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +

@@ -1,0 +1,358 @@
+{
+  "$comment": "Molecule contract (defs) for the What's New card: the featured card and each card in the row. Judgment only; every token and literal in the derived contract is read from the block's CSS by selector (scripts/derive-contracts.mjs). Figma: acom/WhatsNewCard 16865:13727 in 's2a x s2 x forge x milo' (Layout stacked | featured, Breakpoint desktop | tablet | mobile). Written 2026-12-07 by the teardown, after the block was built as one piece.",
+  "id": "acom.whats-new-card",
+  "tier": "molecule",
+  "name": "What's New card",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-07, not yet reviewed",
+  "description": "A product update: media on top (a picture, or a muted looping video with a pause button), the product's icon over the media's corner, then a title, a short description and a text link with a chevron. The whole card is the link's target. Stacked: the copy under the media, 4:3. Featured (the block's first card): full width, wide media, and from 768 up the title and description sit left with the link at the right on their baseline. Hover or keyboard focus zooms the picture to 103%.",
+  "composition": [
+    {
+      "name": "media",
+      "treatment": "internal",
+      "why": "a picture per screen size, or a video over its poster: plain picture and video elements (Milo's media pattern); Spectrum 2 has no media component"
+    },
+    {
+      "name": "product icon",
+      "treatment": "icon",
+      "note": "24px over the media's top corner; its alt names the product"
+    },
+    {
+      "name": "pause and play",
+      "treatment": "contract",
+      "id": "acom.action-button",
+      "note": "only when the media is a video; size l, static white, the media-control treatment"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "heading-5"
+    },
+    {
+      "name": "description",
+      "treatment": "internal",
+      "role": "body-md"
+    },
+    {
+      "name": "link",
+      "treatment": "internal",
+      "role": "label",
+      "why": "a text link with a chevron, trimmed to its capitals; Spectrum 2 has no match (no-s2-match on the block's acom-wn-link piece)"
+    }
+  ],
+  "usedBy": [
+    "acom.whats-new",
+    "acom.whats-new-card-row"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-07",
+    "against": "s2.card (Spectrum 2 Card, @adobe/spectrum-wc 'swc-card')",
+    "verdict": "ours, close to S2's quiet card",
+    "why": [
+      "Anatomy: S2's quiet card is the same order (media, title, description, no fill), but it has no slot for an icon over the media or a pause control, and no full-width layout with the link beside the copy.",
+      "Values: S2 pads content 12 / 16 / 20 by density and sets the description small (the category card's check); the design pads 24 (16 below 1280) and sets title heading-5, description body-md.",
+      "States: S2's card answers hover on its container; this card zooms its picture, as Milo's base-card."
+    ],
+    "kept": "Spectrum 2's spacing tokens throughout, and S2's action button for pause."
+  },
+  "code": {
+    "css": "src/blocks/whats-new/whats-new.css",
+    "js": "src/blocks/whats-new/whats-new.js",
+    "builder": "buildCard()"
+  },
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "stacked",
+          "featured"
+        ]
+      },
+      "default": "stacked",
+      "description": "Featured is the block's first card; the rest are stacked. Set by position, not by the author.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Layout",
+          "values": {
+            "stacked": "stacked",
+            "featured": "featured"
+          }
+        },
+        "code": {
+          "prop": "position",
+          "values": {
+            "stacked": "cards 2 to 4",
+            "featured": "the first card"
+          }
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "tablet": "tablet",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The card's title, an h3. One line at desktop, two at most below.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "title"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "One or two short sentences.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Description"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "link",
+      "type": "text",
+      "description": "The link's text ('Explore Firefly'). Names the card for assistive tech.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Link"
+        },
+        "code": {
+          "prop": "link"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card goes.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The product icon's image URL.",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Icon"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "product",
+      "type": "text",
+      "description": "The product's name, the icon's alt text.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "product"
+        }
+      }
+    },
+    {
+      "name": "picture",
+      "type": "text",
+      "description": "The picture, per screen size (phone, and 768 up).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "picture"
+        }
+      }
+    },
+    {
+      "name": "video",
+      "type": "text",
+      "description": "A video file instead of the picture; its poster is the picture. Shows the pause button (Figma: Show Pause).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "video"
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "layout": {
+      "featured": {
+        "root": ".acom-wn-featured",
+        "media": "(width >= 768px)"
+      }
+    },
+    "breakpoint": {
+      "tablet": {
+        "media": "(width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-wn-card",
+      "element": "div",
+      "description": "The card: a column, media then copy. Its width belongs to the row or the block.",
+      "parts": {
+        "media": {
+          "selector": ".acom-wn-media",
+          "element": "div",
+          "description": "Rounded 16, clipped (overflow: clip, so the pictures' scroll timelines still see the page). 4:3; featured about 2.2:1 from 768.",
+          "parts": {
+            "frame": {
+              "selector": ".acom-wn-frame",
+              "element": "span",
+              "description": "One per screen size; the other screen's stays hidden and unloaded."
+            },
+            "video": {
+              "selector": ".acom-wn-video",
+              "element": "video",
+              "description": "Muted, looping, inline, preload none; plays only near the screen and never under reduced motion.",
+              "attrs": {
+                "aria-hidden": "true"
+              }
+            },
+            "icon": {
+              "selector": ".acom-wn-icon",
+              "element": "img",
+              "description": "The product icon, 24px, 24 in from the corner (16 below 1280)."
+            },
+            "pause": {
+              "selector": ".acom-wn-media .acom-wn-pause",
+              "element": "button",
+              "description": "Pause and play. S2's action button, size l, static white; 32 in from the corner, 24 below 1280, 16 on phones.",
+              "component": {
+                "id": "acom.action-button",
+                "props": {
+                  "size": "l",
+                  "staticColor": "white"
+                }
+              }
+            }
+          }
+        },
+        "copy": {
+          "selector": ".acom-wn-copy",
+          "element": "div",
+          "description": "Title and description, then the link. Featured from 768: one row, the link on the title's baseline.",
+          "parts": {
+            "text": {
+              "selector": ".acom-wn-text",
+              "element": "div",
+              "description": "Title over description."
+            },
+            "title": {
+              "selector": ".acom-wn-title",
+              "element": "h3",
+              "description": "heading-5."
+            },
+            "description": {
+              "selector": ".acom-wn-description",
+              "element": "p",
+              "description": "body-md; featured caps it at 467 wide."
+            },
+            "link": {
+              "selector": ".acom-wn-link",
+              "element": "a",
+              "description": "label type, with a chevron; its ::before covers the card, so the whole card is one target.",
+              "states": {
+                "focus-visible": ":focus-visible"
+              },
+              "parts": {
+                "link-text": {
+                  "selector": ".acom-wn-link-text",
+                  "element": "span",
+                  "description": "The text, trimmed to its capitals (text-box), as the design draws it."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order, plus the pause button when there is a video.",
+    "notes": "Named by the link's text (WCAG 2.4.4). The video is decoration (aria-hidden) and can be paused (WCAG 2.2.2); it never plays under reduced motion. The icon's alt names the product."
+  },
+  "figma": {
+    "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+    "nodeId": "16865:13727",
+    "componentSetKey": "a34ba8c1fb7393fc6c5a72cea6f423603d7810a0"
+  },
+  "drift": [
+    {
+      "id": "d-wnc-figma-wrap",
+      "where": "figma vs code",
+      "what": "Figma wraps some descriptions a line sooner than Chrome (phone cards 1 and 4, the 1920 card 3), so those cards are 20 taller in the Figma rebuild.",
+      "decider": "none: text rendering",
+      "status": "known"
+    }
+  ]
+}

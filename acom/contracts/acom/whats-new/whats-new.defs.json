@@ -126,6 +126,34 @@
       "source": "acom"
     }
   ],
+  "composition": [
+    {
+      "name": "eyebrow",
+      "treatment": "internal",
+      "role": "eyebrow"
+    },
+    {
+      "name": "heading",
+      "treatment": "internal",
+      "role": "heading-2"
+    },
+    {
+      "name": "intro paragraph",
+      "treatment": "internal",
+      "role": "body-lg"
+    },
+    {
+      "name": "featured card",
+      "treatment": "contract",
+      "id": "acom.whats-new-card",
+      "note": "layout featured"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.whats-new-card-row"
+    }
+  ],
   "layout": {
     "signoff": {
       "owner": "Will",

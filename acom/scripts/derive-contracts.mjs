@@ -224,7 +224,10 @@ function deriveMolecule(defs, refused, codeOnly) {
     // Prop conditions: an attribute on the root (state=active is [aria-selected="true"]) or a media query (orientation=block).
     for (const [prop, values] of Object.entries(defs.conditions ?? {})) {
       for (const [value, cond] of Object.entries(values)) {
-        const selector = cond.selectorSuffix ? (path === 'root' ? `${rootSel}${cond.selectorSuffix}` : `${rootSel}${cond.selectorSuffix} ${spec.selector}`) : spec.selector;
+        // `root` names the root's selector in that condition outright, when the CSS writes it on its
+        // own (.acom-wn-featured .acom-wn-media) rather than as the root plus a suffix.
+        const condRoot = cond.root ?? (cond.selectorSuffix ? `${rootSel}${cond.selectorSuffix}` : null);
+        const selector = condRoot ? (path === 'root' ? condRoot : `${condRoot} ${spec.selector}`) : spec.selector;
         const c = { layout: {}, tokens: {}, literals: {} };
         for (const r of rulesFor(selector, cond.media ?? null)) { found++; merge(c, r.decls); }
         const add = (key, entries) => {
@@ -255,7 +258,7 @@ function deriveMolecule(defs, refused, codeOnly) {
     name: defs.name,
     version: '0.1.0',
     status: defs.status ?? 'draft',
-    description: `${defs.description} Built from ${defs.builtFrom.join(', ')}. Derived from contracts/acom/${defs.id.slice(5)}/${defs.id.slice(5)}.defs.json; every value is read from ${defs.code.css}.`,
+    description: `${defs.description} Composed of ${defs.composition.filter((e) => e.treatment === 'contract').map((e) => e.id).join(', ') || 'its own parts'}. Derived from contracts/acom/${defs.id.slice(5)}/${defs.id.slice(5)}.defs.json; every value is read from ${defs.code.css}.`,
     archetype: defs.archetype ?? 'none',
     semantics: defs.semantics,
     props: defs.props,

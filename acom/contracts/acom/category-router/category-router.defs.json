@@ -441,24 +441,21 @@
       "status": "closed 2026-12-04 (as Milo)"
     }
   ],
-  "composition": {
-    "note": "Written 2026-12-04, after the block: the layers the router marquee had and this block skipped.",
-    "tree": {
-      "acom.category-router": [
-        "acom-cr-intro (heading-2 + body-lg type roles)",
-        "acom.category-card-row"
-      ],
-      "acom.category-card-row": [
-        "acom.category-card x5"
-      ],
-      "acom.category-card": [
-        "acom.product-lockup",
-        "media",
-        "title (eyebrow role)",
-        "description (body-md role)",
-        "arrow"
-      ]
+  "composition": [
+    {
+      "name": "heading",
+      "treatment": "internal",
+      "role": "heading-2"
     },
-    "page": "The panel the block opens (rounded-corners-top) is a page piece: src/page/panel.css, not part of this block."
-  }
+    {
+      "name": "intro paragraph",
+      "treatment": "internal",
+      "role": "body-lg"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.category-card-row"
+    }
+  ]
 }
