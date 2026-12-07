@@ -32,7 +32,7 @@ export default {
           metric({ check: c, id: `tbt-${vp}`, label: `Blocking time while loading${at}`, unit: 'ms', ours: r(ours.tbt), milo: r(milo.tbt), rule: 'lte', slack: 20 }),
           metric({ check: c, id: `interaction-${vp}`, label: `Click on the featured card's pause: input to next paint${at}`, unit: 'ms', ours: r(ours.interaction), milo: r(milo.interaction), rule: 'lte', slack: 16, note: 'Under 16 ms is not recorded by the browser and reads as 0.' }),
           metric({ check: c, id: `render-${vp}`, label: `Style + layout, whole page${at}`, unit: 'ms', ours: r(ours.styleMs + ours.layoutMs, 1), milo: r(milo.styleMs + milo.layoutMs, 1), rule: 'lte', slack: Math.max(2, r((milo.styleMs + milo.layoutMs) * 0.1, 1)) }),
-          metric({ check: c, id: `nodes-${vp}`, label: `DOM nodes in the block (Milo: all four of its blocks)${at}`, ours: ours.nodes, milo: milo.nodes, rule: 'lte', slack: 0 }),
+          metric({ check: c, id: `nodes-${vp}`, label: `DOM nodes in the block (Milo: all four of its blocks)${at}`, ours: ours.nodes, milo: milo.nodes, rule: 'lte', slack: 8, note: 'Slack is the 8 chevron nodes (an SVG and its path on 4 links), kept by owner decision d-wn-nodes, 2026-12-07.' }),
           metric({ check: c, id: `errors-${vp}`, label: `Script errors ours adds over Milo's page${at}`, ours: ours.errors.filter((e) => !milo.errors.includes(e)).length, rule: 'zero', note: `Ours only: ${ours.errors.filter((e) => !milo.errors.includes(e)).join('; ') || 'none'}.` }),
         );
         if (vp === 'desktop') out.push(

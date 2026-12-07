@@ -46,8 +46,10 @@ write, keep the other session's entries, and add your own.
   `acom/generated/scorecard/live-swap/whats-new-2026-12-07/`, gitignored): no measurable speed cost,
   phone and desktop; blocking time no difference. Desktop only: hero ~40 ms sooner with our What's
   New, range excludes zero, cause unproven (suspected Milo's extra early requests). **Pick up:**
-  isolate that gap with an arm before quoting it; FINDINGS entry; owner calls the node count
-  (chevrons in CSS); board chapter (stage 6); commit when asked.
+  committed as b4eb867f. Owner: skip isolating the desktop gap (it favors us; never quoted as
+  "faster"). Recommended keeping the chevron SVG (the design's icon; Milo's base-card draws none;
+  6 nodes, nothing measurable) as a named exception to the node budget; owner said go (d-wn-nodes). Backlog kit installed; open items are C2-1..C2-4 in BACKLOG.md.
+  Next: FINDINGS entry; board chapter (stage 6); push when asked.
 - **Earlier, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
   (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
   build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +

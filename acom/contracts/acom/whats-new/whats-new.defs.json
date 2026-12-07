@@ -332,6 +332,21 @@
       }
     },
     {
+      "id": "d-wn-nodes",
+      "where": "both",
+      "what": "DOM nodes: ours 75, Milo's 69. The link chevrons are 8 of them (an SVG and its path on each of the 4 links); Milo's base-card draws no chevron.",
+      "fix": "keep the chevron as the design's inline SVG; the node check allows those 8 nodes, nothing else",
+      "decision": {
+        "ask": "Keep the design's chevron as an inline SVG (8 nodes over Milo's count) instead of drawing it in CSS?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "It is the design's own icon, so design and code stay the same shape. Milo is mixed (router marquee and carousel use inline SVG, tabs and FAQ a CSS mask). Every speed measure is equal to Milo's or better, so the 8 nodes cost nothing measurable.",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat"
+      }
+    },
+    {
       "id": "d-wn-link-trim",
       "what": "The link text's box",
       "design": "trimmed to its capitals (Figma vertical trim): 24 above the capitals; the featured link's capitals on the title's baseline (11 below its top at 1440, 8 at 1024)",
