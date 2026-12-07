@@ -9,12 +9,18 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 5, 2026, late night (Claude Code, Opus 5.5):** committed 5ce9fc5f and 2ed82971:
-  the shared sheet ships inside the hero's CSS with a load-once guard in every block; live, 60 loads
-  as built, no measurable difference from Milo's blocks at either width (the claim holds for what
-  ships). FINDINGS, WORKLOG 26, board 8.5/8.6, acom/STATUS.md. **Pick up:**
-  owner calls: page elements 87 vs 56, hero CSS budget with the carried sheet; then the platform
-  note through Mariah.
+- **Latest, December 6, 2026 (Claude Code, Opus 5.5):** committed b3b26f65, the block-rebuild skills
+  (`.claude/skills/rebuild-block` + six stage skills, team-neutral, profile per team; acom filled
+  in). Then, uncommitted: **What's New (third block) stage 1, evidence, done** with them. Milo
+  measured and recorded live; design read; breakdown and questions in
+  `acom/contracts/acom/whats-new/WORKLOG.md` 1–2. Evidence scripts now take `--slug`
+  (`acom/scripts/blocks.mjs` + `fetch-block-fragment`, `read-figma-block`, `read-milo-block`,
+  `record-milo-block`). **Pick up:** owner runs `node scripts/fetch-block-fragment.mjs
+  --slug=whats-new` in acom (auto mode blocks the download); owner sign-off on the design
+  questions; then `block-build`. Fix read-milo-block's rest timing (mid-stagger) before overlays.
+  Commit when asked.
+- **Earlier, December 5, 2026, late night:** the shared sheet ships with the first block
+  (2ed82971); live claim holds for what ships.
 - **Earlier, December 5, 2026, evening (Claude Code, Opus 5.5), committed 15e06f8d:** head-link test
   (arms `milo+head`, `ours-inline`), FINDINGS + WORKLOG 24.
 - **Earlier, December 5, 2026, later (Claude Code, Opus 5.5), committed d48a5a55:** live swap + ledger

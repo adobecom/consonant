@@ -40,3 +40,12 @@ stage writes evidence and a breakdown; it changes no block code.
 - A design frame can be a single still of a moving thing (the phone card deck): ask which moment
   it is before building to it.
 - Headless captures of the live site get refused or served differently; use the headed browser.
+- "Rest" is after scroll-driven motion settles: a staggered row measured with the page parked at
+  the block's top is mid-stagger. Take rest positions from the reduced-motion recording, or
+  scroll past and back.
+- Corners and masks may be a `clip-path`, not `border-radius`; read the reference's CSS source
+  when a measured value contradicts the screenshot.
+- Downloading the live site's media may need the owner to run the fetch: some agent permission
+  modes block it. Don't work around it; list the command.
+- Media can be authored on another host (an authoring preview that needs a sign-in). Fetch the
+  same path from the live site, from inside one of its pages; never open a video as a page.

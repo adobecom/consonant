@@ -41,7 +41,13 @@ The worked example. The router marquee (hero) and the category router were rebui
 - **Story:** `apps/storybook/stories/dotcom/<Name>.stories.js`, title `adobe.com/Blocks/<Name>`,
   Storybook on 6006. Content is the live fragment (`fixtures/live-fragment.plain.html`).
 
-## Scripts per stage (category router names; copy for a new block)
+## Scripts per stage
+From the third block on (2026-12-06), evidence scripts take `--slug` and read
+`acom/scripts/blocks.mjs` (fragment URL, Figma frames per width, Milo selectors): add the block
+there first. `fetch-block-fragment.mjs`, `read-figma-block.mjs`, `read-milo-block.mjs`,
+`record-milo-block.mjs`. The later stages' scripts are still the category router's; copy them.
+
+### The category router's (copy for a new block)
 | Stage | Script or command | Notes |
 |---|---|---|
 | evidence | `scripts/read-milo-category-router.mjs`, `scripts/record-milo-category-router.mjs`, `scripts/read-figma-category-router.mjs`, `scripts/read-figma-type.mjs`, `scripts/fetch-category-router-posters.mjs` | Milo layout + scroll recording; design evidence; real media (gitignored) |

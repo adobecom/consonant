@@ -1,5 +1,10 @@
 # acom: status
 
+**What's New, the third block (2026-12-06), stage 1 of 7 (evidence) done.** Milo measured live at
+four widths and its scroll motion recorded; the design read; breakdown and design questions in
+`contracts/acom/whats-new/WORKLOG.md` 1–2. Evidence scripts now take `--slug` (`scripts/blocks.mjs`).
+Live fragment and media saved (WORKLOG 3; working defaults for the design questions). Next: owner sign-off, then block-build.
+
 **Block-rebuild skills (2026-12-06).** The method both blocks went through is now seven skills in
 `.claude/skills/` (`rebuild-block` + one per stage), team-neutral: a profile per team holds what
 differs (`rebuild-block/profiles/acom.md` is filled in; `_template.md` for Milo, Consonant, S2A,

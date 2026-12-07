@@ -1,0 +1,65 @@
+// Every block the rebuild reads evidence for, and where each one is: the live fragment it is
+// authored in, its frames in the final design, and how Milo builds it on adobe.com. The evidence
+// scripts take --slug and read this, so a new block is one entry here (2026-12-06; the category
+// router's own *-category-router.mjs scripts predate it and still work).
+//
+//   import { block, FIGMA_FILE } from './blocks.mjs';  const b = block();  // reads --slug=<slug>
+
+export const FIGMA_FILE = 'fMKQndDRSNu4yTjDYyiQoN'; // Home — A.com, page "Home — Final" (8450:13352)
+export const LIVE = 'https://www.adobe.com/';
+export const WIDTHS = [1920, 1440, 1024, 375];
+const FRAGMENTS = 'https://www.adobe.com/homepage/fragments/loggedout/redesign/default/';
+
+export const BLOCKS = {
+  'category-router': {
+    name: 'Category router',
+    fragment: `${FRAGMENTS}everything-you-need/everything-you-need.plain.html`,
+    // Section and the page panel ("Body") around it, per width.
+    figma: {
+      375: { section: '8473:16613', panel: '8473:16612' },
+      1024: { section: '8473:18202', panel: '8473:18201' },
+      1440: { section: '8473:17134', panel: '8473:17133' },
+      1920: { section: '8473:17667', panel: '8473:17666' },
+    },
+    milo: { heading: 'Everything you need to make anything.', cards: '.elastic-carousel-item' },
+  },
+  'whats-new': {
+    name: "What's New",
+    fragment: `${FRAGMENTS}explore-whats-new/explore-whats-new.plain.html`,
+    figma: {
+      375: { section: '8473:16727', panel: '8473:16612' },
+      1024: { section: '8473:18328', panel: '8473:18201' },
+      1440: { section: '8473:17209', panel: '8473:17133' },
+      1920: { section: '8473:17744', panel: '8473:17666' },
+    },
+    // Milo: a rich-content heading section, then base-card sections (one full-width featured, then
+    // three-up). The block runs from the heading's section to the last section with a card.
+    milo: {
+      heading: "Explore what's new.",
+      cards: '.base-card',
+      parts: {
+        foreground: '.foreground', title: 'h1, h2, h3, h4, h5, h6', body: '.foreground > p:not(:has(a))',
+        link: '.foreground a', media: '.media', picture: '.media > picture:not(.icon) img, .media video',
+        icon: '.media picture.icon img', play: '.play-pause-button',
+      },
+    },
+  },
+};
+
+export function block(slug = process.argv.find((a) => a.startsWith('--slug='))?.slice(7)) {
+  const b = BLOCKS[slug];
+  if (!b) { console.error(`--slug=<${Object.keys(BLOCKS).join('|')}> (add a new block to scripts/blocks.mjs)`); process.exit(2); }
+  return { slug, ...b };
+}
+
+/** In the page (pass to evaluate): the sections a block spans, from its heading's to the last with a card. */
+export const SPAN = ([heading, cards]) => {
+  const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim() === heading);
+  const all = [...document.querySelectorAll('main .section')].filter((s) => !s.querySelector('.section'));
+  const first = all.indexOf(h?.closest('.section'));
+  if (first < 0) return null;
+  let last = first;
+  for (let i = first + 1; i < all.length; i++) { if (all[i].querySelector(cards)) last = i; else if (last > first && all[i].offsetHeight) break; }
+  all.slice(first, last + 1).forEach((s, i) => { s.dataset.acomSpan = i; });
+  return last - first + 1;
+};
