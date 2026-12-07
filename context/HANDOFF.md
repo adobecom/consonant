@@ -9,7 +9,32 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
+- **Latest, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
+  stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
+  3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,
+  leftovers named), `overlay-whats-new-milo.mjs` (live Milo: type and hover match, the rest named),
+  `check-whats-new-storybook.mjs` (115/115). Test setup fixed: both arms play video (live alts +
+  serve-milo finds `media_<hash>` by name), pictures carry the live `<source>` tags (Milo's poster
+  comes from them), `spacing-3xl` (not -top/-bottom), and `read-milo-block` finishes Milo's
+  scroll-driven motion before measuring (fixture re-read). Block fixes: link trimmed with
+  `text-box`, 3x6 chevron, phone intro gap 4, pause 24 in at 768-1279, description 467, and the
+  poster kept in Milo's `data-video-poster`. Board chapter 9 + section 16864:6514. WORKLOG 5,
+  acom/STATUS.md. **Pick up:** commit when asked; design has 4 calls (`whats-new.decisions.md`,
+  new: d-wn-description-1920); next stage `block-motion` (with the phone mid-scroll comparison).
+  **Then, same day: What's New stage 4, motion, done** (uncommitted). `check-whats-new-motion.mjs`
+  13/13 against Milo's recording. Fixes: media `overflow: clip` (hidden broke the pictures' view
+  timelines), only pictures settle (not the video), the rise timed over Milo's section tail
+  (tokens `whats-new-stagger-tail{,-tablet}`), hover curve `motion-easing-media-hover` (ease).
+  Known: phone settle up to 9% sooner, corner grow (design). Figma: 9.4 + section 16865:6973
+  (1440 and 375 keyframed from `sample-whats-new-motion.mjs`, rendered and checked). Overlays,
+  Storybook 115/115 and tests unchanged after. WORKLOG 6. Also drafted a Slack reply to Jon on
+  token clutter (user sent it). **Pick up:** commit when asked; stage 5, speed (add the What's New
+  arm to live-swap); the phone mid-scroll Milo-vs-ours pair goes in the board chapter.
+  **Then: What's New rebuilt in Figma** — `acom/WhatsNewCard` 0.1.1 (16865:13727) and frames at
+  1920/1440/1024/375 (section 16865:13762), measured against the code (110/112 at 1440; misses are
+  Figma's line wraps). `block-build` now includes the Figma rebuild step. CMux installed; brief for
+  a separate authoring-research session in `inbox/authoring-research-brief.md` (not started).
+- **Earlier, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
   (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
   build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +
   three cards), contract `acom/contracts/acom/whats-new/whats-new.defs.json`, new type role

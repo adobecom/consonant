@@ -30,3 +30,9 @@ Read the profile and `rebuild-block/rules.md` first.
 - Placeholder media change card heights; overlay with the real pictures.
 - A test page missing the live section metadata (backgrounds, spacing) hides real bugs.
 - Fixing the design to match the code is never the fix.
+- A scroll-driven reference animation is wherever the scroll left it, and scrolling back rewinds
+  it: move each one to the document clock and finish it before measuring (`read-milo-block.mjs`).
+- Author the test page as the live page is, down to the picture's `<source>` tags and full media
+  URLs: the reference's loader decides posters and videos from them.
+- A design text box that is shorter than its line (a label 9 tall on an 18 line) is Figma's
+  vertical trim; match it with CSS `text-box`, not with padding.

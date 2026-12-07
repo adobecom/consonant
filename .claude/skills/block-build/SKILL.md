@@ -31,9 +31,14 @@ Read the profile and `rebuild-block/rules.md` first.
    once because the test page lacked it).
 6. **Story** from the live fragment, upgraded in place as on the live page; real media when the
    local copy exists, the live URL otherwise.
-7. **Tests**: unit tests for the readers (authoring shapes, edge cases), the team's test suite, the
+7. **The block in the design tool** (profile: *Board*). Rebuild it there too: people who don't work
+   in code need a version they can open, reuse and change. The block's own card or part becomes a
+   component cloned from the design's own frames (they keep their bound tokens), with the base
+   library's and team's components inside it; one frame per width with the live copy and our
+   build's pictures; then measure every piece against the code at each width and name each miss.
+8. **Tests**: unit tests for the readers (authoring shapes, edge cases), the team's test suite, the
    contract derivation and decision checks.
-8. **Work log entry**, then report: what was built, the budget numbers, refusals, open decisions.
+9. **Work log entry**, then report: what was built, the budget numbers, refusals, open decisions.
 
 ## Pitfalls seen
 - The reference's loader may already have changed the authored markup before the block runs

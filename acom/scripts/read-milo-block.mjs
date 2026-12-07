@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measure a block on live adobe.com, as Milo builds it today, at the design's four widths: every
 // section it spans (background, padding, radius), its heading, and each card's parts (box, type,
-// color, radius). Resting (motion finished, pointer away) and, above 767, with each card hovered.
+// color, radius). Resting (every scroll-driven animation finished, pointer away) and, above 767, with each card hovered.
 // Selectors come from scripts/blocks.mjs. Writes src/blocks/<slug>/fixtures/milo-layout.json and
 // screenshots to test-assets/screenshots/<slug>/milo-<width>[-hover-<n>].png (one CSS pixel per
 // Figma pixel). Headed Chrome: adobe.com refuses headless. Measurement beacons are blocked.
@@ -43,6 +43,10 @@ const MEASURE = ([heading, cardSel, parts]) => {
   };
 };
 
+/** In the page: every scroll-driven animation at its end. Returns how many. */
+const SETTLE = () => document.getAnimations().filter((a) => a.timeline && a.timeline !== document.timeline)
+  .map((a) => { a.timeline = document.timeline; a.finish(); return a; }).length;
+
 const browser = await chromium.launch({ headless: false, channel: 'chrome' });
 const result = { read: new Date().toISOString().slice(0, 10), url: LIVE, note: `Live Milo, ${B.name}: resting after the scroll motion, and each card hovered above 767. y is from the top of the block's first section.`, widths: {} };
 try {
@@ -64,9 +68,14 @@ try {
     if (!n) throw new Error(`heading "${B.milo.heading}" not found at ${width}`);
     await p.mouse.move(2, 2);
     const clip = () => p.evaluate(() => { const s = [...document.querySelectorAll('[data-acom-span]')]; const a = s[0].getBoundingClientRect(), b = s.at(-1).getBoundingClientRect(); return { x: 0, y: a.top + scrollY, width: innerWidth, height: b.bottom - a.top }; });
-    // Rest: scroll so each section has passed through the screen, then park at the block's top.
+    // Rest: Milo's section motion is scroll-driven, so parking anywhere leaves some of it part way
+    // (scrolling back to the block's top rewinds the cards' stagger). Each scroll-driven animation
+    // is moved to the document clock and finished: its end state, wherever the page is scrolled,
+    // and still there when a full-page shot resizes the viewport.
     await p.evaluate(async () => { const s = [...document.querySelectorAll('[data-acom-span]')]; for (const x of s) { x.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 600)); } scrollTo(0, s[0].getBoundingClientRect().top + scrollY - 40); });
-    await p.waitForTimeout(2500);
+    await p.waitForTimeout(1500);
+    const settled = await p.evaluate(SETTLE);
+    await p.waitForTimeout(1000);
     const rest = await p.evaluate(MEASURE, [B.milo.heading, B.milo.cards, B.milo.parts]);
     await p.screenshot({ path: join(SHOTS, `milo-${width}.png`), fullPage: true, clip: await clip() });
     const hover = [];
@@ -74,6 +83,7 @@ try {
       const cards = p.locator(B.milo.cards);
       for (let i = 0; i < await cards.count(); i++) {
         await cards.nth(i).scrollIntoViewIfNeeded();
+        await p.evaluate(SETTLE);
         await cards.nth(i).hover();
         await p.waitForTimeout(1200);
         hover.push(await p.evaluate(MEASURE, [B.milo.heading, B.milo.cards, B.milo.parts]));
@@ -83,7 +93,8 @@ try {
       }
     }
     result.widths[width] = { rest, hover };
-    console.log(`${width}: ${rest.sections.length} sections (${rest.sections.map((s) => Math.round(s.h)).join(' + ')}), ${rest.cards.length} cards, heading ${rest.heading.w}x${rest.heading.h} ${rest.heading['font-size']}`);
+    rest.settled = settled;
+    console.log(`${width}: ${settled} scroll animations finished; ${rest.sections.length} sections (${rest.sections.map((s) => Math.round(s.h)).join(' + ')}), ${rest.cards.length} cards, heading ${rest.heading.w}x${rest.heading.h} ${rest.heading['font-size']}`);
     await ctx.close();
   }
 } finally { await browser.close(); }

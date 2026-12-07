@@ -16,7 +16,7 @@
     <!-- A screen of space above and below, so the scroll motion plays as on the live page. -->
     <div><p style="block-size: 100vh; margin: 0"></p></div>
     <!-- The live page's What's New (fixtures/live-fragment.plain.html, 2026-12-06): pictures and videos
-         from fixtures/media (gitignored; run scripts/fetch-block-fragment.mjs --slug=whats-new). Icons are
+         from fixtures/media (gitignored; run scripts/fetch-block-fragment.mjs --slug=whats-new). Video alts keep the live authoring address (serve-milo finds the copy by name), and each picture keeps the live page's sources: Milo takes a video's poster from them. Icons are
          the hero's local copies; Premiere's is a stand-in (creative-cloud.svg).
          Authored as one block: the heading, then each card (live-swap makes the same move). -->
     <div>
@@ -38,7 +38,10 @@
           </div>
           <div>
             <picture>
-              <img loading="lazy" alt="/media/whats-new/media_14619811c9e6752b1462bb62fc2532be496637c11.mp4#_autoplay |" src="/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png" width="1440" height="1080">
+              <source type="image/webp" srcset="/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png" media="(min-width: 600px)">
+              <source type="image/webp" srcset="/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png">
+              <source type="image/png" srcset="/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png" media="(min-width: 600px)">
+              <img loading="lazy" alt="https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_14619811c9e6752b1462bb62fc2532be496637c11.mp4#_autoplay |" src="/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png" width="1440" height="1080">
             </picture>
           </div>
         </div>
@@ -49,7 +52,10 @@
           <div></div>
           <div>
             <picture>
-              <img loading="lazy" alt="/media/whats-new/media_1c7debc78bfb4eb6b1dac59bda11b6f56694cef2f.mp4#_autoplay |" src="/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png" width="3840" height="1720">
+              <source type="image/webp" srcset="/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png" media="(min-width: 600px)">
+              <source type="image/webp" srcset="/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png">
+              <source type="image/png" srcset="/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png" media="(min-width: 600px)">
+              <img loading="lazy" alt="https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_1c7debc78bfb4eb6b1dac59bda11b6f56694cef2f.mp4#_autoplay |" src="/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png" width="3840" height="1720">
             </picture>
           </div>
         </div>
@@ -63,6 +69,9 @@
           </div>
           <div>
             <picture>
+              <source type="image/webp" srcset="/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg" media="(min-width: 600px)">
+              <source type="image/webp" srcset="/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg">
+              <source type="image/png" srcset="/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg" media="(min-width: 600px)">
               <img loading="lazy" alt="" src="/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg" width="1440" height="1080">
             </picture>
           </div>
@@ -77,6 +86,9 @@
           </div>
           <div>
             <picture>
+              <source type="image/webp" srcset="/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg" media="(min-width: 600px)">
+              <source type="image/webp" srcset="/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg">
+              <source type="image/png" srcset="/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg" media="(min-width: 600px)">
               <img loading="lazy" alt="" src="/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg" width="1440" height="1080">
             </picture>
           </div>
@@ -91,13 +103,16 @@
           </div>
           <div>
             <picture>
+              <source type="image/webp" srcset="/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg" media="(min-width: 600px)">
+              <source type="image/webp" srcset="/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg">
+              <source type="image/png" srcset="/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg" media="(min-width: 600px)">
               <img loading="lazy" alt="" src="/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg" width="1440" height="1080">
             </picture>
           </div>
         </div>
       </div>
       <div class="section-metadata">
-        <div><div>style</div><div>spacing-3xl-top, spacing-3xl-bottom</div></div>
+        <div><div>style</div><div>spacing-3xl</div></div>
         <div><div>background</div><div>#fff</div></div>
       </div>
     </div>

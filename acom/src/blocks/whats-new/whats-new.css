@@ -70,10 +70,12 @@
   flex-direction: column;
 }
 
-/* Corners are a clip, as Milo's: the media inside scales without showing past them. */
+/* Corners are a clip, as Milo's: the media inside scales without showing past them. clip, not
+   hidden: hidden makes the box a scroll container, and the picture's view timeline would watch it
+   instead of the page. */
 .acom-wn-media {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   border-radius: var(--s2-corner-radius-800);
   aspect-ratio: 4 / 3; /* hardcoded: the design's media shape (488x366, 392x294, 277x208, 327x245) */
 }
@@ -103,7 +105,7 @@
   block-size: var(--acom-whats-new-icon);
 }
 
-/* Above the link's ::before, which covers the card. Milo's place: 32 in at 1280 and up, 16 below.
+/* Above the link's ::before, which covers the card. Milo's place: 32 in at 1280 and up.
    Two classes: the shared sheet (the action button's own rules) can load after this file. */
 .acom-wn-media .acom-wn-pause {
   position: absolute;
@@ -124,6 +126,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--s2-spacing-100);
+  inline-size: 100%;
 }
 
 .acom-wn-title {
@@ -156,6 +159,11 @@
   text-decoration: none;
 }
 
+/* The design trims the link's text to its capitals (Figma's vertical trim): its box runs from the
+   cap height to the baseline, the spacing around it is measured from there, and the chevron is
+   centered on it. Browsers without text-box draw the full line (the text sits 4 lower). */
+.acom-wn-link-text { text-box: trim-both cap alphabetic; }
+
 /* The whole card is the link's target; its name stays the link's own text (WCAG 2.5.3). */
 .acom-wn-link::before {
   content: '';
@@ -178,18 +186,17 @@
     aspect-ratio: 1480 / 670; /* hardcoded: the design's featured shape (1480x670, 1192x539.6, 848x383.9: 2.209) */
   }
 
-  /* Featured: title and description on the left, the link on the right, level with the title. */
+  /* Featured: title and description on the left, the link on the right, on the title's baseline
+     (the design: 11 below the title at 1440, 8 at 1024, its label's baseline on the title's). */
   .acom-wn-featured .acom-wn-copy {
     flex-direction: row;
     justify-content: space-between;
+    align-items: baseline;
   }
 
   .acom-wn-featured .acom-wn-description { max-inline-size: var(--acom-whats-new-featured-description-width); }
 
-  .acom-wn-featured .acom-wn-link {
-    flex-shrink: 0;
-    margin-block-start: calc((var(--acom-type-heading-5-line) - var(--acom-type-label-line)) / 2);
-  }
+  .acom-wn-featured .acom-wn-link { flex-shrink: 0; }
 }
 
 @media (width < 1280px) {
@@ -200,9 +207,10 @@
     inset-inline-start: var(--s2-spacing-300);
   }
 
+  /* Milo's place below 1280: 24 in from 768, 16 on phones (blocks/video/video.css). */
   .acom-wn-media .acom-wn-pause {
-    inset-block-end: var(--s2-spacing-300);
-    inset-inline-end: var(--s2-spacing-300);
+    inset-block-end: var(--s2-spacing-400);
+    inset-inline-end: var(--s2-spacing-400);
   }
 }
 
@@ -214,10 +222,18 @@
 }
 
 @media (width < 768px) {
+  .acom-wn-media .acom-wn-pause {
+    inset-block-end: var(--s2-spacing-300);
+    inset-inline-end: var(--s2-spacing-300);
+  }
+
   .acom-wn {
     gap: var(--acom-whats-new-gap-phone);
     padding-inline: var(--acom-whats-new-padding-phone);
   }
+
+  /* The design's phone heading and paragraph sit 4 apart (8 above the heading). */
+  .acom-wn-heading + .acom-wn-intro-body { margin-block-start: calc(var(--s2-spacing-75) - var(--s2-spacing-100)); }
 
   .acom-wn-row {
     grid-template-columns: minmax(0, 1fr);
@@ -250,8 +266,9 @@
       animation-range: entry 0% entry 100%;
     }
 
-    /* Every picture and video starts 10% oversized and settles. */
-    .acom-wn-frame {
+    /* Every picture starts 10% oversized and settles; a video doesn't (Milo scales the picture
+       only: base-card.js gives it parallax-scale-down). */
+    .acom-wn-frame > picture {
       animation-name: acom-wn-scale-down;
       animation-fill-mode: both;
       animation-timing-function: var(--acom-motion-easing-expressive);
@@ -261,7 +278,7 @@
 
     /* The three cards' pictures zoom while the card is hovered or its link focused. */
     .acom-wn-row .acom-wn-frame img {
-      transition: transform var(--acom-motion-duration-media) var(--acom-motion-easing-standard);
+      transition: transform var(--acom-motion-duration-media) var(--acom-motion-easing-media-hover);
     }
 
     .acom-wn-row .acom-wn-card:has(.acom-wn-link:focus-visible) .acom-wn-frame img { transform: scale(1.03); }
@@ -272,10 +289,18 @@
   }
 
   /* 768 and up: the three cards rise into one row, left first. */
+  @media (prefers-reduced-motion: no-preference) and (768px <= width < 1280px) {
+    .acom-wn-row { --acom-whats-new-stagger-tail: var(--acom-whats-new-stagger-tail-tablet); }
+  }
+
   @media (prefers-reduced-motion: no-preference) and (width >= 768px) {
+    /* Timed on the row plus the section's bottom spacing, as Milo's (its timeline is the cards'
+       section). The padding is given back by the margin, so nothing moves. */
     .acom-wn-row {
       view-timeline: --acom-wn-row block;
       view-timeline-inset: 40% 10%;
+      padding-block-end: var(--acom-whats-new-stagger-tail);
+      margin-block-end: calc(-1 * var(--acom-whats-new-stagger-tail));
     }
 
     .acom-wn-row > * {
@@ -290,7 +315,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .acom-wn-featured,
-  .acom-wn-frame,
+  .acom-wn-frame > picture,
   .acom-wn-row > * { animation-name: none; }
 
   .acom-wn-frame img { transition: none; }

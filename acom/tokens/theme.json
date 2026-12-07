@@ -924,6 +924,20 @@
       "part": "whats-new"
     },
     {
+      "name": "whats-new-stagger-tail",
+      "value": "128px",
+      "reason": "How far past the three cards their rise is timed, at 1280 and up: Milo times it on the cards' section, which ends with the live page's spacing-3xl-bottom (128, measured 2026-12-07; scripts/check-whats-new-motion.mjs). Spectrum's spacing scale stops at 96.",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
+      "name": "whats-new-stagger-tail-tablet",
+      "ref": "spacing-800",
+      "reason": "The same at 768 to 1279: the section's spacing-3xl-bottom there is 64.",
+      "tier": "component",
+      "part": "whats-new"
+    },
+    {
       "name": "whats-new-gap-tablet",
       "ref": "spacing-600",
       "reason": "The same gaps at 768 to 1279 (Design: Home — Final, Section - What's New 1024: 40).",
@@ -981,8 +995,8 @@
     },
     {
       "name": "whats-new-featured-description-width",
-      "value": "468px",
-      "reason": "The featured card's description box at 768 and up (Design: Home — Final, Section - What's New 1440 and 1024: 468; 567 at 1920, see the contract's layout.open).",
+      "value": "467px",
+      "reason": "The featured card's description box at 768 and up (Design: Home — Final, Section - What's New: 467.66 at 1440, 466.81 at 1024, so 467 holds both within 1px; 567 at 1920 is open, d-wn-description-1920).",
       "tier": "component",
       "part": "whats-new"
     },

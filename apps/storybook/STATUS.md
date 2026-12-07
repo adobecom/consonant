@@ -44,6 +44,9 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
   The homepage's heading slot is gone. `check:storybook` refuses the two live stories only because
   its headless browser can't load adobe.com's pictures.
 
+- **2026-12-07: What's New's story draws the block as the Milo test page does** (115 of 115 at four
+  widths, resting and hovered; `node scripts/check-whats-new-storybook.mjs` in acom, Storybook on 6006).
+
 - **2026-12-06: adobe.com/Blocks/What's New** (content only, live adobe.com, phone), from the live
   fragment, authored as one block. Uses the local media copy when present (gitignored), adobe.com
   otherwise. Not yet on the Homepage page story.

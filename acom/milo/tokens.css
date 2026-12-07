@@ -157,6 +157,8 @@
   --acom-whats-new-padding-tablet: 88px;
   --acom-whats-new-padding-phone: var(--s2-spacing-400);
   --acom-whats-new-gap: var(--s2-spacing-800);
+  --acom-whats-new-stagger-tail: 128px;
+  --acom-whats-new-stagger-tail-tablet: var(--s2-spacing-800);
   --acom-whats-new-gap-tablet: var(--s2-spacing-600);
   --acom-whats-new-gap-phone: var(--s2-spacing-500);
   --acom-whats-new-card-gap-phone: var(--s2-spacing-600);
@@ -165,7 +167,7 @@
   --acom-whats-new-content: var(--s2-gray-1000);
   --acom-whats-new-content-strong: var(--s2-gray-900);
   --acom-whats-new-subtle-opacity: var(--s2-opacity-800);
-  --acom-whats-new-featured-description-width: 468px;
+  --acom-whats-new-featured-description-width: 467px;
   --acom-whats-new-icon: 24px;
   --s2-neutral-background-color-default: var(--s2-gray-1000);
   --s2-neutral-background-color-down: var(--s2-gray-1000);
@@ -210,6 +212,7 @@
   --acom-motion-duration-dwell: 5000ms;
   --acom-motion-easing-expressive: cubic-bezier(0.42, 0, 0, 1);
   --acom-motion-easing-hero-exit: ease-out;
+  --acom-motion-easing-media-hover: ease;
   --acom-motion-primitive-duration-instant: 0ms;
   --acom-motion-duration-instant: var(--acom-motion-primitive-duration-instant);
   --acom-motion-primitive-duration-fade: 160ms;

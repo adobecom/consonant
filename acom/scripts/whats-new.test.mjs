@@ -52,6 +52,10 @@ test('media: a picture, a picture whose alt carries a video, a <video>, a link t
   assert.equal(readMedia(html('<video data-video-source="/v/b.mp4" poster="/b.jpg"></video>')).video, '/v/b.mp4');
   assert.equal(readMedia(html('<video><source src="/v/c.mp4"></video>')).video, '/v/c.mp4');
   assert.equal(readMedia(html('<a href="/v/d.mp4">/v/d.mp4</a>')).video, '/v/d.mp4');
+  // Milo's loader already ran: the picture is now a link, the picture kept in data-video-poster.
+  const swapped = html('<a href="https://main--upp--adobecom.aem.page/v/e.mp4#_autoplay">x</a>');
+  swapped.firstChild.dataset.videoPoster = '<picture><source srcset="/e.webp"><img loading="lazy" alt="" src="/e.png?width=750&amp;format=png"></picture>';
+  assert.deepEqual([readMedia(swapped).video, readMedia(swapped).poster], ['/v/e.mp4', '/e.png?width=750&format=png']);
 });
 
 test('the live fragment, authored as one block, reads as a heading and four cards; the first has media per screen', () => {

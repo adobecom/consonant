@@ -158,7 +158,7 @@
     },
     "rule": "max-inline-size 1480 with 124 side padding at 1280 and up gives the design's 1480 at 1920 and 1192 at 1440; 88 at 768 to 1279; 24 below 768.",
     "open": [
-      "1920: the featured description is 567 wide, 468 at 1440 and 1024 (fixed widths in the design). Ours: 468 everywhere; overlay stage to check."
+      "1920: the featured description is 567 wide in the design, 467.66 at 1440 and 466.81 at 1024. Ours: 467 everywhere (both within 1px); 1920 waits on design (d-wn-description-1920)."
     ]
   },
   "motion": {
@@ -195,11 +195,11 @@
     "budget": {
       "js-gzip-bytes": {
         "max": 3746,
-        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.js (713) + context/milo/libs/c2/blocks/rich-content/rich-content.js (3033) @ 9a2df5410, whole-line comments stripped as ours are, gzip -9, 2026-12-06. Provisional, owner to decide (decision d-wn-budget)."
+        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.js (713) + context/milo/libs/c2/blocks/rich-content/rich-content.js (3033) @ 9a2df5410, whole-line comments stripped as ours are, gzip -9, 2026-12-06. Owner chose this measure, 2026-12-07 (d-wn-budget); base-card alone (713) is reported beside it."
       },
       "css-gzip-bytes": {
         "max": 5617,
-        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.css (989) + context/milo/libs/c2/blocks/rich-content/rich-content.css (4628), gzip -9, 2026-12-06. Provisional (d-wn-budget)."
+        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.css (989) + context/milo/libs/c2/blocks/rich-content/rich-content.css (4628), gzip -9, 2026-12-06. Owner chose this measure, 2026-12-07 (d-wn-budget); base-card alone (989) is reported beside it."
       }
     },
     "base-card-alone": {
@@ -269,8 +269,8 @@
       "id": "d-wn-pause",
       "what": "The pause control",
       "design": "not drawn",
-      "milo": "a 48px (32 below 1280) dark square, 4px corners, 32 (16) in from the media's bottom corner",
-      "ours": "the hero's media control (Spectrum 2 action button, adobe.com treatment: round, blurred), at Milo's place",
+      "milo": "a dark square, 4px corners: 48px at 1440 and up, 32 below; 32 in from the media's bottom corner at 1280 and up, 24 from 768, 16 on phones (blocks/video/video.css)",
+      "ours": "the hero's media control (Spectrum 2 action button size l, 40px, adobe.com treatment: round, blurred), at Milo's place",
       "status": "chosen 2026-12-06: one pause control across the site"
     },
     {
@@ -283,7 +283,9 @@
         "decider": "owner",
         "recommend": "go",
         "why": "Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.",
-        "status": "pending"
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat"
       }
     },
     {
@@ -296,6 +298,37 @@
         "decider": "owner",
         "recommend": "go",
         "why": "Ours replaces both here, and carries the video, pause control, viewport media and motion that Milo gets from page-wide files. Base-card alone (713 B JS) can't hold them. Rich-content still loads on the page while another section uses it.",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat"
+      }
+    },
+    {
+      "id": "d-wn-link-trim",
+      "what": "The link text's box",
+      "design": "trimmed to its capitals (Figma vertical trim): 24 above the capitals; the featured link's capitals on the title's baseline (11 below its top at 1440, 8 at 1024)",
+      "milo": "the full line box: 16 above it; the featured link's line 3 below the title's top",
+      "ours": "the text in its own span with text-box: trim-both cap alphabetic; the featured row aligns on baselines. Browsers without text-box (Firefox today) draw the full line, the text 4 lower.",
+      "status": "fixed 2026-12-07 (overlay)"
+    },
+    {
+      "id": "d-wn-intro-phone",
+      "what": "Phone: heading to paragraph",
+      "design": "4 (8 from eyebrow to heading)",
+      "milo": "8",
+      "ours": "4 below 768",
+      "status": "fixed 2026-12-07 (overlay)"
+    },
+    {
+      "id": "d-wn-description-1920",
+      "where": "design",
+      "what": "The featured description's width at 1920",
+      "fix": "Ours keeps 467 at every width until design says where 567 starts.",
+      "decision": {
+        "ask": "The featured description is 567 wide at 1920 but 467 at 1440 and 1024. Keep one width, 467, at every screen size? (If not: from what width does it widen?)",
+        "decider": "design",
+        "recommend": "go",
+        "why": "The design's two desktop frames disagree and no frame shows where it changes; one width keeps the line length steady.",
         "status": "pending"
       }
     },

@@ -136,8 +136,7 @@
   --acom-type-heading-5-weight: var(--s2-black-font-weight);
   --acom-type-heading-5-tracking: -0.48px;
   --acom-motion-duration-media: 750ms;
-  --acom-motion-primitive-easing-standard: cubic-bezier(0.45, 0.05, 0.25, 0.95);
-  --acom-motion-easing-standard: var(--acom-motion-primitive-easing-standard);
+  --acom-motion-easing-media-hover: ease;
 }
 @media (768px <= width < 1280px) {
   :root {

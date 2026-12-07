@@ -1,7 +1,7 @@
 /* Built by acom/scripts/build-blocks.mjs from src/blocks/whats-new/whats-new.js. Do not edit. */
 import decorateActionButton from '../../atoms/action-button/action-button.js';
 
-const CHEVRON = '<svg aria-hidden="true" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="m1 1 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEVRON = '<svg aria-hidden="true" width="3" height="6" viewBox="0 0 3 6" fill="none" overflow="visible"><path d="m0 0 3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PAUSE = '<svg class="icon" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M6.5 6h2v8h-2zM11.5 6h2v8h-2z"/></svg>';
 const PLAY = '<svg class="icon" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M7 5.5v9l7.5-4.5z"/></svg>';
 const SCREENS = { mobile: 'phone', tablet: 'wide', desktop: 'wide' };
@@ -19,9 +19,11 @@ export function readMedia(cell) {
   const picture = cell?.querySelector('picture');
   const img = picture?.querySelector('img');
   const video = cell?.querySelector('video');
+  const link = cell?.querySelector('a[href*=".mp4"]');
   const file = video?.dataset.videoSource ?? video?.querySelector('source')?.getAttribute('src')
-    ?? cell?.querySelector('a[href*=".mp4"]')?.getAttribute('href') ?? altVideo(img?.getAttribute('alt'));
-  return { picture, video: file ? siteUrl(file) : null, poster: video?.getAttribute('poster') ?? img?.getAttribute('src') ?? null };
+    ?? link?.getAttribute('href') ?? altVideo(img?.getAttribute('alt'));
+  const kept = link?.dataset.videoPoster && /src="([^"]+)"/.exec(link.dataset.videoPoster)?.[1].replaceAll('&amp;', '&');
+  return { picture, video: file ? siteUrl(file) : null, poster: video?.getAttribute('poster') || img?.getAttribute('src') || kept || null };
 }
 
 export function readCopy(cell) {
@@ -91,6 +93,9 @@ function buildCard({ copy, media }, featured) {
   body.append(text);
   if (copy.link) {
     copy.link.className = 'acom-wn-link';
+    const label = el('span', 'acom-wn-link-text');
+    label.append(...copy.link.childNodes);
+    copy.link.append(label);
     copy.link.insertAdjacentHTML('beforeend', CHEVRON);
     body.append(copy.link);
   }

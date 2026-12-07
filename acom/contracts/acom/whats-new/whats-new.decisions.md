@@ -2,9 +2,16 @@
 
 Generated from `whats-new.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**5 waiting, 0 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**4 waiting, 2 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
 
 ## For design
+
+### The featured description is 567 wide at 1920 but 467 at 1440 and 1024. Keep one width, 467, at every screen size? (If not: from what width does it widen?)
+
+- **What differs:** The featured description's width at 1920
+- **Recommendation:** go. The design's two desktop frames disagree and no frame shows where it changes; one width keeps the line length steady.
+- **Answer:** ☐ go ☐ no-go
+- `d-wn-description-1920`
 
 ### Milo grows the featured card's corners from 0 to 16 as it scrolls in (a clip-path, repainted every frame). Keep them at 16 throughout, as the design draws them at rest?
 
@@ -27,18 +34,18 @@ Generated from `whats-new.defs.json` by `scripts/decisions.mjs`. Change the cont
 - **Answer:** ☐ go ☐ no-go
 - `d-wn-buttons`
 
-## For owner
+## Answered
 
 ### One block for the heading, the featured card and the three cards (authors move them into one section), instead of a drop-in for each of Milo's base-cards?
 
 - **What differs:** One block for the heading, the featured card and the three cards, not a drop-in for each of Milo's base-cards.
 - **Recommendation:** go. Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.
-- **Answer:** ☐ go ☐ no-go
+- **Answer:** go, owner (Matt), in chat, 2026-12-07
 - `d-wn-one-block`
 
 ### Weigh this block against Milo's base-card plus rich-content (the two block files the section loads), not base-card alone?
 
 - **What differs:** Budget against Milo's two block files this section loads (base-card + rich-content), not base-card alone.
 - **Recommendation:** go. Ours replaces both here, and carries the video, pause control, viewport media and motion that Milo gets from page-wide files. Base-card alone (713 B JS) can't hold them. Rich-content still loads on the page while another section uses it.
-- **Answer:** ☐ go ☐ no-go
+- **Answer:** go, owner (Matt), in chat, 2026-12-07
 - `d-wn-budget`

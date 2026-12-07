@@ -1,12 +1,22 @@
 # acom: status
 
-**What's New, the third block (2026-12-06), stage 2 of 7 (build) done.** One block
-(`acom-whats-new`): heading, featured card with video and pause control, three cards; motion on
-transform only. Milo bundle JS 3183 / CSS 1887 B gzip against a provisional budget of base-card +
-rich-content (3746 / 5617; base-card alone is 713 / 989, owner's call d-wn-budget). New type role
-heading-5. Test pages `harness/milo/whats-new{,-milo}.html`, story `adobe.com/Blocks/What's New`,
-`scripts/whats-new.test.mjs` (6). Decision sheet: owner 2, design 3. `WORKLOG.md` 1–4. Next: owner
-sign-off, then overlays. Open: Milo's arm shows posters locally (trusted-host video), fix before speed.
+**What's New, the third block (2026-12-07), stage 4 of 7 (motion) done.** One block
+(`acom-whats-new`, owner: go) against base-card + rich-content (owner: go): Milo bundle JS 3285 /
+3746, CSS 1991 / 5617 B gzip. Against the design (`scripts/overlay-whats-new.mjs`): 1440 61/61,
+1920 / 1024 / 375 60/61, each leftover named. Against live Milo (`scripts/overlay-whats-new-milo.mjs`):
+type and hover match; every other difference named (the design's widths, padding, gaps, the hero's
+pause control). Story = test page (`scripts/check-whats-new-storybook.mjs`, 115/115). Fixed: the
+link trimmed to its capitals (`text-box`), its chevron, the phone intro gap, the pause place at
+1024, and a missing video poster when Milo's loader swaps the picture first. Test pages now play
+Milo's videos too, and `read-milo-block` finishes Milo's scroll motion before measuring. Board:
+chapter 9, section 16864:6514. Motion (`scripts/check-whats-new-motion.mjs`, against Milo's
+recording): 13/13 — settle, rise, picture settle, hover, reduced motion. Fixed on the way: media
+`overflow: clip` (hidden broke the pictures' view timelines), the video no longer scales, the rise
+timed over Milo's section tail, Milo's hover curve (`motion-easing-media-hover`). Known: phone
+settle up to 9% sooner (Milo's card is 38 taller), corner grow (design). Figma motion study 9.4,
+section 16865:6973. Rebuilt in Figma: `acom/WhatsNewCard` 0.1.1 + frames at four widths (section 16865:13762), within 1px of the code but for line wraps. Next: stage 5, speed. Design calls: 4 (`whats-new.decisions.md`). `WORKLOG.md` 1–7.
+Next: motion (`block-motion`), including the phone mid-scroll comparison. Authors must write
+`spacing-3xl`, not `spacing-3xl-top, spacing-3xl-bottom` (Milo ignores both together).
 
 **Block-rebuild skills (2026-12-06).** The method both blocks went through is now seven skills in
 `.claude/skills/` (`rebuild-block` + one per stage), team-neutral: a profile per team holds what

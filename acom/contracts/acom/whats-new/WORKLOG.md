@@ -135,3 +135,119 @@ The homepage's third block ("Explore what's new."), rebuilt with the block-rebui
   only for trusted hosts. Fix before the speed stage. `read-milo-block` rest timing still
   mid-stagger (entry 2). Premiere's icon is a stand-in locally.
 - **Next:** owner signs off, then overlays (`block-overlay`).
+
+## 5. Overlays (2026-12-07)
+
+- **Who asked:** the owner: "yes to both, start overlays". d-wn-one-block and d-wn-budget are
+  answered go; the budget is base-card + rich-content (JS 3746 / CSS 5617 B), base-card alone
+  reported beside it.
+- **Test setup fixed first:**
+  - Milo's arm now plays its videos. Milo turns a picture's alt into a video only for an
+    `https://` address (`isValidHtmlUrl`), and the test pages had short paths. Both pages now
+    carry the live alts (the authoring host), and `serve-milo.mjs` finds a `media_<hash>` file by
+    name, both where Milo's video block asks for it (`/media_<hash>.mp4` at the code root) and at
+    the authoring path ours reads. Both arms load the same files.
+  - `read-milo-block.mjs` read the three cards partway through their stagger: Milo's motion is
+    scroll-driven, and scrolling back to the block's top rewound it. It now moves every
+    scroll-driven animation to the document clock and finishes it. Milo's three cards now read
+    level (they were 72 / 156 / 264 low).
+  - The test pages' pictures had no `<source>` tags. Milo takes a video's poster from the
+    picture's WebP sources, so neither arm had a poster: with motion off, our featured card was
+    blank. The pictures now carry the live page's sources (local files).
+  - The test page authored `spacing-3xl-top, spacing-3xl-bottom`; Milo's rule skips a section that
+    carries both, so it had no padding. It says `spacing-3xl` now. **Authors need the same.**
+- **Against the design** (`scripts/overlay-whats-new.mjs`, from the eyebrow's top, motion off):
+  1920 60/61, **1440 61/61**, 1024 60/61, 375 60/61. Each leftover is named:
+  - 1920: the featured description is 567 in the design, 467 below (question for design,
+    d-wn-description-1920; ours keeps 467).
+  - 1024: the design's featured link sits 1.2 below the title's baseline (a round 8 of padding);
+    ours sits on it.
+  - 375: the design's paragraph is older, longer copy and wraps to two lines.
+- **Fixed in the code:**
+  - The design trims the link text to its capitals (Figma's vertical trim). Ours wraps the text
+    in `.acom-wn-link-text` with `text-box: trim-both cap alphabetic`; the featured row aligns on
+    baselines, which is where the design puts the link at 1920 and 1440. Firefox draws the full
+    line today (the text 4 lower). (d-wn-link-trim)
+  - The design's chevron is 3x6, stroke 1.5 (ours was 6x10).
+  - Phone: the heading to the paragraph is 4 in the design (d-wn-intro-phone).
+  - The featured description is 467 (466.81 and 467.66 in the design; 468 was 1.2 off at 1024).
+  - The copy's text fills the card's width (it shrank to its words).
+  - The pause control sits 24 in from 768 to 1279, Milo's place (it was 16).
+  - **A real bug the new test setup found:** with the live https video addresses, Milo's loader can
+    swap the picture for a link that keeps the picture only as markup (`data-video-poster`). Our
+    reader didn't look there, so the video could come with no poster. It reads it now (unit test
+    added). Left open: if an author's picture has no WebP sources, Milo's video has no poster, and
+    ours neither.
+- **Against live Milo** (`scripts/overlay-whats-new-milo.mjs`, from the section's top, motion
+  finished): 1920 and 1440 88/143, 1024 105/143, 375 119/140; **every other one is named**.
+  Type matches at every width. Hover matches: card pictures zoom to 103% and nothing moves.
+  What we keep on purpose, because the design draws it: content 1480 at 1920 (Milo 1600), 1192
+  at 1440 (1200), 848 at 1024 (853); card padding 24 at 1280 and up (Milo 16); the copy spacing
+  24 / 8 / 24 (Milo 16 / 4 / 16); 64 / 40 / 32 under the heading (Milo 32 / 24 / 24); the row
+  64 below the featured card; the featured shape 1480x670; the featured link on the title's
+  baseline. And the hero's 40px pause control (d-wn-pause; Milo 48 / 32).
+- **Story against the test page** (`scripts/check-whats-new-storybook.mjs`): 115 of 115 at every
+  width, resting and hovered. The section padding aside (Storybook doesn't load Milo's spacing).
+- **Board:** chapter 9 opened ("9. The third block: What's New", "9.3 Against the design and live
+  Milo"); section 16864:6514: design · ours at 50% · ours, then live Milo · ours at 50% · ours, at
+  each width.
+- **Budget after the fixes:** JS 3285 / 3746 B, CSS 1937 / 5617 B (Milo bundle, gzip).
+- **Tests:** `whats-new.test.mjs` 6/6 (one more case in the media test); `npm test` passes.
+- **Not done here:** the phone mid-scroll comparison (Milo vs ours): it goes with motion (stage 4).
+- **Open for design:** d-wn-description-1920, d-wn-corner-grow, d-wn-hover, d-wn-buttons.
+- **Next:** motion (`block-motion`).
+
+## 6. Motion (2026-12-07)
+
+- **Who asked:** the owner ("next").
+- **Check:** `scripts/check-whats-new-motion.mjs` against Milo's live recording (`fixtures/milo-scroll.json`):
+  at each recorded step ours is placed where Milo's element was, and the effect is compared.
+  **13 of 13 pass**: featured settle (desktop 0.3% off Milo's progress), video not scaled, the three
+  cards' rise (0.3px), pictures settle from 110% (0.000 desktop, 0.002 phone), only transform
+  animates, hover (1.03, 0.75s, ease; keyboard focus too, ours), reduced motion at both widths
+  (nothing runs, the video waits).
+- **Bugs fixed:**
+  - Pictures never scaled: `.acom-wn-media` was `overflow: hidden`, a scroll container, so each
+    picture's view timeline watched the card instead of the page. Now `overflow: clip`, as Milo.
+  - The featured video scaled 1.1 to 1; Milo scales pictures only. The settle is on the picture now.
+  - The three cards rose ~10% sooner than Milo's: Milo times the rise on the cards' section, which
+    ends with 128 of spacing (64 below 1280). Ours pads the row's timeline by the same and gives it
+    back in margin (tokens `whats-new-stagger-tail{,-tablet}`).
+  - Hover curve: Milo's `ease`, a new token `motion-easing-media-hover` (ours was Spectrum's standard).
+- **Known:** phones, the featured settle runs over the card's own height, and Milo's card is 38
+  taller (its copy padding), so ours is up to 9% further along. Milo's corner grow is not built
+  (d-wn-corner-grow, design).
+- **Figma** (board page 16660:210055): "[story] 9.4 Motion" (16865:6970) and the section "What's
+  New — scroll in, then hover, from the code" (16865:6973). 1440 (16865:6974, 5.6s) and 375
+  (16865:7588, 3.6s): a steady scroll on a clock, every moving box read from our code at 28 points
+  (`scripts/sample-whats-new-motion.mjs`); the layers are our build's own pictures at rest. From 3s
+  at 1440, card 1 is hovered (103%, 0.75s, ease) and released. Rendered with export_video and
+  checked frame by frame: settle, then the rise left first; phones settle only. Note card 16865:8186.
+- **After the CSS changes:** overlays unchanged (design 61/61 at 1440, 60/61 elsewhere, all named;
+  Milo as before), Storybook 115/115 at every width, unit tests 6/6.
+- **Not done:** the phone mid-scroll Milo-vs-ours pair on the board (left for the board chapter).
+
+## 7. The block rebuilt in Figma (2026-12-07)
+
+- **Who asked:** the owner: "we need to make sure we're actually rebuilding these in Figma too".
+  The category router and router marquee had one (acom/CategoryCard, acom/RouterCard); What's New
+  had only overlays and motion.
+- **Component:** `acom/WhatsNewCard` 0.1.1 (16865:13727, in "acom — S2 wrappers"). Layout stacked |
+  featured × Breakpoint desktop | tablet | mobile. Built from the design's own card frames (the
+  branch file's copies, which keep their bound spacing, radius, colors and text styles); title
+  moved to heading-5 as the final design. Properties: Show Pause, Icon (swap), Title, Description,
+  Link. The pause is `acom/MediaControl`, inset 32 / 24 / 16 as the code.
+- **Frames:** section 16865:13762, 1920 / 1440 / 1024 / 375, each in its width mode of S2A /
+  Responsive / Container / Grid. Live copy and icons (Firefly, Premiere Pro, Creative Cloud,
+  Premiere Pro); pictures are our build's media at each width (`scripts/shoot-whats-new-media.mjs`).
+  Section padding bound to `s2a/section-spacing/3xl` (128 / 128 / 64 / 40, the code's spacing-3xl).
+- **Against the code** (`scripts/measure-whats-new-code.mjs`, same pieces from the eyebrow's top):
+  1440 110/112, 1024 110/112, 1920 108/112, 375 88/112. The misses: heading up to 2 px wider
+  (glyphs); the 1024 link 1.3 px lower (the design overlay's known 1.2); Figma wraps three
+  descriptions a line sooner than Chrome (phone cards 1 and 4, 1920 card 3), and on phones every
+  card below moves down 20 from that.
+- **Not bound, no variable has the number:** side margins 220 / 124 / 88 / 24 and media heights.
+  S2A's variables are in maintenance, so none were added.
+- **Found:** our test page shows the Creative Cloud icon for the two Premiere cards; the live page
+  uses premiere-pro.svg. The Figma rebuild uses the live icons. Harness to fix.
+- **Method:** `block-build` now has the Figma rebuild as a step, so the next block gets one.

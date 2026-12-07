@@ -45,13 +45,15 @@ The worked example. The router marquee (hero) and the category router were rebui
 From the third block on (2026-12-06), evidence scripts take `--slug` and read
 `acom/scripts/blocks.mjs` (fragment URL, Figma frames per width, Milo selectors): add the block
 there first. `fetch-block-fragment.mjs`, `read-figma-block.mjs`, `read-milo-block.mjs`,
-`record-milo-block.mjs`. The later stages' scripts are still the category router's; copy them.
+`record-milo-block.mjs`. Overlay scripts for What's New (`overlay-whats-new.mjs`,
+`overlay-whats-new-milo.mjs`, `check-whats-new-storybook.mjs`) are the newest to copy; motion and
+speed are still the category router's.
 
 ### The category router's (copy for a new block)
 | Stage | Script or command | Notes |
 |---|---|---|
 | evidence | `scripts/read-milo-category-router.mjs`, `scripts/record-milo-category-router.mjs`, `scripts/read-figma-category-router.mjs`, `scripts/read-figma-type.mjs`, `scripts/fetch-category-router-posters.mjs` | Milo layout + scroll recording; design evidence; real media (gitignored) |
-| build | `npm run build`, `node --test scripts/<slug>.test.mjs`, `npm test`, `scripts/pieces.mjs`, `scripts/decisions.mjs`, `npm run derive:contracts` | atoms first (`scripts/own-atom.mjs` for a part S2 lacks) |
+| build | `npm run build`, `node --test scripts/<slug>.test.mjs`, `npm test`, `scripts/pieces.mjs`, `scripts/decisions.mjs`, `npm run derive:contracts` | atoms first (`scripts/own-atom.mjs` for a part S2 lacks). Figma rebuild: `scripts/shoot-whats-new-media.mjs` (pictures per width), `scripts/measure-whats-new-code.mjs` (code boxes to compare); components go in "acom — S2 wrappers" (16612:198389), frames in a section on the board page |
 | overlay | `scripts/overlay-category-router.mjs` (design), `scripts/overlay-category-router-milo.mjs` (live Milo), `npm run check:category-router-storybook`, `npm run check:storybook` | Figma overlay: design · ours at 50% · ours, per width |
 | motion | `scripts/record-milo-category-router.mjs`, `npm run check:category-router-motion`, `npm run check:motion` (Figma keyframes + video + code), `scripts/figma-motion-evidence.mjs`, `scripts/figma-motion-keyframes.mjs` | |
 | speed | `scripts/measure-category-router.mjs [--no-video]`, `scorecard/checks/<slug>-performance.mjs`, `npm run scorecard`, `node scorecard/live-swap.mjs --check` then `--loads=60 --only=desktop|phone --arms=milo,ours`, `node scorecard/ledger.mjs` | the `scorecard` skill runs the routine |
