@@ -23,6 +23,13 @@ write, keep the other session's entries, and add your own.
   **Pick up:** owner call d-wn-section-layout (Milo's section layout vs the design's gaps and
   widths); Will: d-rc-phone-gap, d-rc-heading-wrap-1024, C2-9; push when asked; C2-2 board
   chapter with the trade-offs panel; C2-7 authoring board section.
+  **Then (pushed):** a3f67e4a What's New on the homepage story + storybook:build passes again
+  (token audit: brace globs, CSS-like template, #fff); schema lock updated (gate GREEN; the
+  composition `id` from c8e8701a was never locked); ci: preview and deploy workflows fetch the
+  Milo submodule (the stories import Milo's styles.css). Studio LCP check flaked once (2620 vs
+  2580), passed on rerun. Figma board "Live links" card: category router and What's New story
+  links added, date Dec 7. Backlog C2-11 (section layout call), C2-12 (questions for Will, list
+  in chat). **Pick up:** confirm the PR #232 preview deployed and the board's links open.
 - **Earlier, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
   stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
   3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,
