@@ -21,7 +21,7 @@ write, keep the other session's entries, and add your own.
   poster kept in Milo's `data-video-poster`. Board chapter 9 + section 16864:6514. WORKLOG 5,
   acom/STATUS.md. **Pick up:** commit when asked; design has 4 calls (`whats-new.decisions.md`,
   new: d-wn-description-1920); next stage `block-motion` (with the phone mid-scroll comparison).
-  **Then, same day: What's New stage 4, motion, done** (uncommitted). `check-whats-new-motion.mjs`
+  **Then, same day: What's New stage 4, motion, done** (stages 3, 4 and the Figma rebuild committed as cdf80b0e, not pushed). `check-whats-new-motion.mjs`
   13/13 against Milo's recording. Fixes: media `overflow: clip` (hidden broke the pictures' view
   timelines), only pictures settle (not the video), the rise timed over Milo's section tail
   (tokens `whats-new-stagger-tail{,-tablet}`), hover curve `motion-easing-media-hover` (ease).
@@ -33,7 +33,7 @@ write, keep the other session's entries, and add your own.
   **Then: What's New rebuilt in Figma** — `acom/WhatsNewCard` 0.1.1 (16865:13727) and frames at
   1920/1440/1024/375 (section 16865:13762), measured against the code (110/112 at 1440; misses are
   Figma's line wraps). `block-build` now includes the Figma rebuild step. CMux installed; brief for
-  a separate authoring-research session in `inbox/authoring-research-brief.md` (not started).
+  a separate authoring-research session in `inbox/authoring-research-brief.md`, running as a background agent at handoff; its output goes to `docs/future-notes/authoring-research.md`. **Pick up:** push when asked; read the research; stage 5, speed.
 - **Earlier, December 6, 2026, later (Claude Code, Opus 5.5):** committed and pushed 889c76ab
   (What's New evidence, `--slug` evidence scripts). Then, uncommitted: **What's New stage 2,
   build, done.** One block `acom-whats-new` (heading + featured card with video and pause control +
