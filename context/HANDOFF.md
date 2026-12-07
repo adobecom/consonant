@@ -9,10 +9,10 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 5, 2026, late night (Claude Code, Opus 5.5):** committed 5ce9fc5f. Uncommitted:
+- **Latest, December 5, 2026, late night (Claude Code, Opus 5.5):** committed 5ce9fc5f and 2ed82971:
   the shared sheet ships inside the hero's CSS with a load-once guard in every block; live, 60 loads
   as built, no measurable difference from Milo's blocks at either width (the claim holds for what
-  ships). FINDINGS, WORKLOG 26, board 8.5/8.6, acom/STATUS.md. **Pick up:** commit when asked;
+  ships). FINDINGS, WORKLOG 26, board 8.5/8.6, acom/STATUS.md. **Pick up:**
   owner calls: page elements 87 vs 56, hero CSS budget with the carried sheet; then the platform
   note through Mariah.
 - **Earlier, December 5, 2026, evening (Claude Code, Opus 5.5), committed 15e06f8d:** head-link test

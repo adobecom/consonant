@@ -1,5 +1,10 @@
 # acom: status
 
+**Block-rebuild skills (2026-12-06).** The method both blocks went through is now seven skills in
+`.claude/skills/` (`rebuild-block` + one per stage), team-neutral: a profile per team holds what
+differs (`rebuild-block/profiles/acom.md` is filled in; `_template.md` for Milo, Consonant, S2A,
+Bacom…). Follow-up when a third block needs them: give the `*-category-router.mjs` scripts a `--slug`.
+
 ## What it is
 
 acom is adobe.com's design system on Spectrum 2, and the home of all new work
@@ -50,7 +55,7 @@ Spectrum token it points at. On a page, load it after each atom's
   page start (now within a screen of view, as Milo's lazy pictures). Results: phone no measurable
   difference; desktop ours 35-60 ms later in 4 of 5 runs, not the category router (three-arm run),
   first paint moves too, likeliest the shared sheet in the head. Ledger 111.0 vs 107.3 KB.
-  Committed 5ce9fc5f (the live claim). Then, uncommitted (WORKLOG 26, FINDINGS late night): the
+  Committed 5ce9fc5f (the live claim), then 2ed82971 (WORKLOG 26, FINDINGS late night): the
   shared sheet ships with the first block. router-marquee defs milo["carries-shared-sheet"]: true;
   the build writes the sheet (marked --acom-shared) at the top of the hero's Milo CSS; every block
   loads /styles/acom-shared.css once if the marker is missing (SHARED_GUARD). Category router JS

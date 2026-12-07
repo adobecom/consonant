@@ -123,6 +123,16 @@ Every session, whichever tool runs it:
 - **Evidence is read, never authored.** Judgment lives in `*.defs.json`. A
   contract that cannot be derived is refused, not guessed at.
 
+## Rebuilding a block (any team)
+
+The block-rebuild method is in `.claude/skills/`: `rebuild-block` (the seven stages, the rules,
+and a profile per team) and one skill per stage: `block-evidence`, `block-build`,
+`block-overlay`, `block-motion`, `block-speed`, `board-chapter`. The skills hold the method;
+`.claude/skills/rebuild-block/profiles/<team>.md` holds what differs (design file, reference
+implementation, scripts, board, deciders). acom's profile is the worked example; a new team
+copies `profiles/_template.md`. In Codex and Cursor, read the SKILL.md files and follow them the
+same way.
+
 ## Design-System Guardrails
 
 - Before running any MCP codegen (Codex/Claude/Cursor), read the guardrail docs in [`docs/guardrails/`](docs/guardrails/) and paste the "Guardrail reminder" snippet from [`docs/guardrails/no-primitives-in-components.md`](docs/guardrails/no-primitives-in-components.md) into the agent prompt.
