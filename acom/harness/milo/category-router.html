@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Category router on Spectrum 2 — Milo page</title>
+  <title>Category router on Spectrum 2, a drop-in for elastic-carousel — Milo page</title>
+  <meta name="acom-libs" content="/swap-libs">
   <meta name="foundation" content="c2">
   <meta name="header" content="off">
   <meta name="footer" content="off">
@@ -13,22 +14,27 @@
 <body>
   <header></header>
   <main>
+    <!-- Milo's tables, unchanged (category-router-milo.html); serve-milo answers the swapped block with ours (C2-6). -->
     <!-- Stand-in for the hero: a dark section, so the page panel's rounded top can be seen
          overlapping it (as the live page's router marquee is). -->
     <div>
       <p style="block-size: 320px; margin: 0"></p>
       <div class="section-metadata"><div><div>background</div><div>#000000</div></div></div>
     </div>
+    <div>
+      <div class="rich-content center container wide body-lg parallax-line-height">
+        <div><div>
+          <h2 id="everything-you-need-to-make-anything">Everything you need to make anything.</h2>
+          <p>Whether you're a student, social influencer, creative professional, performance marketer, or global brand, Adobe has the apps you need to make it happen.</p>
+        </div></div>
+      </div>
+      <!-- The page panel's first section, authored as on the live page. -->
+      <div class="section-metadata"><div><div>style</div><div>rounded-corners-top, spacing-xl-top, spacing-xs-bottom</div></div><div><div>background</div><div>#fff</div></div></div>
+    </div>
     <!-- Authored as on the live page (elastic-carousel parallax-move-up): Milo's site-wide parallax rule
          lifts the block as it enters, on top of the block's own motion. The live page's five rows (fixtures/live-fragment.plain.html, 2026-12-03); local icons, flat posters. -->
     <div>
-      <div class="acom-category-router parallax-move-up">
-        <div>
-          <div>
-            <h2 id="everything-you-need-to-make-anything">Everything you need to make anything.</h2>
-            <p>Whether you're a student, social influencer, creative professional, performance marketer, or global brand, Adobe has the apps you need to make it happen.</p>
-          </div>
-        </div>
+      <div class="elastic-carousel parallax-move-up">
       <div>
         <div>
           <p><img src="/fixtures/icons/creative-cloud.svg" alt=""></p>
@@ -80,8 +86,6 @@
         <div><picture><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='992' height='788'%3E%3Crect width='992' height='788' fill='%23b0bec5'/%3E%3C/svg%3E" alt="/fixtures/videos/video-5.mp4 | Poster 5"></picture></div>
       </div>
       </div>
-      <!-- The page panel's first section, authored as on the live page. -->
-      <div class="section-metadata"><div><div>style</div><div>rounded-corners-top, spacing-xl-top, spacing-xs-bottom</div></div><div><div>background</div><div>#fff</div></div></div>
     </div>
   </main>
 </body>

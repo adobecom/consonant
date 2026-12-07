@@ -9,7 +9,21 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
+- **Latest, December 7, 2026, evening (Claude Code, Opus 5.5), committed (see git log):** the
+  drop-ins (C2-6) and rich-content (C2-8). What's New is a drop-in for base-card; rich-content is
+  ours for the section heading, other shapes fall back to Milo's own (`?acom-fallback`). Owner
+  calls: What's New byte overage accepted (d-wn-budget), paragraph width Milo's 680 for now
+  (C2-9), fallback measured (no measurable cost), C2-10 one token set later, C2-2 gets a
+  leadership trade-offs panel. Checks: rich-content overlays 134/0 fail
+  (`scripts/overlay-rich-content.mjs`); live swap 60 loads/arm/width with new arm `ours-norc`:
+  no measurable speed cost (phone hero ~61 ms sooner with all our blocks, cause unproven, not
+  quoted); Figma `acom/SectionHeading` 0.1.0 (16895:14235); What's New scripts and story moved to
+  the drop-in markup (motion 13/13, Storybook 115/115); board text fixed (16828:5732, 16864:6510);
+  authoring-research TL;DR updated. Storybook restarted (`npm run storybook`, 6006).
+  **Pick up:** owner call d-wn-section-layout (Milo's section layout vs the design's gaps and
+  widths); Will: d-rc-phone-gap, d-rc-heading-wrap-1024, C2-9; push when asked; C2-2 board
+  chapter with the trade-offs panel; C2-7 authoring board section.
+- **Earlier, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
   stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
   3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,
   leftovers named), `overlay-whats-new-milo.mjs` (live Milo: type and hover match, the rest named),

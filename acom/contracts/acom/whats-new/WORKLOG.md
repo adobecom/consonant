@@ -342,3 +342,45 @@ Largest paint follows the hero in every row (the hero is the largest element).
 - **Claim that holds now** (approved wording): "With all three blocks ours, What's New shows no
   measurable speed cost against Milo's own blocks on the live adobe.com homepage, phone and desktop
   (60 loads each, lab conditions)." Not "faster".
+
+## 11. A drop-in for base-card (C2-6, 2026-12-07)
+
+Owner: authoring must not change. Swap the code inside Milo's blocks; keep the tables, the block
+names and the sections. This reverses d-wn-one-block (and the category router's 2026-12-04 heading
+decision).
+
+- **Done.** One base-card block is one card (`whats-new.js` init). Milo's rich-content heading, its
+  featured section and its three-up section stay Milo's, with their section styles: container,
+  grid, gaps, featured scale, stagger. Our CSS keeps the card, its picture scale and hover zoom.
+  Carried over from Milo's base-card.css, which ours replaces: the phone section rule (one column,
+  40 apart) and the `base-card-section` class; the featured card pads its own bottom 40 on phones.
+- **Found:** Milo fills a Tablet row's empty cells from the Mobile row before any block runs
+  (`utils.js` inheritViewportContent). The reader now takes a Tablet or Desktop row as more media.
+- **Removed:** the row contract (`acom.whats-new-card-row`; the row is Milo's three-up section),
+  13 section tokens, the fragment rewrite in the live swap and the ledger.
+- **Test pages:** `harness/milo/whats-new.html` and `category-router.html` are now Milo's pages with
+  `<meta name="acom-libs" content="/swap-libs">`; `serve-milo.mjs` answers base-card and
+  elastic-carousel with ours under Milo's names. On the homepage, base-card is only What's New (4)
+  and elastic-carousel only the category router (checked live); rich-content is used 6 times.
+- **Lab, 1 run each (not a claim):** What's New passes all but bytes: 12,569 B vs 9,666 B (ours now
+  replaces base-card alone, 713 B JS + 989 B CSS, which leans on Milo's shared decorate.js). The
+  category router adds a layout shift on phones, 0.01: our shared panel sheet pads the panel 80
+  (the design) and arrives with the block, after Milo's heading has painted.
+- **Owner calls:** the budget measure (d-wn-budget reopened); the panel shift.
+- **Not yet:** overlay, motion and Storybook scripts still look for the old section classes
+  (`.acom-wn-intro`, `.acom-wn-row`); the live swap at 60 loads per arm per width.
+
+## 12. The drop-in, checked (C2-6, 2026-12-07)
+
+Every What's New script reads the drop-in's markup now (`.acom-rc-*` for the heading,
+`.acom-wn-card` per block); the story renders Milo's three sections with our rich-content and
+cards, under Milo's own c2 stylesheet scoped to the story. Results:
+- Motion: 13 of 13 pass against Milo's recording.
+- Storybook = test page: 115 of 115 at every width, resting and hovered.
+- Against live Milo: every difference named (unchanged list).
+- **Against the design: a real change.** 1440 was 61/61; now 30 match. Cause: Milo's sections lay
+  the cards out, not our block: container 1200 (design 1192) moves cards up to 4 px, and Milo's
+  section spacing puts the featured card 32 under the heading (design 64) and the three cards
+  about 92 closer. Named in the overlay as pending d-wn-section-layout (owner).
+- Fixed on the way: rich-content's fallback URL (`new URL(…, import.meta.url)` broke under
+  Storybook's Vite); built from `import.meta.url` instead; fallback rechecked.

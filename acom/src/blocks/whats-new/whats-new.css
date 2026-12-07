@@ -2,72 +2,18 @@
  * What's New: adobe.com block on Spectrum 2. Values from the final design (Home — Final,
  * 8473:17744 at 1920, 8473:17209 at 1440, 8473:18328 at 1024, 8473:16727 at 375); see the contract.
  * Type is the --acom-type-* roles; the pause control is the shared action button.
+ *
+ * A drop-in for Milo's base-card: this sheet styles one card. The section around it (the
+ * rich-content heading, the container width, the three-up grid, the gaps, the featured card's
+ * scale and the cards' stagger on scroll) is Milo's section styles, unchanged.
  */
 
-.acom-wn {
-  /* Above the section's background layer (Milo draws an authored background absolutely). */
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--acom-whats-new-gap);
-  box-sizing: border-box;
-  max-inline-size: calc(var(--acom-whats-new-width) + 2 * var(--acom-whats-new-padding));
-  margin-inline: auto;
-  padding-inline: var(--acom-whats-new-padding);
-  color: var(--acom-whats-new-content);
-  /* The featured card's scroll effect reads this box's width (100cqw). */
-  container-type: inline-size;
-}
-
-/* The heading: eyebrow, heading-2 and body-lg, centered (design: gap 8). */
-.acom-wn-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s2-spacing-100);
-  text-align: center;
-}
-
-.acom-wn-intro > * { margin: 0; }
-
-.acom-wn-eyebrow {
-  font-family: var(--acom-type-eyebrow-family);
-  font-size: var(--acom-type-eyebrow-size);
-  font-weight: var(--acom-type-eyebrow-weight);
-  line-height: var(--acom-type-eyebrow-line);
-  opacity: var(--acom-whats-new-subtle-opacity);
-}
-
-.acom-wn-heading {
-  max-inline-size: var(--acom-whats-new-heading-width);
-  font-family: var(--acom-type-heading-2-family);
-  font-size: var(--acom-type-heading-2-size);
-  font-weight: var(--acom-type-heading-2-weight);
-  line-height: var(--acom-type-heading-2-line);
-  letter-spacing: var(--acom-type-heading-2-tracking);
-  text-wrap: balance;
-}
-
-.acom-wn-intro-body {
-  max-inline-size: var(--acom-whats-new-intro-body-width);
-  font-family: var(--acom-type-body-lg-family);
-  font-size: var(--acom-type-body-lg-size);
-  font-weight: var(--acom-type-body-lg-weight);
-  line-height: var(--acom-type-body-lg-line);
-  color: var(--acom-whats-new-content-strong);
-  text-wrap: pretty;
-}
-
-.acom-wn-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s2-spacing-100);
-}
-
+/* One block is one card. */
 .acom-wn-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  color: var(--acom-whats-new-content);
 }
 
 /* Corners are a clip, as Milo's: the media inside scales without showing past them. clip, not
@@ -214,34 +160,22 @@
   }
 }
 
-@media (768px <= width < 1280px) {
-  .acom-wn {
-    gap: var(--acom-whats-new-gap-tablet);
-    padding-inline: var(--acom-whats-new-padding-tablet);
-  }
-}
-
+/* Section rules Milo keeps in base-card.css, which ours replaces: phones stack the cards 40 apart
+   (the design's 375 frame). */
 @media (width < 768px) {
+  div.section.base-card-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2-spacing-600);
+  }
+
+  /* The featured card is its own section, so the 40 to the cards below is its own padding, as
+     Milo's featured foreground pads its bottom. */
+  .acom-wn-featured .acom-wn-copy { padding-block-end: var(--s2-spacing-600); }
+
   .acom-wn-media .acom-wn-pause {
     inset-block-end: var(--s2-spacing-300);
     inset-inline-end: var(--s2-spacing-300);
   }
-
-  .acom-wn {
-    gap: var(--acom-whats-new-gap-phone);
-    padding-inline: var(--acom-whats-new-padding-phone);
-  }
-
-  /* The design's phone heading and paragraph sit 4 apart (8 above the heading). */
-  .acom-wn-heading + .acom-wn-intro-body { margin-block-start: calc(var(--s2-spacing-75) - var(--s2-spacing-100)); }
-
-  .acom-wn-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--acom-whats-new-card-gap-phone);
-  }
-
-  /* The featured card sits as far from the row as the cards from each other (design 375: 40). */
-  .acom-wn-featured { margin-block-end: calc(var(--acom-whats-new-card-gap-phone) - var(--acom-whats-new-gap-phone)); }
 }
 
 /*
@@ -249,23 +183,8 @@
  * parallax-stagger-ltr) and recorded live (fixtures/milo-scroll.json). Transform only. Scroll
  * driven: the scroll is the clock. Milo's ranges: entry, on a view timeline inset 40% 10%.
  */
-.acom-wn-row > :nth-child(1) { --wn-from: 72px; /* hardcoded: Milo's stagger, index 1.5 x 48px */ }
-.acom-wn-row > :nth-child(2) { --wn-from: 156px; /* hardcoded: Milo's stagger, index 3.25 x 48px */ }
-.acom-wn-row > :nth-child(3) { --wn-from: 264px; /* hardcoded: Milo's stagger, index 5.5 x 48px */ }
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* The featured card starts as wide as the window and shrinks to its own width. */
-    .acom-wn-featured {
-      --wn-grow: tan(atan2(100vw, 100cqw));
-      transform-origin: top center;
-      animation-name: acom-wn-settle;
-      animation-fill-mode: both;
-      animation-timing-function: var(--acom-motion-easing-expressive);
-      animation-timeline: view(block 40% 10%);
-      animation-range: entry 0% entry 100%;
-    }
-
     /* Every picture starts 10% oversized and settles; a video doesn't (Milo scales the picture
        only: base-card.js gives it parallax-scale-down). */
     .acom-wn-frame > picture {
@@ -277,61 +196,25 @@
     }
 
     /* The three cards' pictures zoom while the card is hovered or its link focused. */
-    .acom-wn-row .acom-wn-frame img {
+    .acom-wn-card:not(.acom-wn-featured) .acom-wn-frame img {
       transition: transform var(--acom-motion-duration-media) var(--acom-motion-easing-media-hover);
     }
 
-    .acom-wn-row .acom-wn-card:has(.acom-wn-link:focus-visible) .acom-wn-frame img { transform: scale(1.03); }
+    .acom-wn-card:not(.acom-wn-featured):has(.acom-wn-link:focus-visible) .acom-wn-frame img { transform: scale(1.03); }
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .acom-wn-row .acom-wn-card:hover .acom-wn-frame img { transform: scale(1.03); }
-  }
-
-  /* 768 and up: the three cards rise into one row, left first. */
-  @media (prefers-reduced-motion: no-preference) and (768px <= width < 1280px) {
-    .acom-wn-row { --acom-whats-new-stagger-tail: var(--acom-whats-new-stagger-tail-tablet); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) and (width >= 768px) {
-    /* Timed on the row plus the section's bottom spacing, as Milo's (its timeline is the cards'
-       section). The padding is given back by the margin, so nothing moves. */
-    .acom-wn-row {
-      view-timeline: --acom-wn-row block;
-      view-timeline-inset: 40% 10%;
-      padding-block-end: var(--acom-whats-new-stagger-tail);
-      margin-block-end: calc(-1 * var(--acom-whats-new-stagger-tail));
-    }
-
-    .acom-wn-row > * {
-      animation-name: acom-wn-stagger;
-      animation-fill-mode: both;
-      animation-timing-function: var(--acom-motion-easing-expressive);
-      animation-timeline: --acom-wn-row;
-      animation-range: entry 0% entry 100%;
-    }
+    .acom-wn-card:not(.acom-wn-featured):hover .acom-wn-frame img { transform: scale(1.03); }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .acom-wn-featured,
-  .acom-wn-frame > picture,
-  .acom-wn-row > * { animation-name: none; }
+  .acom-wn-frame > picture { animation-name: none; }
 
   .acom-wn-frame img { transition: none; }
 }
 
-@keyframes acom-wn-settle {
-  from { transform: scale(var(--wn-grow)); }
-  to { transform: none; }
-}
-
 @keyframes acom-wn-scale-down {
   from { transform: scale(1.1); }
-  to { transform: none; }
-}
-
-@keyframes acom-wn-stagger {
-  from { transform: translateY(var(--wn-from)); }
   to { transform: none; }
 }

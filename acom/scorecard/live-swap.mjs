@@ -3,7 +3,8 @@
 // hero help or hurt the real page", which the test page can't.
 //
 //   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,ours-two,milo+hint,ours+hint] [--check] [--hero-only]
-//   Arms: milo (all Milo), ours (hero, category router and What's New ours), ours-two (hero and category router ours, What's New Milo's).
+//   Arms: milo (all Milo), ours (hero, category router, What's New and the rich-content headings ours),
+//   ours-norc (the same without our rich-content), ours-two (hero and category router ours, What's New Milo's).
 //
 // --check loads each arm once per viewport, saves screenshots and prints what rendered. Run it
 // first after any change to the block or the live page.
@@ -64,48 +65,31 @@ export const CR_SHIM = `${CR_JS.replace(/export default (async )?function decora
 export default function __acomInit(el) { el.classList.add('acom-category-router'); return decorate(el); }\n`;
 export const CR_FILES = { js: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.js/, css: /\/libs\/c2\/blocks\/elastic-carousel\/elastic-carousel\.css/ };
 
-// The heading above the cards is ours too (owner, 2026-12-04): on the live page it is a separate
-// rich-content block just before the carousel, so the ours arm moves it into the block's first row,
-// which is how an author writes it for our block. The fragment is rewritten; nothing else changes.
+// Drop-in (C2-6, 2026-12-07): the page's content is never rewritten. The heading stays Milo's
+// rich-content block; only elastic-carousel's files are answered with ours. The fragment still goes
+// through the same interception in every arm, so the harness's own cost is equal.
 export const CR_FRAGMENT = /\/everything-you-need\/everything-you-need(\.plain)?\.html/;
-export function withIntro(html) {
-  const m = html.match(/<div class="rich-content[^"]*">\s*<div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/);
-  if (!m || !/class="elastic-carousel/.test(html)) return html;
-  return html.replace(m[0], '').replace(/(<div class="elastic-carousel[^"]*">)/, `$1<div><div>${m[1]}</div></div>`);
-}
 
-// What's New (from 2026-12-07). On the live page it is four Milo blocks in three sections of the
-// explore-whats-new fragment (rich-content, base-card featured, three base-cards). Ours is one block,
-// authored as one table: the heading row, then each card's rows in order (how an author writes it for
-// our block; the test page harness/milo/whats-new.html is authored the same way). The fragment is
-// rewritten into that; Milo loads acom-whats-new from <codeRoot>/blocks/, a request that goes out to
-// adobe.com (a 404 today) and is answered with our built files, the same road as the shared sheet.
+// What's New, a drop-in for base-card (C2-6, 2026-12-07): the fragment is passed on unchanged in
+// every arm (Milo's rich-content heading, its featured base-card and three-up base-cards). In the
+// 'ours' arm Milo's base-card files are fetched, then answered with ours, the same road as the hero.
 export const WN_FRAGMENT = /\/explore-whats-new\/explore-whats-new(\.plain)?\.html/;
-export const WN_FILES = /\/blocks\/acom-whats-new\/acom-whats-new\.(js|css)(\?|$)/;
-const WN_JS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.js'), 'utf8');
+export const WN_FILES = /\/libs\/c2\/blocks\/base-card\/base-card\.(js|css)(\?|$)/;
+const WN_RAW = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.js'), 'utf8');
+const WN_NAME = WN_RAW.match(/export default (?:async )?function (\w+)\b/)[1];
+export const WN_JS = `${WN_RAW.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
+export default function __acomInit(el) { el.classList.add('acom-whats-new'); return ${WN_NAME}(el); }\n`;
 const WN_CSS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.css'), 'utf8');
-/** The element starting at `from` (an index of '<div'), as [start, end] with end past its '</div>'. */
-function divAt(html, from) {
-  const tag = /<(\/?)div\b[^>]*>/g;
-  tag.lastIndex = from;
-  let depth = 0, t;
-  while ((t = tag.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return [from, tag.lastIndex]; }
-  return null;
-}
-const inner = (html, [a, b]) => html.slice(html.indexOf('>', a) + 1, b - '</div>'.length);
-/** Milo's three What's New sections → our one block. Returns the html unchanged if the shape isn't the one we know. */
-export function withWhatsNew(html) {
-  const intro = html.match(/<div class="rich-content[^"]*">\s*<div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/);
-  const cards = [...html.matchAll(/<div class="base-card[^"]*">/g)].map((m) => divAt(html, m.index));
-  if (!intro || cards.length < 2 || cards.some((c) => !c)) return html;
-  const block = `<div class="acom-whats-new"><div><div>${intro[1]}</div></div>${cards.map((c) => inner(html, c)).join('')}</div>`;
-  const meta = '<div class="section-metadata"><div><div>style</div><div>spacing-3xl</div></div><div><div>background</div><div>#fff</div></div></div>';
-  // The sections are the fragment's top-level divs: from the intro's, walk them until one holds the last card.
-  const first = html.lastIndexOf('<div>', intro.index);
-  let end = first;
-  while (end < cards.at(-1)[1]) { const d = divAt(html, html.indexOf('<div', end)); if (!d) return html; end = d[1]; }
-  return `${html.slice(0, first)}<div>${block}${meta}</div>${html.slice(end)}`;
-}
+
+// rich-content (C2-8): ours builds the section heading and hands every other shape to Milo's own
+// file, which it asks for with ?acom-fallback; that request is never swapped. Swapped in 'ours';
+// 'ours-norc' is ours without it, so ours vs ours-norc is rich-content's own cost, fallback included.
+export const RC_FILES = /\/libs\/c2\/blocks\/rich-content\/rich-content\.(js|css)$/;
+const RC_RAW = readFileSync(join(PKG, 'milo/blocks/acom-rich-content/acom-rich-content.js'), 'utf8');
+const RC_NAME = RC_RAW.match(/export default (?:async )?function (\w+)\b/)[1];
+export const RC_JS = `${RC_RAW.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
+export default function __acomInit(el) { el.classList.add('acom-rich-content'); return ${RC_NAME}(el); }\n`;
+const RC_CSS = readFileSync(join(PKG, 'milo/blocks/acom-rich-content/acom-rich-content.css'), 'utf8');
 
 export const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, cpu: 4,
@@ -296,15 +280,19 @@ async function load(browser, arm, vpName, content, shot) {
       const js = `window.__t = { evalStart: performance.now() };${(await res.text()).replace(/export default (async )?function (\w+)\((\w+)\) \{/, (m0, a1, n, v) => `${m0} window.__preInit = ${v}.innerHTML; window.__t.initStart = performance.now(); queueMicrotask(() => { window.__t.initEnd = performance.now(); });`)}`;
       return route.fulfill({ status: 200, contentType: 'text/javascript', body: js });
     }
-    // The category router's fragment goes through the same interception in every arm (ours rewrites
-    // it to move the heading in; Milo's is passed on unchanged), so the harness's own cost is equal.
-    // Arm 'ours-hero': our hero, Milo's category router, in the same run as the others.
+    // Both fragments go through the same interception in every arm and are passed on unchanged:
+    // the swap is code only (C2-6). Arm 'ours-hero': our hero, Milo's category router.
     const heroOnly = HERO_ONLY || arm === 'ours-hero';
-    if ((heroOnly || !arm.startsWith('ours')) && CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
+    if (CR_FRAGMENT.test(url) || WN_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
     // What's New: ours only in the 'ours' arm (all three blocks ours). 'ours-two' is ours without
     // What's New, so ours vs ours-two is What's New's own cost. Every other arm passes it on unchanged.
-    const wnOurs = arm === 'ours' && !HERO_ONLY;
-    if (WN_FRAGMENT.test(url)) { const res = await route.fetch(); const body = await res.text(); return route.fulfill({ response: res, body: wnOurs ? withWhatsNew(body) : body }); }
+    const wnOurs = (arm === 'ours' || arm === 'ours-norc') && !HERO_ONLY;
+    if (arm === 'ours' && !HERO_ONLY && RC_FILES.test(url)) {
+      const res = await route.fetch();
+      await res.body();
+      const isJs = url.endsWith('.js');
+      return route.fulfill({ status: 200, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? RC_JS : RC_CSS });
+    }
     if (wnOurs && WN_FILES.test(url)) {
       const res = await route.fetch();
       await res.body();
@@ -336,7 +324,7 @@ async function load(browser, arm, vpName, content, shot) {
       }
       // The category router too (from 2026-12-05; before, only the hero was swapped here, though the
       // ledger swapped both). Same road: Milo's elastic-carousel files are fetched, then answered with
-      // ours; the fragment's heading moves into the block's first row. --hero-only leaves it Milo's.
+      // ours. --hero-only leaves it Milo's.
       if (!heroOnly) {
         const crJs = CR_FILES.js.test(url), crCss = CR_FILES.css.test(url);
         if (crJs || crCss) {
@@ -345,7 +333,6 @@ async function load(browser, arm, vpName, content, shot) {
           const headers = Object.fromEntries(Object.entries(res.headers()).filter(([k]) => !/^(content-length|content-encoding|content-type|etag|last-modified)$/i.test(k)));
           return route.fulfill({ status: 200, headers, contentType: crJs ? 'text/javascript' : 'text/css', body: crJs ? CR_SHIM : CR_CSS });
         }
-        if (CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: withIntro(await res.text()) }); }
       }
     }
     return route.continue();
@@ -409,6 +396,7 @@ async function load(browser, arm, vpName, content, shot) {
     const h = page.locator('#explore-whats-new').first();
     await h.evaluate((e) => { e.scrollIntoView({ block: 'start' }); scrollBy(0, -150); }).catch(() => {});
     await page.waitForTimeout(3500);
+    m.richContent = await page.evaluate(() => ({ ours: document.querySelectorAll('.acom-rc').length, fallback: document.querySelectorAll('.rich-content .foreground').length, all: document.querySelectorAll('.rich-content').length, failed: document.querySelectorAll('.rich-content[data-failed]').length }));
     m.whatsNew = await page.evaluate(() => ({ ours: document.querySelectorAll('.acom-wn-card').length, milo: document.querySelectorAll('.base-card').length, heading: !!document.querySelector('#explore-whats-new')?.checkVisibility(), errors: document.querySelectorAll('[data-failed]').length }));
     await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-whats-new.png`) });
     await page.evaluate(() => scrollBy(0, innerHeight * 0.8));

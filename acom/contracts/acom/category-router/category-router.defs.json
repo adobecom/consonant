@@ -29,7 +29,7 @@
       ]
     },
     "must-read-as-authored": "Ours reads the same rows Milo's does, so authors change nothing.",
-    "intro-row": "Optional first row, one cell: h2 (section heading) and p (its paragraph). Today's live page authors this as a separate rich-content block just before the carousel; moving it into the block is the one authoring change."
+    "intro-row": "Optional first row, one cell: h2 and p. Not used on adobe.com: the drop-in (C2-6, 2026-12-07) keeps the heading in Milo's rich-content block, unchanged."
   },
   "pieces": [
     {
@@ -245,6 +245,13 @@
       "what": "The section heading is ours: our type roles (heading-2, body-lg) and tokens, not Milo's rich-content. No component: it is text styles.",
       "why": "Owner: 'that should be our values'. The heading is two text styles; rich-content adds nothing the type roles don't already give. Authors put it in the block's first row (one cell); on Milo today it is a separate rich-content block, so the page's fragment moves it in.",
       "replaces": "2026-12-03 proposal to keep Milo's rich-content"
+    },
+    {
+      "date": "2026-12-07",
+      "by": "owner (Matt), in chat",
+      "what": "Reversed: the section heading stays Milo's rich-content block, unchanged. Our code replaces elastic-carousel only; the page's content is never rewritten (C2-6).",
+      "why": "Authoring must not change: swap the code inside Milo's blocks, keep the tables. The heading's type is Milo's until rich-content itself is rebuilt (it is also the testimonials' block on the homepage).",
+      "replaces": "2026-12-04 decision that the heading is ours"
     }
   ],
   "code": {
@@ -444,13 +451,9 @@
   "composition": [
     {
       "name": "heading",
-      "treatment": "internal",
-      "role": "heading-2"
-    },
-    {
-      "name": "intro paragraph",
-      "treatment": "internal",
-      "role": "body-lg"
+      "treatment": "contract",
+      "id": "acom.rich-content",
+      "note": "Milo's rich-content table, unchanged, in its own section; ours builds it (C2-8). The block still reads an optional intro row if an author writes one."
     },
     {
       "name": "cards",

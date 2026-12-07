@@ -1,14 +1,21 @@
 // adobe.com block, built for Milo on Spectrum 2: What's New.
 // Source: acom/src/blocks/whats-new (contract: acom/contracts/acom/whats-new).
 // The content is the live page's own (fixtures/live-fragment.plain.html, fetched 2026-12-06),
-// authored as one block: the heading, then each card, as the test page and the live swap do.
+// authored as Milo's tables (C2-6, drop-in): a rich-content heading section, a featured base-card
+// section and a three-up section of base-cards. Our rich-content builds the heading, our What's
+// New code each card. Milo's section styles (container, three-up, spacing, the parallax) come from
+// Milo's own c2 stylesheet, scoped to the story's <main> so other stories are untouched.
 import '../../../../acom/generated/atoms/action-button/action-button.tokens.css';
 import '../../../../acom/generated/atoms/action-button/action-button.css';
 import '../../../../acom/generated/atoms/action-button/action-button.overrides.css';
 import '../../../../acom/milo/tokens.css';
 import '../../../../acom/generated/blocks/whats-new/whats-new.tokens.css';
 import '../../../../acom/generated/blocks/whats-new/whats-new.css';
+import '../../../../acom/generated/blocks/rich-content/rich-content.tokens.css';
+import '../../../../acom/generated/blocks/rich-content/rich-content.css';
 import init from '../../../../acom/generated/blocks/whats-new/whats-new.js';
+import initHeading from '../../../../acom/generated/blocks/rich-content/rich-content.js';
+import MILO_CSS from '../../../../context/milo/libs/c2/styles/styles.css?raw';
 import FRAGMENT from '../../../../acom/src/blocks/whats-new/fixtures/live-fragment.plain.html?raw';
 // The product icons are the hero fixture's copies, so the story does not depend on adobe.com.
 // Premiere's has no local copy: Creative Cloud's stands in.
@@ -42,22 +49,54 @@ function authored(media) {
     const video = /^(\S+\.mp4)/.exec(img.alt)?.[1];
     if (video) img.alt = `${local(video) ?? `https://www.adobe.com${new URL(video).pathname}`}#_autoplay |`;
   }
-  const heading = doc.querySelector('.rich-content > div > div');
-  const rows = [...doc.querySelectorAll('.base-card > div')];
-  const block = doc.createElement('div');
-  block.className = 'whats-new';
-  if (heading) { const row = doc.createElement('div'); row.append(heading); block.append(row); }
-  block.append(...rows);
-  return block.outerHTML;
+  return doc;
 }
 
+/** Milo's page stylesheet, scoped to the story's <main>: at-rules that can't sit in @scope
+ * (@font-face, @property, @keyframes) are lifted out; :root becomes the scope's root. */
+function scoped(css) {
+  const lifted = [];
+  let out = '';
+  for (let i = 0; i < css.length;) {
+    const m = /@(font-face|property|keyframes)\b/y; m.lastIndex = i;
+    if (m.test(css)) {
+      let depth = 0, j = css.indexOf('{', i);
+      for (; j < css.length; j++) { if (css[j] === '{') depth++; else if (css[j] === '}' && --depth === 0) break; }
+      lifted.push(css.slice(i, j + 1)); i = j + 1; continue;
+    }
+    out += css[i++];
+  }
+  return `${lifted.join('\n')}\n@scope (main.acom-story-milo) {\n${out.replaceAll(':root', ':scope')}\n}`;
+}
+const MILO_STYLE = Object.assign(document.createElement('style'), { textContent: scoped(MILO_CSS) });
+
+// The section classes Milo gives the live fragment (read from the test page, 2026-12-07).
+const SECTIONS = {
+  heading: 'section spacing-xs-bottom spacing-3xl-top',
+  featured: 'section container parallax-scale-down-grid',
+  cards: 'section three-up container wide parallax-stagger-ltr spacing-3xl-bottom',
+};
+
 export const renderWhatsNew = ({ media = 'none' } = {}) => {
-  const section = document.createElement('div');
-  section.className = 'section';
-  section.style.cssText = 'padding-block: 80px; background: #fff';
-  section.innerHTML = authored(media);
-  init(section.firstElementChild);
-  return section;
+  const doc = authored(media);
+  const main = document.createElement('main');
+  main.className = 'acom-story-milo';
+  main.append(MILO_STYLE.cloneNode(true));
+  const section = (cls, ...blocks) => {
+    const el = Object.assign(document.createElement('div'), { className: cls });
+    el.style.background = '#fff';
+    el.append(...blocks);
+    main.append(el);
+    return el;
+  };
+  const heading = doc.querySelector('.rich-content');
+  const [featured, ...cards] = doc.querySelectorAll('.base-card');
+  section(SECTIONS.heading, heading);
+  section(SECTIONS.featured, featured);
+  section(SECTIONS.cards, ...cards);
+  initHeading(heading);
+  [featured, ...cards].forEach((b) => { b.classList.add('acom-whats-new'); init(b); });
+  return main;
 };
 
 export default {

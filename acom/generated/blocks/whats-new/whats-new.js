@@ -42,17 +42,18 @@ export function readCopy(cell) {
 }
 
 export function readRows(rows) {
-  let intro = null, screen = 'all';
+  let intro = null, screen = 'all', more = false;
   const cards = [];
   for (const row of rows) {
     const cells = [...row.children];
     const word = cells.length === 1 ? row.textContent.trim().toLowerCase() : '';
-    if (SCREENS[word]) { screen = SCREENS[word]; continue; }
+    if (SCREENS[word]) { screen = SCREENS[word]; more = word !== 'mobile'; continue; }
     if (cells.length === 1 && row.querySelector('h1, h2')) { intro = cells[0]; continue; }
     const [copyCell, mediaCell] = cells;
-    if (!copyCell?.textContent.trim() && cards.length) cards.at(-1).media[screen] = readMedia(mediaCell);
+    if ((more || !copyCell?.textContent.trim()) && cards.length) cards.at(-1).media[screen] = readMedia(mediaCell);
     else if (copyCell) cards.push({ copy: readCopy(copyCell), media: { [screen]: readMedia(mediaCell) } });
     screen = 'all';
+    more = false;
   }
   return { intro, cards };
 }
@@ -119,24 +120,13 @@ function play(card, on) {
 }
 
 export default function init(block) {
-  const { intro, cards } = readRows([...block.children]);
-  const parts = [];
-  if (intro) {
-    intro.className = 'acom-wn-intro';
-    const heading = intro.querySelector('h1, h2');
-    heading.classList.add('acom-wn-heading');
-    for (const p of intro.querySelectorAll('p')) p.classList.add(heading.compareDocumentPosition(p) & 2 ? 'acom-wn-eyebrow' : 'acom-wn-intro-body');
-    parts.push(intro);
-  }
-  const built = cards.map((c, i) => buildCard(c, i === 0));
-  if (built[0]) parts.push(built[0]);
-  if (built.length > 1) {
-    const row = el('div', 'acom-wn-row');
-    row.append(...built.slice(1));
-    parts.push(row);
-  }
-  block.replaceChildren(...parts);
-  block.classList.add('acom-wn');
+  const [first] = readRows([...block.children]).cards;
+  if (!first) return block;
+  const featured = block.classList.contains('featured');
+  const card = buildCard(first, featured);
+  block.replaceChildren(...card.childNodes);
+  block.classList.add(...card.classList);
+  block.closest('.section')?.classList.add('base-card-section');
 
   const near = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
@@ -145,11 +135,10 @@ export default function init(block) {
     if (v) v.poster = v.dataset.poster;
     play(target, !reduced());
   }), { rootMargin: '50%' });
-  for (const card of built) {
-    const btn = card.querySelector('.acom-wn-pause');
-    if (!btn) continue;
-    btn.addEventListener('click', () => play(card, card.dataset.playing !== 'true'));
-    near.observe(card);
+  const btn = block.querySelector('.acom-wn-pause');
+  if (btn) {
+    btn.addEventListener('click', () => play(block, block.dataset.playing !== 'true'));
+    near.observe(block);
   }
   return block;
 }

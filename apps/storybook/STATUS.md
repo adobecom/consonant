@@ -44,6 +44,12 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
   The homepage's heading slot is gone. `check:storybook` refuses the two live stories only because
   its headless browser can't load adobe.com's pictures.
 
+- **2026-12-07, later: What's New's story is the drop-in** (C2-6): Milo's three sections (rich-content
+  heading, featured base-card, three-up base-cards) with our rich-content and cards, under Milo's own
+  c2 stylesheet scoped to the story's `<main>` (`@scope`; @font-face, @property and @keyframes lifted
+  out). Matches the test page 115/115 at four widths. Gotcha: Vite rewrites
+  `new URL(\`…${x}…\`, import.meta.url)` into a glob and 404s the module; build such URLs from
+  `import.meta.url` as a string.
 - **2026-12-07: What's New's story draws the block as the Milo test page does** (115 of 115 at four
   widths, resting and hovered; `node scripts/check-whats-new-storybook.mjs` in acom, Storybook on 6006).
 

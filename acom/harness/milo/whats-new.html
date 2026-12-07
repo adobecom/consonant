@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What's New on Spectrum 2 — Milo page</title>
+  <title>What's New on Spectrum 2, a drop-in for base-card — Milo page</title>
+  <meta name="acom-libs" content="/swap-libs">
   <meta name="foundation" content="c2">
   <meta name="header" content="off">
   <meta name="footer" content="off">
@@ -13,19 +14,35 @@
 <body>
   <header></header>
   <main>
+    <!-- Milo's tables, unchanged (whats-new-milo.html); serve-milo answers the swapped block with ours (C2-6). -->
     <!-- A screen of space above and below, so the scroll motion plays as on the live page. -->
     <div><p style="block-size: 100vh; margin: 0"></p></div>
     <!-- The live page's What's New (fixtures/live-fragment.plain.html, 2026-12-06): pictures and videos
          from fixtures/media (gitignored; run scripts/fetch-block-fragment.mjs --slug=whats-new). Video alts keep the live authoring address (serve-milo finds the copy by name), and each picture keeps the live page's sources: Milo takes a video's poster from them. Icons are
-         the hero's local copies; Premiere's is a stand-in (creative-cloud.svg).
-         Authored as one block: the heading, then each card (live-swap makes the same move). -->
+         the hero's local copies; Premiere's is a stand-in (creative-cloud.svg). -->
     <div>
-      <div class="acom-whats-new">
-        <div><div>
+      <div class="rich-content center container body-lg">
+        <div>
+          <div>
             <p>Features and Releases</p>
             <h2 id="explore-whats-new">Explore what's new.</h2>
             <p>Discover the latest product features from Adobe.</p>
-          </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-metadata">
+        <div>
+          <div>style</div>
+          <div>spacing-xs-bottom, spacing-3xl-top</div>
+        </div>
+        <div>
+          <div>background</div>
+          <div>#fff</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="base-card full-width featured">
         <div>
           <div>Mobile</div>
         </div>
@@ -59,7 +76,20 @@
             </picture>
           </div>
         </div>
-    
+      </div>
+      <div class="section-metadata">
+        <div>
+          <div>style</div>
+          <div>container, parallax-scale-down-grid</div>
+        </div>
+        <div>
+          <div>background</div>
+          <div>#ffffff</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="base-card">
         <div>
           <div>
             <p><a href="/fixtures/icons/creative-cloud.svg">/fixtures/icons/creative-cloud.svg | Adobe Premiere</a></p>
@@ -76,7 +106,8 @@
             </picture>
           </div>
         </div>
-    
+      </div>
+      <div class="base-card">
         <div>
           <div>
             <p><a href="/fixtures/icons/creative-cloud.svg">/fixtures/icons/creative-cloud.svg | Creative Cloud</a></p>
@@ -93,7 +124,8 @@
             </picture>
           </div>
         </div>
-    
+      </div>
+      <div class="base-card">
         <div>
           <div>
             <p><a href="/fixtures/icons/creative-cloud.svg">/fixtures/icons/creative-cloud.svg | Adobe Premiere</a></p>
@@ -112,8 +144,14 @@
         </div>
       </div>
       <div class="section-metadata">
-        <div><div>style</div><div>spacing-3xl</div></div>
-        <div><div>background</div><div>#fff</div></div>
+        <div>
+          <div>style</div>
+          <div>Three-up, container, wide, parallax stagger ltr, spacing-3xl-bottom</div>
+        </div>
+        <div>
+          <div>background</div>
+          <div>#fff</div>
+        </div>
       </div>
     </div>
     <div><p style="block-size: 100vh; margin: 0"></p></div>

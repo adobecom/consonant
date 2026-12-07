@@ -26,6 +26,28 @@ const byName = (path) => {
   if (!/^media_[0-9a-f]+\.(mp4|png|jpg)$/.test(name)) return null;
   return MEDIA_DIRS.map((d) => join(d, name)).find((f) => existsSync(f)) ?? null;
 };
+// Drop-ins (C2-6): a page that sets <meta name="acom-libs" content="/swap-libs"> gets Milo's libs as they
+// are, except the blocks we replace, which are answered with ours under Milo's own names. The page
+// keeps Milo's tables; only the code inside the block changes, as it would on adobe.com.
+export const SWAPS = { 'base-card': 'acom-whats-new', 'elastic-carousel': 'acom-category-router', 'rich-content': 'acom-rich-content' };
+// A swapped block that hands a shape back to Milo (rich-content's fallback, d-rc-fallback) asks for
+// its own file with ?acom-fallback: that request gets Milo's original.
+function swapped(path, fallback = false) {
+  if (!path.startsWith('/swap-libs/')) return null;
+  if (path === '/swap-libs/c2/styles/acom-shared.css') return { type: '.css', body: readFileSync(join(PKG, 'milo/styles/acom-shared.css')) };
+  const m = path.match(/^\/swap-libs\/c2\/blocks\/([a-z0-9-]+)\/\1\.(js|css)$/);
+  if (m && SWAPS[m[1]] && !fallback) {
+    const ours = SWAPS[m[1]];
+    let body = readFileSync(join(PKG, `milo/blocks/${ours}/${ours}.${m[2]}`), 'utf8');
+    // Our CSS keys on our own class; the loader calls the default export with the block.
+    if (m[2] === 'js') body = `${body.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
+export default function __acomInit(el) { el.classList.add('${ours}'); return ${body.match(/export default (?:async )?function (\w+)\b/)[1]}(el); }\n`;
+    return { type: `.${m[2]}`, body };
+  }
+  const file = join(ROOT, 'context/milo/libs', path.slice('/swap-libs/'.length));
+  return existsSync(file) && statSync(file).isFile() ? { type: extname(file), body: readFileSync(file) } : null;
+}
+
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 
 // overrides: { '/libs/c2/styles/styles.css': '<css text>' } serves that text in place of the file
@@ -33,6 +55,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 export function start(port = Number(process.env.PORT ?? 6020), { overrides = {} } = {}) {
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(req.url.split('?')[0]));
+    const swap = swapped(path, /[?&]acom-fallback\b/.test(req.url));
+    if (swap) { res.writeHead(200, { 'content-type': TYPES[swap.type] ?? 'text/plain', 'cache-control': 'no-store' }).end(swap.body); return; }
     if (path in overrides) { res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'text/plain', 'cache-control': 'no-store' }).end(overrides[path]); return; }
     const [prefix, dir] = ROUTES.find(([p]) => path.startsWith(p));
     let file = join(dir, path.slice(prefix.length) || 'ours.html');

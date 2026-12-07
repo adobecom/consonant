@@ -24,14 +24,14 @@ async function measure(url, width, hover) {
   await page.locator('.acom-wn-card').first().waitFor();
   await page.mouse.move(1, 1);
   await page.waitForTimeout(800);
-  await page.evaluate(() => document.querySelector('.acom-wn-card:nth-child(2), .acom-wn-row .acom-wn-card').scrollIntoView({ block: 'center' }));
+  await page.evaluate(() => document.querySelector('.acom-wn-card:not(.acom-wn-featured)').scrollIntoView({ block: 'center' }));
   if (hover) { await page.locator('.acom-wn-card').nth(1).hover(); await page.waitForTimeout(900); }
   const out = await page.evaluate(() => {
-    const top = document.querySelector('.acom-wn-eyebrow').getBoundingClientRect().top;
+    const top = document.querySelector('.acom-rc-eyebrow').getBoundingClientRect().top;
     const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y - top, w: b.width, h: b.height }; };
     const font = (el) => getComputedStyle(el).font;
     const res = {};
-    for (const [k, s] of [['eyebrow', '.acom-wn-eyebrow'], ['heading', '.acom-wn-heading'], ['body', '.acom-wn-intro-body']]) {
+    for (const [k, s] of [['eyebrow', '.acom-rc-eyebrow'], ['heading', '.acom-rc-heading'], ['body', '.acom-rc-body']]) {
       const el = document.querySelector(s); res[k] = { ...box(el), font: font(el) };
     }
     document.querySelectorAll('.acom-wn-card').forEach((c, i) => {

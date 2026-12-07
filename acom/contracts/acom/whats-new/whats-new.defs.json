@@ -24,26 +24,6 @@
   },
   "pieces": [
     {
-      "part": "acom-wn-intro",
-      "what": "Eyebrow, heading and paragraph, centered above the cards",
-      "source": "redesign"
-    },
-    {
-      "part": "acom-wn-eyebrow",
-      "what": "The short line above the heading",
-      "type-role": "eyebrow"
-    },
-    {
-      "part": "acom-wn-heading",
-      "what": "Section heading (h2)",
-      "type-role": "heading-2"
-    },
-    {
-      "part": "acom-wn-intro-body",
-      "what": "Paragraph under the heading",
-      "type-role": "body-lg"
-    },
-    {
       "part": "acom-wn-card",
       "what": "Media on top (picture or video, product icon, pause control), then title, description and a link with a chevron; the whole card is the link's target",
       "source": "acom",
@@ -72,16 +52,8 @@
     },
     {
       "part": "acom-wn-featured",
-      "what": "The first card: full width, wide media, copy and link side by side at 768 and up",
+      "what": "The featured card: a base-card block with Milo's featured and full-width classes; wide media, copy and link side by side at 768 and up",
       "source": "milo"
-    },
-    {
-      "part": "acom-wn-row",
-      "what": "The three cards in a row (stacked on phones); carries the stagger",
-      "source": "milo",
-      "built-from": [
-        "acom-wn-card"
-      ]
     },
     {
       "part": "acom-wn-media",
@@ -128,30 +100,23 @@
   ],
   "composition": [
     {
-      "name": "eyebrow",
-      "treatment": "internal",
-      "role": "eyebrow"
-    },
-    {
       "name": "heading",
-      "treatment": "internal",
-      "role": "heading-2"
-    },
-    {
-      "name": "intro paragraph",
-      "treatment": "internal",
-      "role": "body-lg"
+      "treatment": "contract",
+      "id": "acom.rich-content",
+      "note": "Milo's rich-content table, unchanged; ours builds it (C2-8), in its own section"
     },
     {
       "name": "featured card",
       "treatment": "contract",
       "id": "acom.whats-new-card",
-      "note": "layout featured"
+      "note": "a base-card (full-width featured) block, in its own section"
     },
     {
       "name": "cards",
       "treatment": "contract",
-      "id": "acom.whats-new-card-row"
+      "id": "acom.whats-new-card",
+      "count": 3,
+      "note": "three base-card blocks in Milo's three-up section; the grid, gaps and stagger are Milo's section styles"
     }
   ],
   "layout": {
@@ -245,10 +210,21 @@
       "what": "Card titles 24 / 20 / 18 and the heading's paragraph 20 / 18 / 16 at desktop / 1024 / phone.",
       "why": "The design renders these sizes (whats-new.figma.type.json, plugin read); REST reports only the style's base 24 and 20. Milo's steps are the same. Closes WORKLOG entry 2's type question.",
       "status": "decided"
+    },
+    {
+      "id": "d-wn-section-layout",
+      "what": "As a drop-in (C2-6), Milo's sections lay out What's New: container widths 1600 / 1200 / 853 (design 1480 / 1192 / 848) and Milo's section spacing between the heading, the featured card and the three cards. Against the design at 1440: cards up to 4 px off sideways; heading to featured 32 (design 64); featured to cards about 92 closer.",
+      "decision": {
+        "ask": "Keep Milo's section layout (authors can tune spacing with section-metadata styles), or have our code set the design's widths and gaps on these sections?",
+        "decider": "owner",
+        "recommend": "keep Milo's layout and ask authors/design for the section spacing styles that give the design's gaps; widths are Milo's grid, a platform call",
+        "status": "ask",
+        "date": "2026-12-07"
+      }
     }
   ],
   "code": {
-    "where": "acom/src/blocks/whats-new/whats-new.{js,css}",
+    "where": "acom/src/blocks/whats-new/whats-new.{js,css}: one base-card block is one card",
     "built": "acom/generated/blocks/whats-new/ and acom/milo/blocks/acom-whats-new/",
     "atoms": {
       "why": "What this block sets on each atom (see router-marquee.defs.json code.atoms).",
@@ -263,7 +239,12 @@
     },
     "not-yet": [
       "test page, story, overlays, motion check, speed"
-    ]
+    ],
+    "drop-in": {
+      "replaces": "base-card",
+      "authored-as": "Milo's tables, unchanged",
+      "note": "Milo loads this code where it would load base-card's. On the homepage base-card is used only in What's New (4 blocks, checked live 2026-12-07); other pages not checked yet."
+    }
   },
   "names": {
     "code": "what's new",
@@ -311,9 +292,14 @@
         "decider": "owner",
         "recommend": "go",
         "why": "Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.",
-        "status": "go",
+        "status": "reversed",
         "date": "2026-12-07",
-        "by": "owner (Matt), in chat"
+        "by": "owner (Matt), in chat",
+        "reversed": {
+          "date": "2026-12-07",
+          "by": "owner (Matt), in chat",
+          "why": "Authoring must not change: swap the code inside Milo's blocks, keep the tables (C2-6)."
+        }
       }
     },
     {
@@ -324,11 +310,15 @@
       "decision": {
         "ask": "Weigh this block against Milo's base-card plus rich-content (the two block files the section loads), not base-card alone?",
         "decider": "owner",
-        "recommend": "go",
-        "why": "Ours replaces both here, and carries the video, pause control, viewport media and motion that Milo gets from page-wide files. Base-card alone (713 B JS) can't hold them. Rich-content still loads on the page while another section uses it.",
+        "recommend": "accept as a named exception",
+        "why": "Against base-card alone (both pages load Milo's video code), ours is ~2.5 KB JS over: the near-screen video loading and the Spectrum 2 pause button. Homepage-wide our three blocks are 2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet (C2-10 removes its token part later). No measurable speed cost in any live swap.",
         "status": "go",
         "date": "2026-12-07",
-        "by": "owner (Matt), in chat"
+        "by": "owner (Matt), in chat ('1a')",
+        "reopened": {
+          "date": "2026-12-07",
+          "why": "Ours now replaces base-card only; rich-content stays Milo's. Base-card alone is 713 B JS, 989 B CSS gzip, and leans on Milo's shared decorate.js for video and its button. The owner picks the new measure."
+        }
       }
     },
     {

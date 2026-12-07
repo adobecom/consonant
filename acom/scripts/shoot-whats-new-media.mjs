@@ -14,8 +14,8 @@ for (const w of [1920, 1440, 1024, 375]) {
   await p.goto('http://localhost:6091/whats-new.html'); await p.locator('.acom-wn-card').first().waitFor();
   await p.mouse.move(1, 1);
   await p.evaluate(async () => { for (const c of document.querySelectorAll('.acom-wn-card')) { c.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 200)); } });
-  await p.evaluate(() => Promise.all([...document.querySelectorAll('.acom-wn img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))));
-  await p.evaluate(() => { const v = [...document.querySelectorAll('.acom-wn video')].find((x) => x.checkVisibility()); return v?.poster && Object.assign(new Image(), { src: v.poster }).decode(); });
+  await p.evaluate(() => Promise.all([...document.querySelectorAll('.acom-wn-card img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))));
+  await p.evaluate(() => { const v = [...document.querySelectorAll('.acom-wn-card video')].find((x) => x.checkVisibility()); return v?.poster && Object.assign(new Image(), { src: v.poster }).decode(); });
   await p.addStyleTag({ content: '.acom-wn-icon, .acom-wn-pause { visibility: hidden !important }' });
   const media = p.locator('.acom-wn-card .acom-wn-media');
   const n = await media.count();

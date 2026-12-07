@@ -1,5 +1,16 @@
 # acom: status
 
+**Drop-ins (2026-12-07, owner: C2-6).** Our blocks replace only the code inside Milo's blocks;
+tables, block names and section styles stay Milo's. What's New is a drop-in for base-card (one
+block per card); every What's New script and the story read the new markup (motion 13/13,
+Storybook 115/115, against Milo all named). Against the design, Milo's section layout now moves
+the cards (up to 4 px sideways, gaps up to 92 px): open owner call d-wn-section-layout.
+rich-content is ours for the section-heading shape, every other shape handed back to Milo's own
+(C2-8, done: overlays 134 match / 0 fail, `acom/SectionHeading` 0.1.0 in Figma, live: no measurable
+speed cost; `contracts/acom/rich-content/WORKLOG.md`). The category router's phone shift is gone.
+Open for Will: d-rc-phone-gap, d-rc-heading-wrap-1024, paragraph width (C2-9). The paragraph below
+predates the drop-in.
+
 **What's New, the third block (2026-12-07), stage 4 of 7 (motion) done.** One block
 (`acom-whats-new`, owner: go) against base-card + rich-content (owner: go): Milo bundle JS 3285 /
 3746, CSS 1991 / 5617 B gzip. Against the design (`scripts/overlay-whats-new.mjs`): 1440 61/61,

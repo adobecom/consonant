@@ -24,6 +24,10 @@ const PORT = 6075;
 
 // Differences decided on purpose, with where each is recorded.
 const KNOWN = [
+  [/^body y$/, "phones: the heading is our rich-content now, 8 above the paragraph as Milo and the category router's design; this design draws 4 (d-rc-phone-gap, Will)", (w) => w < 768],
+  // The drop-in (C2-6): Milo's sections lay the cards out now, not our block. Open: d-wn-section-layout.
+  [/^card \d (media|title|description|link) (x|w|h|right)$/, "Milo's container lays the cards out (1600 / 1200 / 853 wide; the design 1480 / 1192 / 848), so cards sit up to 4 px off at 1440 (d-wn-section-layout, ask)", (w) => w >= 768],
+  [/^card \d (gap above|media y)$/, "Milo's section spacing sets the gaps between the heading, the featured card and the three cards, not the design's (d-wn-section-layout, ask)", () => true],
   [/^card 1 description w$/, 'the design\'s featured description is 567 wide at 1920 and 468 at 1440 and 1024; where it changes is a question for design (d-wn-description-1920)', (w) => w >= 1920],
   [/^card 1 link y$/, 'ours puts the link\'s capitals on the title\'s baseline, as the design does at 1920 and 1440; at 1024 the design\'s link sits 1.2 lower (its CTA padding is a round 8)', (w) => w >= 768 && w < 1280],
   [/^body h$/, 'phones: the design\'s paragraph is older, longer copy ("…features and news from Adobe.") and wraps to two lines', (w) => w < 768],
@@ -64,19 +68,19 @@ for (const width of [1920, 1440, 1024, 375]) {
   await page.evaluate(async () => { for (const c of document.querySelectorAll('.acom-wn-card')) { c.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 200)); } });
   // Pictures, and the posters of videos that wait (motion off): shots must show the media.
   await page.evaluate(() => Promise.all([
-    ...[...document.querySelectorAll('.acom-wn img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {})),
-    ...[...document.querySelectorAll('.acom-wn video')].filter((v) => v.checkVisibility() && v.poster).map((v) => Object.assign(new Image(), { src: v.poster }).decode().catch(() => {})),
+    ...[...document.querySelectorAll('.acom-wn-card img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {})),
+    ...[...document.querySelectorAll('.acom-wn-card video')].filter((v) => v.checkVisibility() && v.poster).map((v) => Object.assign(new Image(), { src: v.poster }).decode().catch(() => {})),
   ]));
   await page.waitForTimeout(300);
-  await page.evaluate(() => document.querySelector('.acom-wn-eyebrow').scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => document.querySelector('.acom-rc-eyebrow').scrollIntoView({ block: 'start' }));
   await page.waitForTimeout(500);
   const ours = await page.evaluate(() => {
     const r = (el) => el.getBoundingClientRect();
-    const top = r(document.querySelector('.acom-wn-eyebrow')).top;
+    const top = r(document.querySelector('.acom-rc-eyebrow')).top;
     const box = (el) => { const b = r(el); return { x: b.x, cx: b.x + b.width / 2, y: b.y - top, w: b.width, h: b.height, bottom: b.bottom - top }; };
     const q = (s) => document.querySelector(s);
     return {
-      eyebrow: box(q('.acom-wn-eyebrow')), heading: box(q('.acom-wn-heading')), body: box(q('.acom-wn-intro-body')),
+      eyebrow: box(q('.acom-rc-eyebrow')), heading: box(q('.acom-rc-heading')), body: box(q('.acom-rc-body')),
       cards: [...document.querySelectorAll('.acom-wn-card')].map((c) => ({
         media: box(c.querySelector('.acom-wn-media')), icon: box(c.querySelector('.acom-wn-icon')),
         title: box(c.querySelector('.acom-wn-title')), description: box(c.querySelector('.acom-wn-description')),

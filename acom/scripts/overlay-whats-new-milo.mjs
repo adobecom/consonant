@@ -40,15 +40,19 @@ const known = (key, width) => KNOWN.find(([re, , when]) => re.test(key) && (!whe
 
 /** In the page: our pieces, y from the top of the block's section. */
 const MEASURE = () => {
-  const section = document.querySelector('.acom-wn').closest('.section');
-  const top = section.getBoundingClientRect().top + scrollY;
+  // The block spans Milo's sections, from the heading's (rich-content) to the last card's (C2-6).
+  const first = document.querySelector('.acom-rc').closest('.section');
+  const last = [...document.querySelectorAll('.acom-wn-card')].at(-1).closest('.section');
+  const top = first.getBoundingClientRect().top + scrollY;
+  const section = { getBoundingClientRect: () => { const a = first.getBoundingClientRect(), b = last.getBoundingClientRect(); return { x: a.x, y: a.y, top: a.top, width: a.width, height: b.bottom - a.top, bottom: b.bottom }; } };
+  const pads = [getComputedStyle(first).paddingTop, getComputedStyle(last).paddingBottom];
   const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY - top, w: r.width, h: r.height }; };
   const type = (el) => { const s = getComputedStyle(el); return { size: parseFloat(s.fontSize), line: parseFloat(s.lineHeight), tracking: parseFloat(s.letterSpacing) || 0, weight: +s.fontWeight }; };
   const q = (s, root = document) => root.querySelector(s);
   const piece = (el) => ({ ...box(el), type: type(el) });
   return {
-    section: { ...box(section), padTop: parseFloat(getComputedStyle(section).paddingTop), padBottom: parseFloat(getComputedStyle(section).paddingBottom) },
-    eyebrow: piece(q('.acom-wn-eyebrow')), heading: piece(q('.acom-wn-heading')), body: piece(q('.acom-wn-intro-body')),
+    section: { ...box(section), padTop: parseFloat(pads[0]), padBottom: parseFloat(pads[1]) },
+    eyebrow: piece(q('.acom-rc-eyebrow')), heading: piece(q('.acom-rc-heading')), body: piece(q('.acom-rc-body')),
     cards: [...document.querySelectorAll('.acom-wn-card')].map((c) => {
       const img = [...c.querySelectorAll('.acom-wn-frame img, .acom-wn-frame video')].find((m) => m.checkVisibility());
       return {
@@ -88,11 +92,11 @@ for (const width of [1920, 1440, 1024, 375]) {
     await page.locator('.acom-wn-card').first().waitFor();
     await page.mouse.move(1, 1);
     await page.evaluate(async () => { for (const c of document.querySelectorAll('.acom-wn-card')) { c.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 200)); } });
-    await page.evaluate(() => Promise.all([...document.querySelectorAll('.acom-wn img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))));
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('.acom-wn-card img')].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))));
     await page.evaluate(SETTLE);
     return page;
   };
-  const shot = (page, name) => page.evaluate(() => { const r = document.querySelector('.acom-wn').closest('.section').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: innerWidth, height: r.height }; })
+  const shot = (page, name) => page.evaluate(() => { const a = document.querySelector('.acom-rc').closest('.section').getBoundingClientRect(); const b = [...document.querySelectorAll('.acom-wn-card')].at(-1).closest('.section').getBoundingClientRect(); return { x: 0, y: a.top + scrollY, width: innerWidth, height: b.bottom - a.top }; })
     .then((clip) => page.screenshot({ path: `${SHOTS}${name}.png`, fullPage: true, clip }));
 
   // Rest: motion settled (the scroll motion's end is the resting layout, as Milo's is read).

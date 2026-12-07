@@ -20,14 +20,14 @@ export const PAGES = {
  * pause control: ready is the first card, and the interaction is a keyboard focus on it. */
 export const CR_PAGES = {
   milo: { file: 'category-router-milo.html', block: '.elastic-carousel', own: '/libs/c2/blocks/elastic-carousel/', ready: '.elastic-carousel-item' },
-  ours: { file: 'category-router.html', block: '.acom-category-router', own: '/blocks/acom-category-router/', shared: '/styles/acom-shared.css', ready: '.acom-cr-card' },
+  ours: { file: 'category-router.html', block: '.acom-category-router', own: '/swap-libs/c2/blocks/elastic-carousel/', shared: '/swap-libs/c2/styles/acom-shared.css', ready: '.acom-cr-card' }, // a drop-in: ours under Milo's name (C2-6)
 };
 /** The two pages of What's New. Milo's is four blocks in three sections (rich-content and
  * base-card x4), so its own files are both blocks' and its DOM is counted over all of them. Ready is
  * the featured card's pause control, and the interaction clicks it, as on the router marquee. */
 export const WN_PAGES = {
   milo: { file: 'whats-new-milo.html', block: '.rich-content, .base-card', own: ['/libs/c2/blocks/rich-content/', '/libs/c2/blocks/base-card/'], pause: '.play-pause-button' },
-  ours: { file: 'whats-new.html', block: '.acom-whats-new', own: '/blocks/acom-whats-new/', shared: '/styles/acom-shared.css', pause: '.acom-wn-pause' },
+  ours: { file: 'whats-new.html', block: '.rich-content, .base-card', own: ['/swap-libs/c2/blocks/rich-content/', '/swap-libs/c2/blocks/base-card/'], shared: '/swap-libs/c2/styles/acom-shared.css', pause: '.acom-wn-pause' }, // a drop-in: Milo's rich-content, our base-card (C2-6)
 };
 // Phone runs at 4x slower CPU, roughly a mid-range phone; desktop runs unthrottled.
 export const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };

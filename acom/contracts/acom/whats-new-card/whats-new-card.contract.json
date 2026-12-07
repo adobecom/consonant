@@ -188,6 +188,9 @@
         "display": "flex",
         "direction": "column"
       },
+      "tokens": {
+        "color": "{acom.whats.new.content}"
+      },
       "literals": {
         "position": "relative"
       },
@@ -453,11 +456,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:af2e111cf60d3f7ff81ae2248d9ac8552be564a78d5f3c8c46e80c440d0d5659",
+    "canonicalRevision": "sha256:6518e5309e48faeb58cad2ad6607bb0128e1eb377bc56c50915afb38f97e0f11",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:6280b439682332bb8be7bbb6207804d6fa54401b3f3e6f01c1d6ef2dcf3405ec"
+      "revision": "sha256:26737eeb63b37c66993db39678c38cba9cf2c828c6ed0e7f9233a8969af6ef3e"
     }
   }
 }

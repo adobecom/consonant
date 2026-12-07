@@ -11,7 +11,9 @@ that come up along the way.
 ## Now
 
 - [ ] C2-1 docs: What's New speed results entry in `acom/scorecard/FINDINGS.md`, newest first. (Dec 7)
-- [ ] C2-2 feature: What's New board chapter on the Figma board (stage 6, `board-chapter` skill). (Dec 7)
+- [ ] C2-2 feature: What's New board chapter on the Figma board (stage 6, `board-chapter` skill). Include a trade-offs panel for leadership: the shared sheet's 4.4 KB (what's in it, why), What's New's named byte exception, the homepage total (blocks 2.0 KB lighter, page 2.5 KB heavier, no measurable speed cost), and C2-10 (one token set later). (Dec 7)
+- [ ] C2-6 fix, opus: Make the category router and What's New drop-ins: Milo's tables and block names unchanged, only the code inside swapped; rerun the live speed swap. [reverses owner decisions of 12-04 and d-wn-one-block] [in progress: swap works, tests pass; left: overlay/motion/story scripts, live swap; owner calls: budget, panel shift. WORKLOG 11] (Dec 7)
+- [ ] C2-7 feature: Authoring board section, far right of the block work: how authors write tables, Sidekick, what each block asks of them, where Forge and tags fit. (Dec 7)
 
 ## Soon
 
@@ -20,6 +22,11 @@ that come up along the way.
 
 ## Someday
 
+- [ ] C2-9 polish: Section heading paragraph width: ours follows Milo's 680 for now; the design draws 791 (category router) and 736 (What's New). Ask Will/design for one value. (Dec 7)
+
+- [ ] C2-10 idea: One token set on the page. When adobe.com moves to Spectrum 2, our tokens move into Milo's page stylesheet and Milo's s2a tokens (~3.3 KB) go; our shared sheet drops its 1.7 KB token section. Deciders: Mariah, Milo engineering. (Dec 7)
+
 ## Done
 
+- [x] C2-8 feature, opus: rich-content as our own drop-in block on Spectrum 2 (contract in acom/contracts, a Figma component), swapped for all 6 homepage uses; brings back the design's heading type. (Dec 7) (Done Dec 7: section heading ours, other shapes fall back to Milo; overlays 0 fail; acom/SectionHeading 0.1.0; live: no measurable speed cost. Open for Will: d-rc-phone-gap, d-rc-heading-wrap-1024, C2-9.)
 - [x] C2-5 chore: Chevron stays an inline SVG; node check allows its 8 nodes (d-wn-nodes). (Dec 7, done Dec 7)

@@ -1,24 +1,17 @@
+// The live swap's What's New is a drop-in (C2-6): Milo's base-card files are answered with ours,
+// the page's content is never rewritten.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { withWhatsNew } from '../scorecard/live-swap.mjs';
+import { WN_FILES, WN_JS } from '../scorecard/live-swap.mjs';
 
-const live = readFileSync(new URL('../src/blocks/whats-new/fixtures/live-fragment.plain.html', import.meta.url), 'utf8');
-
-test('live swap: the live fragment becomes one What\'s New block, authored as ours', () => {
-  const out = withWhatsNew(live);
-  assert.equal((out.match(/class="acom-whats-new"/g) ?? []).length, 1);
-  assert.doesNotMatch(out, /rich-content|base-card|parallax|Three-up/i);
-  assert.equal((out.match(/class="section-metadata"/g) ?? []).length, 1);
-  assert.match(out, /spacing-3xl</);
-  // Every card's copy is still there, in order.
-  const titles = [...out.matchAll(/<h3 id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(titles, ['make-it-unmistakably-yours-in-firefly', 'enter-a-new-world-of-color', 'more-time-to-make-it-your-own', 'generate-on-your-own-timeline']);
-  assert.equal((out.match(/<picture>/g) ?? []).length, (live.match(/<picture>/g) ?? []).length);
-  // Balanced: as many opening divs as closing.
-  assert.equal((out.match(/<div\b/g) ?? []).length, (out.match(/<\/div>/g) ?? []).length);
+test('only Milo\'s base-card files are swapped for ours', () => {
+  assert.ok(WN_FILES.test('https://www.adobe.com/libs/c2/blocks/base-card/base-card.js'));
+  assert.ok(WN_FILES.test('https://www.adobe.com/libs/c2/blocks/base-card/base-card.css?v=1'));
+  assert.ok(!WN_FILES.test('https://www.adobe.com/libs/c2/blocks/rich-content/rich-content.js'));
+  assert.ok(!WN_FILES.test('https://www.adobe.com/blocks/acom-whats-new/acom-whats-new.js'));
 });
 
-test('live swap: anything else is passed on unchanged', () => {
-  assert.equal(withWhatsNew('<div><div class="marquee"></div></div>'), '<div><div class="marquee"></div></div>');
+test('the swapped script has one default export, which marks the block as ours and builds the card', () => {
+  assert.equal(WN_JS.match(/export default/g).length, 1);
+  assert.match(WN_JS, /export default function __acomInit\(el\) \{ el\.classList\.add\('acom-whats-new'\); return \w+\(el\); \}/);
 });

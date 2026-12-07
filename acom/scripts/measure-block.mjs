@@ -14,14 +14,15 @@ const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')
 const runs = Number(arg('runs') ?? 5);
 const NO_VIDEO = process.argv.includes('--no-video');
 // Per block: the page, the cards (hovered in turn), and what spans the block (scrolled through).
-// Milo's What's New is four blocks in three sections, so its span runs from rich-content to the last card.
+// What's New is four blocks in three sections on both pages (ours a drop-in for base-card), so its
+// span runs from rich-content to the last card.
 const BLOCKS = {
   'category-router': {
     ours: { file: 'category-router.html', card: '.acom-cr-card', span: '.acom-category-router' },
     milo: { file: 'category-router-milo.html', card: '.elastic-carousel-item', span: '.elastic-carousel' },
   },
   'whats-new': {
-    ours: { file: 'whats-new.html', card: '.acom-wn-card', span: '.acom-whats-new' },
+    ours: { file: 'whats-new.html', card: '.acom-wn-card', span: '.rich-content, .base-card' },
     milo: { file: 'whats-new-milo.html', card: '.base-card', span: '.rich-content, .base-card' },
   },
 };

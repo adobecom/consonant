@@ -47,7 +47,7 @@ const place = (p, sel, i, top) => p.evaluate(([s, n, t]) => {
 }, [sel, i, top]);
 const read = (p) => p.evaluate(() => {
   const f = document.querySelector('.acom-wn-featured');
-  const row = [...document.querySelectorAll('.acom-wn-row > .acom-wn-card')];
+  const row = [...document.querySelectorAll('.acom-wn-card:not(.acom-wn-featured)')];
   const pic = (c) => { const m = c.querySelector('.acom-wn-media'); const im = [...c.querySelectorAll('.acom-wn-frame img, .acom-wn-frame video')].find((x) => x.checkVisibility()); return im.getBoundingClientRect().width / m.getBoundingClientRect().width; };
   return {
     featured: f.getBoundingClientRect().width / f.offsetWidth,
@@ -79,13 +79,13 @@ for (const [name, phone] of [['desktop', false], ['phone', true]]) {
     corners = Math.max(corners, 16 - +(f.media.clipPath.match(/round ([\d.]+)/)?.[1] ?? 0));
     // The row's rise, 768 and up: placed by the row's layout top (Milo's first card less its lift).
     if (!phone) {
-      await place(p, '.acom-wn-row', 0, cards[0].y - ty(cards[0].transform)); await settle(p);
+      await place(p, '.acom-wn-card:not(.acom-wn-featured)', 0, cards[0].y - ty(cards[0].transform)); await settle(p);
       const b = await read(p);
       cards.forEach((c, i) => { worst.rise = Math.max(worst.rise, Math.abs(ty(b.rise[i]) - ty(c.transform))); });
     }
     // Each card's picture, placed by that card's layout top.
     for (const [i, c] of cards.entries()) {
-      await place(p, '.acom-wn-row > .acom-wn-card', i, c.y - ty(c.transform)); await settle(p);
+      await place(p, '.acom-wn-card:not(.acom-wn-featured)', i, c.y - ty(c.transform)); await settle(p);
       const b = await read(p);
       worst.pics = Math.max(worst.pics, Math.abs(b.pics[i] - c.picture.w / c.media.w));
     }
@@ -100,15 +100,15 @@ for (const [name, phone] of [['desktop', false], ['phone', true]]) {
   hold(`${name}: pictures settle from 110%`, worst.pics <= TOL.scale, `worst ${worst.pics.toFixed(3)} off Milo's scale`);
   console.log(`KNOWN ${name}: Milo's featured corners grow 0 to 16 as it settles (up to ${corners.toFixed(0)}px square); ours stay 16 (d-wn-corner-grow, design)`);
   // Only transform animates.
-  const props = await p.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-wn')).flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k).filter((x) => !['offset', 'easing', 'composite', 'computedOffset'].includes(x)))))]);
+  const props = await p.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-wn-card, .acom-rc')).flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k).filter((x) => !['offset', 'easing', 'composite', 'computedOffset'].includes(x)))))]);
   if (!phone) {
     // Hover, as Milo's base-card.css: the picture zooms to 1.03 over 0.75s, ease; keyboard focus too (ours).
-    await place(p, '.acom-wn-row', 0, 200); await settle(p);
-    const t = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('.acom-wn-row .acom-wn-frame img')); return `${s.transitionProperty} ${s.transitionDuration} ${s.transitionTimingFunction}`; });
-    await p.locator('.acom-wn-row .acom-wn-card').nth(0).hover(); await p.waitForTimeout(900);
+    await place(p, '.acom-wn-card:not(.acom-wn-featured)', 0, 200); await settle(p);
+    const t = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('.acom-wn-card:not(.acom-wn-featured) .acom-wn-frame img')); return `${s.transitionProperty} ${s.transitionDuration} ${s.transitionTimingFunction}`; });
+    await p.locator('.acom-wn-card:not(.acom-wn-featured)').nth(0).hover(); await p.waitForTimeout(900);
     const z = (await read(p)).pics[0];
     await p.mouse.move(1, 1); await p.keyboard.press('Tab');
-    await p.evaluate(() => document.querySelector('.acom-wn-row .acom-wn-link').focus({ focusVisible: true }));
+    await p.evaluate(() => document.querySelector('.acom-wn-card:not(.acom-wn-featured) .acom-wn-link').focus({ focusVisible: true }));
     await p.waitForTimeout(900);
     const zf = (await read(p)).pics[0];
     hold(`${name}: hover zooms the picture as Milo's`, t === 'transform 0.75s ease' && Math.abs(z - 1.03) < 0.002, `${t}; hovered ${z.toFixed(3)}, focused ${zf.toFixed(3)}`);
@@ -121,8 +121,8 @@ for (const [name, phone] of [['desktop', false], ['phone', true]]) {
   const mid = run.steps[Math.floor(run.steps.length / 3)];
   await place(r.p, '.acom-wn-featured', 0, mid.cards[0].y); await settle(r.p);
   const c = await read(r.p);
-  const running = await r.p.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-wn')).length);
-  const playing = await r.p.evaluate(() => [...document.querySelectorAll('.acom-wn video')].filter((v) => !v.paused).length);
+  const running = await r.p.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.closest?.('.acom-wn-card, .acom-rc')).length);
+  const playing = await r.p.evaluate(() => [...document.querySelectorAll('.acom-wn-card video')].filter((v) => !v.paused).length);
   hold(`${name}, reduced motion: nothing moves`, running === 0 && Math.abs(c.featured - 1) < 0.001 && c.rise.every((t) => ty(t) === 0) && c.pics.every((x) => Math.abs(x - 1) < 0.001), `${running} animations, featured ${c.featured.toFixed(3)}, lifts ${c.rise.map(ty).join('/')}, pictures ${c.pics.map((x) => x.toFixed(3)).join('/')}`);
   hold(`${name}, reduced motion: the video waits`, playing === 0, `${playing} playing`);
   await r.ctx.close();

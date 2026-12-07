@@ -58,15 +58,26 @@ test('media: a picture, a picture whose alt carries a video, a <video>, a link t
   assert.deepEqual([readMedia(swapped).video, readMedia(swapped).poster], ['/v/e.mp4', '/e.png?width=750&format=png']);
 });
 
-test('the live fragment, authored as one block, reads as a heading and four cards; the first has media per screen', () => {
+test('the live page\'s tables, unchanged: each base-card block reads as one card; the featured one has media per screen', () => {
   const page = readFileSync(new URL('../harness/milo/whats-new.html', import.meta.url), 'utf8');
-  const block = html(page.match(/<div class="acom-whats-new">([\s\S]*?)\n {6}<\/div>\n {6}<div class="section-metadata">/)[1]);
-  const { intro, cards } = readRows([...block.children]);
-  assert.equal(intro.querySelector('h2').textContent, "Explore what's new.");
-  assert.equal(cards.length, 4);
+  const blocks = [...html(page).querySelectorAll('.base-card')];
+  assert.equal(blocks.length, 4);
+  const cards = blocks.map((b) => readRows([...b.children]).cards);
+  assert.deepEqual(cards.map((c) => c.length), [1, 1, 1, 1]);
+  const [featured, ...rest] = cards.map(([c]) => c);
+  assert.deepEqual(Object.keys(featured.media), ['phone', 'wide']);
+  assert.match(featured.media.phone.video, /media_146.*\.mp4$/);
+  assert.match(featured.media.wide.video, /media_1c7.*\.mp4$/);
+  assert.deepEqual(rest.map((c) => Object.keys(c.media)), [['all'], ['all'], ['all']]);
+  assert.deepEqual([featured, ...rest].map((c) => c.copy.link.textContent), ['Explore Firefly', 'Explore Premiere', 'Explore AI Assistant', 'Explore Premiere']);
+});
+
+test('a Tablet row whose copy cell Milo already filled from the Mobile row is more media, not a second card', () => {
+  const copy = '<div><h3>T</h3><p><a href="/x">Go</a></p></div>';
+  const block = html(`<div><div>Mobile</div></div><div>${copy}<div><picture><img src="/m.jpg" alt=""></picture></div></div>
+    <div><div>Tablet</div></div><div>${copy}<div><picture><img src="/w.jpg" alt=""></picture></div></div>`);
+  const { cards } = readRows([...block.children]);
+  assert.equal(cards.length, 1);
   assert.deepEqual(Object.keys(cards[0].media), ['phone', 'wide']);
-  assert.match(cards[0].media.phone.video, /media_146.*\.mp4$/);
-  assert.match(cards[0].media.wide.video, /media_1c7.*\.mp4$/);
-  assert.deepEqual(cards.slice(1).map((c) => Object.keys(c.media)), [['all'], ['all'], ['all']]);
-  assert.deepEqual(cards.map((c) => c.copy.link.textContent), ['Explore Firefly', 'Explore Premiere', 'Explore AI Assistant', 'Explore Premiere']);
+  assert.equal(cards[0].media.wide.picture.querySelector('img').getAttribute('src'), '/w.jpg');
 });

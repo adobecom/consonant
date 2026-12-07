@@ -675,22 +675,12 @@ main .section.rounded-corners-bottom + .section::before {
 }
 @media (768px <= width < 1280px) {
   :root {
-    --acom-type-heading-2-size: 48px;
-    --acom-type-heading-2-line: 48px;
-    --acom-type-body-lg-size: var(--s2-font-size-300);
-    --acom-type-body-lg-line: var(--s2-line-height-font-size-400);
-    --acom-type-heading-2-tracking: -1.44px;
     --acom-type-heading-5-size: var(--s2-font-size-400);
     --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
   }
 }
 @media (width < 768px) {
   :root {
-    --acom-type-heading-2-size: var(--s2-font-size-800);
-    --acom-type-heading-2-line: 32px;
-    --acom-type-body-lg-size: var(--s2-font-size-200);
-    --acom-type-body-lg-line: var(--s2-line-height-font-size-200);
-    --acom-type-heading-2-tracking: -0.96px;
     --acom-type-heading-5-size: var(--s2-font-size-300);
     --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
   }

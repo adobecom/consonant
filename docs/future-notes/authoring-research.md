@@ -17,10 +17,12 @@ How to read this note: a line marked **Fact** has a source beside it. A line mar
   preview. On production it fails without a sign. A misspelled variant, a missing "mobile" row
   or two spacing styles that cancel each other fail with no message anywhere. Preflight checks
   SEO, links, assets and fragments. It does not check block shape.
-- **Our three blocks change authoring in two ways.** The category router and What's New each
-  take their heading into the block's first row. What's New also folds four Milo blocks from
-  three sections into one block. The router marquee keeps Milo's table as it is. On a real page
-  the block names would change too (`acom-whats-new`, not `base-card`). That is not decided.
+- **Our blocks no longer change authoring (owner, 2026-12-07, C2-6).** They are drop-ins: authors
+  write Milo's tables, block names and sections exactly as today, and only the code that runs for
+  `base-card`, `elastic-carousel` and `rich-content` is ours. What's New is one card per
+  `base-card` again; the headings stay Milo's `rich-content` tables, built by our code for the
+  section-heading shape and handed back to Milo's for every other shape. The sections below
+  describe the earlier one-block version and are kept as history.
 - **Forge (Dials, edit in place) is a layer on top of the tables.** It changes copy, images and
   tokens on the live page. As far as the team has described it, the tables stay underneath.
 - **Our contracts already describe each block's rows** in plain words. They could generate the
@@ -232,7 +234,7 @@ step 5 question.
 - **Our reading.** Milo's carousel would treat a heading row as a card. So an author who adds the
   row and keeps Milo's block name would get a broken first card.
 
-### What's New: four blocks in three sections become one block
+### What's New: four blocks in three sections become one block (reversed 2026-12-07: drop-in, C2-6)
 
 | | Milo today | Ours |
 |---|---|---|

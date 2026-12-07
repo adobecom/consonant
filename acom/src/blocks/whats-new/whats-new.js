@@ -1,16 +1,18 @@
 /*
- * What's New: adobe.com block on Spectrum 2.
- * Contract: contracts/acom/whats-new/whats-new.defs.json. Built by scripts/build-blocks.mjs.
+ * What's New card: adobe.com on Spectrum 2, a drop-in for Milo's base-card.
+ * Contract: contracts/acom/whats-new-card/whats-new-card.defs.json (the section:
+ * contracts/acom/whats-new). Built by scripts/build-blocks.mjs.
  *
- * One block for what Milo spreads over three sections (a rich-content heading, a featured
- * base-card, three base-cards). Rows:
- *   intro (one cell): p eyebrow | h2 | p body
+ * Authors write Milo's tables, unchanged: the section keeps Milo's rich-content heading, a
+ * base-card (full-width featured) section and a three-up section of base-cards. Milo loads this
+ * code in place of base-card's; the section styles (container, three-up, parallax) stay Milo's.
+ * One block is one card. Rows:
  *   card (two cells): p > a to an .svg ("<url> | <product>") | h3 | p description | p > a link
  *                     and a picture whose alt may carry a video ("<mp4 url>#_autoplay |")
  *   viewport (one cell: Mobile, Tablet or Desktop): the next row's media is for that screen;
  *   a card row with an empty first cell adds media to the card before it (Milo's shape).
- * The first card is the featured one. Shapes Milo's loader may already have made (a <video>, a
- * link to an .mp4, a picture for the icon) are read too.
+ * The block's featured class makes the featured layout. Shapes Milo's loader may already have
+ * made (a <video>, a link to an .mp4, a picture for the icon) are read too.
  *
  * What differs from Milo, on purpose:
  *   - One link per card, named by its text; its ::before makes the card its target (as Milo's).
@@ -69,17 +71,21 @@ export function readCopy(cell) {
 
 /** The block's rows -> { intro, cards: [{ copy, media: { all|phone|wide } }] }. */
 export function readRows(rows) {
-  let intro = null, screen = 'all';
+  let intro = null, screen = 'all', more = false;
   const cards = [];
   for (const row of rows) {
     const cells = [...row.children];
     const word = cells.length === 1 ? row.textContent.trim().toLowerCase() : '';
-    if (SCREENS[word]) { screen = SCREENS[word]; continue; }
+    if (SCREENS[word]) { screen = SCREENS[word]; more = word !== 'mobile'; continue; }
     if (cells.length === 1 && row.querySelector('h1, h2')) { intro = cells[0]; continue; }
     const [copyCell, mediaCell] = cells;
-    if (!copyCell?.textContent.trim() && cards.length) cards.at(-1).media[screen] = readMedia(mediaCell);
+    // A Tablet or Desktop row is more media for the card before it. Its copy cell may be empty, or
+    // already a copy of the Mobile row's: Milo fills empty cells from the row above
+    // (utils.js inheritViewportContent) before any block runs.
+    if ((more || !copyCell?.textContent.trim()) && cards.length) cards.at(-1).media[screen] = readMedia(mediaCell);
     else if (copyCell) cards.push({ copy: readCopy(copyCell), media: { [screen]: readMedia(mediaCell) } });
     screen = 'all';
+    more = false;
   }
   return { intro, cards };
 }
@@ -149,24 +155,14 @@ function play(card, on) {
 }
 
 export default function init(block) {
-  const { intro, cards } = readRows([...block.children]);
-  const parts = [];
-  if (intro) {
-    intro.className = 'acom-wn-intro';
-    const heading = intro.querySelector('h1, h2');
-    heading.classList.add('acom-wn-heading');
-    for (const p of intro.querySelectorAll('p')) p.classList.add(heading.compareDocumentPosition(p) & 2 ? 'acom-wn-eyebrow' : 'acom-wn-intro-body');
-    parts.push(intro);
-  }
-  const built = cards.map((c, i) => buildCard(c, i === 0));
-  if (built[0]) parts.push(built[0]);
-  if (built.length > 1) {
-    const row = el('div', 'acom-wn-row');
-    row.append(...built.slice(1));
-    parts.push(row);
-  }
-  block.replaceChildren(...parts);
-  block.classList.add('acom-wn');
+  const [first] = readRows([...block.children]).cards;
+  if (!first) return block;
+  const featured = block.classList.contains('featured');
+  const card = buildCard(first, featured);
+  block.replaceChildren(...card.childNodes);
+  block.classList.add(...card.classList);
+  // Milo's base-card marks its section; Milo's section rules and ours read it.
+  block.closest('.section')?.classList.add('base-card-section');
 
   // Video: poster and file only when the card is near the screen; autoplay unless reduced motion.
   const near = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
@@ -176,11 +172,10 @@ export default function init(block) {
     if (v) v.poster = v.dataset.poster;
     play(target, !reduced());
   }), { rootMargin: '50%' });
-  for (const card of built) {
-    const btn = card.querySelector('.acom-wn-pause');
-    if (!btn) continue;
-    btn.addEventListener('click', () => play(card, card.dataset.playing !== 'true'));
-    near.observe(card);
+  const btn = block.querySelector('.acom-wn-pause');
+  if (btn) {
+    btn.addEventListener('click', () => play(block, block.dataset.playing !== 'true'));
+    near.observe(block);
   }
   return block;
 }
