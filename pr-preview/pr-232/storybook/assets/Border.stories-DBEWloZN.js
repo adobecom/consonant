@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./foundation-guide-nY9Mfb-3.js";var r,i,a;function o(){return(o=e((()=>{n(),r={title:`Foundations/Border`,globals:{figmaOverlay:`off`},parameters:{layout:`fullscreen`,controls:{disable:!0},actions:{disable:!0}}},i={name:`Guide`,render:(e,n)=>t(`border`,n)},i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
-  name: "Guide",
-  render: (_args, context) => renderGuide("border", context)
-}`,...i.parameters?.docs?.source}}},a=[`Guide`]})))()}o();export{i as Guide,a as __namedExportsOrder,r as default};
