@@ -10,11 +10,9 @@ that come up along the way.
 
 ## Now
 
-- [ ] C2-7 feature: Authoring board section, far right of the block work: how authors write tables, Sidekick, what each block asks of them, where Forge and tags fit. (Dec 7)
 
 ## Soon
 
-- [ ] C2-3 fix: The test harness's Premiere cards show the Creative Cloud icon. (Dec 7)
 - [ ] C2-4 docs: Authoring questions for Mariah, from `docs/future-notes/authoring-research.md`. (Dec 7)
 
 ## Someday
@@ -27,6 +25,8 @@ that come up along the way.
 
 ## Done
 
+- [x] C2-7 feature: Authoring board section, far right of the block work: how authors write tables, Sidekick, what each block asks of them, where Forge and tags fit. (Dec 7) (Done Dec 8: board chapter "Authoring" A.1–A.5 at x 39440, header 16949:199733.)
+- [x] C2-3 fix: The test harness's Premiere cards show the Creative Cloud icon. (Dec 7) (Done Dec 8: live premiere-pro.svg copied into fixtures/icons; both test pages point at it.)
 - [x] C2-2 feature: What's New board chapter on the Figma board (stage 6, `board-chapter` skill). Include a trade-offs panel for leadership: the shared sheet's 4.4 KB (what's in it, why), What's New's named byte exception, the homepage total (blocks 2.0 KB lighter, page 2.5 KB heavier, no measurable speed cost), and C2-10 (one token set later). (Dec 7) (Done Dec 8: chapter 9 on the board, 9.1 to 9.6; trade-offs panel in 9.5.)
 - [x] C2-1 docs: What's New speed results entry in `acom/scorecard/FINDINGS.md`, newest first. (Dec 7) (Done Dec 7: two entries, the one-block run and the drop-ins.)
 - [x] C2-11 idea: What's New section layout (d-wn-section-layout): keep Milo's sections (ask design/authors for spacing styles that give the design's gaps; widths are Milo's grid) or have our code set the design's widths and gaps. At 1440 cards are up to 4 px off; heading to featured 32 (design 64); three cards ~92 closer. Owner call. (Dec 7) (Decided Dec 7: keep Milo's sections; design picks the spacing styles, C2-12 q4.)

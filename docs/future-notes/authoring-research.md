@@ -7,6 +7,9 @@ The same paths exist at github.com/adobecom/milo/blob/main/.
 How to read this note: a line marked **Fact** has a source beside it. A line marked
 **Our reading** is our interpretation. If something could not be found, the note says so.
 
+On the board (2026-12-08): chapter "Authoring", A.1 to A.5, far right of the block work on
+"↳ Homepage rebuild" (header 16949:199733), written for the drop-in blocks.
+
 ## TL;DR
 
 - **Authors write tables in documents.** The first row names the block, with variants in
