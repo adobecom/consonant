@@ -37,9 +37,8 @@ write, keep the other session's entries, and add your own.
   **Later Dec 8 (517c3ebe committed that).** C2-3 done: live premiere-pro.svg in fixtures/icons,
   both What's New test pages use it (a stale serve-milo from Sunday was holding port 6020; restarted).
   C2-7 done: board chapter "Authoring" A.1–A.5 at x 39440 (header 16949:199733). Uncommitted:
-  BACKLOG, harness pages, icons README + svg, authoring-research.md. Open: C2-4 (Mariah questions),
-  C2-12 (Will, low priority). Owner meeting Friday with Mariah, Jing and Megan on "the proposal";
-  a ChatGPT share link couldn't be read (JS page), owner to paste it.
+  nothing (1d8fb3df). Open: C2-4 (Mariah questions),
+  C2-12 (Will, low priority).
 - **Earlier, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
   stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
   3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,
