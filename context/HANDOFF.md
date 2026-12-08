@@ -9,7 +9,18 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 8, 2026, evening (Claude Code, Opus 5.5), pushed `3aad4aa2`:** Social Proof
+- **Latest, December 8, 2026, night (Claude Code, Opus 5.5), pushed `ed58fafa` (+ uncommitted speed scripts):**
+  previews are faster and self-cleaning (27 dead previews deleted from gh-pages, 1.1 GB to 314 MB;
+  `pr-preview.yml` no longer waits on the S2A Studio checks; new `prune-previews.yml`). Social Proof
+  is on the homepage story. Board: live links beside chapters 1, 7, 8, 9, 10 (all point at the PR #232
+  preview; move them to `/consonant/storybook/` at merge). Social Proof stage 5 speed: lab done
+  (load check 18/18; scroll costs ours 4 ms more desktop, 10 ms more phone, no slow frames); live
+  check passed; **60-load live swap running** (arms milo, ours, ours-nosp; logs in the session
+  scratchpad `swap-desktop.log`, `swap-phone.log`). Uncommitted: `scripts/measure-block.mjs`,
+  `scorecard/lib.mjs`, `scorecard/checks/social-proof-performance.mjs`, `scorecard/live-swap.mjs`.
+  **Pick up:** read the swap results, write the claim (approved wording), WORKLOG 6, FINDINGS, board
+  10.5; then 10.1, 10.2, 10.4, 10.6.
+- **Earlier, December 8, 2026, evening (Claude Code, Opus 5.5), pushed `3aad4aa2`:** Social Proof
   stage 4 motion done in code (WORKLOG 5, `acom/scripts/check-social-proof-motion.mjs`): slide,
   spread and arrows within 0.01 of Milo at 1440 and 375; copy KNOWN (taller box, d-sp-copy-wrap);
   reduced motion holds. Tests 86/86, overlays still all named. Storybook build fix: `.storybook/main.js`

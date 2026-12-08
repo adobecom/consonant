@@ -36,6 +36,8 @@
   padding: 0;
   overflow: clip;
   border-radius: var(--acom-carousel-radius);
+
+  contain: paint;
 }
 
 .acom-sp-slide > .rich-content {
@@ -204,8 +206,9 @@
     .acom-social-proof .acom-sp-prev { animation-name: acom-sp-arrow-prev; }
     .acom-social-proof .acom-sp-next { animation-name: acom-sp-arrow-next; }
 
-    .acom-sp-copy {
-      transition: opacity var(--acom-motion-duration-move) var(--acom-motion-easing-standard);
+    .acom-sp-copy { transition: opacity var(--acom-motion-duration-move) var(--acom-motion-easing-standard); }
+
+    .acom-sp-slide:not([inert]) .acom-sp-copy {
       animation-name: acom-sp-copy-rise;
       animation-fill-mode: both;
       animation-timing-function: var(--acom-motion-easing-expressive);

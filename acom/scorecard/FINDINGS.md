@@ -5,6 +5,41 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-08 (night) · Social Proof: no measurable speed cost; all four blocks ours
+
+Social Proof is a drop-in for carousel-c2 (the testimonials). Live homepage, 60 loads per arm per
+width (`live-swap.mjs --loads=60 --arms=milo,ours,ours-nosp`). Ours is all four blocks and the
+section headings; ours-nosp is the same with Milo's carousel-c2, so ours vs ours-nosp is Social
+Proof's own cost. "Real" only when the 95% range of the difference leaves out zero.
+
+| Hero on screen, median of 60 | Milo's blocks | Ours | Ours without Social Proof |
+|---|---|---|---|
+| Desktop | 555 ms | 583 ms | 553 ms |
+| Phone (4x slower CPU) | 886 ms | 827 ms | 848 ms |
+| Blocking time, desktop / phone | 36 / 396 ms | 36 / 393 ms | 36 / 396 ms |
+| Layout shift | 0 | 0 | 0 |
+
+- Ours against Milo's: desktop +29 ms (95% range -30 to +84), phone -52 ms (-122 to +13). Both
+  ranges include zero: no measurable speed cost.
+- Social Proof's own cost (ours against ours without it): desktop +30 ms (-3 to +72, rank test
+  p 0.12), phone -21 ms (-83 to +57). No measurable cost, but the desktop range only just includes
+  zero. The carousel sits far below the first screen, so a real effect on the hero is unlikely; a
+  rerun would settle it. Not chased.
+- Phone ours against Milo's leans faster (p 0.014), but the range includes zero, so it isn't
+  claimed (same as 2026-12-07: cause unproven).
+- Lab (`scorecard/checks/social-proof-performance.mjs`, 5 loads): 18 of 18 pass. Ours does less
+  main-thread work on desktop (54.6 vs 77.4 ms) and the same on phones (212.9 vs 214.8). Block JS +
+  CSS 5,421 vs 7,178 B gzip. Scrolling through (`measure-block.mjs --slug=social-proof`): ours
+  does slightly more work, +4 ms desktop and +10 ms phone, with no slow frames in either; most
+  likely the scroll-in animating four layers. Hover on the arrows: 43 vs 112.5 ms.
+  Fixed the same night: the copy's rise now runs on the showing slide only and each slide has
+  `contain: paint`; scroll work is now below Milo's (desktop 35.7 vs 40.1 ms, phone 33.2 vs 38.8,
+  median of 9).
+- CSS ledger (`ledger.mjs`, now with all four blocks swapped): the page downloads 112.0 KB of CSS
+  with ours against 107.9 KB with Milo's (gzip). Social Proof's own sheet is 1.9 KB against
+  carousel-c2's 2.1 KB. The rest of the difference is the shared Spectrum 2 sheet inside the hero's
+  CSS, and Milo's own rich-content loading as our fallback for other heading shapes.
+
 ## 2026-12-07 (evening) · drop-ins: What's New and the section headings, no measurable speed cost
 
 Owner's direction (C2-6): authors keep Milo's tables, block names and sections; only the code

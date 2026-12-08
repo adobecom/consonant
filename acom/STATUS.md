@@ -91,8 +91,9 @@ Spectrum token it points at. On a page, load it after each atom's
   22/22, 15/16 at 1920/1440/1024/375, everything else named; board chapter 10, section 16976:200159.
   Fixed: `cta-solid` now carries `cta`'s 14 label and 24 padding (hero's solid buttons too), and the
   quote's opening mark hangs. **Stage 4 motion done in code** (WORKLOG 5, `scripts/check-social-proof-motion.mjs`): slide, spread
-  and arrows within 0.01 of Milo; copy KNOWN (taller box); reduced motion holds. **Next:** the motion
-  in Figma, then stage 5 speed. dot-pagination stays `planned` (dots built inside the carousel).
+  and arrows within 0.01 of Milo; copy KNOWN (taller box); reduced motion holds. **Stage 5 speed done** (WORKLOG 6, FINDINGS 2026-12-08): no measurable
+  speed cost, all four blocks, phone and desktop, 60 loads; Social Proof's own desktop range only just
+  includes zero (+30 ms, -3 to +72), rerun optional. **Next:** board 10.5 (and 10.1, 10.2, 10.4, 10.6). dot-pagination stays `planned` (dots built inside the carousel).
 
 - **Category router on the live page (2026-12-05, uncommitted; WORKLOG 23, FINDINGS 2026-12-05).**
   The live swap now swaps the category router too (it had only ever swapped the hero; arm

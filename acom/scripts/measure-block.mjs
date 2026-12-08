@@ -4,7 +4,7 @@
 // screen in 12px steps, one frame each, and reads Chrome's own counters (style, layout, all
 // main-thread work) and the frame times. Hover: the pointer rests on each card in turn, then leaves.
 // Medians of --runs (default 5). Phone runs at 4x slower CPU. Lab numbers on this machine, not field data.
-//   node scripts/measure-block.mjs --slug=category-router|whats-new [--runs=5] [--no-video]
+//   node scripts/measure-block.mjs --slug=category-router|whats-new|social-proof [--runs=5] [--no-video]
 // --no-video: video files refused in both arms, to separate playing video from the block's own work.
 // Was measure-category-router.mjs until What's New, the third block (2026-12-07).
 import { chromium } from 'playwright';
@@ -25,6 +25,11 @@ const BLOCKS = {
     ours: { file: 'whats-new.html', card: '.acom-wn-card', span: '.rich-content, .base-card' },
     milo: { file: 'whats-new-milo.html', card: '.base-card', span: '.rich-content, .base-card' },
   },
+  // Social Proof, a drop-in for carousel-c2: hover is the two arrows (the slides don't react).
+  'social-proof': {
+    ours: { file: 'social-proof.html', card: '.acom-sp-arrow', span: '.carousel-c2' },
+    milo: { file: 'social-proof-milo.html', card: '.carousel-c2 button.prev, .carousel-c2 button.next', span: '.carousel-c2' },
+  },
 };
 const slug = arg('slug');
 if (!BLOCKS[slug]) { console.error(`--slug=${Object.keys(BLOCKS).join('|')}`); process.exit(1); }
@@ -42,7 +47,9 @@ async function once({ file, card: sel, span }, vp) {
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('Performance.enable');
   await p.goto(`http://localhost:${PORT}/${file}`);
-  await p.locator(sel).first().waitFor({ timeout: 30000 });
+  // Built, not necessarily visible: a carousel's arrows are hidden on phones.
+  await p.locator(sel).first().waitFor({ state: 'attached', timeout: 30000 });
+  await p.waitForTimeout(500);
   await p.evaluate(() => { document.querySelector('main').style.paddingBlock = '150vh'; });
   // No pointer over the page: a card passing under a parked pointer opens, and that is hover's
   // cost, not scrolling's (found 2026-12-05: it was half our desktop number).

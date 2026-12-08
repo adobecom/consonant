@@ -29,6 +29,13 @@ export const WN_PAGES = {
   milo: { file: 'whats-new-milo.html', block: '.rich-content, .base-card', own: ['/libs/c2/blocks/rich-content/', '/libs/c2/blocks/base-card/'], pause: '.play-pause-button' },
   ours: { file: 'whats-new.html', block: '.rich-content, .base-card', own: ['/swap-libs/c2/blocks/rich-content/', '/swap-libs/c2/blocks/base-card/'], shared: '/swap-libs/c2/styles/acom-shared.css', pause: '.acom-wn-pause' }, // a drop-in: Milo's rich-content, our base-card (C2-6)
 };
+/** The two pages of Social Proof: Milo's carousel-c2 and ours under its name (a drop-in), same
+ * testimonials. No pause control, and the arrows are hidden on phones: ready is the showing slide's
+ * button, and the interaction is a keyboard focus on it. Both pages load rich-content for the slides. */
+export const SP_PAGES = {
+  milo: { file: 'social-proof-milo.html', block: '.carousel-c2', own: '/libs/c2/blocks/carousel-c2/', ready: '.carousel-slide.active .con-button' },
+  ours: { file: 'social-proof.html', block: '.carousel-c2', own: '/swap-libs/c2/blocks/carousel-c2/', shared: '/swap-libs/c2/styles/acom-shared.css', ready: '.acom-sp-slide:not([inert]) .acom-sp-cta a' },
+};
 // Phone runs at 4x slower CPU, roughly a mid-range phone; desktop runs unthrottled.
 export const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };
 

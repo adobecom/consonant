@@ -24,7 +24,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { BEACONS, CR_CSS, CR_FILES, CR_FRAGMENT, CR_SHIM, OUR_CSS, PROMO, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
+import { BEACONS, CR_CSS, CR_FILES, CR_FRAGMENT, CR_SHIM, OUR_CSS, PROMO, RC_CSS, RC_FILES, RC_JS, SP_CSS, SP_FILES, SP_JS, WN_CSS, WN_FILES, WN_JS, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'generated/scorecard');
@@ -40,6 +40,9 @@ export function owner(url) {
   if (/\/libs\/c2\/styles\/s2a-tokens\.css/.test(url)) return 'Milo tokens (s2a-tokens.css)';
   if (/\/libs\/styles\/styles\.css/.test(url)) return 'Milo base (styles.css)';
   if (/\/libs\/c2\/blocks\/elastic-carousel\//.test(url)) return 'category router block';
+  if (/\/libs\/c2\/blocks\/base-card\//.test(url)) return "What's New block";
+  if (/\/libs\/c2\/blocks\/rich-content\/rich-content\.css$/.test(url)) return 'rich-content block';
+  if (/\/libs\/c2\/blocks\/carousel-c2\//.test(url)) return 'Social Proof block';
   if (/\/libs\/(c2\/)?blocks\//.test(url)) return 'other Milo blocks';
   if (/\/libs\//.test(url)) return 'other Milo';
   if (/cdn\.prod\.assistant\.adobe\.com/.test(url)) return 'Adobe assistant (not Milo)';
@@ -95,6 +98,11 @@ async function load(browser, arm, vpName, content) {
       if (CR_FILES.js.test(url)) return route.fulfill({ status: 200, contentType: 'text/javascript', body: CR_SHIM });
       if (CR_FILES.css.test(url)) return route.fulfill({ status: 200, contentType: 'text/css', body: CR_CSS });
       if (CR_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
+      // What's New, rich-content and Social Proof too (from 2026-12-08), as in live-swap's 'ours' arm.
+      const body = (js, css) => route.fulfill({ status: 200, contentType: url.split('?')[0].endsWith('.js') ? 'text/javascript' : 'text/css', body: url.split('?')[0].endsWith('.js') ? js : css });
+      if (WN_FILES.test(url)) return body(WN_JS, WN_CSS);
+      if (RC_FILES.test(url)) return body(RC_JS, RC_CSS);
+      if (SP_FILES.test(url)) return body(SP_JS, SP_CSS);
     }
     return route.continue();
   });

@@ -4,7 +4,8 @@
 //
 //   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,ours-two,milo+hint,ours+hint] [--check] [--hero-only]
 //   Arms: milo (all Milo), ours (hero, category router, What's New and the rich-content headings ours),
-//   ours-norc (the same without our rich-content), ours-two (hero and category router ours, What's New Milo's).
+//   ours-norc (the same without our rich-content), ours-two (hero and category router ours, What's New Milo's),
+//   ours-nosp (ours without Social Proof: carousel-c2 stays Milo's).
 //
 // --check loads each arm once per viewport, saves screenshots and prints what rendered. Run it
 // first after any change to the block or the live page.
@@ -79,7 +80,7 @@ const WN_RAW = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new
 const WN_NAME = WN_RAW.match(/export default (?:async )?function (\w+)\b/)[1];
 export const WN_JS = `${WN_RAW.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
 export default function __acomInit(el) { el.classList.add('acom-whats-new'); return ${WN_NAME}(el); }\n`;
-const WN_CSS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.css'), 'utf8');
+export const WN_CSS = readFileSync(join(PKG, 'milo/blocks/acom-whats-new/acom-whats-new.css'), 'utf8');
 
 // rich-content (C2-8): ours builds the section heading and hands every other shape to Milo's own
 // file, which it asks for with ?acom-fallback; that request is never swapped. Swapped in 'ours';
@@ -89,7 +90,17 @@ const RC_RAW = readFileSync(join(PKG, 'milo/blocks/acom-rich-content/acom-rich-c
 const RC_NAME = RC_RAW.match(/export default (?:async )?function (\w+)\b/)[1];
 export const RC_JS = `${RC_RAW.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
 export default function __acomInit(el) { el.classList.add('acom-rich-content'); return ${RC_NAME}(el); }\n`;
-const RC_CSS = readFileSync(join(PKG, 'milo/blocks/acom-rich-content/acom-rich-content.css'), 'utf8');
+export const RC_CSS = readFileSync(join(PKG, 'milo/blocks/acom-rich-content/acom-rich-content.css'), 'utf8');
+
+// Social Proof, a drop-in for carousel-c2 (2026-12-08): the testimonials fragment is passed on
+// unchanged; in the 'ours' and 'ours-norc' arms Milo's carousel-c2 files are fetched, then answered
+// with ours. 'ours-nosp' is ours without it, so ours vs ours-nosp is Social Proof's own cost.
+export const SP_FILES = /\/libs\/c2\/blocks\/carousel-c2\/carousel-c2\.(js|css)(\?|$)/;
+const SP_RAW = readFileSync(join(PKG, 'milo/blocks/acom-social-proof/acom-social-proof.js'), 'utf8');
+const SP_NAME = SP_RAW.match(/export default (?:async )?function (\w+)\b/)[1];
+export const SP_JS = `${SP_RAW.replace(/export default (async )?function (\w+)\b/, '$1function $2')}
+export default function __acomInit(el) { el.classList.add('acom-social-proof'); return ${SP_NAME}(el); }\n`;
+export const SP_CSS = readFileSync(join(PKG, 'milo/blocks/acom-social-proof/acom-social-proof.css'), 'utf8');
 
 export const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, cpu: 4,
@@ -286,12 +297,18 @@ async function load(browser, arm, vpName, content, shot) {
     if (CR_FRAGMENT.test(url) || WN_FRAGMENT.test(url)) { const res = await route.fetch(); return route.fulfill({ response: res, body: await res.text() }); }
     // What's New: ours only in the 'ours' arm (all three blocks ours). 'ours-two' is ours without
     // What's New, so ours vs ours-two is What's New's own cost. Every other arm passes it on unchanged.
-    const wnOurs = (arm === 'ours' || arm === 'ours-norc') && !HERO_ONLY;
+    const wnOurs = (arm === 'ours' || arm === 'ours-norc' || arm === 'ours-nosp') && !HERO_ONLY;
     if (arm === 'ours' && !HERO_ONLY && RC_FILES.test(url)) {
       const res = await route.fetch();
       await res.body();
       const isJs = url.endsWith('.js');
       return route.fulfill({ status: 200, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? RC_JS : RC_CSS });
+    }
+    if ((arm === 'ours' || arm === 'ours-norc') && !HERO_ONLY && SP_FILES.test(url)) {
+      const res = await route.fetch();
+      await res.body();
+      const isJs = url.split('?')[0].endsWith('.js');
+      return route.fulfill({ status: 200, contentType: isJs ? 'text/javascript' : 'text/css', body: isJs ? SP_JS : SP_CSS });
     }
     if (wnOurs && WN_FILES.test(url)) {
       const res = await route.fetch();
@@ -402,6 +419,12 @@ async function load(browser, arm, vpName, content, shot) {
     await page.evaluate(() => scrollBy(0, innerHeight * 0.8));
     await page.waitForTimeout(2500);
     await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-whats-new-cards.png`) });
+    // Social Proof, below What's New: which carousel drew it.
+    const sp = page.locator('.carousel-c2').first();
+    await sp.evaluate((e) => { e.scrollIntoView({ block: 'center' }); }).catch(() => {});
+    await page.waitForTimeout(3000);
+    m.socialProof = await page.evaluate(() => ({ ours: document.querySelectorAll('.acom-sp-slide').length, milo: document.querySelectorAll('.carousel-slide').length, arrows: document.querySelectorAll('.acom-sp-arrow').length, failed: document.querySelectorAll('.carousel-c2[data-failed]').length }));
+    await page.screenshot({ path: join(OUT, `check-${vpName}-${arm.replace('+', '-')}-social-proof.png`) });
   }
   // As authored, also show slide 2, the first slide whose text comes from MAS.
   if (shot && AS_AUTHORED) {
@@ -468,6 +491,7 @@ for (const vp of vps) {
         console.log(`${vp} ${String(i + 1).padStart(2)} ${arm.padEnd(9)} hero ${r.heroOnScreen == null ? '—' : Math.round(r.heroOnScreen)} ${r.heroTag ?? ''} lcp ${Math.round(r.lcp)} cls ${r.cls.toFixed(3)} tbt ${Math.round(r.tbt)} block ${Math.round(r.blockReady)} ours ${r.ours} errors ${r.errors} blocked ${r.blocked} promo ${r.promo}${CHECK ? `\n    ${r.labels}` : ''}`);
         if (CHECK) console.log(`    category router: ${r.categoryRouter ? `our cards ${r.categoryRouter.ours}, Milo's cards ${r.categoryRouter.milo}; heading ${JSON.stringify(r.categoryRouter.heading)}` : 'not reached'}`);
         if (CHECK) console.log(`    What's New: ${r.whatsNew ? `our cards ${r.whatsNew.ours}, Milo's cards ${r.whatsNew.milo}, heading shown ${r.whatsNew.heading}, failed blocks ${r.whatsNew.errors}` : 'not reached'}`);
+        if (CHECK) console.log(`    Social Proof: ${r.socialProof ? `our slides ${r.socialProof.ours}, Milo's slides ${r.socialProof.milo}, our arrows ${r.socialProof.arrows}, failed ${r.socialProof.failed}` : 'not reached'}`);
         if (CHECK) console.log(`    MAS links left ${r.masLeft}\n    ${r.slideDump.join('\n    ')}`);
       } catch (e) { console.log(`${vp} ${i + 1} ${arm} failed: ${e.message.split('\n')[0]}`); }
     }
@@ -489,7 +513,7 @@ if (!CHECK) {
     // Is a difference real? Ours against Milo's (and each hint arm against its plain arm): the
     // median difference, a 95% bootstrap range for it, and a rank test. A range that crosses zero
     // means no measurable difference at this many loads; say that, not a percentage.
-    const pairs = [['ours', 'milo'], ['ours-two', 'milo'], ['ours', 'ours-two'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+head', 'milo'], ['ours', 'ours+head'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
+    const pairs = [['ours', 'milo'], ['ours-two', 'milo'], ['ours', 'ours-two'], ['ours', 'ours-nosp'], ['ours-nosp', 'milo'], ['ours-hero', 'milo'], ['ours', 'ours-hero'], ['milo+head', 'milo'], ['ours-inline', 'milo'], ['ours', 'ours-inline'], ['ours+head', 'milo'], ['ours', 'ours+head'], ['ours+hint', 'milo+hint'], ['milo+hint', 'milo'], ['ours+hint', 'ours']].filter(([a, c]) => ARMS.includes(a) && ARMS.includes(c));
     // heroOnScreen is the visitor's view; lcp is what Google's field data would record.
     summary.viewports[vp].compare = Object.fromEntries(pairs.flatMap(([a, c]) => ['heroOnScreen', 'lcp', 'tbt'].map((k) => {
       const x = results.filter((r) => r.vp === vp && r.arm === a).map((r) => r[k]).filter((v) => v != null);

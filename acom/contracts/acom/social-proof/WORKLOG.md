@@ -237,3 +237,31 @@ named. Not copied: Milo grows the quote's line height from 200% (moves layout).
 ResizeObserver stub).
 
 **Not done:** the motion mirrored in Figma (keyframes from the tokens, recorded and checked).
+
+## 6. Speed (2026-12-08)
+
+**Lab** (`scripts/measure-block.mjs --slug=social-proof`, `scorecard/checks/social-proof-performance.mjs`):
+load 18/18 pass. Desktop main-thread work 54.6 vs Milo 77.4 ms, phone 212.9 vs 214.8; style + layout
+15.1 vs 19.5 (desktop), 60.5 vs 70.2 (phone); 111 vs 120 nodes; block JS + CSS 5,421 vs 7,178 B gzip.
+Scroll: ours +4 ms desktop, +10 ms phone, no slow frames either side. Arrow hover 43 vs 112.5 ms.
+
+**Live** (`scorecard/live-swap.mjs`, now swapping carousel-c2; new arm `ours-nosp`): check passed
+(our 3 slides and 2 arrows draw, desktop and phone). 60 loads per arm per width: ours (all four
+blocks) vs Milo's, desktop +29 ms (-30 to +84), phone -52 ms (-122 to +13); Social Proof's own cost
+desktop +30 ms (-3 to +72), phone -21 ms (-83 to +57). Every range includes zero.
+
+**Claim** (approved wording): with the shared sheet inside the hero's CSS, our four homepage
+blocks, Social Proof included, show no measurable speed cost against Milo's own blocks on the live
+homepage, phone and desktop (60 loads each, lab conditions). Watch item: Social Proof's desktop
+range only just includes zero; a rerun would settle it.
+
+**CSS ledger** (`scorecard/ledger.mjs`, extended to all four blocks): 112.0 vs 107.9 KB gzip on the
+page; Social Proof's sheet 1.9 vs carousel-c2's 2.1 KB. Details: `scorecard/FINDINGS.md` 2026-12-08.
+
+**Then, scroll tuned (owner: "do 1 and 3"):** the rise runs on the showing slide's copy only (the
+neighbors' copy is hidden), and each slide gets `contain: paint`. Scroll work, median of 9: desktop
+35.7 vs Milo 40.1 ms, phone 33.2 vs 38.8 (was +4 and +10 over Milo); no slow frames. Hover 42.8 vs
+103.4. Motion check, overlays and tests unchanged (86/86); copy at rest after every slide change.
+CSS 1,964 / 2,180 B gzip for Milo. Live numbers above are from before this change.
+
+**Not done:** board 10.5 speed card.
