@@ -355,6 +355,8 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Open threads
 
+- **C2 build history (asked 2026-12-08):** how long the ~12 live C2 pages took and how many engineers built them is not recorded anywhere. Ask Chip (Mariah fallback). Feeds the final readout.
+
 - Social Proof calls waiting on others: slide width (Will, C2-13), slide height at 1024 (Will or
   design), quote size on phones (design: the 375 frame shows 56 and a "cc" placeholder), arrow
   offset and copy width at 1920 (design). Built to the design's values meanwhile.

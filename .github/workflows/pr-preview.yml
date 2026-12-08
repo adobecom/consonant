@@ -8,13 +8,18 @@ permissions:
   contents: write
   pull-requests: write
 
+# A newer push to the same PR cancels the older preview build; nobody needs the stale one.
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event.action != 'closed' }}
+
 jobs:
+  # Runs beside the preview, not before it: the checks still pass or fail on the PR, but the
+  # preview goes up in about a minute instead of waiting ~6 for the speed tests (2026-12-08).
   authoring-quality:
     if: github.event.action != 'closed'
     uses: ./.github/workflows/authoring-checks.yml
   preview:
-    needs: authoring-quality
-    if: always() && (github.event.action == 'closed' || needs.authoring-quality.result == 'success')
     runs-on: ubuntu-latest
     env:
       GITHUB_PAGES: true
@@ -33,10 +38,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: npm
 
       - name: Install dependencies
         if: github.event.action != 'closed'
-        run: npm install
+        run: npm ci
 
       - name: Build tokens
         if: github.event.action != 'closed'

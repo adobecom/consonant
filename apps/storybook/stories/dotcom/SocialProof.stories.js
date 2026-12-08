@@ -29,14 +29,22 @@ const FLAT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width
 export const renderSocialProof = ({ media = 'none', tag = 'main' } = {}) => {
   const doc = new DOMParser().parseFromString(FRAGMENT, 'text/html');
   const main = document.createElement(tag);
-  main.className = 'acom-story-milo';
+  // On a page the testimonials arrive as a fragment; the block finds its slides inside it.
+  main.className = tag === 'main' ? 'acom-story-milo' : 'acom-story-milo fragment';
   main.append(miloStyle());
   for (const authored of [...doc.body.children]) {
     const section = Object.assign(document.createElement('div'), { className: 'section' });
     section.append(...authored.children);
     // The section metadata's background: the phone picture, then the tablet-and-desktop one.
     // Each picture has its own cell after the key.
-    const bgRow = [...section.querySelectorAll('.section-metadata > div > div:first-child')].find((k) => k.textContent.trim() === 'background')?.parentElement;
+    const keys = [...section.querySelectorAll('.section-metadata > div > div:first-child')];
+    const value = (name) => keys.find((k) => k.textContent.trim() === name)?.nextElementSibling;
+    // What Milo's loader does with the rest of the metadata: style names become classes
+    // (spacing-3xl-bottom), and a plain color background paints the section. The carousel's own
+    // section says white; as a Spectrum token, as the What's New story does.
+    value('style')?.textContent.split(',').map((x) => x.trim()).filter(Boolean).forEach((c) => section.classList.add(c));
+    if (value('background') && !value('background').querySelector('picture') && value('background').textContent.trim() === 'white') section.style.background = 'var(--s2-gray-25)';
+    const bgRow = value('background')?.parentElement;
     const pictures = bgRow ? [...bgRow.querySelectorAll('picture')] : [];
     if (pictures.length) {
       pictures.forEach((pic, i) => {

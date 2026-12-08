@@ -9,7 +9,17 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 8, 2026, late (Claude Code, Opus 5.5), uncommitted:** Social Proof (the
+- **Latest, December 8, 2026, evening (Claude Code, Opus 5.5), pushed `3aad4aa2`:** Social Proof
+  stage 4 motion done in code (WORKLOG 5, `acom/scripts/check-social-proof-motion.mjs`): slide,
+  spread and arrows within 0.01 of Milo at 1440 and 375; copy KNOWN (taller box, d-sp-copy-wrap);
+  reduced motion holds. Tests 86/86, overlays still all named. Storybook build fix: `.storybook/main.js`
+  `build.cssTarget` so Lightning CSS keeps `light-dark()` (the PR preview's homepage panel was
+  see-through); see apps/storybook/STATUS.md. Hosted `/storybook/` 404s until PR #232 merges; share
+  `pr-preview/pr-232/storybook/`. Open ask: Chip, how long the ~12 C2 pages took and how many
+  engineers (not recorded anywhere; draft Slack line given).
+  **Pick up:** check the preview shows a white panel; Social Proof motion in Figma (optional), then
+  stage 5 speed; board chapter 10.4 motion.
+- **Earlier, December 8, 2026, late (Claude Code, Opus 5.5), uncommitted:** Social Proof (the
   homepage testimonials carousel) through stage 2. Evidence, teardown (carousel, testimonial-slide,
   dot-pagination contracts) and the build: `acom/src/blocks/social-proof`, a drop-in for Milo's
   carousel-c2, within budget, tests 85/85, story `adobe.com/Blocks/Social Proof`. Details:
