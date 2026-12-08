@@ -384,3 +384,16 @@ cards, under Milo's own c2 stylesheet scoped to the story. Results:
   about 92 closer. Named in the overlay as pending d-wn-section-layout (owner).
 - Fixed on the way: rich-content's fallback URL (`new URL(…, import.meta.url)` broke under
   Storybook's Vite); built from `import.meta.url` instead; fallback rechecked.
+
+## 13. Board chapter (C2-2, 2026-12-08)
+
+Chapter 9 on the board page "↳ Homepage rebuild" (16660:210055), now in the skill's order:
+9.1 How it is built (header 16949:199569, status card in section 16949:199572); 9.2 The rebuild
+in the design file (header 16949:199608, over the existing section 16865:13762); 9.3 overlays
+and 9.4 motion (existing); 9.5 Speed (header 16949:199611, speed card and the trade-offs panel
+for leadership in section 16949:199614); 9.6 Waiting on a decision (header 16949:199688, section
+16949:199691). Cloned from chapter 8's headers and cards. Checked: no clipped text, no card past
+its section, no overlaps; exported images read by eye.
+- The overlays in 9.3 still show the one-block version; the 9.1 card says so. Redo them once
+  design picks the section spacing styles (C2-12, question 4).
+- Section spacing decided 2026-12-07 (owner, "a"): Milo's sections stay; design picks the styles.

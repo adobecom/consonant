@@ -218,8 +218,11 @@
         "ask": "Keep Milo's section layout (authors can tune spacing with section-metadata styles), or have our code set the design's widths and gaps on these sections?",
         "decider": "owner",
         "recommend": "keep Milo's layout and ask authors/design for the section spacing styles that give the design's gaps; widths are Milo's grid, a platform call",
-        "status": "ask",
-        "date": "2026-12-07"
+        "status": "go",
+        "date": "2026-12-07",
+        "choice": "keep Milo's section layout",
+        "by": "owner (Matt), in chat ('a')",
+        "next": "design/authors pick the section-metadata spacing styles that give the design's gaps (C2-12, question 4 for Will); widths stay Milo's grid"
       }
     }
   ],

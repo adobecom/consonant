@@ -30,6 +30,10 @@ write, keep the other session's entries, and add your own.
   2580), passed on rerun. Figma board "Live links" card: category router and What's New story
   links added, date Dec 7. Backlog C2-11 (section layout call), C2-12 (questions for Will, list
   in chat). **Pick up:** confirm the PR #232 preview deployed and the board's links open.
+  **Dec 8:** preview deployed, all 8 board links open. C2-11 decided (keep Milo's sections;
+  design picks spacing styles), C2-1 FINDINGS entries, C2-2 board chapter 9 (9.1–9.6, trade-offs
+  panel in 9.5; WORKLOG 13). Uncommitted: BACKLOG, What's New WORKLOG/defs, FINDINGS, overlay
+  script. **Pick up:** commit when asked; redo 9.3 overlays after design picks spacing (C2-12).
 - **Earlier, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
   stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
   3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,

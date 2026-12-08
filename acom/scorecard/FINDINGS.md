@@ -5,6 +5,49 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-07 (evening) · drop-ins: What's New and the section headings, no measurable speed cost
+
+Owner's direction (C2-6): authors keep Milo's tables, block names and sections; only the code
+inside swaps. What's New is now a drop-in for base-card (one block per card), and rich-content is
+ours for the section-heading shape, with every other shape (quotes, the dark hero) handed back to
+Milo's own rich-content. Live homepage, 60 loads per arm per width (`live-swap.mjs --loads=60
+--arms=milo,ours,ours-norc`; ours-norc is ours without our rich-content):
+
+| Hero on screen, median of 60 | Milo's blocks | Ours | Ours without our rich-content |
+|---|---|---|---|
+| Desktop | 483 ms | 491 ms | 510 ms |
+| Phone (4x slower CPU) | 801 ms | 741 ms | 778 ms |
+| Layout shift | 0 | 0 | 0 |
+
+- **Our rich-content, its fallback's extra round trip included, costs nothing measurable** at
+  either width (every ours vs ours-norc difference inside its 95% range).
+- **All our blocks against Milo's: no measurable speed cost on desktop.** On phone the hero showed
+  about 61 ms sooner (range 23 to 90). The headings and What's New sit below the first screen, so
+  the cause is unproven; it is not a claim.
+- **The category router's phone layout shift is gone** (0.01 to 0): the heading above it is ours
+  now, and its section gets the shared sheet with our block before it paints.
+- **Weight:** our rich-content is 1.0 KB JS and 0.5 KB CSS gzip against Milo's 3.0 and 4.6 KB.
+  What's New's JS is about 2.5 KB over base-card's (near-screen video loading, the Spectrum 2 pause
+  button): accepted as a named exception (d-wn-budget). Across the homepage our three blocks are
+  2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet's 4.4 KB, whose
+  1.7 KB of tokens goes when the page carries one token set (backlog C2-10).
+
+## 2026-12-07 · What's New, the third block: no measurable speed cost
+
+What's New as one block (before the drop-in above), against Milo's rich-content and four
+base-cards. Lab (this machine, the Milo test pages, medians of 7): less main-thread work on load
+(desktop 97.6 vs 101 ms, phone 406.4 vs 424.6), scroll (desktop 45.7 vs 56.3, phone 98.2 vs 132.3)
+and hover (70.3 vs 93.1); half the bytes (5,282 B in 2 requests vs 9,666 B in 4). DOM nodes 75
+against 69 is the one fail: the chevron stays an inline SVG (owner, d-wn-nodes). Live homepage, 60
+loads per arm per width (`--arms=milo,ours,ours-two`):
+
+- **Phone: no measurable difference anywhere.**
+- **Desktop:** with our What's New the hero showed about 40 ms sooner (ours vs ours-two -46 ms,
+  range -68 to -22). What's New is far below the first screen, so the cause is unproven; the owner
+  chose not to isolate it, and it is not quoted.
+- **Claim:** "With all three blocks ours, What's New shows no measurable speed cost against Milo's
+  own blocks on the live adobe.com homepage, phone and desktop (60 loads each, lab conditions)."
+
 ## 2026-12-05 (late night) · the sheet ships with the first block; the claim holds for the build
 
 Owner's call: the shared sheet ships inside the hero's CSS (defs milo["carries-shared-sheet"]),
