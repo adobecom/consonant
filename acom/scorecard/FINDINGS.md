@@ -35,6 +35,8 @@ Proof's own cost. "Real" only when the 95% range of the difference leaves out ze
   Fixed the same night: the copy's rise now runs on the showing slide only and each slide has
   `contain: paint`; scroll work is now below Milo's (desktop 35.7 vs 40.1 ms, phone 33.2 vs 38.8,
   median of 9).
+  Desktop rerun with the tuned block (60 loads per arm): ours vs Milo −7 ms (−47 to +38), Social
+  Proof's own +20 (−23 to +62, p 0.29). Not real; the +30 near-miss is settled.
 - CSS ledger (`ledger.mjs`, now with all four blocks swapped): the page downloads 112.0 KB of CSS
   with ours against 107.9 KB with Milo's (gzip). Social Proof's own sheet is 1.9 KB against
   carousel-c2's 2.1 KB. The rest of the difference is the shared Spectrum 2 sheet inside the hero's

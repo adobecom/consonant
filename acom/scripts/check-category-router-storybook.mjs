@@ -6,9 +6,9 @@
 // the panel's top padding, heading, paragraph and each card, from the panel's top. Within 1px
 // counts as the same. Needs Storybook on 6006.
 //
-// Known, not a fault: the panel is 32px taller on the test page (24px at 1024 and below). The live
-// page authors the section "spacing-xs-bottom", Milo's section spacing (--s2a-section-spacing-xs,
-// Milo's site-wide c2/styles.css), which the test page loads and Storybook does not.
+// The heading is our rich-content's, in its own section, since 2026-12-07 (C2-6); the story and the
+// selectors followed on 2026-12-08. The story loads Milo's page styles (scoped, as What's New's
+// story), so Milo's section spacing now matches too: nothing is known-different.
 //   node scripts/check-category-router-storybook.mjs
 import { chromium } from 'playwright';
 import { start } from './serve-milo.mjs';
@@ -23,15 +23,15 @@ async function measure(url, width, hover) {
   await page.goto(url);
   await page.locator('.acom-cr-card').first().waitFor();
   await page.waitForTimeout(800);
-  await page.evaluate(() => document.querySelector('.acom-cr-heading').scrollIntoView({ block: 'center' }));
+  await page.evaluate(() => document.querySelector('.acom-rc-heading').scrollIntoView({ block: 'center' }));
   if (hover) { await page.locator('.acom-cr-card').nth(1).hover(); await page.waitForTimeout(600); }
   const out = await page.evaluate(() => {
-    const panel = document.querySelector('.acom-cr-heading').closest('.section');
+    const panel = document.querySelector('.acom-rc-heading').closest('.section');
     const top = panel.getBoundingClientRect().top;
     const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y - top, w: b.width, h: b.height }; };
     const res = { panel: { ...box(panel), radius: parseFloat(getComputedStyle(panel).borderTopLeftRadius), padTop: parseFloat(getComputedStyle(panel).paddingTop) } };
-    res.heading = { ...box(document.querySelector('.acom-cr-heading')), font: getComputedStyle(document.querySelector('.acom-cr-heading')).font };
-    res.body = { ...box(document.querySelector('.acom-cr-intro-body')), font: getComputedStyle(document.querySelector('.acom-cr-intro-body')).font };
+    res.heading = { ...box(document.querySelector('.acom-rc-heading')), font: getComputedStyle(document.querySelector('.acom-rc-heading')).font };
+    res.body = { ...box(document.querySelector('.acom-rc-body')), font: getComputedStyle(document.querySelector('.acom-rc-body')).font };
     document.querySelectorAll('.acom-cr-card').forEach((c, i) => {
       res[`card ${i + 1}`] = { ...box(c), title: c.querySelector('.acom-cr-title').getBoundingClientRect().height, font: getComputedStyle(c.querySelector('.acom-cr-title')).font };
     });

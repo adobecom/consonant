@@ -217,12 +217,33 @@
     }
   },
   "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
     "floor": [
-      "Each card is one link, named by its own text in reading order (category, title, description), not a link per part. A shorter name (title only) fails WCAG 2.5.3 Label in Name (axe, 2026-12-03).",
-      "The video's URL in the alt text is never read; the poster's alt is the description, or empty when the title says it.",
-      "Video never plays sound, pauses on leave, and does not autoplay under reduced motion.",
-      "Text stays visible without hover (Milo's README holds this too).",
-      "Keyboard focus gets what hover gets."
+      {
+        "id": "a11y-cr-card-link",
+        "rule": "Each card is one link, named by its own text in reading order (category, title, description), not a link per part. A shorter name (title only) fails WCAG 2.5.3 Label in Name (axe, 2026-12-03).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-cr-no-url",
+        "rule": "The video's URL in the alt text is never read; the poster's alt is the description, or empty when the title says it.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-cr-video",
+        "rule": "Video never plays sound, pauses on leave, and does not autoplay under reduced motion.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-cr-text-visible",
+        "rule": "Text stays visible without hover (Milo's README holds this too).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-cr-focus-like-hover",
+        "rule": "Keyboard focus gets what hover gets.",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
     ]
   },
   "performance": {
@@ -459,6 +480,23 @@
       "name": "cards",
       "treatment": "contract",
       "id": "acom.category-card-row"
+    }
+  ],
+  "must-keep": [
+    {
+      "id": "mk-cr-icons-lazy",
+      "rule": "Product icons load lazily.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-cr-video-waits",
+      "rule": "The video's poster and file wait until the card is near the screen (preload none); a picture card's poster is lazy, as Milo's.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-cr-video-plays-seen",
+      "rule": "Phones: only the frontmost card at least 60% on screen plays its video.",
+      "check": "browser: scripts/check-a11y.mjs"
     }
   ]
 }

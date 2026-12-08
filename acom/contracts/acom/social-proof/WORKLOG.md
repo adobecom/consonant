@@ -264,4 +264,18 @@ neighbors' copy is hidden), and each slide gets `contain: paint`. Scroll work, m
 103.4. Motion check, overlays and tests unchanged (86/86); copy at rest after every slide change.
 CSS 1,964 / 2,180 B gzip for Milo. Live numbers above are from before this change.
 
-**Not done:** board 10.5 speed card.
+**Desktop rerun (2026-12-08, late, the tuned block, 60 loads per arm):** hero on screen ours 569 ms,
+Milo 576, ours without Social Proof 550. Ours vs Milo −7 ms (95% range −47 to +38); Social Proof's own
+cost +20 (−23 to +62, p 0.29). Not real either way: the earlier +30 near-miss is settled.
+
+**Rules and checks (2026-12-08, late):** a11y floor (12 items, each with its check) and must-keep (3)
+written into the contract; `scripts/check-a11y.mjs` proves 14 in a browser at 1440 and 390, plus
+right to left and reduced motion; contrast over the photo stays manual (axe can't read text on a
+photo). Pending calls moved onto the drift list, so `decisions.mjs` now lists them (they were
+invisible to it). Found by the check: the arrows keep Spectrum's 0.13s press and hover feedback under
+reduced motion (Spectrum's atom as shipped; not the block's motion).
+
+**Board (2026-12-08):** chapter 10 complete on "↳ Homepage rebuild": 10.1 how it is built (16982:6034),
+10.2 design file, not rebuilt yet (16982:6073), 10.3 overlays (16976:200159, moved down), 10.4 motion
+(16982:6103), 10.5 speed (16982:6142), 10.6 decisions (16982:6184). Screenshot-checked. 10.5 says
+"a desktop rerun" nowhere yet: update it when the rerun lands.

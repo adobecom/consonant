@@ -21,6 +21,14 @@ Each was a correction once, during the acom rebuilds. A profile may add rules; i
 - Accessibility floor (WCAG 2.2 AA): one link per card named by its visible text (2.5.3), no media
   URL in accessible text, nothing moves under reduced motion, no timers where an event will do.
   Fixes beyond the reference are kept and named.
+- Every rule is checked. A block's contract carries `a11y.floor` and `must-keep` as items with an
+  id, the rule and the check that proves it (`browser:` or `unit:` naming the script, or `manual:`
+  with the reason and a date), plus `motion` and `performance`. A molecule carries `a11y`; an atom
+  carries it or inherits it from the contract it extends. The team's coverage check refuses a
+  missing section, an item without a check, or a check that never mentions the item's id.
+- Every stage gate runs the team's full check set, not only the block's own scripts: a shared
+  checker can break quietly (the Storybook smoke check refused two blocks' stories for a day
+  because each block was checked only by its own script).
 
 ## Measuring
 - **Like for like:** same harness page, same content, same machine; phone at 4x slower CPU.

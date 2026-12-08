@@ -496,7 +496,8 @@
         "wcag": [
           "1.3.1",
           "4.1.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-tab-name",
@@ -504,7 +505,8 @@
         "wcag": [
           "2.4.6",
           "4.1.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-inactive-inert",
@@ -512,35 +514,40 @@
         "wcag": [
           "1.3.1",
           "2.4.3"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-pause",
         "rule": "A pause/play button whose name switches between Pause and Play; a user pause is sticky across breakpoints",
         "wcag": [
           "2.2.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-autoplay-stops",
         "rule": "Autoplay pauses on focus inside the block, on hover over a link or button, and when the next section is 30% in view",
         "wcag": [
           "2.2.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-sr-hint",
         "rule": "Visually hidden note that autoplay is on and Pause helps, hidden once paused",
         "wcag": [
           "2.2.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-reduced-motion",
         "rule": "prefers-reduced-motion: no autoplay, no slide or stagger motion, no video autoplay",
         "wcag": [
           "2.3.3"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-focus-ring",
@@ -548,21 +555,24 @@
         "wcag": [
           "2.4.7",
           "2.4.11"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-video",
         "rule": "Video is muted and playsinline",
         "wcag": [
           "1.4.2"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       },
       {
         "id": "a11y-contrast",
         "rule": "White text over media stays at 4.5:1 through the overlay",
         "wcag": [
           "1.4.3"
-        ]
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
       }
     ],
     "gaps": [
@@ -1359,5 +1369,22 @@
         "[data-treatment=\"media-control\"]"
       ]
     }
-  }
+  },
+  "must-keep": [
+    {
+      "id": "mk-rm-first-poster",
+      "rule": "The first slide shows its poster first; its video file waits until the page has loaded.",
+      "check": "manual: the test pages carry no video (live media isn't committed), so no script proves this yet; open since 2026-12-08"
+    },
+    {
+      "id": "mk-rm-held",
+      "rule": "Other slides' pictures and videos wait until their slide shows.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-rm-other-size",
+      "rule": "The other screen size's picture never downloads (found live: a 102 KB phone image on desktop).",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ]
 }

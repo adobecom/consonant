@@ -52,67 +52,6 @@
     },
     "design": "Centered. Eyebrow to heading 8, heading to paragraph 8 (What's New on phones: 4). Paragraph up to 680 (Milo's, for now; the design draws 791 and 736); heading unlimited, as Milo. Space above and below: the section's (Milo's section styles, from section metadata)."
   },
-  "decisions": [
-    {
-      "id": "d-rc-fallback",
-      "what": "Ours builds the section heading only; every other shape falls back to Milo's rich-content.",
-      "decision": {
-        "ask": "Build the heading shape now and hand every other shape back to Milo's own block?",
-        "decider": "owner",
-        "recommend": "go",
-        "status": "go",
-        "date": "2026-12-07",
-        "by": "owner (Matt), in chat ('go, fallback')"
-      }
-    },
-    {
-      "id": "d-rc-body-width",
-      "what": "The design draws the paragraph 791 wide above the category router and 736 above What's New, same type and centering.",
-      "decision": {
-        "ask": "One paragraph width for every section heading, or keep both?",
-        "decider": "Will",
-        "recommend": "Milo's 680 for now",
-        "status": "go",
-        "date": "2026-12-07",
-        "by": "owner (Matt), in chat ('for now align with milo and log it')",
-        "why": "Milo uses one paragraph limit, 680, for every centered rich-content, and no heading limit. The design's 791 and 736 are logged to revisit (backlog C2-9). Seen today: the category router's paragraph wraps at 680 instead of 791; What's New's is shorter than either."
-      }
-    },
-    {
-      "id": "d-rc-fallback-cost",
-      "what": "A handed-back block loads our file, then Milo's two: one more round trip (homepage: the 3 quotes and the dark hero, all below the first screen).",
-      "decision": {
-        "ask": "Build the fallback and measure it in the live swap?",
-        "decider": "owner",
-        "recommend": "yes",
-        "status": "go",
-        "date": "2026-12-07",
-        "by": "owner (Matt), in chat ('3 yes')",
-        "measure": "live swap, 60 loads per arm per width",
-        "result": "measured 2026-12-07: no measurable cost (ours vs ours-norc, 60 loads per arm per width)"
-      }
-    },
-    {
-      "id": "d-rc-phone-gap",
-      "what": "Phones: the design puts the paragraph 4 under the heading above What's New and 8 above the category router. Ours and Milo use 8 for both.",
-      "decision": {
-        "ask": "One gap for every section heading on phones?",
-        "decider": "Will",
-        "recommend": "8, as Milo and the category router's design",
-        "status": "ask"
-      }
-    },
-    {
-      "id": "d-rc-heading-wrap-1024",
-      "what": "At 1024 the design wraps 'Everything you need to make anything.' to two lines in a 776 box; at 48px it fits on one line (774), as ours and Milo render it.",
-      "decision": {
-        "ask": "Is the two-line heading at 1024 intended (a narrower box), or a Figma wrap?",
-        "decider": "Will",
-        "recommend": "one line, as rendered; likely a Figma wrap (2px)",
-        "status": "ask"
-      }
-    }
-  ],
   "performance": {
     "budget": {
       "js-gzip-bytes": {
@@ -172,5 +111,127 @@
     "variants": "Breakpoint=desktop|tablet|mobile, pinned to the S2A Responsive modes lg, md, sm",
     "properties": "Show Eyebrow (boolean); Eyebrow, Heading, Body (text)",
     "note": "Text styles balanced/heading-2, eyebrow, pretty/body-lg; colors content/heading, content/eyebrow, content/body-strong; gap spacing/xs. Heights equal the code's at each width (116 / 108 / 88)."
-  }
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-rc-heading-level",
+        "rule": "The heading keeps the author's level (h1, h2 or h3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-eyebrow",
+        "rule": "The eyebrow stays a paragraph, so it is not announced as a heading.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-reflow",
+        "rule": "At 320 wide the text wraps and nothing scrolls sideways (WCAG 1.4.10).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-axe",
+        "rule": "No serious or critical axe-core problems, color contrast included, at 1440 and 390.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-fallback",
+        "rule": "Any shape ours doesn't build is Milo's own block, unchanged, so its accessibility is Milo's.",
+        "check": "unit: scripts/rich-content.test.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-rc-no-media",
+      "rule": "A heading loads nothing: no pictures, no other files.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-rc-fallback-only",
+      "rule": "Milo's rich-content files load only when a block on the page needs the fallback: a page of headings asks for none.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "motion": {
+    "source": "Milo's rich-content on the homepage: the heading has no motion of its own; 'parallax-line-height' is a class Milo's page styles answer.",
+    "ours": "None. The class is kept, so the page styles still apply.",
+    "reduced-motion": "Nothing moves."
+  },
+  "drift": [
+    {
+      "id": "d-rc-fallback",
+      "where": "design",
+      "what": "Ours builds the section heading only; every other shape falls back to Milo's rich-content.",
+      "fix": "",
+      "decision": {
+        "ask": "Build the heading shape now and hand every other shape back to Milo's own block?",
+        "decider": "owner",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('go, fallback')",
+        "why": "Ours covers the two homepage headings; every other shape keeps Milo's behavior unchanged."
+      }
+    },
+    {
+      "id": "d-rc-body-width",
+      "where": "design",
+      "what": "The design draws the paragraph 791 wide above the category router and 736 above What's New, same type and centering.",
+      "fix": "Milo uses one paragraph limit, 680, for every centered rich-content, and no heading limit. The design's 791 and 736 are logged to revisit (backlog C2-9). Seen today: the category router's paragraph wraps at 680 instead of 791; What's New's is shorter than either.",
+      "decision": {
+        "ask": "One paragraph width for every section heading, or keep both?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('for now align with milo and log it')",
+        "why": "Milo's 680 for now. Milo uses one paragraph limit, 680, for every centered rich-content, and no heading limit. The design's 791 and 736 are logged to revisit (backlog C2-9). Seen today: the category router's paragraph wraps at 680 instead of 791; What's New's is shorter than either."
+      }
+    },
+    {
+      "id": "d-rc-fallback-cost",
+      "where": "design",
+      "what": "A handed-back block loads our file, then Milo's two: one more round trip (homepage: the 3 quotes and the dark hero, all below the first screen).",
+      "fix": "",
+      "decision": {
+        "ask": "Build the fallback and measure it in the live swap?",
+        "decider": "owner",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('3 yes')",
+        "measure": "live swap, 60 loads per arm per width",
+        "result": "measured 2026-12-07: no measurable cost (ours vs ours-norc, 60 loads per arm per width)",
+        "why": "Build it, then measure the extra round trip in the live swap."
+      }
+    },
+    {
+      "id": "d-rc-phone-gap",
+      "where": "design",
+      "what": "Phones: the design puts the paragraph 4 under the heading above What's New and 8 above the category router. Ours and Milo use 8 for both.",
+      "fix": "",
+      "decision": {
+        "ask": "One gap for every section heading on phones?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Take 8 for every heading: Milo's value and the category router's design."
+      }
+    },
+    {
+      "id": "d-rc-heading-wrap-1024",
+      "where": "design",
+      "what": "At 1024 the design wraps 'Everything you need to make anything.' to two lines in a 776 box; at 48px it fits on one line (774), as ours and Milo render it.",
+      "fix": "",
+      "decision": {
+        "ask": "Is the two-line heading at 1024 intended (a narrower box), or a Figma wrap?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Keep one line, as rendered: at 48px it fits in 774 of the 776 box, so the design's wrap is likely Figma's."
+      }
+    }
+  ]
 }

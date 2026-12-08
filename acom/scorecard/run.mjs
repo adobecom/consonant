@@ -66,8 +66,10 @@ const record = {
 };
 writeFileSync(join(OUT, 'latest.json'), `${JSON.stringify(record, null, 2)}\n`);
 // A recorded run is also published in full for the dashboard (apps/scorecard), which can't rerun the tests.
-if (!process.argv.includes('--no-history')) writeFileSync(join(HERE, 'published.json'), `${JSON.stringify(record, null, 2)}\n`);
-if (!process.argv.includes('--no-history')) appendFileSync(HISTORY, `${JSON.stringify({ at: record.at, commit: record.commit, dirty: record.dirty, counts: record.counts, metrics: Object.fromEntries(all.map((m) => [`${m.check}/${m.id}`, { ours: m.ours, milo: m.milo, status: m.status }])) })}\n`);
+// A partial run (--only) never replaces the published scorecard or joins the trend.
+const record_ = !only && !process.argv.includes('--no-history');
+if (record_) writeFileSync(join(HERE, 'published.json'), `${JSON.stringify(record, null, 2)}\n`);
+if (record_) appendFileSync(HISTORY, `${JSON.stringify({ at: record.at, commit: record.commit, dirty: record.dirty, counts: record.counts, metrics: Object.fromEntries(all.map((m) => [`${m.check}/${m.id}`, { ours: m.ours, milo: m.milo, status: m.status }])) })}\n`);
 
 // The report, for people.
 const fmt = (v, unit) => (v == null ? '—' : typeof v === 'boolean' ? (v ? 'yes' : 'no') : `${v.toLocaleString('en-US')}${unit && unit !== '%' ? ` ${unit}` : unit}`);

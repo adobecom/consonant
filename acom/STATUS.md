@@ -52,7 +52,11 @@ From `acom/`:
 ```
 npm run build              build-s2, build-tokens, build-atoms, build-blocks, in that order
 npm run build:s2           contracts/s2 -> derived contracts + generated/s2 renders + Spectrum stories
-npm test                   the unit tests (47)
+npm run check:all          every check below in one run, one line each (Storybook ones when it runs on 6006; ~15 min)
+npm run check:fast         the checks without a browser: tests, contracts, composition, coverage, decisions (seconds)
+npm run check:coverage     every contract has its tier's sections; every a11y floor and must-keep item names a check that reaches it
+npm run check:a11y         every block's floor and must-keep items in a browser (router marquee's floor: check:blocks)
+npm test                   the unit tests
 npm run check:tokens       theme resolves in light and dark; recipes run, and stop under reduced motion
 node scripts/check-atoms-browser.mjs   each override against Milo's own values, light and dark, ltr and rtl
 npm run check:blocks       the 10 accessibility floor items at 1440 and 390
@@ -77,6 +81,23 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Rules and checks caught up across all blocks (2026-12-08, late, uncommitted).** Every block
+  contract now has `a11y.floor` and `must-keep` as items with an id and the check that proves it
+  (51 rules: 48 in a browser, 1 unit, 2 by hand: router marquee poster-first, the test pages have no
+  video; Social Proof contrast over the photo). New `check-a11y.mjs`, `check-coverage.mjs`,
+  `check-all.mjs`; scorecard axe now covers all four blocks (0 serious anywhere; Milo's category
+  router has 1 on phone). Fixed on the way: `check:storybook` refused every What's New and Social
+  Proof story since 2026-12-07 (it measured a 0px stylesheet); `decisions.mjs` refused What's New
+  (two wordings) and never saw Social Proof's or rich-content's pending calls (they sat outside the
+  drift list; moved). Open: the arrows keep Spectrum's 0.13s press and hover feedback under reduced
+  motion (Spectrum's atom as shipped; a question for Spectrum, not fixed). Acom checks still don't
+  run in CI. Also stale and fixed: the category router's story still moved the heading into the
+  block (pre-C2-6) and `check-category-router-storybook.mjs` crashed on the old class; the story now
+  renders our rich-content in its own section with Milo's page styles (46 of 46 match at every
+  width, the old 32px "known" gone). `npm run check:all`: 17 of 18 pass; the one refusal is the
+  category router's "Live adobe.com" story, whose local media copy was never fetched
+  (`node scripts/fetch-category-router-posters.mjs`, headed Chrome; adobe.com blocks headless).
+
 - **Social Proof, the testimonials carousel (2026-12-08, uncommitted; WORKLOG 1-3 in
   contracts/acom/social-proof).** Next homepage block, built from the smallest piece up. Stage 1
   evidence (design 4 widths, live Milo carousel-c2 measured; `scripts/read-milo-social-proof.mjs`),
@@ -93,7 +114,8 @@ Spectrum token it points at. On a page, load it after each atom's
   quote's opening mark hangs. **Stage 4 motion done in code** (WORKLOG 5, `scripts/check-social-proof-motion.mjs`): slide, spread
   and arrows within 0.01 of Milo; copy KNOWN (taller box); reduced motion holds. **Stage 5 speed done** (WORKLOG 6, FINDINGS 2026-12-08): no measurable
   speed cost, all four blocks, phone and desktop, 60 loads; Social Proof's own desktop range only just
-  includes zero (+30 ms, -3 to +72), rerun optional. **Next:** board 10.5 (and 10.1, 10.2, 10.4, 10.6). dot-pagination stays `planned` (dots built inside the carousel).
+  includes zero (+30 ms, -3 to +72), rerun optional. Board chapter 10 done (10.1–10.6). Scroll tuned below Milo's.
+  **Next:** the desktop rerun's result into WORKLOG 6 and board 10.5; Figma rebuild (10.2) when wanted. dot-pagination stays `planned` (dots built inside the carousel).
 
 - **Category router on the live page (2026-12-05, uncommitted; WORKLOG 23, FINDINGS 2026-12-05).**
   The live swap now swaps the category router too (it had only ever swapped the hero; arm

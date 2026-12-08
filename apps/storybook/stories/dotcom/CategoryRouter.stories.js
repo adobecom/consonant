@@ -9,6 +9,11 @@ import '../../../../acom/generated/blocks/category-router/category-router.css';
 // The page panel (ours, shared by every section below the hero): its rounded top opens here.
 import '../../../../acom/src/page/panel.css';
 import init from '../../../../acom/generated/blocks/category-router/category-router.js';
+// The heading above the cards is our rich-content, authored as its own block (C2-6), as on the page.
+import '../../../../acom/generated/blocks/rich-content/rich-content.tokens.css';
+import '../../../../acom/generated/blocks/rich-content/rich-content.css';
+import initHeading from '../../../../acom/generated/blocks/rich-content/rich-content.js';
+import { miloStyle } from './WhatsNew.stories.js';
 import FRAGMENT from '../../../../acom/src/blocks/category-router/fixtures/live-fragment.plain.html?raw';
 // The product icons are the fixture's own copies, so the story does not depend on adobe.com.
 import iconCreativeCloud from '../../../../acom/src/blocks/router-marquee/fixtures/icons/creative-cloud.svg?url&no-inline';
@@ -59,25 +64,33 @@ function authored(media) {
       cell.innerHTML = `<picture><img src="${src}" alt=""></picture>`;
     }
   }
-  // The heading above the cards is ours too: on the live page it is a rich-content block just
-  // before the carousel; for our block it is the first row, one cell.
-  const heading = doc.querySelector('.rich-content > div > div');
-  if (heading) {
-    const row = doc.createElement('div');
-    row.append(heading.cloneNode(true));
-    carousel.prepend(row);
-  }
   carousel.className = 'category-router';
-  return carousel.outerHTML;
+  return { heading: doc.querySelector('.rich-content'), carousel };
 }
 
-export const renderCategoryRouter = ({ media = 'none' } = {}) => {
-  const section = document.createElement('div');
-  // The first section of the page panel, authored as on the live page (rounded-corners-top).
-  section.className = 'section rounded-corners-top';
-  section.innerHTML = authored(media);
-  init(section.firstElementChild);
-  return section;
+/**
+ * Two sections, as the live page authors them and Milo lays them out: the heading (our rich-content)
+ * opens the page panel, then the carousel. Milo's page styles (scoped, as in What's New's story) give
+ * the sections their spacing and the heading its container, as on the test page.
+ */
+export const renderCategoryRouter = ({ media = 'none', tag = 'div' } = {}) => {
+  const { heading, carousel } = authored(media);
+  const wrap = document.createElement(tag);
+  wrap.className = 'acom-story-milo';
+  wrap.append(miloStyle());
+  const top = document.createElement('div');
+  // The live section metadata: style "rounded-corners-top, spacing-xl-top, spacing-xs-bottom", white.
+  top.className = 'section rounded-corners-top spacing-xl-top spacing-xs-bottom';
+  top.style.background = 'var(--s2-gray-25)';
+  const cards = document.createElement('div');
+  cards.className = 'section';
+  cards.style.background = 'var(--s2-gray-25)';
+  if (heading) { heading.classList.add('acom-rich-content'); top.append(heading); }
+  cards.append(carousel);
+  wrap.append(top, cards);
+  if (heading) initHeading(heading);
+  init(carousel);
+  return wrap;
 };
 
 /** Alone in a story: a dark stand-in for the hero above, so the panel's rounded top shows. */

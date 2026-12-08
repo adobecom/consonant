@@ -9,7 +9,25 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 8, 2026, night (Claude Code, Opus 5.5), pushed `ed58fafa` (+ uncommitted speed scripts):**
+- **Latest, December 8, 2026, late night (Claude Code, Opus 5.5), pushed `2ddeb203` `8c947b73`:**
+  Social Proof stage 5 speed done: no measurable speed cost, all four blocks, phone and desktop, 60
+  loads (FINDINGS 2026-12-08, WORKLOG 6). Scroll tuned (copy rise on the showing slide only,
+  `contain: paint`): scroll work now below Milo's. CSS ledger now swaps all four blocks. Board
+  chapter 10 complete (10.1–10.6; 10.2 says not rebuilt in Figma yet). Milo C2 effort history in
+  `context/private/readout/effort-comparison.md` (13 engineers Feb 18–Mar 30; homepage live early
+  June 2026 per Wayback). **Running:** 60-load desktop rerun (`swap-desktop-2.log` in the session
+  scratchpad) to settle Social Proof's +30 ms near-miss. Uncommitted: WORKLOG/STATUS board notes.
+  Desktop rerun done (ours vs Milo −7 ms, Social Proof's own +20, not real), in WORKLOG 6, FINDINGS
+  and board 10.5. **Then, rules and checks caught up across all blocks (uncommitted):** every block
+  contract has a11y floor + must-keep items, each naming its check (51 rules: 48 browser, 1 unit, 2 by
+  hand); new `check-a11y.mjs`, `check-coverage.mjs`, `check-all.mjs` (npm check:all / check:fast);
+  scorecard axe on all four blocks; decisions moved onto drift lists. Three stale checkers fixed
+  (check:storybook, decisions, the category router story check + its story). rules.md and the acom
+  profile now require coverage and a full check run at every gate. scorecard/run.mjs never records
+  an --only run. **Pick up:** commit when asked; fetch the category router's media
+  (`node acom/scripts/fetch-category-router-posters.mjs`) to clear the last check:all refusal; acom
+  checks into CI (not started); then Figma rebuild (10.2) or the next block (News).
+- **Earlier, December 8, 2026, night (Claude Code, Opus 5.5), pushed `ed58fafa` (+ uncommitted speed scripts):**
   previews are faster and self-cleaning (27 dead previews deleted from gh-pages, 1.1 GB to 314 MB;
   `pr-preview.yml` no longer waits on the S2A Studio checks; new `prune-previews.yml`). Social Proof
   is on the homepage story. Board: live links beside chapters 1, 7, 8, 9, 10 (all point at the PR #232

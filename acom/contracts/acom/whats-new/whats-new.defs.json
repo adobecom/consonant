@@ -171,18 +171,51 @@
     }
   },
   "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
     "floor": [
-      "Each card is one link, named by its visible text ('Explore Firefly'), as Milo's; the link's ::before makes the whole card its target (WCAG 2.5.3).",
-      "No media URL in accessible text: an alt that carries a video URL becomes empty.",
-      "The video is muted, has a Pause control (WCAG 2.2.2), and does not autoplay under reduced motion.",
-      "Hover and keyboard focus get the same picture zoom.",
-      "The product icon is named by the product (the text after ' | '); the title doesn't always name it."
+      {
+        "id": "a11y-wn-card-link",
+        "rule": "Each card is one link, named by its visible text ('Explore Firefly'), as Milo's; the link's ::before makes the whole card its target (WCAG 2.5.3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-no-url",
+        "rule": "No media URL in accessible text: an alt that carries a video URL becomes empty.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-video",
+        "rule": "The video is muted, has a Pause control (WCAG 2.2.2), and does not autoplay under reduced motion.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-focus-like-hover",
+        "rule": "Hover and keyboard focus get the same picture zoom.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-icon-name",
+        "rule": "The product icon is named by the product (the text after ' | '); the title doesn't always name it.",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
     ]
   },
   "must-keep": [
-    "Pictures load lazily, as authored.",
-    "The video file waits until the card is near the screen; its poster is the authored picture.",
-    "Media for the other screen size never loads (a hidden lazy picture isn't fetched; a hidden video isn't started)."
+    {
+      "id": "mk-wn-lazy",
+      "rule": "Pictures load lazily, as authored.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-wn-video-waits",
+      "rule": "The video file waits until the card is near the screen; its poster is the authored picture.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-wn-other-size",
+      "rule": "Media for the other screen size never loads (a hidden lazy picture isn't fetched; a hidden video isn't started).",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
   ],
   "performance": {
     "budget": {
@@ -295,7 +328,7 @@
         "decider": "owner",
         "recommend": "go",
         "why": "Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.",
-        "status": "reversed",
+        "status": "no-go",
         "date": "2026-12-07",
         "by": "owner (Matt), in chat",
         "reversed": {
@@ -313,8 +346,8 @@
       "decision": {
         "ask": "Weigh this block against Milo's base-card plus rich-content (the two block files the section loads), not base-card alone?",
         "decider": "owner",
-        "recommend": "accept as a named exception",
-        "why": "Against base-card alone (both pages load Milo's video code), ours is ~2.5 KB JS over: the near-screen video loading and the Spectrum 2 pause button. Homepage-wide our three blocks are 2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet (C2-10 removes its token part later). No measurable speed cost in any live swap.",
+        "recommend": "go",
+        "why": "Accept as a named exception. Against base-card alone (both pages load Milo's video code), ours is ~2.5 KB JS over: the near-screen video loading and the Spectrum 2 pause button. Homepage-wide our three blocks are 2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet (C2-10 removes its token part later). No measurable speed cost in any live swap.",
         "status": "go",
         "date": "2026-12-07",
         "by": "owner (Matt), in chat ('1a')",

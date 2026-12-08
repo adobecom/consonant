@@ -1,5 +1,10 @@
 # Storybook (apps/storybook): status
 
+- 2026-12-08: the category router story renders the heading as our rich-content in its own
+  section, with Milo's page styles (as What's New's), matching the test page 46 of 46.
+  `check:storybook` measured a 0px stylesheet as the block and refused What's New and Social Proof
+  since 2026-12-07; fixed. Remaining refusal: the category router's live story (no local media).
+
 ## What it is
 
 The catalogue of every component and variant. `Generated/` holds our

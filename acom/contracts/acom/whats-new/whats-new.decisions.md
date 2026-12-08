@@ -2,7 +2,7 @@
 
 Generated from `whats-new.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**4 waiting, 2 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**4 waiting, 3 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
 
 ## For design
 
@@ -40,12 +40,19 @@ Generated from `whats-new.defs.json` by `scripts/decisions.mjs`. Change the cont
 
 - **What differs:** One block for the heading, the featured card and the three cards, not a drop-in for each of Milo's base-cards.
 - **Recommendation:** go. Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.
-- **Answer:** go, owner (Matt), in chat, 2026-12-07
+- **Answer:** no-go, owner (Matt), in chat, 2026-12-07
 - `d-wn-one-block`
 
 ### Weigh this block against Milo's base-card plus rich-content (the two block files the section loads), not base-card alone?
 
 - **What differs:** Budget against Milo's two block files this section loads (base-card + rich-content), not base-card alone.
-- **Recommendation:** go. Ours replaces both here, and carries the video, pause control, viewport media and motion that Milo gets from page-wide files. Base-card alone (713 B JS) can't hold them. Rich-content still loads on the page while another section uses it.
-- **Answer:** go, owner (Matt), in chat, 2026-12-07
+- **Recommendation:** go. Accept as a named exception. Against base-card alone (both pages load Milo's video code), ours is ~2.5 KB JS over: the near-screen video loading and the Spectrum 2 pause button. Homepage-wide our three blocks are 2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet (C2-10 removes its token part later). No measurable speed cost in any live swap.
+- **Answer:** go, owner (Matt), in chat ('1a'), 2026-12-07
 - `d-wn-budget`
+
+### Keep the design's chevron as an inline SVG (8 nodes over Milo's count) instead of drawing it in CSS?
+
+- **What differs:** DOM nodes: ours 75, Milo's 69. The link chevrons are 8 of them (an SVG and its path on each of the 4 links); Milo's base-card draws no chevron.
+- **Recommendation:** go. It is the design's own icon, so design and code stay the same shape. Milo is mixed (router marquee and carousel use inline SVG, tabs and FAQ a CSS mask). Every speed measure is equal to Milo's or better, so the 8 nodes cost nothing measurable.
+- **Answer:** go, owner (Matt), in chat, 2026-12-07
+- `d-wn-nodes`

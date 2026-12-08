@@ -13,6 +13,7 @@ test('the two homepage section headings are ours', () => {
   assert.ok(isHeading(block('rich-content center container', '<p>Features and Releases</p><h2>Explore what\'s new.</h2><p>Discover the latest…</p>')));
 });
 
+// a11y-rc-fallback (contract floor): every other shape is Milo's own block, unchanged.
 test('every other shape goes back to Milo: a quote, a dark hero with a button, media, jump links, two headings', () => {
   assert.ok(!isHeading(block('rich-content dark', '<blockquote><p>“</p></blockquote><h3>"Quote"</h3><p>Name</p>')));
   assert.ok(!isHeading(block('rich-content center dark hero container', '<h2>Tools that work for you.</h2><p>Bring…</p><p><a href="/x">Go</a></p>')));

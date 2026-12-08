@@ -193,48 +193,6 @@
     "milo": "carousel-c2",
     "design": "Section - Social Proof"
   },
-  "decisions": [
-    {
-      "id": "d-sp-phone-quote",
-      "what": "The 375 design frame shows the desktop quote size (56) on every slide and 'cc' as the active quote.",
-      "decision": {
-        "ask": "What size is the quote on phones?",
-        "decider": "design",
-        "recommend": "32/32, as heading-2 and Milo, until design answers",
-        "status": "ask"
-      }
-    },
-    {
-      "id": "d-sp-width",
-      "what": "Slide margins: design 124 / 88 / 24 with a 1480 cap; Milo 8.333% with a 1600 cap.",
-      "decision": {
-        "ask": "Which grid do the slides follow?",
-        "decider": "Will",
-        "recommend": "the design's, as built (C2-13)",
-        "status": "ask"
-      }
-    },
-    {
-      "id": "d-sp-arrow-1920",
-      "what": "At 1920 the design's arrows sit 88 outside the slide (68 at 1024 and 1440). Ours: 68 everywhere.",
-      "decision": {
-        "ask": "One offset, or 88 at 1920?",
-        "decider": "design",
-        "recommend": "one offset (68)",
-        "status": "ask"
-      }
-    },
-    {
-      "id": "d-sp-copy-1920",
-      "what": "The copy column is 532 at 1920, 510 at 1440. Ours: 510 from 1280 up.",
-      "decision": {
-        "ask": "One width?",
-        "decider": "design",
-        "recommend": "510",
-        "status": "ask"
-      }
-    }
-  ],
   "drift": [
     {
       "id": "d-sp-milo-button",
@@ -263,6 +221,58 @@
       "what": "The live quote wraps one more line in the design's 510 copy column than in Milo's 512, so our copy box is 504 tall to Milo's 448: same rise, started sooner (up to 0.21 of the way at 1440).",
       "decider": "none: the design's width",
       "status": "known"
+    },
+    {
+      "id": "d-sp-phone-quote",
+      "where": "design",
+      "what": "The 375 design frame shows the desktop quote size (56) on every slide and 'cc' as the active quote.",
+      "fix": "Build 32/32 (heading-2, as Milo) until design answers; the 375 frame shows the desktop 56 and a placeholder quote.",
+      "decision": {
+        "ask": "What size is the quote on phones?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Build 32/32 (heading-2, as Milo) until design answers; the 375 frame shows the desktop 56 and a placeholder quote."
+      }
+    },
+    {
+      "id": "d-sp-width",
+      "where": "design",
+      "what": "Slide margins: design 124 / 88 / 24 with a 1480 cap; Milo 8.333% with a 1600 cap.",
+      "fix": "Keep the design's margins, as built (C2-13).",
+      "decision": {
+        "ask": "Which grid do the slides follow?",
+        "decider": "Will",
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the design's margins, as built (C2-13)."
+      }
+    },
+    {
+      "id": "d-sp-arrow-1920",
+      "where": "design",
+      "what": "At 1920 the design's arrows sit 88 outside the slide (68 at 1024 and 1440). Ours: 68 everywhere.",
+      "fix": "One offset, 68, as built at every width.",
+      "decision": {
+        "ask": "One offset, or 88 at 1920?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "One offset, 68, as built at every width."
+      }
+    },
+    {
+      "id": "d-sp-copy-1920",
+      "where": "design",
+      "what": "The copy column is 532 at 1920, 510 at 1440. Ours: 510 from 1280 up.",
+      "fix": "One width, 510, as built from 1280 up.",
+      "decision": {
+        "ask": "One width?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "One width, 510, as built from 1280 up."
+      }
     }
   ],
   "motion": {
@@ -286,5 +296,87 @@
     "neighbors": "their copy fades out ({acom.motion-duration-move}, {acom.motion-easing-standard}); Milo hides it too",
     "reduced-motion": "nothing moves: no scroll-in, no glide, no fade; everything rests where motion ends",
     "not-copied": "Milo grows the quote's line height from 200%: that moves layout, so ours doesn't."
-  }
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-sp-carousel",
+        "rule": "The carousel is a group with the role description 'carousel', named by the author's screen-reader label (the table's second cell).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-slide",
+        "rule": "Each slide is a group with the role description 'slide', named '1 of 3' and so on.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-inert",
+        "rule": "Slides not showing are inert: out of the tab order and hidden from screen readers. The copies made for the loop are hidden and carry no ids.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-arrows",
+        "rule": "The arrows are buttons named 'Previous slide' and 'Next slide', their icon hidden. Tab meets previous, the showing slide's button, then next.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-keys",
+        "rule": "The left and right arrow keys move one slide, mirrored right to left.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-live",
+        "rule": "After a move, a polite live region says 'Slide 2 of 3'.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-dots",
+        "rule": "The showing slide's dot has aria-current; each dot carries a hidden 'Slide 1 of 3'.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-reduced-motion",
+        "rule": "Under reduced motion, no glide between slides and no scroll-in.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-quote-level",
+        "rule": "The quote keeps the author's heading level.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-focus-ring",
+        "rule": "Arrows and buttons show a visible focus ring on keyboard focus (WCAG 2.4.7).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-axe",
+        "rule": "No serious or critical axe-core problems (WCAG 2.2 A and AA), at 1440 and 390.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-contrast",
+        "rule": "White text over the photo keeps 4.5:1 through Milo's left-to-right gradient.",
+        "check": "manual: axe can't read text over a photo; checked by eye on the overlays at 1920, 1440, 1024 and 375 (2026-12-08)"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-sp-lazy",
+      "rule": "Slide pictures load lazily, as authored: none before the carousel nears the screen.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-sp-other-size",
+      "rule": "The picture for the other screen size isn't fetched.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-sp-copies-late",
+      "rule": "The loop copies are made on the first move, not on load.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ]
 }

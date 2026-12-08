@@ -54,11 +54,12 @@ speed are still the category router's.
 |---|---|---|
 | evidence | `scripts/read-milo-category-router.mjs`, `scripts/record-milo-category-router.mjs`, `scripts/read-figma-category-router.mjs`, `scripts/read-figma-type.mjs`, `scripts/fetch-category-router-posters.mjs` | Milo layout + scroll recording; design evidence; real media (gitignored) |
 | teardown | `npm run check:composition` (`scripts/composition.mjs`), `npm run derive:contracts` | base library first: `contracts/s2/`; models: `category-card`, `category-card-row`, `whats-new-card` |
-| build | `npm run build`, `node --test scripts/<slug>.test.mjs`, `npm test`, `scripts/pieces.mjs`, `scripts/decisions.mjs`, `npm run derive:contracts` | atoms first (`scripts/own-atom.mjs` for a part S2 lacks). Figma rebuild: `scripts/shoot-whats-new-media.mjs` (pictures per width), `scripts/measure-whats-new-code.mjs` (code boxes to compare); components go in "acom — S2 wrappers" (16612:198389), frames in a section on the board page |
+| build | `npm run build`, `node --test scripts/<slug>.test.mjs`, `npm test`, `scripts/pieces.mjs`, `scripts/decisions.mjs`, `npm run derive:contracts`, `npm run check:coverage`; add the block's floor and must-keep assertions to `scripts/check-a11y.mjs` (`npm run check:a11y -- --slug=<slug>`) | atoms first (`scripts/own-atom.mjs` for a part S2 lacks). Figma rebuild: `scripts/shoot-whats-new-media.mjs` (pictures per width), `scripts/measure-whats-new-code.mjs` (code boxes to compare); components go in "acom — S2 wrappers" (16612:198389), frames in a section on the board page |
 | overlay | `scripts/overlay-category-router.mjs` (design), `scripts/overlay-category-router-milo.mjs` (live Milo), `npm run check:category-router-storybook`, `npm run check:storybook` | Figma overlay: design · ours at 50% · ours, per width |
 | motion | `scripts/record-milo-category-router.mjs`, `npm run check:category-router-motion`, `npm run check:motion` (Figma keyframes + video + code), `scripts/figma-motion-evidence.mjs`, `scripts/figma-motion-keyframes.mjs` | |
 | speed | `scripts/measure-block.mjs --slug=<slug> [--no-video]`, `scorecard/checks/<slug>-performance.mjs`, `npm run scorecard`, `node scorecard/live-swap.mjs --check` then `--loads=60 --only=desktop|phone --arms=milo,ours`, `node scorecard/ledger.mjs` | the `scorecard` skill runs the routine |
 | board | figma-console `figma_execute` + `figma_capture_screenshot` | |
+| every gate | `npm run check:all` (every check; Storybook ones when it runs on 6006), `npm run check:fast` (no browser, seconds) | a failure anywhere stops the gate, not only the block's own |
 
 ## Board
 - **Where:** file `BbK14RqKK7Cz1NoXl8AVnj` ("s2a x s2 x forge x milo"), page "↳ Homepage rebuild"

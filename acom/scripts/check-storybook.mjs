@@ -74,8 +74,11 @@ function inspect({ ours }) {
   for (const [rule, cls] of [...hits].slice(0, 6)) problems.push(`another stylesheet styles ours: ${rule} matches .${String(cls).split(' ')[0]}`);
   if (hits.size > 6) problems.push(`…and ${hits.size - 6} more collisions`);
 
-  const first = root.firstElementChild;
-  const block = first?.querySelector(':scope > *') ?? first;
+  // Skip <style> and <script>: the Milo-section stories start with Milo's page sheet, 0px wide
+  // (it read as "does not fill the page" from 2026-12-07 until this was fixed on 2026-12-08).
+  const shown = (el) => [...(el?.children ?? [])].find((c) => !/^(STYLE|SCRIPT|LINK)$/.test(c.tagName));
+  const first = shown(root);
+  const block = shown(first) ?? first;
   const fullscreen = document.body.classList.contains('sb-main-fullscreen');
   const width = block ? Math.round(block.getBoundingClientRect().width) : 0;
   if (fullscreen && block && Math.abs(width - innerWidth) > 1) problems.push(`does not fill the page: ${width}px of ${innerWidth}px`);
