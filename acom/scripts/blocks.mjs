@@ -44,6 +44,27 @@ export const BLOCKS = {
       },
     },
   },
+  'social-proof': {
+    name: 'Social Proof',
+    // Milo: one carousel-c2 block; each slide is a section (section-background picture + a dark
+    // rich-content quote, name, title, CTA). The design calls it "Social Proof".
+    fragment: `${FRAGMENTS}customer-testimonials/customer-testimonials.plain.html`,
+    figma: {
+      375: { section: '8473:16774', panel: '8473:16612' },
+      1024: { section: '8473:18378', panel: '8473:18201' },
+      1440: { section: '8473:17259', panel: '8473:17133' },
+      1920: { section: '8473:17794', panel: '8473:17666' },
+    },
+    milo: {
+      heading: null,
+      cards: '.carousel-c2',
+      parts: {
+        slide: '.carousel-wrapper > .section:not([data-cloned])', quote: '.rich-content h2, .rich-content h3, .rich-content p:first-of-type',
+        cta: '.rich-content a', background: '.section-background', prev: '.carousel-prev, button[aria-label*="revious"]',
+        next: '.carousel-next, button[aria-label*="ext"]', indicators: '.indicators-container',
+      },
+    },
+  },
 };
 
 export function block(slug = process.argv.find((a) => a.startsWith('--slug='))?.slice(7)) {

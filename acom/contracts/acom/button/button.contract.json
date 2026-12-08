@@ -252,7 +252,7 @@
     },
     {
       "name": "treatment",
-      "description": "adobe.com's opt-in look, added in code as the data attribute data-treatment=\"<treatment>\". cta: adobe.com's call-to-action label and width, on fill and outline buttons: hero and block CTAs. Needs size=l. cta-solid: A solid white fill for the static white button over photos and video. Needs variant=primary, size=l, staticColor=white.",
+      "description": "adobe.com's opt-in look, added in code as the data attribute data-treatment=\"<treatment>\". cta: adobe.com's call-to-action label and width, on fill and outline buttons: hero and block CTAs. Needs size=l. cta-solid: A solid white fill for the static white button over photos and video, with cta's label and width (a button carries one treatment). Needs variant=primary, size=l, staticColor=white.",
       "type": {
         "enum": [
           "none",
@@ -428,6 +428,10 @@
               "padding-inline": "{acom.button.padding.inline}"
             },
             "cta-solid": {
+              "font-family": "{swc.default.font.family}",
+              "font-size": "{swc.font.size.100}",
+              "line-height": "{swc.line.height.font.size.100}",
+              "padding-inline": "{acom.button.padding.inline}",
               "background-color": "{swc.transparent.static.white.1000}"
             }
           }

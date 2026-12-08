@@ -287,6 +287,7 @@ for (const slug of readdirSync(ACOM).sort()) {
   if (!existsSync(defsPath)) continue;
   const defs = json(defsPath);
   if (!['atom', 'molecule'].includes(defs.tier)) { console.log(`SKIP   ${defs.id ?? slug} (tier ${defs.tier}: the defs are the contract)`); continue; }
+  if (defs.planned) { console.log(`SKIP   ${defs.id ?? slug} (planned by a teardown, built in ${defs.planned.stage ?? 'the build'})`); continue; }
   const refused = [], keptInDefs = new Set();
   let c;
   const codeOnly = new Set();

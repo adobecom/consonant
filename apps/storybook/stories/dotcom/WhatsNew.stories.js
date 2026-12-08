@@ -72,6 +72,8 @@ function scoped(css) {
   return [...lifted, '@scope (.acom-story-milo) ', '{', body, '}'].join('\n');
 }
 const MILO_STYLE = Object.assign(document.createElement('style'), { textContent: scoped(MILO_CSS) });
+/** A copy of that stylesheet, for the other homepage stories that sit in Milo's sections. */
+export const miloStyle = () => MILO_STYLE.cloneNode(true);
 
 // The section classes Milo gives the live fragment (read from the test page, 2026-12-07).
 const SECTIONS = {
@@ -112,7 +114,7 @@ export default {
   args: { media: 'none' },
   argTypes: { media: { control: 'inline-radio', options: ['none', 'live'], description: "none: today's content over flat pictures. live: the real pictures and videos from adobe.com." } },
   render: renderWhatsNew,
-  excludeStories: ['renderWhatsNew'],
+  excludeStories: ['renderWhatsNew', 'miloStyle'],
 };
 
 export const Default = { name: 'Content only' };

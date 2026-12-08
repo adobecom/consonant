@@ -1,0 +1,49 @@
+{
+  "$comment": "adobe.com's own atom: the row of dots (S2A's DotPagination, brought over) under a carousel that shows which slide is showing. Spectrum 2 has none. Judgment only; values are read from the design and Milo by the build. Written by the social proof teardown, 2026-12-08.",
+  "id": "acom.dot-pagination",
+  "tier": "atom",
+  "name": "Dot pagination",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "One 8 px dot per slide, 8 apart, centered near the carousel's bottom edge. The current slide's dot is solid white; the others are white at 60%. Shows where you are; not a control (Milo's dots are list items, not buttons).",
+  "class": "acom-dot-pagination",
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "@adobe/spectrum-design-data components (97) and @adobe/spectrum-wc",
+    "verdict": "no match",
+    "why": [
+      "Spectrum 2 has no carousel, pagination or page indicator. The closest, coach-indicator, is a pulsing ring that points at a control, not a position."
+    ],
+    "kept": "Spectrum 2's static white color and spacing tokens."
+  },
+  "design": {
+    "figma": "plain ellipses in 'Carousel Pagination' (8473:17295 at 1440), not a component",
+    "size": 8,
+    "gap": "s2a/spacing/xs (8)",
+    "inset-bottom": "s2a/spacing/lg (24)",
+    "colors": {
+      "current": "White",
+      "other": "X Light (#ffffff99)"
+    }
+  },
+  "milo": {
+    "evidence": "context/milo/libs/c2/blocks/carousel-c2/carousel-c2.js:319-325 (ul.indicators-container, li.slide-indicator with an sr-only 'Slide n of m')"
+  },
+  "a11y": [
+    "The dots repeat what the live region announces; each carries visually hidden text 'Slide n of m', as Milo.",
+    "Open: are the dots worth making buttons (jump to a slide)? Milo's aren't; neither is the design's. Owner or design."
+  ],
+  "usedBy": [
+    "acom.carousel"
+  ],
+  "planned": {
+    "stage": "block-build",
+    "how": "bring S2A's DotPagination over as adobe.com's own atom (kind own, as the product lockup on 2026-12-02): copy its contract into from-s2a/, map its gaps to Spectrum 2 tokens with own-atom.mjs",
+    "why": "Until then the atom build skips it (scripts/build-atoms.mjs)."
+  },
+  "teamFit": {
+    "checked": "2026-12-08",
+    "found": "S2A DotPagination (packages/components/src/dot-pagination, Figma 8350:234686): a row of 1–5 round white dots for dark and media surfaces",
+    "verdict": "bring over, keep its name"
+  }
+}

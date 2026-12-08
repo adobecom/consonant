@@ -1,0 +1,173 @@
+{
+  "$comment": "Molecule contract (defs) for adobe.com's carousel: a looping track of slides with previous and next arrows, slide dots and a live region. Generic on purpose: the social proof block fills it with testimonial slides; the Offer page's roller carousel is the next candidate. Judgment only. Written by the social proof teardown, 2026-12-08.",
+  "id": "acom.carousel",
+  "tier": "molecule",
+  "name": "Carousel",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "One slide at a time, centered, with its neighbors peeking at the sides (8 px apart, 16 px corners). Previous and next arrows from 768 up; a swipe on phones. Loops past either end. Dots show the position; a polite live region says 'Slide n of m' after each move. With motion on, the section's entry is scroll-driven (the slide shrinks from full width to its card and the neighbors slide in; see the block's motion); reduced motion turns every movement into a jump.",
+  "composition": [
+    {
+      "name": "previous and next arrows",
+      "treatment": "contract",
+      "id": "acom.action-button",
+      "count": 2,
+      "note": "the carousel-arrow treatment (40 px, white, black arrow, inverted on hover); from 768 up. The design's arrow is 'Global / Carousel', Material=Glass (a background blur the override doesn't have yet: drift for the build)."
+    },
+    {
+      "name": "dot pagination",
+      "treatment": "contract",
+      "id": "acom.dot-pagination"
+    },
+    {
+      "name": "slides",
+      "treatment": "internal",
+      "count": "one per slide",
+      "why": "the track holds whatever the block puts in it; social proof puts acom.testimonial-slide in each"
+    },
+    {
+      "name": "live region",
+      "treatment": "internal",
+      "why": "visually hidden, aria-live polite: 'Slide n of m'"
+    }
+  ],
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "@adobe/spectrum-design-data components and @adobe/spectrum-wc",
+    "verdict": "no match",
+    "why": [
+      "Spectrum 2 ships no carousel. Its parts are Spectrum's: the action button for the arrows, static white colors, spacing and corner tokens."
+    ],
+    "kept": "S2's action button, corner radius and spacing tokens."
+  },
+  "milo": {
+    "block": "carousel-c2",
+    "evidence": "context/milo/libs/c2/blocks/carousel-c2/ (clones 3 slides at each end to loop; translate transition 500 ms; ResizeObserver; pointer swipe; keyboard arrows)"
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Previous, the showing slide's button, next, in that order. Left and right arrow keys move.",
+    "notes": "Arrows named 'Previous slide' and 'Next slide' (2.5.3). Slides that aren't showing are hidden from screen readers and their links leave the tab order (Milo: aria-hidden + tabindex -1). Keyboard: left and right arrow keys move, as Milo. Reduced motion: no transition, no scroll-driven entry (2.3.3). No autoplay (Milo has none), so no pause control is needed (2.2.2)."
+  },
+  "usedBy": [
+    "acom.social-proof"
+  ],
+  "teamFit": {
+    "checked": "2026-12-08",
+    "found": "S2A SocialProofCarousel (packages/components/src/social-proof-carousel) and QuoteCard (quote-card)",
+    "verdict": "read for shape and Figma properties in the build; ours stays generic (any slide) so the Offer page's roller carousel can use it"
+  },
+  "code": {
+    "css": "src/blocks/social-proof/social-proof.css",
+    "js": "src/blocks/social-proof/social-proof.js",
+    "builder": "init()"
+  },
+  "archetype": "none",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "tablet": "tablet",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "What screen readers call the carousel (the table's second cell, e.g. 'Customer testimonials').",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "aria-label"
+        }
+      },
+      "required": true
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-social-proof",
+      "element": "div",
+      "description": "The carousel: a track of slides, the arrows and the dots. Clips what peeks past the page.",
+      "parts": {
+        "track": {
+          "selector": ".acom-sp-track",
+          "element": "div",
+          "description": "A row of slides, 8 apart; the second child is centered. One transition on translate moves it a slide at a time."
+        },
+        "slide": {
+          "selector": ".acom-sp-slide",
+          "element": "div",
+          "description": "Milo's slide section, as wide as the page less its margins (124 / 88 / 24, capped at 1480); 542 tall on phones, 1600/890 from 768."
+        },
+        "arrows": {
+          "selector": ".acom-social-proof .acom-sp-arrow",
+          "element": "button",
+          "description": "Previous and next slide, 40 round: S2's action button, size l, static white, the carousel-arrow treatment; each 68 outside the slide's edge, on the neighbor, from 768 up.",
+          "component": {
+            "id": "acom.action-button",
+            "props": {
+              "size": "l",
+              "staticColor": "white"
+            }
+          }
+        },
+        "next": {
+          "selector": ".acom-social-proof .acom-sp-next",
+          "element": "button",
+          "description": "Next slide: the right side, its arrow mirrored back."
+        },
+        "dots": {
+          "selector": ".acom-dot-pagination",
+          "element": "ul",
+          "description": "One dot per slide, 24 above the slide's bottom.",
+          "component": {
+            "id": "acom.dot-pagination"
+          }
+        }
+      }
+    }
+  },
+  "conditions": {
+    "breakpoint": {
+      "tablet": {
+        "media": "(width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  }
+}

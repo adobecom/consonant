@@ -14,6 +14,8 @@
     "theme: value role unknown: marquee-stagger-step: cannot tell what kind of value this is",
     "theme: value role unknown: type-heading-2-line: cannot tell what kind of value this is",
     "theme: value role unknown: type-heading-2-tracking: cannot tell what kind of value this is",
+    "theme: value role unknown: type-title-2-line: cannot tell what kind of value this is",
+    "theme: value role unknown: type-title-2-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: type-heading-5-tracking: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-line: cannot tell what kind of value this is",
     "theme: value role unknown: marquee-title-tracking: cannot tell what kind of value this is",
@@ -46,17 +48,25 @@
     "theme: value role unknown: whats-new-featured-description-width: cannot tell what kind of value this is",
     "theme: value role unknown: whats-new-icon: cannot tell what kind of value this is",
     "theme: value role unknown: rich-content-body-width: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-slide-margin: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-slide-margin-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-slide-max: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-slide-height-phone: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-arrow-offset: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-copy-width: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-copy-width-tablet: cannot tell what kind of value this is",
+    "theme: value role unknown: carousel-copy-width-phone: cannot tell what kind of value this is",
     "motion recipe parallax: animates filter, which repaints every frame"
   ],
   "counts": {
-    "themeLines": 127,
+    "themeLines": 154,
     "motionRecipes": 5,
     "spectrumTokens": 1771
   },
   "size": {
     "ours": {
-      "bytes": 17075,
-      "gzip": 3334
+      "bytes": 18906,
+      "gzip": 3582
     },
     "spectrumTokensCss": {
       "bytes": 127500,

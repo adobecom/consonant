@@ -9,8 +9,12 @@
   padding-inline: var(--acom-button-padding-inline);
 }
 
-/* cta-solid: A solid white fill for the static white button over photos and video. Use on .s2a-button with [data-variant="primary"][data-size="l"][data-static-color="white"][data-treatment="cta-solid"]. */
+/* cta-solid: A solid white fill for the static white button over photos and video, with cta's label and width (a button carries one treatment). Use on .s2a-button with [data-variant="primary"][data-size="l"][data-static-color="white"][data-treatment="cta-solid"]. */
 
 .s2a-button[data-variant="primary"][data-size="l"][data-static-color="white"][data-treatment="cta-solid"] {
+  font-family: var(--s2-default-font-family);
+  font-size: var(--s2-font-size-100);
+  line-height: var(--s2-line-height-font-size-100);
+  padding-inline: var(--acom-button-padding-inline);
   background-color: var(--s2-transparent-static-white-1000);
 }

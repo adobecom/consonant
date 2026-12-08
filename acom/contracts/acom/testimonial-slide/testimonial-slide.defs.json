@@ -1,0 +1,219 @@
+{
+  "$comment": "Molecule contract (defs) for a testimonial slide: one customer's quote over their photo. Authored as Milo authors it: a section with a background (phone picture, then tablet-and-desktop picture) and a rich-content dark table (blockquote heading, name in bold, title, italic link). Judgment only. Written by the social proof teardown, 2026-12-08.",
+  "id": "acom.testimonial-slide",
+  "tier": "molecule",
+  "name": "Testimonial slide",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "A full-bleed photo under a dark gradient, with the quote, the person's name and title, and a white pill button, at the left, vertically centered from 768 up and at the bottom on phones.",
+  "composition": [
+    {
+      "name": "background",
+      "treatment": "internal",
+      "why": "a picture per screen size (Milo's section background), under the design's 10% black and a black-to-clear gradient"
+    },
+    {
+      "name": "quote",
+      "treatment": "internal",
+      "role": "title-2",
+      "note": "a new type role (s2c/typography/title-2: Adobe Clean Display Black). Design 56 at 1440 and 1920, 40 at 1024; Milo 56 / 48 / 32. Phone size is an open question for design (the 375 frame reads 'cc')."
+    },
+    {
+      "name": "name",
+      "treatment": "internal",
+      "role": "eyebrow"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "body-md"
+    },
+    {
+      "name": "button",
+      "treatment": "contract",
+      "id": "acom.button",
+      "note": "the cta and cta-solid treatments: a 40 px solid white pill with a black 14 px bold label, as the hero"
+    }
+  ],
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "s2.card (Spectrum 2 Card)",
+    "verdict": "ours",
+    "why": [
+      "S2's card puts content under media; here the copy sits on the photo with a gradient, full bleed, and the slide has no card chrome of its own."
+    ],
+    "kept": "S2's button, type and color tokens."
+  },
+  "authoring": {
+    "unchanged": true,
+    "shape": "a section per slide: rich-content dark button-lg (blockquote > h3 or h4; p > strong name; p title; p > em > a button) + section-metadata background (2 pictures) and carousel: <name>"
+  },
+  "rich-content": "Our rich-content block builds section headings only; this quote shape falls back to Milo's today. The carousel reads the slide's rich-content table and builds the slide itself, so rich-content doesn't grow a carousel-only shape. Owner sign-off.",
+  "usedBy": [
+    "acom.social-proof"
+  ],
+  "teamFit": {
+    "checked": "2026-12-08",
+    "found": "S2A QuoteCard (packages/components/src/quote-card)",
+    "verdict": "compare in the build: same parts (quote, name, title); check its Figma properties before inventing ours"
+  },
+  "code": {
+    "css": "src/blocks/social-proof/social-proof.css",
+    "js": "src/blocks/social-proof/social-proof.js",
+    "builder": "buildCopy()"
+  },
+  "archetype": "card",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "tablet": "tablet",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    },
+    {
+      "name": "quote",
+      "type": "text",
+      "description": "The quote, with its quotation marks, as the author writes it (an h3 or h4 in a blockquote).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Quote"
+        },
+        "code": {
+          "prop": "quote"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "description": "The person's name (bold).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Name"
+        },
+        "code": {
+          "prop": "name"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "Their title.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "title"
+        }
+      }
+    },
+    {
+      "name": "cta",
+      "type": "text",
+      "description": "The button's label; its link may end #_button-fill for the solid button.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Button"
+        },
+        "code": {
+          "prop": "cta"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-sp-copy",
+      "element": "div",
+      "description": "The copy over the photo: 80 in from 768 up (vertically centered), 24 on every side at the bottom on phones; 510 wide (340 at tablet).",
+      "parts": {
+        "said": {
+          "selector": ".acom-sp-said",
+          "element": "div",
+          "description": "Quote over name and title, 8 apart (16 on phones)."
+        },
+        "quote": {
+          "selector": ".acom-sp-quote-text",
+          "element": "h3",
+          "description": "title-2: 56 / 40 / 32."
+        },
+        "name": {
+          "selector": ".acom-sp-name",
+          "element": "p",
+          "description": "eyebrow."
+        },
+        "title": {
+          "selector": ".acom-sp-title",
+          "element": "p",
+          "description": "body-md."
+        },
+        "cta": {
+          "selector": ".acom-sp-cta",
+          "element": "p",
+          "description": "The button, 24 under the title: S2's button, size l, static white, cta-solid (or cta for an outline link).",
+          "component": {
+            "id": "acom.button",
+            "props": {
+              "size": "l",
+              "staticColor": "white",
+              "variant": "primary"
+            }
+          }
+        }
+      }
+    }
+  },
+  "conditions": {
+    "breakpoint": {
+      "tablet": {
+        "media": "(width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One button per slide, in the tab order only while its slide shows.",
+    "notes": "White text over a photo darkened left to right (Milo's gradient), so the copy side keeps 4.5:1. The quote keeps the author's heading level."
+  }
+}

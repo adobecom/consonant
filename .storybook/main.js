@@ -77,6 +77,11 @@ const config = {
     config.build = {
       ...config.build,
       outDir: config.build?.outDir ?? 'storybook-static',
+      // Browsers that read light-dark(). Below these, Lightning CSS (Vite's CSS minifier) rewrites
+      // every light-dark(a, b) into a fallback that needs --lightningcss-light/dark set on the
+      // page; ours never sets them, so those colors came out invalid (the homepage panel was
+      // see-through on the PR preview, 2026-12-08).
+      cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
     };
     return config;
   }

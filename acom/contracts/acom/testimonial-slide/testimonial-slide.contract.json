@@ -1,0 +1,236 @@
+{
+  "id": "acom.testimonial-slide",
+  "name": "Testimonial slide",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A full-bleed photo under a dark gradient, with the quote, the person's name and title, and a white pill button, at the left, vertically centered from 768 up and at the bottom on phones. Composed of acom.button. Derived from contracts/acom/testimonial-slide/testimonial-slide.defs.json; every value is read from src/blocks/social-proof/social-proof.css.",
+  "archetype": "card",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "tablet": "tablet",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    },
+    {
+      "name": "quote",
+      "type": "text",
+      "description": "The quote, with its quotation marks, as the author writes it (an h3 or h4 in a blockquote).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Quote"
+        },
+        "code": {
+          "prop": "quote"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "description": "The person's name (bold).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Name"
+        },
+        "code": {
+          "prop": "name"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "Their title.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "title"
+        }
+      }
+    },
+    {
+      "name": "cta",
+      "type": "text",
+      "description": "The button's label; its link may end #_button-fill for the solid button.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Button"
+        },
+        "code": {
+          "prop": "cta"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The copy over the photo: 80 in from 768 up (vertically centered), 24 on every side at the bottom on phones; 510 wide (340 at tablet). Code: .acom-sp-copy.",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "align": "start"
+      },
+      "tokens": {
+        "gap": "{acom.carousel.cta.gap}",
+        "max-inline-size": "{acom.carousel.copy.width}",
+        "color": "{acom.carousel.content}"
+      },
+      "literals": {
+        "position": "relative"
+      },
+      "tokensByProp": [
+        {
+          "prop": "breakpoint",
+          "map": {
+            "tablet": {
+              "max-inline-size": "{acom.carousel.copy.width.tablet}"
+            },
+            "mobile": {
+              "max-inline-size": "{acom.carousel.copy.width.phone}"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "said": {
+          "description": "Quote over name and title, 8 apart (16 on phones). Code: .acom-sp-said.",
+          "element": "div",
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          },
+          "tokens": {
+            "gap": "{acom.carousel.copy.gap}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "breakpoint",
+              "map": {
+                "mobile": {
+                  "gap": "{acom.carousel.copy.gap.phone}"
+                }
+              }
+            }
+          ]
+        },
+        "quote": {
+          "description": "title-2: 56 / 40 / 32. Code: .acom-sp-quote-text.",
+          "element": "h3",
+          "tokens": {
+            "font-family": "{acom.type.title.2.family}",
+            "font-size": "{acom.type.title.2.size}",
+            "font-weight": "{acom.type.title.2.weight}",
+            "line-height": "{acom.type.title.2.line}",
+            "letter-spacing": "{acom.type.title.2.tracking}"
+          },
+          "literals": {
+            "color": "inherit"
+          }
+        },
+        "name": {
+          "description": "eyebrow. Code: .acom-sp-name.",
+          "element": "p",
+          "tokens": {
+            "font-family": "{acom.type.eyebrow.family}",
+            "font-size": "{acom.type.eyebrow.size}",
+            "font-weight": "{acom.type.eyebrow.weight}",
+            "line-height": "{acom.type.eyebrow.line}"
+          }
+        },
+        "title": {
+          "description": "body-md. Code: .acom-sp-title.",
+          "element": "p",
+          "tokens": {
+            "font-family": "{acom.type.body.md.family}",
+            "font-size": "{acom.type.body.md.size}",
+            "font-weight": "{acom.type.body.md.weight}",
+            "line-height": "{acom.type.body.md.line}"
+          }
+        },
+        "cta": {
+          "description": "The button, 24 under the title: S2's button, size l, static white, cta-solid (or cta for an outline link). Code: .acom-sp-cta.",
+          "element": "p",
+          "literals": {
+            "margin": "0"
+          },
+          "component": {
+            "id": "acom.button",
+            "props": {
+              "size": "l",
+              "staticColor": "white",
+              "variant": "primary"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One button per slide, in the tab order only while its slide shows.",
+    "notes": "White text over a photo darkened left to right (Milo's gradient), so the copy side keeps 4.5:1. The quote keeps the author's heading level."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/social-proof/social-proof.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:0630f631f18338d32a5d24eb5aaa35c2f0afbc2c41462dd41f31078702b2dc57",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:2134e671b58d99b3549681d2750535d24c8cf495cec7d01ea64bc1d9a4f4b1e6"
+    }
+  }
+}

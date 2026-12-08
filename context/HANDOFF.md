@@ -9,6 +9,19 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Latest, December 8, 2026, late (Claude Code, Opus 5.5), uncommitted:** Social Proof (the
+  homepage testimonials carousel) through stage 2. Evidence, teardown (carousel, testimonial-slide,
+  dot-pagination contracts) and the build: `acom/src/blocks/social-proof`, a drop-in for Milo's
+  carousel-c2, within budget, tests 85/85, story `adobe.com/Blocks/Social Proof`. Details:
+  acom/STATUS.md Now, `acom/contracts/acom/social-proof/WORKLOG.md` entry 3. Also today (private,
+  gitignored): engineer notes and the 30-minute question plan in `context/private/interviews/`;
+  backlog C2-13 (shared layout contract) and C2-14 (Milo/Figma tech-debt ledger; repo or private
+  not decided). Servers: Storybook 6006, Milo harness 6020.
+  **Then, stage 3 overlays done** (WORKLOG 4): every difference within 1px or named; board chapter
+  10 (section 16976:200159). The button contract changed: `cta-solid` gets `cta`'s label and
+  padding, which also changes the hero's solid buttons (check:blocks 10/10).
+  **Pick up:** stage 4 motion for Social Proof (owner says go); commit when asked (leave
+  `token-pipeline.png` and the `context/milo` submodule out).
 - **Latest, December 7, 2026, evening (Claude Code, Opus 5.5), committed (see git log):** the
   drop-ins (C2-6) and rich-content (C2-8). What's New is a drop-in for base-card; rich-content is
   ours for the section heading, other shapes fall back to Milo's own (`?acom-fallback`). Owner
@@ -39,6 +52,9 @@ write, keep the other session's entries, and add your own.
   C2-7 done: board chapter "Authoring" A.1–A.5 at x 39440 (header 16949:199733). Uncommitted:
   nothing (1d8fb3df). Open: C2-4 (Mariah questions),
   C2-12 (Will, low priority).
+  Then: Will's three cards in 9.6 (16949:199718/21/24) now explain each question with design-frame
+  links; Will has the board link. Logged C2-13 (one shared layout/grid contract, Will signs; blocks
+  keep their own layout sections for now). Uncommitted: BACKLOG (C2-13). Next: Friday walkthrough prep.
 - **Earlier, December 7, 2026 (Claude Code, Opus 5.5):** committed and pushed f9bb2c3d (What's New
   stage 2). Then, uncommitted: owner said go to d-wn-one-block and d-wn-budget; **What's New stage
   3, overlays, done.** New `acom/scripts/overlay-whats-new.mjs` (design: 1440 61/61, others 60/61,

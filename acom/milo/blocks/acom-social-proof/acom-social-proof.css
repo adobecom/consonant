@@ -1,0 +1,336 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-social-proof's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+:root {
+  --acom-carousel-slide-margin: 124px;
+  --acom-carousel-slide-margin-tablet: 88px;
+  --acom-carousel-slide-margin-phone: var(--s2-spacing-400);
+  --acom-carousel-slide-max: 1480px;
+  --acom-carousel-slide-height-phone: 542px;
+  --acom-carousel-gap: var(--s2-spacing-100);
+  --acom-carousel-radius: var(--s2-corner-radius-800);
+  --acom-carousel-arrow-offset: 68px;
+  --acom-carousel-copy-padding: var(--s2-spacing-900);
+  --acom-carousel-copy-padding-phone: var(--s2-spacing-400);
+  --acom-carousel-copy-width: 510px;
+  --acom-carousel-copy-width-tablet: 340px;
+  --acom-carousel-copy-width-phone: none;
+  --acom-carousel-copy-gap: var(--s2-spacing-100);
+  --acom-carousel-copy-gap-phone: var(--s2-spacing-300);
+  --acom-carousel-cta-gap: var(--s2-spacing-400);
+  --acom-carousel-dots-inset: var(--s2-spacing-400);
+  --acom-carousel-dot-size: var(--s2-spacing-100);
+  --acom-carousel-dot: var(--s2-transparent-static-white-1000);
+  --acom-carousel-dot-dim: var(--s2-transparent-static-white-800);
+  --acom-carousel-content: var(--s2-transparent-static-white-1000);
+  --acom-carousel-scrim: var(--s2-transparent-static-black-1000);
+}
+.acom-social-proof {
+  --acom-sp-w: min(100% - var(--acom-carousel-slide-margin) * 2, var(--acom-carousel-slide-max));
+  position: relative;
+  overflow: clip;
+}
+
+.acom-sp-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.acom-sp-track {
+  display: flex;
+  gap: var(--acom-carousel-gap);
+  touch-action: pan-y;
+  translate: calc((100% - var(--acom-sp-w)) / 2 - (var(--acom-sp-w) + var(--acom-carousel-gap)) * (1 - var(--acom-sp-shift, 0))) 0;
+  transition: translate var(--acom-motion-duration-move) var(--acom-motion-easing-expressive);
+}
+
+.acom-sp-track.acom-sp-jump {
+  transition: none;
+}
+
+.acom-sp-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--acom-sp-w);
+  align-items: flex-end;
+  block-size: var(--acom-carousel-slide-height-phone);
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border-radius: var(--acom-carousel-radius);
+}
+
+.acom-sp-slide > .rich-content {
+  position: relative;
+  padding: var(--acom-carousel-copy-padding);
+  background: none;
+}
+
+.acom-sp-slide > .section-background,
+.acom-sp-slide > .section-background > picture {
+  position: absolute;
+  inset: 0;
+}
+
+.acom-sp-slide > .section-background img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.acom-sp-slide > .section-background > .tablet-only {
+  display: none;
+}
+
+.acom-sp-slide > .section-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--acom-carousel-scrim), transparent);
+}
+
+.acom-sp-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--acom-carousel-cta-gap);
+  max-inline-size: var(--acom-carousel-copy-width);
+  color: var(--acom-carousel-content);
+}
+
+.acom-sp-said {
+  display: flex;
+  flex-direction: column;
+  gap: var(--acom-carousel-copy-gap);
+}
+
+.acom-sp-said :is(blockquote,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6),
+.acom-sp-cta {
+  margin: 0;
+}
+
+.acom-sp-quote-text {
+  font-family: var(--acom-type-title-2-family);
+  font-size: var(--acom-type-title-2-size);
+  font-weight: var(--acom-type-title-2-weight);
+  line-height: var(--acom-type-title-2-line);
+  letter-spacing: var(--acom-type-title-2-tracking);
+  color: inherit;
+}
+
+.acom-sp-open-quote {
+  position: absolute;
+  translate: -100% 0;
+}
+
+:dir(rtl) .acom-sp-open-quote {
+  translate: 100% 0;
+}
+
+.acom-sp-name {
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+}
+
+.acom-sp-title {
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+}
+
+.acom-social-proof .acom-sp-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc((100% - var(--acom-sp-w)) / 2 - var(--acom-carousel-arrow-offset));
+  z-index: 1;
+  display: none;
+  translate: 0 -50%;
+}
+
+.acom-social-proof .acom-sp-next {
+  inset-inline-start: auto;
+  inset-inline-end: calc((100% - var(--acom-sp-w)) / 2 - var(--acom-carousel-arrow-offset));
+}
+
+.acom-sp-prev svg {
+  scale: -1 1;
+}
+
+.acom-dot-pagination {
+  position: absolute;
+  display: none;
+  inset-block-end: var(--acom-carousel-dots-inset);
+  inset-inline: 0;
+  justify-content: center;
+  gap: var(--acom-carousel-dot-size);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.acom-dot-pagination-dot {
+  inline-size: var(--acom-carousel-dot-size);
+  block-size: var(--acom-carousel-dot-size);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--acom-carousel-dot-dim);
+}
+
+.acom-dot-pagination-dot[data-state="active"] {
+  background: var(--acom-carousel-dot);
+}
+
+:dir(rtl) .acom-sp-arrow svg {
+  scale: -1 1;
+}
+
+:dir(rtl) .acom-sp-prev svg {
+  scale: 1 1;
+}
+
+@media (width < 1280px) {
+  .acom-social-proof {
+    --acom-sp-w: min(100% - var(--acom-carousel-slide-margin-tablet) * 2, var(--acom-carousel-slide-max));
+  }
+
+  .acom-sp-copy {
+    max-inline-size: var(--acom-carousel-copy-width-tablet);
+  }
+}
+
+@media (width < 768px) {
+  .acom-social-proof {
+    --acom-sp-w: calc(100% - var(--acom-carousel-slide-margin-phone) * 2);
+  }
+
+  .acom-sp-copy {
+    max-inline-size: var(--acom-carousel-copy-width-phone);
+  }
+
+  .acom-sp-slide > .rich-content {
+    padding: var(--acom-carousel-copy-padding-phone);
+  }
+
+  .acom-sp-said {
+    gap: var(--acom-carousel-copy-gap-phone);
+  }
+}
+
+@media (width >= 768px) {
+  .acom-sp-slide {
+    align-items: center;
+    block-size: auto;
+    aspect-ratio: 1600 / 890;
+  }
+
+  .acom-sp-slide > .rich-content {
+    padding-block: 0;
+  }
+
+  .acom-sp-slide > .section-background > .mobile-only {
+    display: none;
+  }
+
+  .acom-sp-slide > .section-background > .tablet-only {
+    display: block;
+  }
+
+  .acom-social-proof .acom-sp-arrow {
+    display: inline-flex;
+  }
+
+  .acom-dot-pagination {
+    display: flex;
+  }
+}
+
+.acom-sp-slide[inert] .acom-sp-copy {
+  opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .acom-social-proof {
+      view-timeline: --acom-sp-view block;
+    }
+
+    .acom-sp-slide,
+    .acom-sp-slide > .section-background,
+    .acom-social-proof .acom-sp-arrow {
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: --acom-sp-view;
+      animation-range: entry 10% contain 60%;
+    }
+
+    .acom-sp-slide {
+      animation-name: acom-sp-spread;
+    }
+
+    .acom-sp-slide > .section-background {
+      animation-name: acom-sp-photo;
+    }
+
+    .acom-social-proof .acom-sp-prev {
+      animation-name: acom-sp-arrow-prev;
+    }
+
+    .acom-social-proof .acom-sp-next {
+      animation-name: acom-sp-arrow-next;
+    }
+
+    .acom-sp-copy {
+      transition: opacity var(--acom-motion-duration-move) var(--acom-motion-easing-standard);
+      animation-name: acom-sp-copy-rise;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes acom-sp-spread { from { translate: calc(50vw * var(--acom-sp-side, 0)) 0; scale: var(--acom-sp-grow, 1) 1; } to { translate: 0 0; scale: 1 1; } }
+
+@keyframes acom-sp-photo { from { scale: 1 var(--acom-sp-grow, 1); } to { scale: 1 1; } }
+
+@keyframes acom-sp-arrow-prev { from { translate: -70vw -50%; } to { translate: 0 -50%; } }
+
+@keyframes acom-sp-arrow-next { from { translate: 70vw -50%; } to { translate: 0 -50%; } }
+
+@keyframes acom-sp-copy-rise { from { transform: translate(-5%, 70%); } to { transform: none; } }
+
+:dir(rtl) .acom-social-proof .acom-sp-prev {
+  animation-name: acom-sp-arrow-next;
+}
+
+:dir(rtl) .acom-social-proof .acom-sp-next {
+  animation-name: acom-sp-arrow-prev;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-sp-track,
+  .acom-sp-copy {
+    transition: none;
+  }
+
+  .acom-sp-slide,
+  .acom-sp-slide > .section-background,
+  .acom-sp-copy,
+  .acom-social-proof .acom-sp-arrow {
+    animation-name: none;
+  }
+}

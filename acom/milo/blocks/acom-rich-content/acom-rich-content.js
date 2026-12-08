@@ -28,6 +28,7 @@ async function handBack(block) {
 }
 
 function init(block) {
+  if (block.dataset.acomBuilt) return block;
   if (!isHeading(block)) return handBack(block);
   const cell = block.firstElementChild.firstElementChild;
   const { eyebrow, heading, body } = readHeading(cell);

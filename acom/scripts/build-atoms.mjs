@@ -97,6 +97,8 @@ export function build() {
   for (const slug of readdirSync(ACOM)) {
     const defsFile = join(ACOM, slug, `${slug}.defs.json`);
     if (!existsSync(defsFile) || json(defsFile).tier !== 'atom') continue;
+    // A teardown writes an atom's contract before the build brings it in (`planned`); skip it until then.
+    if (json(defsFile).planned) continue;
     // adobe.com's own atoms: an S2A contract's shape, the design's values, Spectrum's tokens (own-atom.mjs).
     if (json(defsFile).kind === 'own') {
       const spec = json(defsFile);

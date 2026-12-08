@@ -424,6 +424,60 @@
       }
     },
     {
+      "name": "type-title-2-family",
+      "ref": "acom:display-font-family",
+      "reason": "Family of Social Proof's quote in the final design, text style s2c/typography/title-2 (Home — A.com, 8473:17259 at 1440; read into contracts/acom/social-proof/social-proof.figma.evidence.json): Adobe Clean Display.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-title-2-size",
+      "value": "56px",
+      "reason": "Size of Social Proof's quote in the final design, text style s2c/typography/title-2 (Home — A.com, 8473:17259 at 1440; read into contracts/acom/social-proof/social-proof.figma.evidence.json): 56px at 1440 and 1920. Spectrum's scale has no 56 (font-size-1200 is 51, 1300 is 58).",
+      "tier": "semantic",
+      "tablet": {
+        "ref": "font-size-1000",
+        "reason": "Rendered by the final design at 1024 (8473:18378), same text style; its variables change by breakpoint mode. 40px, Spectrum's font-size-1000 exactly."
+      },
+      "phone": {
+        "ref": "font-size-800",
+        "reason": "The design's 375 frame (8473:16774) renders the desktop size (56) on every slide, so its phone mode isn't trustworthy; until design answers (d-sp-phone-quote), the phone matches heading-2 and Milo's live quote (32/32, measured 2026-12-08)."
+      }
+    },
+    {
+      "name": "type-title-2-line",
+      "value": "56px",
+      "reason": "Line height of Social Proof's quote in the final design, text style s2c/typography/title-2 (Home — A.com, 8473:17259 at 1440; read into contracts/acom/social-proof/social-proof.figma.evidence.json): 56px, solid.",
+      "tier": "semantic",
+      "tablet": {
+        "value": "40px",
+        "reason": "Rendered by the final design at 1024 (8473:18378), same text style; its variables change by breakpoint mode. Solid."
+      },
+      "phone": {
+        "value": "32px",
+        "reason": "The design's 375 frame (8473:16774) renders the desktop size (56) on every slide, so its phone mode isn't trustworthy; until design answers (d-sp-phone-quote), the phone matches heading-2 and Milo's live quote (32/32, measured 2026-12-08)."
+      }
+    },
+    {
+      "name": "type-title-2-weight",
+      "ref": "black-font-weight",
+      "reason": "Weight of Social Proof's quote in the final design, text style s2c/typography/title-2 (Home — A.com, 8473:17259 at 1440; read into contracts/acom/social-proof/social-proof.figma.evidence.json): 900, Spectrum's black-font-weight.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-title-2-tracking",
+      "value": "-1.68px",
+      "reason": "Letter spacing of Social Proof's quote in the final design, text style s2c/typography/title-2 (Home — A.com, 8473:17259 at 1440; read into contracts/acom/social-proof/social-proof.figma.evidence.json): -1.68px (-3% of 56).",
+      "tier": "semantic",
+      "tablet": {
+        "value": "-1.2px",
+        "reason": "Rendered by the final design at 1024 (8473:18378), same text style; its variables change by breakpoint mode. -3% of 40."
+      },
+      "phone": {
+        "value": "-0.96px",
+        "reason": "The design's 375 frame (8473:16774) renders the desktop size (56) on every slide, so its phone mode isn't trustworthy; until design answers (d-sp-phone-quote), the phone matches heading-2 and Milo's live quote (32/32, measured 2026-12-08)."
+      }
+    },
+    {
       "name": "type-heading-5-family",
       "ref": "acom:display-font-family",
       "reason": "Family of the final design's text style s2a/typography/heading-5 (a card's title in What's New). Read into contracts/acom/typography/typography.figma.evidence.json; check-typography.mjs holds it to the design.",
@@ -943,6 +997,160 @@
       "reason": "Milo's paragraph limit (rich-content.css), for now: owner 2026-12-07 (d-rc-body-width). The design draws 791 and 736 (C2-9).",
       "tier": "component",
       "part": "rich-content"
+    },
+    {
+      "name": "carousel-slide-margin",
+      "value": "124px",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the active slide starts 124 from the page edge at 1440 (1192 wide). Milo: 8.333% (120). Layout is Will's call (C2-13); design values until he signs.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-slide-margin-tablet",
+      "value": "88px",
+      "reason": "Design at 1024: 88 (848 wide). Milo 8.333% (85). Layout is Will's call (C2-13); design values until he signs.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-slide-margin-phone",
+      "ref": "spacing-400",
+      "reason": "Design at 375: 24 (327 wide), as Milo.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-slide-max",
+      "value": "1480px",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the slide caps at 1480 at 1920 (220 margins). Milo caps at 1600. Layout is Will's call (C2-13); design values until he signs.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-slide-height-phone",
+      "value": "542px",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json) and Milo at 375: 542 tall. From 768 up the slide keeps Milo's 1600/890 shape, which the design also draws (1192x664, 848x472, 1480x824).",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-gap",
+      "ref": "spacing-100",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): 8 between slides, as Milo.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-radius",
+      "ref": "corner-radius-800",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): 16, as Milo.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-arrow-offset",
+      "value": "68px",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): each arrow's outer edge sits 68 outside the slide's edge at 1024 (88 - 20) and 1440 (124 - 56); at 1920 the design has 88 (220 - 132), 20 off (drift d-sp-arrow-1920). Milo: 40 from the page edge at 1280 and up, 20 below.",
+      "tier": "component",
+      "part": "carousel"
+    },
+    {
+      "name": "carousel-copy-padding",
+      "ref": "spacing-900",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the copy starts 80 inside the slide from 768 up. Milo: 64 at 768-1279, 80 at 1280 and up.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-padding-phone",
+      "ref": "spacing-400",
+      "reason": "Design at 375: 24 on every side of the copy, at the slide's bottom.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-width",
+      "value": "510px",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the copy column is 510 at 1440 (532 at 1920: drift d-sp-copy-1920). Milo: half the slide less 160, at least 512.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-width-tablet",
+      "value": "340px",
+      "reason": "Design at 1024: 340. Milo: at least 360.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-width-phone",
+      "value": "none",
+      "reason": "Design at 375: the slide's width less its padding (279).",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-gap",
+      "ref": "spacing-100",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): quote to name 8 from 768 up.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-copy-gap-phone",
+      "ref": "spacing-300",
+      "reason": "Design at 375: 16.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-cta-gap",
+      "ref": "spacing-400",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): 24 from the title to the button, at every width.",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-dots-inset",
+      "ref": "spacing-400",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the dots sit 24 above the slide's bottom, as Milo.",
+      "tier": "component",
+      "part": "dot-pagination"
+    },
+    {
+      "name": "carousel-dot-size",
+      "ref": "spacing-100",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): 8 across, 8 apart, as Milo.",
+      "tier": "component",
+      "part": "dot-pagination"
+    },
+    {
+      "name": "carousel-dot",
+      "ref": "transparent-static-white-1000",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the current slide's dot is white (variable White), as Milo (gray-25, white in both modes).",
+      "tier": "component",
+      "part": "dot-pagination"
+    },
+    {
+      "name": "carousel-dot-dim",
+      "ref": "transparent-static-white-800",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the other dots are white at 60% (variable X Light). Spectrum has no 60%; its 64% is Milo's own value (--s2a-color-transparent-white-64).",
+      "tier": "component",
+      "part": "dot-pagination"
+    },
+    {
+      "name": "carousel-content",
+      "ref": "transparent-static-white-1000",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): quote, name and title are white over the photo (content/default and content/label in the dark slide).",
+      "tier": "component",
+      "part": "testimonial-slide"
+    },
+    {
+      "name": "carousel-scrim",
+      "ref": "transparent-static-black-1000",
+      "reason": "Milo: context/milo/libs/c2/blocks/carousel-c2/carousel-c2.css: the slide's photo darkens from black at its left edge to 9% at its right (linear-gradient). The design fills the slide with photos, 10% black and a black-to-clear gradient. Milo's gradient is the stronger of the two and keeps white text above 4.5:1 on light photos.",
+      "tier": "component",
+      "part": "testimonial-slide"
     }
   ],
   "notApplied": [

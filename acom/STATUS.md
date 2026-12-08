@@ -77,6 +77,23 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Social Proof, the testimonials carousel (2026-12-08, uncommitted; WORKLOG 1-3 in
+  contracts/acom/social-proof).** Next homepage block, built from the smallest piece up. Stage 1
+  evidence (design 4 widths, live Milo carousel-c2 measured; `scripts/read-milo-social-proof.mjs`),
+  1b teardown (new contracts carousel, testimonial-slide, dot-pagination; block defs), stage 2
+  build: `src/blocks/social-proof`, a drop-in for carousel-c2 (SWAPS). 22 `--acom-carousel-*`
+  tokens, `type-title-2-*` and a typography title-2 role. JS 3,176 / 4,758 B, CSS 1,540 / 2,180 B
+  gzip for Milo. npm test 85/85, composition and derive checks clean; story matches the test page.
+  Our rich-content now skips a table marked `data-acom-built` (the carousel builds its slides'
+  copy), so the two ship together. Tooling: a `planned` field lets a teardown write an atom or
+  molecule contract before code exists (build-atoms and derive-contracts skip it).
+  **Stage 3 overlays done** (WORKLOG 4, `scripts/overlay-social-proof.mjs`): design 19/22, 22/22,
+  22/22, 15/16 at 1920/1440/1024/375, everything else named; board chapter 10, section 16976:200159.
+  Fixed: `cta-solid` now carries `cta`'s 14 label and 24 padding (hero's solid buttons too), and the
+  quote's opening mark hangs. **Stage 4 motion done in code** (WORKLOG 5, `scripts/check-social-proof-motion.mjs`): slide, spread
+  and arrows within 0.01 of Milo; copy KNOWN (taller box); reduced motion holds. **Next:** the motion
+  in Figma, then stage 5 speed. dot-pagination stays `planned` (dots built inside the carousel).
+
 - **Category router on the live page (2026-12-05, uncommitted; WORKLOG 23, FINDINGS 2026-12-05).**
   The live swap now swaps the category router too (it had only ever swapped the hero; arm
   `ours-hero` / `--hero-only` keep Milo's). Two live-only bugs fixed: heading hidden under Milo's
@@ -338,6 +355,10 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Open threads
 
+- Social Proof calls waiting on others: slide width (Will, C2-13), slide height at 1024 (Will or
+  design), quote size on phones (design: the 375 frame shows 56 and a "cc" placeholder), arrow
+  offset and copy width at 1920 (design). Built to the design's values meanwhile.
+
 - Live-page swap (`scorecard/live-swap.mjs --as-authored`, FINDINGS 2026-12-03): ours reads MAS fields and takes the promotion like Milo's. On the live page the blocks can't be told apart (every gap inside the noise; summary `compare` tests it). The one real gain is the page-head preload hint on phones (−409 ms). LCP fixed 2026-12-03: full-screen images are background to Chrome, so the viewport is 0.1 px short (`--acom-rm-lcp-offset`, as Milo's MWPW-215812); confirmed by a 15-load rerun: LCP is the hero IMG in all 60 loads, no measurable gap to Milo's. Open: Korea free-trial rule and MEP preview clone event (need Milo utils). `context/milo` was pinned to 2026-10-13; since 2026-12-03 it is Milo main (see Decisions).
 
 - Scorecard dashboard (`apps/scorecard`) is not on the Pages/PR preview site yet; add it to `pr-preview.yml` with `SCORECARD_BASE_PATH` when the owner is ready to push.
@@ -372,6 +393,12 @@ Spectrum token it points at. On a page, load it after each atom's
 - Can Spectrum 2's `card` be the frame for the media card and news item?
 
 ## Decisions
+
+- 2026-12-08 (owner: "yes, yes, yes"): the carousel stays generic (any slides, reusable for the
+  Offer page); the testimonial slide is its own molecule, built by the carousel, not a
+  rich-content quote shape; the arrows get the design's glass blur (not drawn yet: the white fill
+  hides it, noted in the pieces). Why: one carousel for every block that needs one, and slide copy
+  owned by one contract.
 
 - 2026-12-04 (owner): the rounded white panel every section below the hero sits in is ours, one
   shared page piece (CSS only, in the shared sheet), not part of any block and not Milo's values.

@@ -42,6 +42,9 @@ async function handBack(block) {
 }
 
 export default function init(block) {
+  // Another of our blocks already built this table (the social proof carousel builds its slides'):
+  // leave it alone.
+  if (block.dataset.acomBuilt) return block;
   if (!isHeading(block)) return handBack(block);
   const cell = block.firstElementChild.firstElementChild;
   const { eyebrow, heading, body } = readHeading(cell);

@@ -24,6 +24,12 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-08: `adobe.com/Blocks/Social Proof`** (Content only, Live adobe.com, Phone). The story
+  builds each slide's `.section-background` as Milo's loader does, then runs our carousel. It
+  reuses What's New's scoped Milo stylesheet through a new `miloStyle` export (excluded from
+  stories). Matches the Milo test page box for box at 1440, 1024 and 390. Local pictures from
+  `acom/src/blocks/social-proof/fixtures/media` (gitignored), adobe.com otherwise.
+
 - **2026-12-04: the category router's live stories prefer a local copy of the media**
   (`acom/src/blocks/category-router/fixtures/media/`, gitignored; `node scripts/fetch-category-router-posters.mjs`
   in acom), falling back to adobe.com as before. Not fetched yet, so check:storybook still refuses
@@ -125,3 +131,5 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 - 2026-12-02: adobe.com atom stories (`stories/dotcom/ProgressBar`, `ActionButton`) set props as data
   attributes (`data-size`, `data-treatment`) to match the new Milo output
   (`docs/decisions/milo-props-as-data-attributes.md`). `check:storybook` 9/9.
+
+- 2026-12-08: the PR preview's homepage panel was see-through. Vite 8's CSS minifier (Lightning CSS) lowered every `light-dark()` into a fallback our pages never switch on, so those colors came out invalid. Fixed with `build.cssTarget` in `.storybook/main.js` (Chrome/Edge 123, Firefox 120, Safari 17.5). Dev was never affected; only built Storybook.

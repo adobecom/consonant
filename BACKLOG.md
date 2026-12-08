@@ -10,6 +10,8 @@ that come up along the way.
 
 ## Now
 
+- [ ] C2-14 feature: Tech-debt ledger for what we find in Milo and Figma (not our own code): a report generated from every contract's drift entries (81 today, tagged inconsistently: milo, redesign, s2a-figma, both, 22 untagged), grouped by where the debt lives, with owner and how it gets addressed. Needs one consistent 'where' tag on drift first. Will raised it (Dec 8: 'so much is getting pushed as fast as possible'). Part of the March handoff. (Dec 8)
+- [ ] C2-13 feature: One shared layout contract (grid) every block points to: container widths, side padding per breakpoint, columns and gutters, section spacing; aligned with Will's grid and signed by him. For now each block keeps its own layout section (router marquee, category router, What's New, rich-content all list per-width numbers, sign-off pending); those become checks against the shared one. No grid tokens today (Milo's 8.333% is a literal). (Dec 8)
 
 ## Soon
 

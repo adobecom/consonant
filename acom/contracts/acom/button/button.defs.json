@@ -33,8 +33,8 @@
     },
     {
       "name": "cta-solid",
-      "use": "A solid white fill for the static white button over photos and video.",
-      "evidence": "Redesign hero 8278:188667 'CTA - Secondary' fill #fff at 100%. Live Milo .con-button.fill measured 2026-12-01: background rgb(255, 255, 255).",
+      "use": "A solid white fill for the static white button over photos and video, with cta's label and width (a button carries one treatment).",
+      "evidence": "Redesign hero 8278:188667 'CTA - Secondary' fill #fff at 100%. Live Milo .con-button.fill measured 2026-12-01: background rgb(255, 255, 255). Social Proof overlay 2026-12-08: the solid button had Spectrum's 16/20 label and 16 padding, not the design's 14 and 24 (8473:17270), because cta-solid lacked cta's settings.",
       "props": {
         "variant": "primary",
         "size": "l",
@@ -42,10 +42,17 @@
       },
       "set": {
         "default": {
+          "font-family": "{s2.default-font-family}",
+          "font-size": "{s2.font-size-100}",
+          "line-height": "{s2.line-height-font-size-100}",
+          "padding-inline": "{acom.button-padding-inline}",
           "background-color": "{s2.transparent-static-white-1000}"
         }
       },
       "why": {
+        "font-family": "Spectrum's button names the Spectrum variable font. adobe.com sets buttons in Adobe Clean, which is what our theme makes of Spectrum's default family. As cta.",
+        "font-size": "Spectrum's Large label is 16/20. The redesign and Milo both use 14/18, Spectrum's own font-size-100. As cta.",
+        "padding-inline": "Spectrum's Large padding is 16px. The redesign and Milo both use 24px (--acom-button-padding-inline). As cta.",
         "background-color": "Spectrum's static white fill is white at 85 to 90%, which reads light gray over a dark video. The redesign and Milo use solid white. Hover, focus and pressed stay Spectrum's."
       },
       "a11y": [
@@ -54,6 +61,7 @@
     }
   ],
   "usedBy": [
-    "acom.router-marquee"
+    "acom.router-marquee",
+    "acom.testimonial-slide"
   ]
 }
