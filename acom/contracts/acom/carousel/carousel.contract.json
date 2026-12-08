@@ -111,7 +111,8 @@
             "flex": "0 0 var(--acom-sp-w)",
             "margin": "0",
             "padding": "0",
-            "overflow": "clip"
+            "overflow": "clip",
+            "contain": "paint"
           }
         },
         "arrows": {
@@ -189,11 +190,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:d35663ec677765ca05c1b4589a6a5c58314f2161292a6f7d4a9b695e419e70c8",
+    "canonicalRevision": "sha256:a17936de3124388a6e8a3c2df44a34aeab66a2b71b4e27a8844777b05733ee0e",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:2134e671b58d99b3549681d2750535d24c8cf495cec7d01ea64bc1d9a4f4b1e6"
+      "revision": "sha256:a293c5119d0458e9b9f5981e80bc90506303b6f9917fd318355ed15487dda62a"
     }
   }
 }
