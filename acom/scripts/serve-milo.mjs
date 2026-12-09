@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = join(PKG, '..');
 const ROUTES = [
-  ['/libs/', join(ROOT, 'context/milo/libs/')],
+  // MILO_LIBS: another Milo checkout's libs (a branch laid out by export-to-milo.mjs).
+  ['/libs/', process.env.MILO_LIBS ?? join(ROOT, 'context/milo/libs/')],
   ['/blocks/', join(PKG, 'milo/blocks/')],
   ['/styles/', join(PKG, 'milo/styles/')],
   ['/fixtures/', join(PKG, 'src/blocks/router-marquee/fixtures/')],

@@ -81,7 +81,18 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
-- **News and Products finished on the board and in the design file (2026-12-09, C2-38, uncommitted):**
+- **A Milo branch of the six blocks, local (2026-12-09, uncommitted):** `scripts/export-to-milo.mjs`
+  lays `milo/` into a Milo checkout as three steps (add, register, swap); `serve-milo.mjs` takes
+  `MILO_LIBS` to serve another checkout. Clone at `~/Desktop/milo-acom-poc`, branch `acom-s2-poc`.
+  Not pushed. Detail in `context/HANDOFF.md`.
+
+- **For Milo engineers (2026-12-09, pushed `83287994`):** `docs/build-a-block.md` says what a Milo
+  page loads (one script and one stylesheet per block; atoms folded in at build; the shared sheet
+  rides in the hero's CSS), shows a block's code, the six steps, and what is not done. Written
+  after a first walkthrough with an Express developer whose worry was a file per component. On the
+  board: card 17007:199273 in "Start here". Open: how the files would land in Milo itself.
+
+- **News and Products finished on the board and in the design file (2026-12-09, C2-38, pushed `83287994`):**
   `acom/ProductCard` 0.1.0 (17001:198544), Products frames at four widths in 12.2, 619 of 624
   within 1px of the code (the five: S2's button, 140 in Figma, 142 in the browser). Overlay pictures
   in 11.3 and 12.3, recordings (ours beside Milo's) in 11.4 and 12.4. New

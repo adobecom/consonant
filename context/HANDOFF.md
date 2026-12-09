@@ -9,11 +9,50 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Transcripts in the repo (December 9, uncommitted):** `acom/docs/videos/` has one page per video
+  (1 walkthrough, 2 progress, 3 contracts, 4 testing in Milo, 5 build a block) and a README index,
+  generated from each video's `script.json` and deck headings in `context/private/`. Links work
+  only after a push. The build-a-block video was revised the same afternoon (3:11): step 1 is
+  "generated", step 2 is "an agent drafts the contract, you answer the questions". Video 3 still
+  calls the judgment file hand-written; the two should be reconciled.
+- **Video "Build a block for Milo" (December 9):** 2:49, 8 scenes, News start to finish, the by-hand
+  path with one card saying the design can be read by hand or by a tool. At
+  `context/private/acom-build/video/out/acom-build-a-block-2026-12-09.mp4`. Not on the board yet;
+  owner has not reviewed it. Decided with the owner's question open: one video, not a second
+  "with the Figma console MCP" version (only step 1 differs; that one would be for designers).
+- **Video for Milo engineers, "How we test this in Milo, without a Milo PR" (December 9):** 3 min,
+  8 scenes, at `context/private/acom-testing/video/out/acom-testing-2026-12-09.mp4` (private,
+  gitignored; kit copied from the contracts video). Covers the three tests (local loader pages, the
+  live swap, the local Milo branch), why not a PR, limits, and Milo's `externalLibs` setting as a
+  place it could plug in (read in `getBlockData`, not tried). Owner has not reviewed it yet.
+  On the board: "Start here" `16741:202497`, video frame `17020:199293` (1026 wide, right of video 2),
+  label `17020:199294`, caption `17020:199295`; the three older labels now read "of 4".
+- **Milo branch, local only (December 9, late afternoon, uncommitted here):** so Milo engineers can
+  read the code in Milo's own layout without a PR. A separate clone at
+  `~/Desktop/milo-acom-poc` (not `context/milo`), branch `acom-s2-poc` on Milo main `8128ea41b`,
+  three commits made by the new `acom/scripts/export-to-milo.mjs --to=<checkout> --step=add|register|swap`:
+  1/3 adds our seven block folders and `libs/c2/styles/acom-shared.css` (15 files, nothing of
+  Milo's changed); 2/3 adds seven names to `C2_BLOCKS` in `libs/utils/utils.js`; 3/3, demo only,
+  answers six of Milo's blocks with ours (the hero is not swapped: the live hero fills from MAS,
+  ours does not). Checked: Milo's own test pages (`harness/milo/*-milo.html`) served from that
+  branch (`MILO_LIBS=<checkout>/libs/ `, new in `serve-milo.mjs`) get our blocks, no new page
+  errors; not compared by picture. **Not pushed anywhere**; the clone's push address is disabled
+  on purpose. Next is the owner's: fork Milo, install AEM Code Sync on the fork, push the branch
+  there, then try the homepage preview with `?milolibs=acom-s2-poc--milo--<account>` (that form is
+  not yet confirmed on the homepage site).
+- **Where it stands, December 9, afternoon:** everything below is committed and pushed as
+  `83287994` on `acom/router-marquee` (not `token-pipeline.png`, not `context/milo`). The page for
+  Megan is live at `acom/docs/build-a-block.md` on that branch, and the board's "Start here" has a
+  new card for it, "Build a block for Milo with this" (17007:199273), under the contracts links
+  card. A note for Mariah asking her to send the page to Megan was put on the owner's clipboard;
+  whether it was sent is not known here. Uncommitted: this file and `acom/STATUS.md`.
+  **Pick up:** the second call with Megan (middle of next week); how the files would land in Milo
+  itself is still nobody's written decision; the progress video's Products line is stale.
 - **Then, December 9 (same session):** the owner shared the transcript of a first one-on-one
   walkthrough with Megan (Express developer, earlier Bacom). Her worry: a file per component means
   extra requests. Written for her: `acom/docs/build-a-block.md` (what a Milo page loads, a block's
   code, the steps, what changes in Milo, what is measured, what is not done), linked from
-  `acom/README.md`. Uncommitted, so its GitHub link does not work until pushed. A second call with
+  `acom/README.md`. A second call with
   her is planned for the middle of next week. Not decided anywhere: how these files would land in
   Milo itself.
 - **Latest, December 9, 2026, midday (Claude Code, Fable 5.2), uncommitted:** C2-38 done. Products
