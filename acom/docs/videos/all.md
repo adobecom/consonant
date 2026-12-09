@@ -8,7 +8,7 @@ Numbers were right on the date shown; a later video supersedes an earlier one wh
 
 # Video 1: The walkthrough: the router marquee, end to end
 
-Video 1 of 5 (10:48, December 3, 2026). The video is on the board under "Start here".
+Video 1 of 5 (10:48, December 3, 2026).
 
 ### The router marquee, rebuilt on Spectrum 2
 
@@ -114,7 +114,7 @@ So, where this goes next. It's one block. The next step is proving the pipeline 
 
 # Video 2: Progress: all six blocks, the whole homepage
 
-Video 2 of 5 (7:50, December 9, 2026). The video is on the board under "Start here".
+Video 2 of 5 (7:50, December 9, 2026).
 
 ### The homepage rebuild: where it stands
 
@@ -196,7 +196,7 @@ What's next. First, finish proving the homepage: light and dark, and a full-page
 
 # Video 3: Deep dive: how the contracts work
 
-Video 3 of 5 (8:39, December 9, 2026). The video is on the board under "Start here".
+Video 3 of 5 (8:39, December 9, 2026).
 
 ### The contracts: how the homepage is built
 
@@ -278,11 +278,15 @@ So, what's next for the contracts. Get a second person to review them, starting 
 
 # Video 4: How we test this in Milo, without a Milo PR
 
-Video 4 of 5 (3:01, December 9, 2026). The video is on the board under "Start here".
+Video 4 of 5 (3:33, December 9, 2026).
 
 ### How we test this in Milo, without a Milo PR
 
 How we test the Spectrum 2 blocks inside Milo, without a pull request on Milo. What we run, why, and why it holds.
+
+### What this is for
+
+First, what this is for. There are two goals. One: adobe.com on one shared system, Spectrum 2, so every page uses the same tokens and parts. Two: contracts, so drift can be measured. A contract is the written record for one block: what the design draws, what Milo's block does today, and what Spectrum already ships. The build checks the code against it. Blocks stay Milo blocks. And this is a proof on the homepage, not a decision.
 
 ### Milo finds a block by its name
 
@@ -316,11 +320,15 @@ Where it could plug in. Milo's loader already has a setting called external libs
 
 # Video 5: Build a block for Milo
 
-Video 5 of 5 (3:11, December 9, 2026). The video is on the board under "Start here".
+Video 5 of 5 (3:47, December 9, 2026).
 
 ### Build a block for Milo
 
 How to build a block for Milo with this system. We'll follow News, the smallest block: what is generated, what you decide, and the two files that come out.
+
+### What this is for
+
+First, what this is for. There are two goals. One: adobe.com on one shared system, Spectrum 2, so every page uses the same tokens and parts. Two: contracts, so drift can be measured. A contract is the written record for one block: what the design draws, what Milo's block does today, and what Spectrum already ships. The build checks the code against it. Blocks stay Milo blocks. And this is a proof on the homepage, not a decision.
 
 ### One script, one stylesheet. Same as today.
 

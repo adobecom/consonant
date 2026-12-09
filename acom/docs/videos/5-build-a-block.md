@@ -1,10 +1,14 @@
 # Build a block for Milo
 
-Transcript of video 5 of 5 (3:11, December 9, 2026). The video is on the board under "Start here". [All transcripts](README.md).
+Transcript of video 5 of 5 (3:47, December 9, 2026). The video is on the board under "Start here". [All transcripts](README.md).
 
 ## Build a block for Milo
 
 How to build a block for Milo with this system. We'll follow News, the smallest block: what is generated, what you decide, and the two files that come out.
+
+## What this is for
+
+First, what this is for. There are two goals. One: adobe.com on one shared system, Spectrum 2, so every page uses the same tokens and parts. Two: contracts, so drift can be measured. A contract is the written record for one block: what the design draws, what Milo's block does today, and what Spectrum already ships. The build checks the code against it. Blocks stay Milo blocks. And this is a proof on the homepage, not a decision.
 
 ## One script, one stylesheet. Same as today.
 

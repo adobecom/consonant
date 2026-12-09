@@ -1,10 +1,14 @@
 # How we test this in Milo, without a Milo PR
 
-Transcript of video 4 of 5 (3:01, December 9, 2026). The video is on the board under "Start here". [All transcripts](README.md).
+Transcript of video 4 of 5 (3:33, December 9, 2026). The video is on the board under "Start here". [All transcripts](README.md).
 
 ## How we test this in Milo, without a Milo PR
 
 How we test the Spectrum 2 blocks inside Milo, without a pull request on Milo. What we run, why, and why it holds.
+
+## What this is for
+
+First, what this is for. There are two goals. One: adobe.com on one shared system, Spectrum 2, so every page uses the same tokens and parts. Two: contracts, so drift can be measured. A contract is the written record for one block: what the design draws, what Milo's block does today, and what Spectrum already ships. The build checks the code against it. Blocks stay Milo blocks. And this is a proof on the homepage, not a decision.
 
 ## Milo finds a block by its name
 
