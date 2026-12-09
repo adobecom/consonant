@@ -40,14 +40,14 @@ the reason. Update it when a phase closes or the order changes.
 Dates are targets; the holidays (Dec 24 to Jan 1) are assumed half speed.
 
 ### Phase 0: close the homepage (by Fri Dec 11, the Milo walkthrough)
-1. Products board chapter 12 (C2-34).
+1. Products board chapter 12 (C2-34). Done Dec 9; the Figma rebuild of the card is C2-38.
 2. Commit the Products work (owner says when).
 3. Friday asks: a field experiment (C2-16), who runs the gate after March 5 (C2-30), how a change
    reaches Milo (C2-33).
 
 ### Phase 1: does the homepage hold up? (Dec 9 to Dec 18)
 The cheap, high-risk checks first: each could change what "works" means.
-1. Whole-page CSS tally (C2-17). 10 minutes.
+1. Whole-page CSS tally (C2-17). Done Dec 9: +0.4 KB of 108 KB with all six ours; holds.
 2. Safari and Firefox look pass on all six blocks (C2-27). Half a day; fixes after.
 3. Live full-page scroll (C2-18). Half a day plus a 2-hour run.
 4. Light and dark wired and proven (C2-19). One day, plus design's call on fixed colors.

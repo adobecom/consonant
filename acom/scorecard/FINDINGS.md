@@ -5,6 +5,26 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-09 · Whole-page CSS with all six blocks ours: 0.4 KB more than Milo's, of 108 KB
+
+`node scorecard/ledger.mjs`, which now swaps News and Products too (all six blocks and
+rich-content). One load per width on the live homepage, real Chrome, gzip sizes. Backlog C2-17.
+
+- The page's CSS is 108.3 KB with our blocks and 107.9 KB with Milo's on desktop (108.1 vs 107.7
+  on phones): 0.4 KB more, about 0.4%.
+- The seven block files together: ours 15.1 KB, Milo's 14.7 KB. Ours carries the shared Spectrum 2
+  sheet inside the hero's file (6.5 KB against Milo's 2.4); the other six are 1.3 KB lighter in
+  total, mostly rich-content (0.9 KB against 4.5).
+- Our files are used more: 65 to 89% of each file's rules on desktop against Milo's 8 to 79%;
+  the whole page uses 15% of its CSS with ours and 13% with Milo's.
+- Most of the page's CSS is neither's blocks: Adobe's assistant 50.3 KB (0% used on load), other
+  Milo blocks 15.9 KB, Milo's site-wide sheet 11.7 KB, the messaging client 8.8 KB.
+- With our blocks the page stops using 11 of Milo's site-wide rules (3.8 KB raw): headings,
+  `.body-md`, `.eyebrow`, `.action-area`, `.con-button`, `.parallax-scale-down`, `.dark`. Candidates
+  only once every page is ours; removing them is the platform team's call.
+- Also seen: the page no longer reads Milo's `.dark` rule with our blocks, which fits C2-19 (dark
+  sections are fixed colors in ours, not a theme switch).
+
 ## 2026-12-08 (night) · Social Proof: no measurable speed cost; all four blocks ours
 
 Social Proof is a drop-in for carousel-c2 (the testimonials). Live homepage, 60 loads per arm per

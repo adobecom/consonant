@@ -105,11 +105,10 @@ Spectrum token it points at. On a page, load it after each atom's
   phone grid padding, hero copy top to the design (d-pc-hero-top, Will), story/test-page tie. New
   call d-pc-arrow-icon (design). **Motion done (WORKLOG 6):** 577/577 against Milo
   (`check-products-motion.mjs`, in check:all). **Speed done (WORKLOG 7–8):** lab no cost (glass free
-  on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Next: board 12
-  (C2-34). **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
+  on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Board chapter 12 done (16995:198181; WORKLOG 9); the Figma rebuild of the card is C2-38. **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
   backlog C2-16 to C2-37. Found: light/dark not wired (Milo's `.dark` doesn't set `color-scheme`;
-  C2-19); checks are Chrome only (C2-27); whole-page CSS tally and live full-page scroll not yet run
-  with all six blocks (C2-17, C2-18).
+  C2-19); checks are Chrome only (C2-27); live full-page scroll not yet run with all six blocks (C2-18). Whole-page CSS tally
+  done (C2-17): +0.4 KB of 108 KB with all six ours.
 
 - **Progress video (2026-12-08):** `context/private/acom-progress/video/` (gitignored), 14 scenes:
   `python3 assemble.py` then `node render.mjs voice|stills|video` from `acom/`. 17 scenes, 6:44; on the board in "Start here" (frame 16983:198178, below the first video; everything below moved down 1414).

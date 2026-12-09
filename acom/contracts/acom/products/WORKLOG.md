@@ -302,3 +302,19 @@ rich-content, our six blocks show no measurable speed cost against Milo's own bl
 adobe.com homepage, phone and desktop (60 loads each, lab conditions).
 
 **Next:** board chapter 12 (stage 6), with the Figma overlays; then handoff.
+
+## 9. Whole-page CSS and board chapter 12 (2026-12-09)
+
+- **Whole-page CSS (C2-17):** `scorecard/ledger.mjs` now swaps News and Products too. With all six
+  blocks ours the page's CSS is 108.3 KB against 107.9 KB with Milo's (gzip, desktop; phone 108.1
+  against 107.7): 0.4 KB more. Our seven block files 15.1 KB against 14.7. FINDINGS 2026-12-09.
+- **Board chapter 12** (page 16660:210055, below chapter 11, from y 115832): header 16995:198181;
+  12.1 built 16995:198188; 12.2 design file 16995:198209 (says not rebuilt in the design file yet);
+  12.3 against the design 16995:198230; 12.4 motion 16995:198251; 12.5 speed 16995:198272 (lab, the
+  glass, live, whole page, claim); 12.6 decisions 16995:198296 (six calls, plus Safari/Firefox and
+  light/dark as still to prove). Cloned from chapter 11; every section checked by screenshot.
+- **Cover card** (16751:202545) rewritten for six blocks, 22 checks, the 0.4 KB, what is not yet
+  proven, 33 open calls, and the plan to March 5. Chapter 9's trade-offs note (16949:199683/4) now
+  says 0.4 KB heavier with all six blocks (it was 2.5 with three).
+- **Not on the board yet:** the Figma rebuild (acom/ProductCard, the section at four widths), the
+  design-tool overlays, a motion recording, and the plan's 15 gaps as their own card.

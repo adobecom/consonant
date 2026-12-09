@@ -19,8 +19,7 @@ write, keep the other session's entries, and add your own.
   P0 to P4) and the backlog grew to 27 open items, C2-16 to C2-37, each tagged with its phase.
   Found: light and dark is not wired (Milo's `.dark` doesn't set `color-scheme`, so S2's theme colors
   stay light in a dark section; our dark blocks use fixed white/black) = C2-19. Every check is Chrome
-  only = C2-27. **Pick up:** C2-17 (whole-page CSS tally, ready, 10 minutes), then Products board
-  chapter 12 (C2-34, needs the s2a-toolkit plugin open), then the rest of P1. Friday asks are in the
+  only = C2-27. Committed and pushed `3ee5807d`. Then C2-17 done (uncommitted): whole-page CSS +0.4 KB of 108 KB with all six ours (FINDINGS 2026-12-09; ledger.mjs swaps all six). Board chapter 12 built (16995:198181, 12.1–12.6), cover card and chapter 9 note updated (WORKLOG 9, uncommitted). **Pick up:** C2-27 (Safari and Firefox look pass), then the rest of P1; C2-38 is the Figma rebuild of the product card. Friday asks are in the
   plan (field experiment, who runs the gate, release path). Owner calls: d-pc-shapes, d-news-budget,
   d-pc-arrow-icon (design), d-pc-hero-top (Will); theme swapping per section only or also the
   visitor's OS setting. Away runs need a commit first. Leave `token-pipeline.png` and `context/milo`

@@ -24,7 +24,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { BEACONS, CR_CSS, CR_FILES, CR_FRAGMENT, CR_SHIM, OUR_CSS, PROMO, RC_CSS, RC_FILES, RC_JS, SP_CSS, SP_FILES, SP_JS, WN_CSS, WN_FILES, WN_JS, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
+import { BEACONS, CR_CSS, CR_FILES, CR_FRAGMENT, CR_SHIM, OUR_CSS, PROMO, NEWS_CSS, NEWS_FILES, NEWS_JS, PC_CSS, PC_FILES, PC_JS, RC_CSS, RC_FILES, RC_JS, SP_CSS, SP_FILES, SP_JS, WN_CSS, WN_FILES, WN_JS, SHARED_CSS, SHARED_PATH, SHIM, URL_HOME, VIEWPORTS, replaceBlock, resolveContent, withShared } from './live-swap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'generated/scorecard');
@@ -43,6 +43,8 @@ export function owner(url) {
   if (/\/libs\/c2\/blocks\/base-card\//.test(url)) return "What's New block";
   if (/\/libs\/c2\/blocks\/rich-content\/rich-content\.css$/.test(url)) return 'rich-content block';
   if (/\/libs\/c2\/blocks\/carousel-c2\//.test(url)) return 'Social Proof block';
+  if (/\/libs\/c2\/blocks\/news\//.test(url)) return 'News block';
+  if (/\/libs\/c2\/blocks\/explore-card\//.test(url)) return 'Products block';
   if (/\/libs\/(c2\/)?blocks\//.test(url)) return 'other Milo blocks';
   if (/\/libs\//.test(url)) return 'other Milo';
   if (/cdn\.prod\.assistant\.adobe\.com/.test(url)) return 'Adobe assistant (not Milo)';
@@ -103,6 +105,9 @@ async function load(browser, arm, vpName, content) {
       if (WN_FILES.test(url)) return body(WN_JS, WN_CSS);
       if (RC_FILES.test(url)) return body(RC_JS, RC_CSS);
       if (SP_FILES.test(url)) return body(SP_JS, SP_CSS);
+      // News and Products too (from 2026-12-09): all six blocks ours.
+      if (NEWS_FILES.test(url)) return body(NEWS_JS, NEWS_CSS);
+      if (PC_FILES.test(url)) return body(PC_JS, PC_CSS);
     }
     return route.continue();
   });
