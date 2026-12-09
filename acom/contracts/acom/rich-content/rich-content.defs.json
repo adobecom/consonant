@@ -14,8 +14,8 @@
   "drop-in": {
     "replaces": "rich-content",
     "authored-as": "Milo's tables, unchanged",
-    "ours": "the section heading: one row, one cell, optional eyebrow p, then an h1 or h2, then one or more p, nothing else; no dark or hero class",
-    "fallback": "any other shape (a quote, a button, media, jump links, a mas field, dark, hero): our code loads Milo's own rich-content.js and .css for that block and hands it over. Nothing on any page changes until we build that shape."
+    "ours": "Two shapes. The section heading: one row, one cell, optional eyebrow p, then an h1 or h2, then one or more p, nothing else. The dark hero (from 2026-12-08, Products): 'rich-content center dark hero', one row, one cell, an h1-h3, text p's, then one button p (em > a outline, strong > a solid).",
+    "fallback": "any other shape (a quote, media, jump links, a mas field, a hero that isn't dark or has more than one button): our code loads Milo's own rich-content.js and .css for that block and hands it over."
   },
   "composition": [
     {
@@ -35,6 +35,12 @@
       "treatment": "internal",
       "role": "body-lg",
       "note": "gray-900 (design content/body-strong); up to 680 wide, Milo's limit, for now (d-rc-body-width; the design draws 791 and 736)"
+    },
+    {
+      "name": "button",
+      "treatment": "contract",
+      "id": "acom.button",
+      "note": "the dark hero's only: one Large white button, outline (em) or solid (strong), the cta treatment"
     }
   ],
   "s2Fit": {
@@ -74,7 +80,20 @@
   },
   "code": {
     "where": "acom/src/blocks/rich-content/rich-content.{js,css}",
-    "built": "acom/generated/blocks/rich-content/ and acom/milo/blocks/acom-rich-content/"
+    "built": "acom/generated/blocks/rich-content/ and acom/milo/blocks/acom-rich-content/",
+    "atoms": {
+      "why": "What this block sets on each atom: the dark hero's button (one outline or solid white Large button, the cta treatment).",
+      "button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]",
+        "[data-variant=\"primary\"]",
+        "[data-fill-style]"
+      ],
+      "overrides": [
+        "[data-treatment=\"cta\"]",
+        "[data-treatment=\"cta-solid\"]"
+      ]
+    }
   },
   "evidence": {
     "design": "the two headings as built and overlaid within 1px inside the category router (2026-12-04) and What's New (2026-12-06): git c8e8701a, category-router.css .acom-cr-intro and whats-new.css .acom-wn-intro, tokens category-intro-* and whats-new-heading-width, -intro-body-width, -content-strong, -subtle-opacity",
@@ -100,6 +119,16 @@
       "part": "acom-rc-body",
       "what": "The paragraph(s) under it",
       "type-role": "body-lg"
+    },
+    {
+      "part": "acom-rc-hero",
+      "what": "The dark hero: its section's height (640, 1040 from 1024) and the overlay on the section's picture; the garage-door reveal is Milo's page styles, on the .foreground and .content classes the hero keeps as hooks",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-rc-cta",
+      "what": "The hero's button: acom.button, Large, static white, cta treatment; 40 below the line (design)",
+      "source": "redesign"
     }
   ],
   "figma": {

@@ -4,7 +4,7 @@
 // screen in 12px steps, one frame each, and reads Chrome's own counters (style, layout, all
 // main-thread work) and the frame times. Hover: the pointer rests on each card in turn, then leaves.
 // Medians of --runs (default 5). Phone runs at 4x slower CPU. Lab numbers on this machine, not field data.
-//   node scripts/measure-block.mjs --slug=category-router|whats-new|social-proof|news [--runs=5] [--no-video]
+//   node scripts/measure-block.mjs --slug=category-router|whats-new|social-proof|news|products [--runs=5] [--no-video]
 // --no-video: video files refused in both arms, to separate playing video from the block's own work.
 // Was measure-category-router.mjs until What's New, the third block (2026-12-07).
 import { chromium } from 'playwright';
@@ -13,6 +13,12 @@ import { start } from './serve-milo.mjs';
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const runs = Number(arg('runs') ?? 5);
 const NO_VIDEO = process.argv.includes('--no-video');
+// --css=<file>: a sheet added to our arm only, to test one cause at a time (e.g. the glass off).
+const EXTRA_CSS = arg('css');
+// --script=<file>: a script run in our arm only, after the block is built (same purpose).
+const EXTRA_JS = arg('script');
+// --arm=milo: add --css / --script to Milo's arm instead of ours.
+const EXTRA_ARM = arg('arm') ?? 'ours';
 // Per block: the page, the cards (hovered in turn), and what spans the block (scrolled through).
 // What's New is four blocks in three sections on both pages (ours a drop-in for base-card), so its
 // span runs from rich-content to the last card.
@@ -35,15 +41,24 @@ const BLOCKS = {
     ours: { file: 'news.html', card: '.acom-news-link', span: '.news' },
     milo: { file: 'news-milo.html', card: '.news-item-link a', span: '.news' },
   },
+  // Products: the dark hero and the nine cards (garage door and stagger are Milo's page styles,
+  // on both). Hover rests on each card: its picture fades in, in both.
+  products: {
+    ours: { file: 'products.html', card: '.acom-product-card', span: '.parallax-garage-door-reveal, .parallax-stagger-ltr' },
+    milo: { file: 'products-milo.html', card: '.explore-card', span: '.parallax-garage-door-reveal, .parallax-stagger-ltr' },
+  },
 };
 const slug = arg('slug');
 if (!BLOCKS[slug]) { console.error(`--slug=${Object.keys(BLOCKS).join('|')}`); process.exit(1); }
 const PAGES = BLOCKS[slug];
+// --span=<selector>: scroll only through this part, in both arms (to find which part costs).
+if (arg('span')) for (const a of Object.values(PAGES)) a.span = decodeURIComponent(arg('span'));
 const VIEWPORTS = { desktop: { width: 1440, height: 900, cpu: 1 }, phone: { width: 390, height: 844, cpu: 4 } };
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 const PORT = 6068;
 const server = await start(PORT);
-const browser = await chromium.launch();
+// --headed: real Chrome with its GPU (headless Chromium draws blur and other filters in software).
+const browser = await chromium.launch(process.argv.includes('--headed') ? { channel: 'chrome', headless: false } : {});
 
 async function once({ file, card: sel, span }, vp) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.width < 768, hasTouch: vp.width < 768 });
@@ -54,6 +69,8 @@ async function once({ file, card: sel, span }, vp) {
   await p.goto(`http://localhost:${PORT}/${file}`);
   // Built, not necessarily visible: a carousel's arrows are hidden on phones.
   await p.locator(sel).first().waitFor({ state: 'attached', timeout: 30000 });
+  if (EXTRA_CSS && file === PAGES[EXTRA_ARM].file) await p.addStyleTag({ path: EXTRA_CSS });
+  if (EXTRA_JS && file === PAGES[EXTRA_ARM].file) await p.addScriptTag({ path: EXTRA_JS });
   await p.waitForTimeout(500);
   await p.evaluate(() => { document.querySelector('main').style.paddingBlock = '150vh'; });
   // No pointer over the page: a card passing under a parked pointer opens, and that is hover's

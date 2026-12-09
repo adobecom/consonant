@@ -16,6 +16,7 @@ const ROUTES = [
   // Each block's fetched media (gitignored): /media/<slug>/<file>.
   ['/media/whats-new/', join(PKG, 'src/blocks/whats-new/fixtures/media/')],
   ['/media/social-proof/', join(PKG, 'src/blocks/social-proof/fixtures/media/')],
+  ['/media/products/', join(PKG, 'src/blocks/products/fixtures/media/')],
   ['/scripts/', join(PKG, 'harness/milo/')],
   ['/', join(PKG, 'harness/milo/')],
 ];
@@ -30,7 +31,7 @@ const byName = (path) => {
 // Drop-ins (C2-6): a page that sets <meta name="acom-libs" content="/swap-libs"> gets Milo's libs as they
 // are, except the blocks we replace, which are answered with ours under Milo's own names. The page
 // keeps Milo's tables; only the code inside the block changes, as it would on adobe.com.
-export const SWAPS = { 'base-card': 'acom-whats-new', 'elastic-carousel': 'acom-category-router', 'rich-content': 'acom-rich-content', 'carousel-c2': 'acom-social-proof', news: 'acom-news' };
+export const SWAPS = { 'base-card': 'acom-whats-new', 'elastic-carousel': 'acom-category-router', 'rich-content': 'acom-rich-content', 'carousel-c2': 'acom-social-proof', news: 'acom-news', 'explore-card': 'acom-products' };
 // A swapped block that hands a shape back to Milo (rich-content's fallback, d-rc-fallback) asks for
 // its own file with ?acom-fallback: that request gets Milo's original.
 function swapped(path, fallback = false) {

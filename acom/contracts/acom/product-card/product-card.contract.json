@@ -1,0 +1,202 @@
+{
+  "id": "acom.product-card",
+  "name": "Product card",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One product: its app icon at the top, its name and one line at the foot, the whole card one link. On a dark section. Milo's explore-card, as a drop-in: the author's table is unchanged. Composed of its own parts. Derived from contracts/acom/product-card/product-card.defs.json; every value is read from src/blocks/products/products.css.",
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon: the author's picture (an SVG) in the card's first paragraph.",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Icon"
+        },
+        "code": {
+          "prop": "the row's picture"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The product's name: the author's heading, kept at its level (h3 on the homepage).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "the row's heading"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "description": "One line about the product.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Body"
+        },
+        "code": {
+          "prop": "the row's paragraph"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card goes: the author's link.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "the row's link"
+        }
+      }
+    },
+    {
+      "name": "background",
+      "type": "text",
+      "description": "The picture Milo fades in on hover (optional).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "the row's background picture"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The card; its width belongs to the grid. Code: .acom-product-card.",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "min-block-size": "{acom.product.card.height}",
+        "border-radius": "{acom.product.card.radius}",
+        "background": "{acom.surface.glass}",
+        "color": "{acom.product.card.content}"
+      },
+      "literals": {
+        "position": "relative",
+        "overflow": "clip",
+        "backdrop-filter": "blur(var(--acom-surface-glass-blur))"
+      },
+      "tokensByProp": [
+        {
+          "prop": "breakpoint",
+          "map": {
+            "tablet": {
+              "min-block-size": "{acom.product.card.height.tablet}"
+            },
+            "mobile": {
+              "--acom-product-card-pad": "{acom.product.card.pad.phone}",
+              "min-block-size": "{acom.product.card.height.phone}"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "link": {
+          "description": "The whole card: icon, title, body Code: .acom-product-card-link.",
+          "element": "a",
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          },
+          "literals": {
+            "position": "relative",
+            "flex": "1",
+            "padding": "var(--acom-product-card-pad)",
+            "border-radius": "inherit",
+            "color": "inherit",
+            "text-decoration": "none"
+          }
+        },
+        "icon": {
+          "description": "The app icon, decorative Code: .acom-product-card-icon.",
+          "element": "img",
+          "tokens": {
+            "inline-size": "{acom.product.card.icon}",
+            "block-size": "{acom.product.card.icon}"
+          }
+        },
+        "title": {
+          "description": "The author's heading Code: .acom-product-card-title.",
+          "element": "h3",
+          "tokens": {
+            "letter-spacing": "{acom.type.heading.5.tracking}"
+          },
+          "literals": {
+            "font": "var(--acom-type-heading-5-weight) var(--acom-type-heading-5-size)/var(--acom-type-heading-5-line) var(--acom-type-heading-5-family)"
+          }
+        },
+        "body": {
+          "description": "One line Code: .acom-product-card-body.",
+          "element": "p",
+          "tokens": {
+            "opacity": "{acom.product.card.subtle.opacity}"
+          },
+          "literals": {
+            "font": "var(--acom-type-body-md-weight) var(--acom-type-body-md-size)/var(--acom-type-body-md-line) var(--acom-type-body-md-family)"
+          }
+        },
+        "background": {
+          "description": "Behind the copy; hidden until hover Code: .acom-product-card-background.",
+          "element": "picture",
+          "literals": {
+            "position": "absolute",
+            "inset": "0",
+            "opacity": "0"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order.",
+    "notes": "The link's name is its visible text (WCAG 2.5.3); the icon and the picture are decorative (empty alt). White text on the dark section and on the picture: contrast over the picture checked by hand (axe can't read text on a photo)."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/products/products.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:a3699e2c91e0aa40409953d2cace1cb534bb09ab7a878c224de14405514372d0",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:059d68c32f38f3f4fffd5bcee830a9acb7af76958d7ee7f85b9c850398ae060c"
+    }
+  }
+}

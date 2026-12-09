@@ -1,30 +1,32 @@
 {
   "slug": "rich-content",
-  "atoms": [],
+  "atoms": [
+    "button"
+  ],
   "milo": {
     "name": "acom-rich-content",
-    "js-gzip-bytes": 1070,
-    "css-gzip-bytes": 519,
-    "css-gzip-bytes-one-file": 1050,
-    "css-gzip-bytes-untrimmed": 3598,
+    "js-gzip-bytes": 2059,
+    "css-gzip-bytes": 938,
+    "css-gzip-bytes-one-file": 2442,
+    "css-gzip-bytes-untrimmed": 6588,
     "requests": 2,
     "trimmed": {
-      "selectors": 22,
-      "rules": 12,
-      "properties": 235
+      "selectors": 164,
+      "rules": 89,
+      "properties": 284
     }
   },
   "size": {
-    "js-gzip-bytes": 914,
-    "css-gzip-bytes": 422
+    "js-gzip-bytes": 1424,
+    "css-gzip-bytes": 765
   },
   "budget": {
     "js-gzip-bytes": 3033,
     "css-gzip-bytes": 4628
   },
   "withAtoms": {
-    "js-gzip-bytes": 914,
-    "css-gzip-bytes": 547
+    "js-gzip-bytes": 2658,
+    "css-gzip-bytes": 4188
   },
   "unmeasured": [],
   "own-pieces-without-proof": [],

@@ -36,6 +36,12 @@
       "value": "5000ms",
       "reason": "How long each slide of the router marquee stays before the next (router-marquee.js AUTOPLAY_MS). The card's timer runs for the same time.",
       "origin": "acom"
+    },
+    {
+      "name": "motion-duration-reveal",
+      "alias": "animation-duration-1000",
+      "reason": "A product card's picture fades in on hover over 0.5s (Milo explore-card.css: transition: opacity 0.5s var(--parallax-easing)). Spectrum's duration-1000 is 500ms.",
+      "origin": "acom"
     }
   ],
   "easings": [

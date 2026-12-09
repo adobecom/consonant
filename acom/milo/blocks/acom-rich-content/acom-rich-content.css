@@ -4,6 +4,14 @@
   --acom-rich-content-body: var(--s2-gray-900);
   --acom-rich-content-eyebrow-opacity: var(--s2-opacity-800);
   --acom-rich-content-body-width: 680px;
+  --acom-rich-content-hero-overlay: rgb(0 0 0);
+  --acom-rich-content-hero-height: 1040px;
+  --acom-rich-content-hero-height-phone: 640px;
+  --acom-rich-content-hero-cta-gap: var(--s2-spacing-300);
+  --acom-rich-content-hero-content: var(--s2-transparent-static-white-1000);
+  --acom-rich-content-hero-top: 160px;
+  --acom-rich-content-hero-top-tablet: 124px;
+  --acom-rich-content-hero-top-phone: var(--s2-spacing-900);
 }
 .acom-rc {
   position: relative;
@@ -48,4 +56,68 @@
   line-height: var(--acom-type-body-lg-line);
   color: var(--acom-rich-content-body);
   text-wrap: pretty;
+}
+
+.section:has(> .acom-rc-hero) {
+  box-sizing: border-box;
+  block-size: var(--acom-rich-content-hero-height-phone);
+}
+
+.section:has(> .acom-rc-hero > .foreground) {
+  padding-block-start: var(--acom-rich-content-hero-top-phone);
+}
+
+.section:has(> .acom-rc-hero) .section-background {
+  z-index: 1;
+  max-inline-size: 100vw;
+  margin-inline: auto;
+}
+
+.section:has(> .acom-rc-hero) .section-background img {
+  object-position: top center;
+}
+
+.section:has(> .acom-rc-hero) .section-background picture::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--acom-rich-content-hero-overlay) 10.13%, transparent 70.89%, transparent 75.53%, var(--acom-rich-content-hero-overlay) 95%);
+  content: '';
+}
+
+.acom-rc-hero .acom-rc {
+  z-index: 2;
+  color: var(--acom-rich-content-hero-content);
+}
+
+.acom-rc-hero .acom-rc-body {
+  color: inherit;
+}
+
+.acom-rc-cta {
+  margin-block-start: var(--acom-rich-content-hero-cta-gap);
+}
+
+@media (width >= 768px) {
+  .section:has(> .acom-rc-hero > .foreground) {
+    padding-block-start: var(--acom-rich-content-hero-top-tablet);
+  }
+}
+
+@media (width >= 1024px) {
+  .section:has(> .acom-rc-hero) {
+    block-size: var(--acom-rich-content-hero-height);
+  }
+}
+
+@media (width >= 1280px) {
+  .section:has(> .acom-rc-hero > .foreground) {
+    padding-block-start: var(--acom-rich-content-hero-top);
+  }
+}
+
+@media (width >= 1920px) {
+  .section:has(> .acom-rc-hero) .section-background img {
+    object-position: unset;
+  }
 }

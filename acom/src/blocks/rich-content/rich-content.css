@@ -50,3 +50,56 @@
   color: var(--acom-rich-content-body);
   text-wrap: pretty;
 }
+
+/* The dark hero ('rich-content center dark hero'). Its section's height and the overlay on the
+   section's picture go with the block, as in Milo's rich-content.css; the picture itself and the
+   garage-door reveal are the section's (Milo's page styles). */
+.section:has(> .acom-rc-hero) {
+  box-sizing: border-box;
+  block-size: var(--acom-rich-content-hero-height-phone);
+}
+
+/* The design's top, over the authored spacing-4xl-top (d-pc-hero-top, Will's call). Keyed one class
+   deeper than the section rules so it wins over Milo's spacing classes whatever loads last. */
+.section:has(> .acom-rc-hero > .foreground) { padding-block-start: var(--acom-rich-content-hero-top-phone); }
+
+.section:has(> .acom-rc-hero) .section-background {
+  z-index: 1;
+  max-inline-size: 100vw; /* hardcoded: never wider than the screen, as Milo's */
+  margin-inline: auto;
+}
+
+.section:has(> .acom-rc-hero) .section-background img { object-position: top center; }
+
+.section:has(> .acom-rc-hero) .section-background picture::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--acom-rich-content-hero-overlay) 10.13%, transparent 70.89%, transparent 75.53%, var(--acom-rich-content-hero-overlay) 95%);
+  content: '';
+}
+
+.acom-rc-hero .acom-rc {
+  z-index: 2;
+  color: var(--acom-rich-content-hero-content);
+}
+
+.acom-rc-hero .acom-rc-body { color: inherit; }
+
+.acom-rc-cta { margin-block-start: var(--acom-rich-content-hero-cta-gap); }
+
+@media (width >= 768px) {
+  .section:has(> .acom-rc-hero > .foreground) { padding-block-start: var(--acom-rich-content-hero-top-tablet); }
+}
+
+@media (width >= 1024px) {
+  .section:has(> .acom-rc-hero) { block-size: var(--acom-rich-content-hero-height); }
+}
+
+@media (width >= 1280px) {
+  .section:has(> .acom-rc-hero > .foreground) { padding-block-start: var(--acom-rich-content-hero-top); }
+}
+
+@media (width >= 1920px) {
+  .section:has(> .acom-rc-hero) .section-background img { object-position: unset; }
+}

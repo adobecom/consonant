@@ -403,6 +403,63 @@ const BLOCKS = {
     }
   },
 
+  // ─── Products (explore-card's place, and rich-content's dark hero) ──────────────────────────
+  'products': async () => {
+    const GRID = '.section:has(> .acom-product-card)';
+    for (const [where, viewport] of Object.entries({ ...WIDTHS, reflow: { width: 320, height: 640 } })) {
+      const { page, ctx } = await open('products.html', viewport);
+      await page.waitForSelector('.acom-product-card');
+      await page.waitForSelector('.acom-rc-hero .acom-rc-cta a');
+      await page.locator(GRID).scrollIntoViewIfNeeded();
+      await settle(page, 800);
+      if (where === 'reflow') {
+        const sideways = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        expect('a11y-pc-reflow', where, !sideways, 'something scrolls sideways at 320');
+        await ctx.close();
+        continue;
+      }
+      const s = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('.acom-product-card')];
+        return {
+          cards: cards.map((c) => ({
+            links: c.querySelectorAll('a, button').length,
+            title: c.querySelector('.acom-product-card-title')?.tagName,
+            text: c.querySelector('.acom-product-card-title')?.textContent.trim(),
+            tracking: c.querySelector('a')?.dataset.trackingLabel,
+            imgs: [...c.querySelectorAll('img')].map((i) => ({ alt: i.getAttribute('alt'), loading: i.getAttribute('loading') })),
+            at: (({ top, left }) => [top + scrollY, left])(c.getBoundingClientRect()),
+          })),
+          hero: { h: document.querySelector('.acom-rc-hero .acom-rc-heading')?.tagName, cta: document.querySelector('.acom-rc-hero .acom-rc-cta a')?.textContent.trim() },
+        };
+      });
+      const names = await Promise.all((await page.locator('.acom-product-card-link').all()).map((l) => l.ariaSnapshot()));
+      expect('a11y-pc-one-link', where, s.cards.length === 9 && s.cards.every((c, i) => c.links === 1 && names[i].includes(`"${c.text} `)), `links per card ${s.cards.map((c) => c.links).join('')}; names ${names.slice(0, 2).join(' / ')}`);
+      expect('a11y-pc-title-level', where, s.cards.every((c) => c.title === 'H3'), `titles ${s.cards.map((c) => c.title).join(', ')}, authored H3`);
+      const urls = await noUrlText(page, GRID);
+      expect('a11y-pc-decorative', where, s.cards.every((c) => c.imgs.length && c.imgs.every((i) => i.alt === '')) && urls.length === 0, `alts ${JSON.stringify(s.cards[0].imgs)}; media URLs read: ${urls.join(', ')}`);
+      expect('mk-pc-lazy', where, s.cards.every((c) => c.imgs.every((i) => i.loading === 'lazy')), `loading ${JSON.stringify(s.cards[0].imgs)}`);
+      expect('mk-pc-tracking', where, s.cards.every((c) => c.tracking === c.text), `labels ${s.cards.map((c) => c.tracking).join(', ')}`);
+      const ctaName = await page.locator('.acom-rc-hero .acom-rc-cta a').ariaSnapshot();
+      expect('a11y-pc-hero', where, s.hero.h === 'H2' && ctaName.includes(`link "${s.hero.cta}"`), `hero heading ${s.hero.h}; button ${ctaName}`);
+      const inOrder = s.cards.every((c, i) => i === 0 || c.at[0] > s.cards[i - 1].at[0] + 1 || (Math.abs(c.at[0] - s.cards[i - 1].at[0]) <= 1 && c.at[1] > s.cards[i - 1].at[1]));
+      const reached = await tabTo(page, '.acom-product-card-link');
+      const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2 && parseFloat(c.outlineOffset) < 0; });
+      expect('a11y-pc-focus', where, inOrder && reached && ring, `order ${inOrder}, reached by Tab ${reached}, ring inside the card ${ring}`);
+      const severe = await axe(page, `${GRID}, .acom-rc-hero`);
+      expect('a11y-pc-axe', where, severe.length === 0, severe.join('; '));
+      await ctx.close();
+      // Reduced motion: nothing in the grid or the hero moves while it scrolls in, and hover only shows the picture.
+      const r = await open('products.html', viewport, { reduced: true });
+      await r.page.waitForSelector('.acom-product-card');
+      await r.page.evaluate((g) => { const n = document.querySelector(g); scrollTo(0, n.getBoundingClientRect().top + scrollY - innerHeight * 0.8); }, GRID);
+      await settle(r.page, 600);
+      const moving = await r.page.evaluate((g) => [...document.querySelectorAll(`${g}, ${g} *, .acom-rc-hero, .acom-rc-hero *`)].filter((e) => e.getAnimations().length || getComputedStyle(e).transform !== 'none').map((e) => e.className), GRID);
+      const fade = await r.page.evaluate(() => getComputedStyle(document.querySelector('.acom-product-card-background')).transitionDuration);
+      expect('a11y-pc-reduced-motion', where, moving.length === 0 && /^0s/.test(fade), `moving under reduce: ${moving.slice(0, 3).join(', ')}; fade ${fade}`);
+      await r.ctx.close();
+    }
+  },
+
   // ─── Router marquee: its must-keeps (the floor is check-blocks-browser.mjs) ───────────────
   'router-marquee': async () => {
     for (const [where, viewport] of Object.entries(WIDTHS)) {

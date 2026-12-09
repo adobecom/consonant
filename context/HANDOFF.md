@@ -9,7 +9,23 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 8, 2026, night (Claude Code, Opus 5.5), pushed `77708e98`:**
+- **Latest, December 9, 2026 (Claude Code, Opus 5.5 then Fable 5.2), uncommitted:** Products (the
+  sixth and last homepage block) is through stage 5. Build, overlays (0 open at four widths, WORKLOG
+  5), motion (577/577 against Milo, WORKLOG 6), speed lab (no cost; the glass blur is free in real
+  Chrome with the GPU, it only looked slow headless, WORKLOG 7) and speed live (all six blocks ours,
+  60 loads per width, no measurable speed cost, WORKLOG 8). check:all 22/22. `measure-block.mjs`
+  gained `--css --script --arm --span --headed`; `live-swap.mjs` gained the explore-card swap and
+  arm `ours-nopc`. **Then a plan to March 5:** `docs/future-notes/acom-proof-plan.md` (15 gaps, phases
+  P0 to P4) and the backlog grew to 27 open items, C2-16 to C2-37, each tagged with its phase.
+  Found: light and dark is not wired (Milo's `.dark` doesn't set `color-scheme`, so S2's theme colors
+  stay light in a dark section; our dark blocks use fixed white/black) = C2-19. Every check is Chrome
+  only = C2-27. **Pick up:** C2-17 (whole-page CSS tally, ready, 10 minutes), then Products board
+  chapter 12 (C2-34, needs the s2a-toolkit plugin open), then the rest of P1. Friday asks are in the
+  plan (field experiment, who runs the gate, release path). Owner calls: d-pc-shapes, d-news-budget,
+  d-pc-arrow-icon (design), d-pc-hero-top (Will); theme swapping per section only or also the
+  visitor's OS setting. Away runs need a commit first. Leave `token-pipeline.png` and `context/milo`
+  out of commits.
+- **Earlier, December 8, 2026, night (Claude Code, Opus 5.5), pushed `77708e98`:**
   Social Proof finished in Figma (acom/TestimonialSlide 0.1.1, within 1px at every width, WORKLOG 7).
   **News, the fifth block, complete (every stage):** drop-in for Milo's news, new
   molecule `acom.news-item`; a11y 10/10, motion 239/239, overlays 0 open, unit 4/4 (90/90 overall),

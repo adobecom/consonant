@@ -1200,6 +1200,179 @@
       "reason": "Eyebrow and body: black at 64% (design content/eyebrow and content/body-subtle, #000000a3; Milo's body the same).",
       "tier": "component",
       "part": "news"
+    },
+    {
+      "name": "surface-glass",
+      "value": "rgb(255 255 255 / 8%)",
+      "reason": "Frosted glass, the fill: a surface on a dark section or picture. Design: Home — Final, Product Router cards, fill s2a/color/transparent/white/08 (products.figma.evidence.json); Milo's dark explore-card uses the same S2A token (explore-card.css, .dark .explore-card-background). Spectrum 2's transparent-white scale has no 8% step (75 is 7%, 100 is 11%), so the value is ours. Semantic: any block can put glass on a dark surface.",
+      "tier": "semantic"
+    },
+    {
+      "name": "surface-glass-blur",
+      "value": "16.5px",
+      "reason": "Frosted glass, the blur of what's behind it (backdrop-filter). Design: background blur 33 on every Product Router card; Figma's blur radius is twice the CSS blur, so 16.5px. Spectrum 2 has no backdrop blur token (its blurs are drop shadows only). Milo draws no blur: the design's addition (d-pc-glass-blur). Costs paint while the page scrolls: measured in the block's speed stage.",
+      "tier": "semantic"
+    },
+    {
+      "name": "products-margin",
+      "value": "124px",
+      "reason": "Design: Home — Final, Product Router (products.figma.evidence.json; 1440 8473:17328, 1024 8473:18445, 375 8473:16828, 1920 8473:17861): the grid starts 124 from the page edge at 1440 (1192 wide), the container News and Social Proof use (a third copy of 124 / 88 / 1480: one shared page container is C2-13). Milo: 120 (8.333%). Layout is Will's call.",
+      "tier": "component",
+      "part": "products"
+    },
+    {
+      "name": "products-margin-tablet",
+      "value": "88px",
+      "reason": "Design at 1024: 88 (848 wide). Milo 85.3. Layout is Will's call (C2-13).",
+      "tier": "component",
+      "part": "products"
+    },
+    {
+      "name": "products-margin-phone",
+      "ref": "spacing-100",
+      "reason": "Design at 375: 8 (359 wide); Milo 24 (d-pc-phone-margin, design or Will).",
+      "tier": "component",
+      "part": "products"
+    },
+    {
+      "name": "products-max",
+      "value": "1480px",
+      "reason": "Design at 1920: 1480 wide (220 each side), as News and Social Proof. Milo 1592 (160).",
+      "tier": "component",
+      "part": "products"
+    },
+    {
+      "name": "products-gap",
+      "ref": "spacing-100",
+      "reason": "Design: 8 between cards, across and down; Milo 8.3 across.",
+      "tier": "component",
+      "part": "products"
+    },
+    {
+      "name": "product-card-height",
+      "value": "254px",
+      "reason": "Design at 1440: 254 (255 at 1920). Milo sets a minimum of 300 (360 from 1920): the design's cards are shorter (d-pc-height, design or Will).",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-height-tablet",
+      "value": "217px",
+      "reason": "Design at 1024: 217. Milo 240.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-height-phone",
+      "value": "172px",
+      "reason": "Design at 375: 172. Milo 240.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-pad",
+      "ref": "spacing-400",
+      "reason": "Design: 24 inside the card at 1920, 1440 and 1024; Milo 24.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-pad-phone",
+      "ref": "spacing-300",
+      "reason": "Design at 375: 16. Milo 24.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-radius",
+      "ref": "corner-radius-800",
+      "reason": "Design and Milo: 16.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-icon",
+      "value": "32px",
+      "reason": "Design and Milo: the app icon is 32 square.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-content",
+      "ref": "transparent-static-white-1000",
+      "reason": "Design: title s2a/color/content/heading on the dark section, white. Milo .dark: gray-25.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-subtle-opacity",
+      "ref": "opacity-800",
+      "reason": "Design: body s2a/color/content/body-subtle, white at 64%. Milo: 50%, 70% on hover (d-pc-body-opacity).",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "product-card-scrim",
+      "value": "rgb(0 0 0 / 79%)",
+      "reason": "Design: the hovered card (Photoshop at 1440) draws its picture under a gradient from clear at the top to black at 79% (#000000c9) at the foot. Milo: clear to 59% from 39% to 70%. No Spectrum step at 79%.",
+      "tier": "component",
+      "part": "product-card"
+    },
+    {
+      "name": "rich-content-hero-overlay",
+      "value": "rgb(0 0 0)",
+      "reason": "The hero picture's overlay: black at the top and foot, clear between (Milo rich-content.css --rc-hero-overlay, gray-1000 at 10% and 95%). The stops stay in the CSS.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-height",
+      "value": "1040px",
+      "reason": "Design and Milo: the hero is 1040 tall from 1024 up.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-height-phone",
+      "value": "640px",
+      "reason": "Design and Milo: 640 tall below 1024.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-cta-gap",
+      "ref": "spacing-300",
+      "reason": "Design and Milo: 24 between the line and the button at every width (Product Router hero, 'Action 5' 24 below 'Sub Headline'): the 8 between every part, plus 16.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-content",
+      "ref": "transparent-static-white-1000",
+      "reason": "Design: the hero's heading and line are s2a/color/content/knockout, white, over the picture. Milo: content/knockout.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-top",
+      "value": "160px",
+      "reason": "Design: the hero's copy starts 160 below the section's top at 1920 and 1440 (Product Router, Desktop Wide). Milo: 128, the authored spacing-4xl-top (d-pc-hero-top, Will: layout, C2-13).",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-top-tablet",
+      "value": "124px",
+      "reason": "Design at 1024 (Tablet): 124. Milo 80.",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
+      "name": "rich-content-hero-top-phone",
+      "ref": "spacing-900",
+      "reason": "Design at 375: 80. Milo 64.",
+      "tier": "component",
+      "part": "rich-content"
     }
   ],
   "notApplied": [

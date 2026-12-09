@@ -84,6 +84,26 @@ export const BLOCKS = {
       parts: { icon: 'img.icon', eyebrow: '.eyebrow', title: '.news-item-headline', body: '.news-item-body', link: '.news-item-link a' },
     },
   },
+  products: {
+    name: 'Products',
+    // Milo: two sections. The page's own (not a fragment): a dark rich-content hero ("Tools that
+    // work for you."), section style parallax-garage-door-reveal over a background picture. Then the
+    // all-products-card fragment: nine explore-cards (icon, name, one line, background picture; the
+    // whole card one link) in a section styled three-up container dark parallax-stagger-ltr
+    // product-grid. The design calls it "Product Router" (Hero + Product Grid).
+    fragment: `${FRAGMENTS}all-products-card/all-products-card.plain.html`,
+    figma: {
+      375: { section: '8473:16828', panel: '8473:16827' },
+      1024: { section: '8473:18445', panel: '8473:18444' },
+      1440: { section: '8473:17328', panel: '8473:17327' },
+      1920: { section: '8473:17861', panel: '8473:17860' },
+    },
+    milo: {
+      heading: 'Tools that work for you.',
+      cards: '.explore-card',
+      parts: { icon: '.icon img', title: 'h3', body: 'p.body-md', link: 'a.explore-card-link-container', background: '.explore-card-background img' },
+    },
+  },
 };
 
 export function block(slug = process.argv.find((a) => a.startsWith('--slug='))?.slice(7)) {

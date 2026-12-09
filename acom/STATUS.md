@@ -93,6 +93,24 @@ Spectrum token it points at. On a page, load it after each atom's
   code; board chapter 11 (16983:197801). On the homepage story. Live: no measurable speed cost, desktop +21 ms, phone -41 (WORKLOG 9). check:all 20/20.
   Calls: d-news-phone-eyebrow (design), d-news-link-names (authors), d-news-link-shared and
   d-news-budget (owner). Next block: Products (Milo block not confirmed).
+- **Products, the sixth and last block: build done (2026-12-08, night, uncommitted).** Stages 1,
+  1b and 2 (WORKLOG 1–4). Owner: hero is in; tree signed off; frosted glass became semantic tokens
+  `surface-glass` / `surface-glass-blur` (Spectrum 2 has none). Drop-in for Milo's `explore-card`
+  (one block per card), new molecule `acom.product-card`; rich-content gained the dark hero shape
+  (our button, Milo's garage-door hooks kept). Budget JS 1106/1181, CSS 1074/1100 (hand-back to Milo
+  for other card shapes dropped to fit: d-pc-shapes, owner). rich-content 2059/3033. Unit 97/97,
+  a11y 10/10, check:all 20/20, 25 stories; the homepage story has no placeholders left. Calls:
+  d-pc-height, d-pc-hero-frame (design), d-pc-phone-margin (Will), d-pc-shapes (owner). **Overlays done (WORKLOG 5):** 0 open at 1920/1440/1024/375
+  (`overlay-products.mjs`, in check:all, now 21 checks); fixed the hero button gap (24, not 40),
+  phone grid padding, hero copy top to the design (d-pc-hero-top, Will), story/test-page tie. New
+  call d-pc-arrow-icon (design). **Motion done (WORKLOG 6):** 577/577 against Milo
+  (`check-products-motion.mjs`, in check:all). **Speed done (WORKLOG 7–8):** lab no cost (glass free
+  on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Next: board 12
+  (C2-34). **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
+  backlog C2-16 to C2-37. Found: light/dark not wired (Milo's `.dark` doesn't set `color-scheme`;
+  C2-19); checks are Chrome only (C2-27); whole-page CSS tally and live full-page scroll not yet run
+  with all six blocks (C2-17, C2-18).
+
 - **Progress video (2026-12-08):** `context/private/acom-progress/video/` (gitignored), 14 scenes:
   `python3 assemble.py` then `node render.mjs voice|stills|video` from `acom/`. 17 scenes, 6:44; on the board in "Start here" (frame 16983:198178, below the first video; everything below moved down 1414).
 
