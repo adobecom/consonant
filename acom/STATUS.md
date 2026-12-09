@@ -81,6 +81,11 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Material for Milo engineers (2026-12-09):** five videos on the board with transcripts in
+  `docs/videos/` (one page each, and `all.md`); the board's "Start here" opens with the goal in
+  four pictures: one shared system, and contracts so drift can be measured. The contract's
+  judgment file is described as drafted by an agent and decided by a person, not hand-written.
+
 - **A Milo branch of the six blocks, local (2026-12-09, uncommitted):** `scripts/export-to-milo.mjs`
   lays `milo/` into a Milo checkout as three steps (add, register, swap); `serve-milo.mjs` takes
   `MILO_LIBS` to serve another checkout. Clone at `~/Desktop/milo-acom-poc`, branch `acom-s2-poc`.

@@ -9,6 +9,19 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Board, who should watch what (December 9, evening):** two white cards beside the summary card
+  in "Start here": "Milo engineer? Watch 4 and 5." (`17030:199334`) and "Leadership or design?
+  Watch 2." (`17030:199339`); rows 2 and 3 renamed to say their audience. The summary card got
+  the two-part goal, the Safari fix and a new "Next" line (a decision on how far the proof goes).
+  `docs/future-notes/acom-proof-plan.md` is updated to match and **uncommitted**: Phase 2 on hold
+  until Friday's answer.
+- **Latest (December 9, end of day):** pushed `932dc4db`: `acom/docs/videos/all.md` (all five
+  transcripts in one page, about 24 minutes) and the updated contracts transcript. Board: pill
+  "Read all five transcripts" `17030:199332` beside the row 2 heading in "Start here". Working
+  tree is clean apart from this note, `acom/STATUS.md`, `context/milo` and `token-pipeline.png`.
+  **Pick up:** the owner's Friday 1:1 with Chip (private notes in `context/private/chip-*.md`; tell
+  Mariah first); the two-part goal as text on the white card and the drift lines in video 3 are
+  offered, not asked for; no new block until Chip answers how far the proof should go.
 - **"Start here" reorganized, with the owner's go-ahead (December 9, late):** four numbered rows:
   1 the goal in four stills (`17030:199325`..`199328`; source deck `context/private/acom-goal/video/`,
   PNGs in `out/stills/`), 2 videos 1 to 3 (now 1281 wide), 3 videos 4 and 5 plus the build-a-block

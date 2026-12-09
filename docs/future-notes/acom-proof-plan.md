@@ -13,13 +13,19 @@ the reason. Update it when a phase closes or the order changes.
   no measurable speed cost.
 - 22 checks pass (`npm run check:all` in `acom/`). 110 differences written down; 33 wait on a person
   (design 11, Will 9, owner 6, Chip 5, others 2).
-- Products: board chapter 12 and the commit are still open.
+- Products and News are finished on the board and committed (`83287994`).
+- For Milo engineers (Dec 9): five videos with transcripts (`acom/docs/videos/`), a build-a-block
+  page (`acom/docs/build-a-block.md`), and a local Milo branch laid out by
+  `acom/scripts/export-to-milo.mjs` (not pushed). One walkthrough held; a second is planned.
+- **Phase 2 waits on a decision.** Before another page is started, Chip is asked on Dec 11 how far
+  the proof should go: stop and package, one more page to measure reuse, or a Milo PR with a live
+  measurement. Phase 1 carries on meanwhile.
 
 ## What is not proven (the gaps this plan closes)
 
 | # | Gap | Why it matters | Items |
 |---|---|---|---|
-| 1 | Chrome only | Safari on iPhone is a large share of traffic; Milo's parallax uses scroll-driven animations | C2-27 |
+| 1 | Chrome and Safari's engine only | Safari's engine is clean on all six (Dec 9); a real iPhone, an older Safari and Firefox are not checked | C2-27 |
 | 2 | Load timing only | Lower blocks barely move load numbers; weight and scrolling are unmeasured on the full page | C2-17, C2-18 |
 | 3 | Light and dark not wired | Milo's `.dark` doesn't reach S2's switch; dark blocks use fixed colors | C2-19 |
 | 4 | Theme swap never shown | "A redesign is a token change" is a claim without a picture | C2-20 |
@@ -39,11 +45,12 @@ the reason. Update it when a phase closes or the order changes.
 
 Dates are targets; the holidays (Dec 24 to Jan 1) are assumed half speed.
 
-### Phase 0: close the homepage (by Fri Dec 11, the Milo walkthrough)
-1. Products board chapter 12 (C2-34). Done Dec 9; the Figma rebuild of the card is C2-38.
-2. Commit the Products work (owner says when).
-3. Friday asks: a field experiment (C2-16), who runs the gate after March 5 (C2-30), how a change
-   reaches Milo (C2-33).
+### Phase 0: close the homepage (by Fri Dec 11, the 1:1 with Chip)
+1. Products board chapter 12 (C2-34) and the Figma rebuild of the card (C2-38). Done Dec 9.
+2. Commit the Products work. Done Dec 9.
+3. Friday asks: who decides whether adobe.com adopts this, what "handed off" means, and how far
+   the proof should go. Then: a field experiment (C2-16), who runs the gate after March 5 (C2-30),
+   how a change reaches Milo (C2-33).
 
 ### Phase 1: does the homepage hold up? (Dec 9 to Dec 18)
 The cheap, high-risk checks first: each could change what "works" means.
@@ -56,7 +63,7 @@ The cheap, high-risk checks first: each could change what "works" means.
 
 **Gate:** nothing in 1 to 4 breaks the claim, or the claim is rewritten.
 
-### Phase 2: reach (Dec 14 to Jan 9)
+### Phase 2: reach (Dec 14 to Jan 9; on hold until Friday's answer)
 1. Inventory the other ~11 pages (C2-37): blocks, shapes, what we cover, what falls back.
 2. Shared grid contract first (C2-13): every new block points at it instead of a fourth copy.
 3. Build in page order by reuse (C2-22): pages our blocks already reach first; new blocks by how
