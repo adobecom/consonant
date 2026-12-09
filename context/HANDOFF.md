@@ -9,6 +9,25 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Then, December 9 (same session):** the owner shared the transcript of a first one-on-one
+  walkthrough with Megan (Express developer, earlier Bacom). Her worry: a file per component means
+  extra requests. Written for her: `acom/docs/build-a-block.md` (what a Milo page loads, a block's
+  code, the steps, what changes in Milo, what is measured, what is not done), linked from
+  `acom/README.md`. Uncommitted, so its GitHub link does not work until pushed. A second call with
+  her is planned for the middle of next week. Not decided anywhere: how these files would land in
+  Milo itself.
+- **Latest, December 9, 2026, midday (Claude Code, Fable 5.2), uncommitted:** C2-38 done. Products
+  is rebuilt in the board file: `acom/ProductCard` 0.1.0 (17001:198544, "acom — S2 wrappers") and
+  frames at four widths in 12.2 (619 of 624 within 1px of the code). Overlay pictures on the board
+  for News (11.3) and Products (12.3); motion recordings, ours beside Milo's, in 11.4 and 12.4
+  (`acom/scripts/record-motion-pair.mjs`, new). **A real bug found on the way and fixed:** News's
+  titles, links and icon were painted under the section's background under reduced motion; fix is
+  one line in `src/blocks/news/news.css`, with a new painted-on-top check in `check-a11y.mjs` and
+  the floor rule reworded in the News defs (News WORKLOG, last entry). Checks run: unit 97/97,
+  composition, contracts derive, a11y, News overlay and motion. Not run: the full `check:all` and
+  the Milo trim. Stale now: the progress video's line that Products' Figma rebuild is still to
+  come. Uploading to Figma: serve the folder on port 9420 with a CORS header, then `fetch` inside
+  `figma_execute`.
 - **Latest, December 9, 2026 (Claude Code, Opus 5.5 then Fable 5.2), uncommitted:** Products (the
   sixth and last homepage block) is through stage 5. Build, overlays (0 open at four widths, WORKLOG
   5), motion (577/577 against Milo, WORKLOG 6), speed lab (no cost; the glass blur is free in real
@@ -19,7 +38,7 @@ write, keep the other session's entries, and add your own.
   P0 to P4) and the backlog grew to 27 open items, C2-16 to C2-37, each tagged with its phase.
   Found: light and dark is not wired (Milo's `.dark` doesn't set `color-scheme`, so S2's theme colors
   stay light in a dark section; our dark blocks use fixed white/black) = C2-19. Every check is Chrome
-  only = C2-27. Committed and pushed `3ee5807d`. Then C2-17 done (uncommitted): whole-page CSS +0.4 KB of 108 KB with all six ours (FINDINGS 2026-12-09; ledger.mjs swaps all six). Board chapter 12 built (16995:198181, 12.1–12.6), cover card and chapter 9 note updated (WORKLOG 9, uncommitted). Pushed `bfc675f6`. Then C2-27 part done (uncommitted): `acom/scripts/check-browsers.mjs`, WebKit 26.5 clean on all six blocks; Firefox's Playwright build won't start on this Mac. Scorecard in CI looked at (7 fails, none new): two fixed (uncommitted): the category router's node count is tracked, not a pass line (owner); a motion half that can't run in CI reads as not run (check-motion exits 2). Still red in CI from four timing lines at 5 loads on a shared runner: owner's call whether those become tracked (part of C2-30). **Pick up:** Firefox by another route or C2-18 (live full-page scroll), then C2-19 (light and dark); C2-38 is the Figma rebuild of the product card. Friday asks are in the
+  only = C2-27. Committed and pushed `3ee5807d`. Then C2-17 done (uncommitted): whole-page CSS +0.4 KB of 108 KB with all six ours (FINDINGS 2026-12-09; ledger.mjs swaps all six). Board chapter 12 built (16995:198181, 12.1–12.6), cover card and chapter 9 note updated (WORKLOG 9, uncommitted). Pushed `bfc675f6`. Then C2-27 part done (uncommitted): `acom/scripts/check-browsers.mjs`, WebKit 26.5 clean on all six blocks; Firefox's Playwright build won't start on this Mac. Pushed `d69c6357` (Safari check, scorecard fixes). Progress video re-rendered for six blocks and put on the board 2026-12-09: 19 scenes, 7:51, with a Products scene and a 'does it hold up' scene (`context/private/acom-progress/video/out/acom-progress-2026-12-09.mp4`; Dec 8 script, scenes and audio kept as `*.dec8.*`). It replaced the Dec 8 video in frame 16983:198178 of 'Start here'; captions and the cover's 'Start here' line updated. Contracts deep-dive video made and put on the board the same day: 19 scenes, 8:24 (`context/private/acom-contracts/video/`, output `out/acom-contracts-2026-12-09.mp4`; board frame 16997:198314, right of the progress video). Every number in it is from the contract files or a build run that day. Owner: drop the March 5 date from videos and slides; removed from the progress video's last slide and three board cards (the plan doc keeps its name). 'Start here' (16741:202497) reorganized 2026-12-09: the three videos in order down the left, each labeled 'Video N of 3' (walkthrough, progress, contracts), the three summary cards on the right; the section is 552 shorter and everything below it moved up 552 (chapter 12's header is now near y 115280). Links card 'Follow a contract into Milo' added beside video 3 (17000:198318): 13 GitHub links in the contracts video's order, from Spectrum's button contract to the built Milo blocks. The owner has since rearranged 'Start here' by hand; read positions before moving anything. Not done: a running Milo test page in the PR preview (the harness pages need Milo's loader; only Storybook, Contract Book, authoring and scorecard are hosted). How the upload works: serve the file on a port the plugin allows (9420) with a CORS header, then `fetch` + `figma.createVideoAsync` in `figma_execute`. Owner noticed the Figma side is thin: Products has no Figma rebuild, and neither News nor Products has overlay pictures or a motion recording on the board (text cards only) = C2-38, next after the video. Scorecard in CI looked at (7 fails, none new): two fixed (uncommitted): the category router's node count is tracked, not a pass line (owner); a motion half that can't run in CI reads as not run (check-motion exits 2). Still red in CI from four timing lines at 5 loads on a shared runner: owner's call whether those become tracked (part of C2-30). **Pick up:** Firefox by another route or C2-18 (live full-page scroll), then C2-19 (light and dark); C2-38 is the Figma rebuild of the product card. Friday asks are in the
   plan (field experiment, who runs the gate, release path). Owner calls: d-pc-shapes, d-news-budget,
   d-pc-arrow-icon (design), d-pc-hero-top (Will); theme swapping per section only or also the
   visitor's OS setting. Away runs need a commit first. Leave `token-pipeline.png` and `context/milo`

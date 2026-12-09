@@ -81,6 +81,15 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **News and Products finished on the board and in the design file (2026-12-09, C2-38, uncommitted):**
+  `acom/ProductCard` 0.1.0 (17001:198544), Products frames at four widths in 12.2, 619 of 624
+  within 1px of the code (the five: S2's button, 140 in Figma, 142 in the browser). Overlay pictures
+  in 11.3 and 12.3, recordings (ours beside Milo's) in 11.4 and 12.4. New
+  `scripts/record-motion-pair.mjs`. **Bug found and fixed in News:** under reduced motion the
+  section's background covered the titles, links and icon; `.acom-news` is now `position: relative`
+  and `a11y-news-reduced-motion` checks what is painted on top (News WORKLOG, last entry). The
+  progress video's "Figma rebuild still to come" line for Products is now stale.
+
 - **Social Proof complete (2026-12-08, late):** all stages, the Figma rebuild included
   (acom/TestimonialSlide 16982:197471, board 10.2; WORKLOG 7). Only the optional Figma motion is left.
   Next block: News.
@@ -105,7 +114,7 @@ Spectrum token it points at. On a page, load it after each atom's
   phone grid padding, hero copy top to the design (d-pc-hero-top, Will), story/test-page tie. New
   call d-pc-arrow-icon (design). **Motion done (WORKLOG 6):** 577/577 against Milo
   (`check-products-motion.mjs`, in check:all). **Speed done (WORKLOG 7–8):** lab no cost (glass free
-  on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Board chapter 12 done (16995:198181; WORKLOG 9); the Figma rebuild of the card is C2-38. **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
+  on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Board chapter 12 done (16995:198181; WORKLOG 9); the Figma rebuild of the card is C2-38 (also News's overlay pictures and motion recording for the board). Progress video re-rendered for six blocks 2026-12-09 (private, `context/private/acom-progress/video/`); a contracts deep-dive video beside it (`context/private/acom-contracts/video/`), both on the board in 'Start here'. **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
   backlog C2-16 to C2-37. Found: light/dark not wired (Milo's `.dark` doesn't set `color-scheme`;
   C2-19); checks were Chrome only (C2-27): `scripts/check-browsers.mjs` now holds all six blocks against
   Chrome in WebKit 26.5 (clean: 353 pieces within 2 px, nothing hidden in motion); Firefox's Playwright

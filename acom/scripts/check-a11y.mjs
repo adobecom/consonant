@@ -399,6 +399,9 @@ const BLOCKS = {
       await settle(r.page, 600);
       const moving = await r.page.evaluate(() => [...document.querySelectorAll('.acom-news *')].filter((e) => e.getAnimations().length || getComputedStyle(e).transform !== 'none').map((e) => e.className));
       expect('a11y-news-reduced-motion', where, moving.length === 0, `moving under reduce: ${moving.slice(0, 3).join(', ')}`);
+      // ...and every piece is still painted: nothing of the page (the section's background) sits over it.
+      const covered = await r.page.evaluate(() => { document.querySelector('.acom-news').scrollIntoView({ block: 'center' }); return [...document.querySelectorAll('.acom-news-icon, .acom-news-eyebrow, .acom-news-title, .acom-news-body, .acom-news-link-text')].filter((e) => { const b = e.getBoundingClientRect(); const top = document.elementFromPoint(b.x + Math.min(10, b.width / 2), b.y + b.height / 2); return !(top && (e.contains(top) || top.contains(e)) && top.closest('.acom-news')); }).map((e) => e.className); });
+      expect('a11y-news-reduced-motion', where, covered.length === 0, `covered by the page under reduce: ${covered.slice(0, 4).join(', ')}`);
       await r.ctx.close();
     }
   },

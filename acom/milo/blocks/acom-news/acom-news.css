@@ -10,6 +10,7 @@
 }
 .acom-news {
   --acom-news-pad: var(--s2-spacing-400);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s2-spacing-400);

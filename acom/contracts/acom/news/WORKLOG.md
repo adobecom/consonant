@@ -163,3 +163,22 @@ widths and sits far below the first screen: noise.
 **Claim** (approved wording): with all five blocks ours, the homepage shows no measurable speed cost
 against Milo's own blocks on the live adobe.com homepage, phone and desktop (60 loads each, lab
 conditions). Not "faster". Board 11.5 updated.
+
+## 10. Titles hidden under reduced motion: found and fixed; overlay pictures and a recording (2026-12-09, C2-38)
+
+- **Found while shooting the overlay pictures:** under reduced motion the section's background
+  (Milo's `.section-background`, `z-index: 0`, absolute) painted over the titles, the "Read story"
+  links and the icon. Only the eyebrow and the body lines showed. With motion on, the stagger's
+  animation gives each item its own layer above the background, so nobody saw it. Computed styles
+  were all correct; only `elementFromPoint` and a picture show it.
+- **Fix:** `position: relative` on `.acom-news` (the other five blocks already had it). CSS for Milo
+  1011 → 1023 B gzip of 1177.
+- **Check added:** `a11y-news-reduced-motion` now also asks, per piece, what is painted on top at
+  its own spot. Fails before the fix (icon, titles, links, desktop and phone), passes after. The
+  floor rule's wording in the defs says so. a11y 10/10, motion 239/239, overlays 0 open, unit 97/97.
+- **Who was off:** us, since the build (2026-12-08). The existing reduced-motion check only asked
+  whether anything moved. Revisit: the same question for any new block that sits in a section with
+  a background.
+- **Board:** 11.3 (16983:197859) has the pictures per width (design, ours at 50% over the design,
+  ours, Milo's, ours at 50% over Milo's); 11.4 (16983:197886) has the recording, ours beside
+  Milo's, desktop and phone.

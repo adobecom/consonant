@@ -148,7 +148,7 @@
       },
       {
         "id": "a11y-news-reduced-motion",
-        "rule": "Under reduced motion nothing in the block moves.",
+        "rule": "Under reduced motion nothing in the block moves, and every piece stays painted above the section's background.",
         "check": "browser: scripts/check-a11y.mjs"
       },
       {

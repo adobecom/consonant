@@ -37,6 +37,9 @@ acom; acom calls it. When acom moves out, the engine is copied in.
 
 ## How a component gets to a Milo page
 
+For a Milo engineer: what a page loads and the steps to make a block are in
+[`docs/build-a-block.md`](docs/build-a-block.md).
+
 1. **Source.** Spectrum 2's code and tokens (`source/s2`), the acom Figma file,
    and live Milo where the design says nothing. All read, never edited.
 2. **Contract.** Evidence (what tools read) plus defs (our judgment) give a

@@ -8,6 +8,10 @@
 .acom-news {
   --acom-news-pad: var(--s2-spacing-400);
 
+  /* Above the section's background (Milo's .section-background, z-index 0). Without it the
+     titles, links and icon are painted under it whenever no animation lifts the items: under
+     reduced motion. */
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s2-spacing-400);

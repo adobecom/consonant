@@ -318,3 +318,21 @@ adobe.com homepage, phone and desktop (60 loads each, lab conditions).
   says 0.4 KB heavier with all six blocks (it was 2.5 with three).
 - **Not on the board yet:** the Figma rebuild (acom/ProductCard, the section at four widths), the
   design-tool overlays, a motion recording, and the plan's 15 gaps as their own card.
+
+## 10. The design-file rebuild, overlay pictures and a motion recording (2026-12-09, C2-38)
+
+- **Component:** `acom/ProductCard` 0.1.0 (17001:198544) in "acom — S2 wrappers": desktop, tablet,
+  mobile (392 x 254, 277 x 217, 359 x 172), each pinned to its breakpoint mode and the dark theme
+  mode. Glass fill bound to transparent/white/08, blur 33 (the design's; 16.5 px in CSS), radius md,
+  padding spacing/lg (md on mobile), copy gap spacing/xs. Properties: Icon (swap), Title, Body.
+  The hover picture is not drawn.
+- **Frames at four widths** in board 12.2 (16995:198209): the dark hero (drawn in place, S2's
+  Large outline static-white button) over nine card instances. Against the code's own boxes
+  (`generated/overlays/products.json`): 619 of 624 within 1px. The five: S2's button is 140 wide
+  in Figma, 142 in the browser.
+- **Overlay pictures** in 12.3 (16995:198230): per width, design, ours at 50% over the design,
+  ours, Milo's, ours at 50% over Milo's. Milo's reshot with reduced motion (the earlier shots were
+  mid-stagger).
+- **Motion recording** in 12.4 (16995:198251): ours beside Milo's, scrolled at the same pace,
+  desktop and phone, with a "Play me" pill. New `scripts/record-motion-pair.mjs` (any block with a
+  `<slug>.html` / `<slug>-milo.html` pair; needs ffmpeg).
