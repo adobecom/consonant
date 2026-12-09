@@ -9,6 +9,16 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **Correction (December 9, evening, uncommitted): the hero does read MAS fields.** It has since
+  2026-12-03 (router-marquee WORKLOG 34; live as-authored run, 15 loads, hero only, no measurable
+  gap). A stale comment in `scorecard/live-swap.mjs` said otherwise and the claim "ours does not
+  speak MAS" got into video 4, its transcript, the notes for Chip and the local Milo branch's
+  commit message. All corrected: video 4 re-rendered (3:44) and replaced on the board, transcripts
+  regenerated, comment fixed, POC commit 3 amended (`bf41a50c5`). True limits now: the 60-load
+  six-block run uses pre-resolved hero text and leaves the promo out; as-authored is 15 loads on
+  the hero alone. Still open on the hero: Korea free-trial rule, MEP preview clone event, CSS 187 B
+  over, not run from a Milo checkout against real MAS. If the Slack note to Chip was already sent,
+  it carried the wrong line.
 - **Opener added to videos 4 and 5 (December 9, evening, uncommitted):** a "What this is for" scene
   after the title (two goals, what a contract is, not a decision). Now 3:33 and 3:47; replaced on
   the board, labels and the engineer card updated ("Three steps, 10 minutes": goal pictures, video

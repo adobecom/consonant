@@ -278,7 +278,7 @@ So, what's next for the contracts. Get a second person to review them, starting 
 
 # Video 4: How we test this in Milo, without a Milo PR
 
-Video 4 of 5 (3:33, December 9, 2026).
+Video 4 of 5 (3:44, December 9, 2026).
 
 ### How we test this in Milo, without a Milo PR
 
@@ -310,7 +310,7 @@ Why not a pull request? Because the source does not belong in the platform. Cont
 
 ### Lab, not visitors
 
-What this does not prove. These are lab loads on one machine. No real visitor has seen it. The hero's text is filled in ahead of time in both versions. Firefox is not checked yet. And nobody on Milo core has reviewed the code.
+What this does not prove. These are lab loads on one machine. No real visitor has seen it. The sixty-load run fills the hero's text in ahead of time on both sides. With the page exactly as authored, merchandising fields included, we have fifteen loads, on the hero alone. Firefox is not checked yet. And nobody on Milo core has reviewed the code.
 
 ### Milo's loader already has the hook
 

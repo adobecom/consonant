@@ -13,8 +13,9 @@
 //
 // What is held equal, and why:
 // - Content. The live hero fills its text from Adobe's merchandising service (MAS) at load time;
-//   ours doesn't speak MAS yet. So both arms get the same already-resolved text, written into the
-//   page, with the live page's own images and icons. The Cyber Monday promo slide, added
+//   ours reads those fields too (since 2026-12-03; --as-authored runs the page that way). By default
+//   both arms get the same already-resolved text, written into the page, so content timing is held
+//   equal, with the live page's own images and icons. The Cyber Monday promo slide, added
 //   by the live page's personalization, in neither arm (see the route below).
 // - Everything else on the page loads as it does for a visitor, except outgoing measurement calls
 //   (analytics, RUM, logging, fraud scripts' beacons), which are blocked so these test loads

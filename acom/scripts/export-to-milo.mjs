@@ -10,8 +10,8 @@
 // swap:     demo only. Milo's own block files for the homepage blocks we replace are answered with
 //           ours, under Milo's names (SWAPS in serve-milo.mjs), so the real homepage content draws
 //           our blocks. Milo's rich-content is kept beside ours as rich-content.milo.*, for the
-//           authored shapes ours hands back. The hero is not swapped: the live hero fills its text
-//           from MAS at load, which ours does not speak yet.
+//           authored shapes ours hands back. The hero is not swapped yet: ours reads MAS fields as
+//           Milo's does, but it has not been run from a Milo checkout against real MAS content.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
