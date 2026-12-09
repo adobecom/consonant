@@ -210,5 +210,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const n of notRun) console.log(`NOT RUN ${n}`);
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\nMotion: ${results.length - failed} of ${results.length} hold${notRun.length ? `, ${notRun.length} half not run` : ''}.`);
-  process.exit(failed || notRun.length ? 1 : 0);
+  // 1: something failed. 2: nothing failed, but a half could not run here (the scorecard reports
+  // that as not run, not as a failure; it is still not a pass).
+  process.exit(failed ? 1 : notRun.length ? 2 : 0);
 }

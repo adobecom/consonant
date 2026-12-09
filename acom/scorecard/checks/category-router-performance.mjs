@@ -31,7 +31,9 @@ export default {
           metric({ check: c, id: `tbt-${vp}`, label: `Blocking time while loading${at}`, unit: 'ms', ours: r(ours.tbt), milo: r(milo.tbt), rule: 'lte', slack: 20 }),
           metric({ check: c, id: `interaction-${vp}`, label: `Keyboard on a card: input to next paint${at}`, unit: 'ms', ours: r(ours.interaction), milo: r(milo.interaction), rule: 'lte', slack: 16, note: 'Under 16 ms is not recorded by the browser and reads as 0.' }),
           metric({ check: c, id: `render-${vp}`, label: `Style + layout, whole page${at}`, unit: 'ms', ours: r(ours.styleMs + ours.layoutMs, 1), milo: r(milo.styleMs + milo.layoutMs, 1), rule: 'lte', slack: Math.max(2, r((milo.styleMs + milo.layoutMs) * 0.1, 1)) }),
-          metric({ check: c, id: `nodes-${vp}`, label: `DOM nodes in the block${at}`, ours: ours.nodes, milo: milo.nodes, rule: 'lte', slack: 0 }),
+          // Tracked, not a pass line (owner, 2026-12-09): ours has more nodes by design (one link per card,
+          // a lockup with its chevron, the video, the arrow). A change from the last run is still flagged.
+          metric({ check: c, id: `nodes-${vp}`, label: `DOM nodes in the block${at}`, ours: ours.nodes, milo: milo.nodes, rule: 'info', note: 'Known: the design\'s structure (one link, lockup with chevron, video, arrow). Tracked; a change is flagged.' }),
           metric({ check: c, id: `errors-${vp}`, label: `Script errors ours adds over Milo's page${at}`, ours: ours.errors.filter((e) => !milo.errors.includes(e)).length, rule: 'zero', note: `Ours only: ${ours.errors.filter((e) => !milo.errors.includes(e)).join('; ') || 'none'}.` }),
         );
         if (vp === 'desktop') out.push(

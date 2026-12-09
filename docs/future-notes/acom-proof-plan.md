@@ -48,7 +48,9 @@ Dates are targets; the holidays (Dec 24 to Jan 1) are assumed half speed.
 ### Phase 1: does the homepage hold up? (Dec 9 to Dec 18)
 The cheap, high-risk checks first: each could change what "works" means.
 1. Whole-page CSS tally (C2-17). Done Dec 9: +0.4 KB of 108 KB with all six ours; holds.
-2. Safari and Firefox look pass on all six blocks (C2-27). Half a day; fixes after.
+2. Safari and Firefox look pass on all six blocks (C2-27). Dec 9: Safari's engine (WebKit 26.5)
+   clean on all six; Firefox's build won't start on this Mac; a real iPhone and an older Safari
+   are still to do.
 3. Live full-page scroll (C2-18). Half a day plus a 2-hour run.
 4. Light and dark wired and proven (C2-19). One day, plus design's call on fixed colors.
 

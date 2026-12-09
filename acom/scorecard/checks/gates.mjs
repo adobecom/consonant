@@ -1,5 +1,7 @@
 // The checks acom already had, run as they are. Each passes or fails; the last line it prints is
-// the note. A gate that needs something not running (Storybook) is marked not-run, not failed.
+// the note. A gate that needs something not running (Storybook) is marked not-run, not failed; so
+// is a gate that exits 2, its way of saying nothing failed but part of it could not run here (the
+// motion check's video half needs the recording and ffmpeg, which CI has not).
 import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +31,7 @@ export default {
       const r = spawnSync('node', args, { cwd: PKG, encoding: 'utf8', timeout: 600000 });
       const text = `${r.stdout}\n${r.stderr}`.trim().split('\n').filter((l) => l.trim());
       const note = opts.tests ? text.filter((l) => /^ℹ (pass|fail) /.test(l)).join(', ') : (text.at(-1) ?? '');
+      if (r.status === 2) { out.push({ ...metric({ check: 'gates', id, label, ours: null, rule: 'pass', note: `part not run here: ${note}`.slice(0, 300) }), status: 'not-run' }); continue; }
       out.push(metric({ check: 'gates', id, label, ours: r.status === 0, rule: 'pass', note: note.slice(0, 300) }));
     }
     return out;

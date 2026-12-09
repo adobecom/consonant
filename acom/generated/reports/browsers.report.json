@@ -1,0 +1,335 @@
+{
+  "read": "2026-12-09",
+  "skipped": [
+    "firefox"
+  ],
+  "engines": {
+    "chromium": "151.0.7922.34",
+    "webkit": "26.5"
+  },
+  "blocks": {
+    "router-marquee": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+          ],
+          "sideways": 0,
+          "pieces": 100,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 100,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+          ],
+          "sideways": 0,
+          "pieces": 100,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 100,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    },
+    "category-router": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+          ],
+          "sideways": 0,
+          "pieces": 71,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 71,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 71,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 71,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    },
+    "whats-new": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 49,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 49,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 49,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 49,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    },
+    "social-proof": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 45,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')",
+            "ResizeObserver loop completed with undelivered notifications."
+          ],
+          "sideways": 0,
+          "pieces": 45,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 45,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "ResizeObserver loop completed with undelivered notifications.",
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 45,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    },
+    "news": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 20,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 20,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 20,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 20,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    },
+    "products": {
+      "desktop": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 68,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 68,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      },
+      "phone": {
+        "chromium": {
+          "drew": true,
+          "errors": [
+            "Cannot read properties of null (reading 'insertAdjacentHTML')",
+            "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js",
+            "error loading script: https://www.adobe.com/etc.clientlibs/globalnav/clientlibs/base/privacy-standalone.js"
+          ],
+          "sideways": 0,
+          "pieces": 68,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        },
+        "webkit": {
+          "drew": true,
+          "errors": [
+            "TypeError: null is not an object (evaluating 'favicon.insertAdjacentHTML')"
+          ],
+          "sideways": 0,
+          "pieces": 68,
+          "off": [],
+          "hidden": [],
+          "missing": []
+        }
+      }
+    }
+  }
+}

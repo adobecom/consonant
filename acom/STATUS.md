@@ -107,7 +107,10 @@ Spectrum token it points at. On a page, load it after each atom's
   (`check-products-motion.mjs`, in check:all). **Speed done (WORKLOG 7–8):** lab no cost (glass free
   on the GPU); live 60 loads, all six blocks ours: no measurable speed cost, phone and desktop. Board chapter 12 done (16995:198181; WORKLOG 9); the Figma rebuild of the card is C2-38. **Plan to March 5 (2026-12-09):** `docs/future-notes/acom-proof-plan.md`, phases P0–P4;
   backlog C2-16 to C2-37. Found: light/dark not wired (Milo's `.dark` doesn't set `color-scheme`;
-  C2-19); checks are Chrome only (C2-27); live full-page scroll not yet run with all six blocks (C2-18). Whole-page CSS tally
+  C2-19); checks were Chrome only (C2-27): `scripts/check-browsers.mjs` now holds all six blocks against
+  Chrome in WebKit 26.5 (clean: 353 pieces within 2 px, nothing hidden in motion); Firefox's Playwright
+  build won't start on this Mac (macOS 27.2.1), still open; the CI scorecard's two standing fails are fixed (node count tracked; motion half 'not run'), four
+  timing lines still fail on the shared runner (C2-30); live full-page scroll not yet run with all six blocks (C2-18). Whole-page CSS tally
   done (C2-17): +0.4 KB of 108 KB with all six ours.
 
 - **Progress video (2026-12-08):** `context/private/acom-progress/video/` (gitignored), 14 scenes:

@@ -212,7 +212,7 @@
           "all-work-ms": 317.2
         }
       },
-      "load": "scorecard check category-router-performance, median of 7: 16 of 18 lines pass (main-thread work, LCP, CLS, blocking time, keyboard, style+layout, bytes 5154 vs 6146 B gzip as a Milo page loads them). DOM nodes 87 vs 56 fail: the design structure (one link, lockup with chevron, video, arrow); open for the owner.",
+      "load": "scorecard check category-router-performance, median of 7: 16 of 16 pass lines hold (main-thread work, LCP, CLS, blocking time, keyboard, style+layout, bytes 5154 vs 6146 B gzip as a Milo page loads them). DOM nodes 87 vs 56: the design structure (one link, lockup with chevron, video, arrow); tracked, not a pass line (owner, 2026-12-09).",
       "frames": "No frame over 33ms in either, at either width."
     }
   },
