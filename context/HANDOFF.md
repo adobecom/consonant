@@ -9,6 +9,21 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **"Start here" reorganized, with the owner's go-ahead (December 9, late):** four numbered rows:
+  1 the goal in four stills (`17030:199325`..`199328`; source deck `context/private/acom-goal/video/`,
+  PNGs in `out/stills/`), 2 videos 1 to 3 (now 1281 wide), 3 videos 4 and 5 plus the build-a-block
+  card, 4 the link and summary cards. Zone headings are `.zone-heading`. Section is 5585 high.
+  The old positions are saved on the section as plugin data `layoutBefore-2026-12-09`. The hidden
+  card `16727:202444` stays hidden. The goal is two parts: one shared system, and contracts so
+  drift can be measured. Not done: the same two-part goal as text on the white card, and the drift
+  lines in video 3. Private notes for Chip: `context/private/chip-1on1-2026-12-11.md`, `chip-slack-2026-12-09.md`.
+- **Pushed `1e41b164` (December 9, afternoon):** transcripts in `acom/docs/videos/` and
+  `export-to-milo.mjs`. Board "Start here" now has five videos: 4 (`17020:199293`, moved up to
+  y 1040) and 5 (`17020:199296`) in the middle column, a transcript link under each
+  (`.video-transcript`), labels "of 5", the summary card's sentence updated. Video 3 was
+  re-rendered (8:39) and replaced on the board: the judgment file is "drafted by an agent, decided
+  by a person", no longer "hand-written" (owner's call). Not done: the "contracts measure drift"
+  lines for video 3; this note itself is uncommitted.
 - **Transcripts in the repo (December 9, uncommitted):** `acom/docs/videos/` has one page per video
   (1 walkthrough, 2 progress, 3 contracts, 4 testing in Milo, 5 build a block) and a README index,
   generated from each video's `script.json` and deck headings in `context/private/`. Links work
