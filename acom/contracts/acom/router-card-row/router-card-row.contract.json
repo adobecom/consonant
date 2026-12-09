@@ -1,0 +1,263 @@
+{
+  "id": "acom.router-card-row",
+  "name": "Router card row",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "The ordered row of router cards, one per slide, as a tablist. From 1280px the cards share the row (each 131 to 220px wide). Below 1280 the row slides sideways to keep the active card in view, and a 'back to first' button ends it. Composed of acom.router-card. Derived from contracts/acom/router-card-row/router-card-row.defs.json; every value is read from src/blocks/router-marquee/router-marquee.css.",
+  "archetype": "tabs",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "arrayOf": {
+          "label": "text",
+          "eyebrow": "text",
+          "icon": "text",
+          "href": "text"
+        }
+      },
+      "description": "One entry per slide, in slide order. Each becomes a router card.",
+      "required": true,
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "active",
+      "type": "number",
+      "default": 0,
+      "description": "The index of the active card. Autoplay, a click or the keyboard changes it.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "active"
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "inline",
+          "block"
+        ]
+      },
+      "default": "inline",
+      "description": "Set by the viewport: inline below 1280px (the row slides), block from 1280px (the cards share the row). Passed to every card.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "inline": "width < 1280px",
+            "block": "width >= 1280px"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The row. Below 1280 it moves as one strip (the block sets --rm-track-x); from 1280 it stays put. It is the track that slides below 1280; it holds the tablist and, after it, the reset button, which is not a tab. Code: .acom-rm-cards.",
+      "element": "div",
+      "layout": {
+        "display": "flex"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.75}"
+      },
+      "literals": {
+        "inline-size": "100%",
+        "transform": "translateX(var(--rm-track-x, 0))",
+        "transition": "transform var(--acom-motion-use-marquee-track)"
+      },
+      "tokensByProp": [
+        {
+          "prop": "orientation",
+          "map": {
+            "block": {
+              "gap": "{swc.spacing.100}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "orientation",
+          "map": {
+            "block": {
+              "order": "-1",
+              "transform": "none"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "tabs": {
+          "description": "The tablist: only the cards, so assistive tech counts the tabs right (a tablist may own only tabs). Lays the cards out as the track does. Code: .acom-rm-tabs.",
+          "element": "div",
+          "layout": {
+            "display": "flex"
+          },
+          "literals": {
+            "flex": "1 0 auto",
+            "gap": "inherit"
+          },
+          "attrs": {
+            "role": "tablist"
+          },
+          "parts": {
+            "card": {
+              "description": "One router card per item. Its own contract has its values; the row only sets its width from 1280. The row owns only the card's sizing in it (`only`); the card's contract owns everything else. Code: .acom-rm-card.",
+              "element": "a",
+              "literals": {
+                "flex-shrink": "0"
+              },
+              "tokensByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "block": {
+                      "min-inline-size": "{acom.router.card.min}",
+                      "max-inline-size": "{acom.router.card.max}"
+                    }
+                  }
+                }
+              ],
+              "literalsByProp": [
+                {
+                  "prop": "orientation",
+                  "map": {
+                    "block": {
+                      "flex": "1"
+                    }
+                  }
+                }
+              ],
+              "component": {
+                "id": "acom.router-card",
+                "props": {
+                  "label": "{item.label}",
+                  "eyebrow": "{item.eyebrow}",
+                  "icon": "{item.icon}",
+                  "href": "{item.href}",
+                  "orientation": {
+                    "prop": "orientation",
+                    "map": {
+                      "inline": "inline",
+                      "block": "block"
+                    }
+                  }
+                }
+              },
+              "repeat": {
+                "itemsProp": "items",
+                "keyField": "label",
+                "sample": [
+                  {
+                    "label": "Creative Cloud Pro"
+                  },
+                  {
+                    "label": "Firefly"
+                  },
+                  {
+                    "label": "Acrobat"
+                  },
+                  {
+                    "label": "Adobe for Business"
+                  },
+                  {
+                    "label": "Education"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "reset": {
+          "description": "'Back to first' at the end of the row below 1280: as tall as a card, and square. Hidden from 1280. Code: .acom-rm-card-reset.",
+          "element": "button",
+          "layout": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center"
+          },
+          "tokens": {
+            "border-radius": "{swc.corner.radius.500}",
+            "background": "{acom.router.reset.background}",
+            "color": "{acom.router.reset.color}"
+          },
+          "literals": {
+            "flex-shrink": "0",
+            "--acom-rm-reset-size": "calc(var(--s2-spacing-200) + var(--s2-spacing-300) + var(--acom-router-card-icon))",
+            "inline-size": "var(--acom-rm-reset-size)",
+            "block-size": "var(--acom-rm-reset-size)",
+            "padding": "0",
+            "border": "var(--s2-border-width-100) solid var(--acom-router-card-edge)",
+            "backdrop-filter": "blur(var(--acom-router-reset-blur))",
+            "cursor": "pointer"
+          },
+          "literalsByProp": [
+            {
+              "prop": "orientation",
+              "map": {
+                "block": {
+                  "display": "none"
+                }
+              }
+            }
+          ],
+          "visibleWhen": {
+            "prop": "orientation",
+            "equals": "inline"
+          },
+          "attrs": {
+            "type": "button"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Tabs pattern: Left and Right move between cards (reversed in right-to-left), Home and End jump to the ends; focus wraps.",
+    "notes": "From the block's floor: a11y-tabs (role tablist; each slide is a tabpanel labelled by its card). The reset button is named by the block's 'reset' string."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/router-marquee/router-marquee.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:6fad42278cd7ab65da7dad107ed3687cf1811d02d12ebdb5aa1bb0f4657a81e6",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:4319f0c494ad6feaddb83f8bacfb570f2c64340cb1caf2cf457c57da63ba365e"
+    }
+  }
+}

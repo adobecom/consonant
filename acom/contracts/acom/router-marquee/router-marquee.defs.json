@@ -1,0 +1,1390 @@
+{
+  "$comment": "Block contract (defs) for the adobe.com router marquee, rebuilt on Spectrum 2. Judgment lives here; anything generated is derived from it. Sources: redesign frames in 's2a x s2 x forge x milo' (BbK14RqKK7Cz1NoXl8AVnj) 8278:188667 (1920), 8278:189188 (1440), 8278:189705 (1024), 8278:190284 (375); production code context/milo/libs/c2/blocks/router-marquee (submodule e524fd090, 2026-10-13). Rebuild target in Figma: section 'Home — Rebuild S2' 16612:28177 (originals are never edited).",
+  "id": "acom.router-marquee",
+  "tier": "block",
+  "slug": "router-marquee",
+  "status": "draft",
+  "curated": "Claude Code, 2026-11-30, not yet reviewed",
+  "milo": {
+    "name": "router-marquee",
+    "foundation": "c2",
+    "path": "libs/c2/blocks/router-marquee",
+    "carries-shared-sheet": true,
+    "carries-shared-sheet-why": "Always the first block on the homepage. Milo waits for the first block's CSS before showing the page, so the shared sheet inside it adds no wait; linked in the head it cost the desktop hero 57 ms (live, 60 loads, 2026-12-05, scorecard FINDINGS). Owner decision 2026-12-05."
+  },
+  "pieces": [
+    {
+      "part": "acom-rm-background",
+      "what": "Background video or image per slide, per viewport",
+      "bucket": 4,
+      "source": "milo",
+      "notes": "Video: muted, playsinline, loop, no autoplay attribute (JS starts it). 2+ pictures: the first becomes acom-rm-foreground (mobile inline image)."
+    },
+    {
+      "part": "acom-rm-overlay",
+      "what": "Dark gradient over the media so white text passes contrast",
+      "bucket": 4,
+      "source": "milo",
+      "tokens-needed": [
+        "acom-overlay-hero",
+        "acom-overlay-hero-rtl"
+      ]
+    },
+    {
+      "part": "acom-rm-eyebrow",
+      "what": "Product name above the title",
+      "bucket": 2,
+      "source": "s2-type",
+      "redesign-style": "s2a/typography/eyebrow",
+      "redesign-size": "16/20"
+    },
+    {
+      "part": "acom-rm-title",
+      "what": "Headline, h1 or h2",
+      "bucket": 2,
+      "source": "s2-type",
+      "redesign-style": "s2a/typography/title-1",
+      "redesign-size": "80/76",
+      "notes": "S2's heading scale stops short of this; adobe.com display sizes are the typography atom's job."
+    },
+    {
+      "part": "acom-rm-body",
+      "what": "Supporting copy",
+      "bucket": 2,
+      "source": "s2-type",
+      "redesign-style": "s2a/typography/body-lg",
+      "redesign-size": "20/24"
+    },
+    {
+      "part": "acom-rm-cta-primary",
+      "what": "'Learn more', white fill",
+      "bucket": 2,
+      "source": "s2",
+      "s2": {
+        "component": "Button",
+        "figma": "S2 / Web 9308:53906",
+        "props": {
+          "Variant": "Primary - Static white",
+          "Style": "Fill",
+          "Size": "Large"
+        }
+      },
+      "milo-today": "con-button rm-cta-primary fill outline",
+      "override": [
+        "acom-cta",
+        "acom-cta-solid"
+      ],
+      "notes": "S2 Button, Large, static white, with two adobe.com overrides: acom-cta (14/18 Adobe Clean label, 24px side padding) and acom-cta-solid (solid white fill). Both match the redesign and live Milo. Chip confirms (d-s2-button-type, d-s2-white-fill)."
+    },
+    {
+      "part": "acom-rm-cta-secondary",
+      "what": "'See plans', white outline",
+      "bucket": 2,
+      "source": "s2",
+      "s2": {
+        "component": "Button",
+        "figma": "S2 / Web 9308:53906",
+        "props": {
+          "Variant": "Primary - Static white",
+          "Style": "Outline",
+          "Size": "Large"
+        }
+      },
+      "milo-today": "con-button outline",
+      "override": [
+        "acom-cta"
+      ],
+      "notes": "S2 Button, Large, static white, outline, with the acom-cta override (14/18 Adobe Clean label, 24px side padding)."
+    },
+    {
+      "part": "acom-rm-pause-play",
+      "what": "Pause and play autoplay",
+      "bucket": 2,
+      "source": "s2",
+      "s2": {
+        "component": "Action button",
+        "figma": "S2 / Web 9230:4016",
+        "props": {
+          "Static color": "White",
+          "Show label": "False"
+        }
+      },
+      "override": "action-button/media-control"
+    },
+    {
+      "part": "acom-rm-card-progress",
+      "what": "Timer bar on the active tile",
+      "bucket": 2,
+      "source": "s2",
+      "s2": {
+        "component": "Progress bar",
+        "figma": "S2 / Web 9384:734",
+        "props": {
+          "Size": "Small",
+          "Show label": false
+        }
+      },
+      "override": "progress-bar/marquee-timer"
+    },
+    {
+      "part": "acom-rm-card-icon",
+      "what": "App icon in a tile",
+      "bucket": 1,
+      "source": "brand-assets",
+      "notes": "Brand Assets Library (B_app_*). Not S2. A part of the product lockup atom since 2026-12-02; the card adds this class to it."
+    },
+    {
+      "part": "acom-rm-card-chevron",
+      "what": "Chevron in a tile",
+      "bucket": 1,
+      "source": "s2-icon",
+      "notes": "Milo inlines its own SVG; swap for the S2 chevron icon. A part of the product lockup atom since 2026-12-02; the card adds this class to it."
+    },
+    {
+      "part": "acom-rm-card-lockup",
+      "what": "Product lockup: an app icon with a product or category name, and a chevron after the name",
+      "bucket": 3,
+      "source": "acom",
+      "name": "acom/ProductLockup",
+      "figma-today": "ProductLockup — v2 2.0.1 (11272:217527), an S2A component. The final design draws the card's lockup by hand (Card N › Product ID, CTA).",
+      "built-from": [
+        "acom-rm-card-icon",
+        "acom-rm-card-chevron"
+      ],
+      "no-s2-match": {
+        "looked-for": "A component that pairs an app or product icon with its name",
+        "where": "S2 / Web (xHBWBBIe2eo5vwoCeNrC4Q), every published component set, read over the Figma REST API",
+        "date": "2026-12-01",
+        "checked": 144,
+        "ruled-out": [
+          {
+            "component": "Thumbnail",
+            "why": "A preview of an image or file in a list, with its own border and checkerboard. Not an app tile, and it carries no name."
+          },
+          {
+            "component": "Avatar",
+            "why": "A round picture of a person."
+          },
+          {
+            "component": "Card (Product)",
+            "why": "A whole card for an app listing: banner, description, buttons. Far more than an icon and a name."
+          }
+        ],
+        "parts-s2-does-have": "The chevron (S2_Icon_UIChevron_Size300_N) and the text styles. The app logos are Adobe's brand library (B_app_*), not S2.",
+        "recheck": "S2 / Web publishes a lockup, an app icon, or a brand or product component. Compare the set count to 144 first."
+      },
+      "notes": "Spectrum 2 is built for apps, which show one product at a time and have no need to name several. adobe.com names many, so this is real drift.",
+      "atom": "acom.product-lockup (atoms/product-lockup/atom.json): the S2A contract's shape, the final design's gaps, Spectrum 2's spacing tokens. Built 2026-12-02; before that the icon, label and chevron sat directly in the card."
+    },
+    {
+      "part": "acom-rm-card",
+      "what": "Router tile: icon, label, chevron, timer; hover and active states",
+      "bucket": 3,
+      "source": "acom",
+      "built-from": [
+        "acom-rm-card-lockup",
+        "acom-rm-card-progress"
+      ],
+      "contract": "acom.router-card"
+    },
+    {
+      "part": "acom-rm-cards",
+      "what": "Ordered tile row; holds the tablist (.acom-rm-tabs) and the reset button; scrolls sideways below 1280",
+      "bucket": 4,
+      "source": "milo",
+      "contract": "acom.router-card-row"
+    },
+    {
+      "part": "acom-rm-sr-hint",
+      "what": "Screen-reader note that autoplay is on",
+      "bucket": 4,
+      "source": "milo"
+    },
+    {
+      "part": "acom-rm-card-reset",
+      "what": "'Back to first' button at the end of the card row below 1280",
+      "bucket": 4,
+      "source": "milo",
+      "notes": "Built; part of the card row contract.",
+      "contract": "acom.router-card-row"
+    }
+  ],
+  "composition": [
+    {
+      "name": "background",
+      "treatment": "internal",
+      "why": "each slide's picture or video, per viewport: plain picture and video elements"
+    },
+    {
+      "name": "overlay",
+      "treatment": "internal",
+      "why": "a gradient over the media so white text passes contrast; decoration"
+    },
+    {
+      "name": "eyebrow",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (S2 font size 200, bold; tracking --acom-marquee-eyebrow-tracking), not a shared type role"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (display face, --acom-marquee-title-size-*), not a shared type role"
+    },
+    {
+      "name": "body",
+      "treatment": "internal",
+      "why": "text in the marquee's own type (S2 font size 200), not a shared type role"
+    },
+    {
+      "name": "call to action",
+      "treatment": "contract",
+      "id": "acom.button",
+      "count": 2,
+      "note": "primary and secondary"
+    },
+    {
+      "name": "pause and play",
+      "treatment": "contract",
+      "id": "acom.action-button",
+      "note": "the media-control treatment"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.router-card-row"
+    },
+    {
+      "name": "screen-reader hint",
+      "treatment": "internal",
+      "why": "visually hidden text that says autoplay is on"
+    },
+    {
+      "name": "back to first",
+      "treatment": "internal",
+      "why": "a reset button at the row's end below 1280; plain button, no S2 component fits"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "date": null,
+      "note": "Grid is Will's call. Neither the redesign nor Milo is trusted alone; nothing here is final until he signs."
+    },
+    "breakpoints": {
+      "milo": {
+        "mobile": "width <= 767px",
+        "tablet": "767px < width < 1280px",
+        "desktop": "width >= 1280px"
+      },
+      "redesign-frames": [
+        375,
+        1024,
+        1440,
+        1920
+      ],
+      "open": "Redesign has no 768 frame and 1024 stands for tablet. Will to confirm the breakpoint set."
+    },
+    "per-breakpoint": {
+      "375": {
+        "redesign": {
+          "padding": "24 24 40 24",
+          "copy-gap": 24,
+          "cta-gap": 8,
+          "controls-gap": 24,
+          "card": "190x46, horizontal, gap 4",
+          "pause-position": "above the tiles, left"
+        },
+        "milo": {
+          "padding-top": "calc(64 + 24)",
+          "padding-inline": 24,
+          "card-gap": 4,
+          "content-max": 484,
+          "height": "100svh"
+        }
+      },
+      "1024": {
+        "redesign": {
+          "padding": "160 64 80 64",
+          "copy-gap": 24,
+          "cta-gap": 8,
+          "card": "172x67, gap 8",
+          "pause-position": "above the tiles, right"
+        },
+        "milo": {
+          "padding-top": "calc(64 + 24)",
+          "padding-inline": "8.333%",
+          "content-max": 484,
+          "height": "100svh"
+        }
+      },
+      "1440": {
+        "redesign": {
+          "padding": "160 64 80 64",
+          "copy-width": 652,
+          "copy-gap": 32,
+          "cta-gap": 8,
+          "tiles-to-pause-gap": 24,
+          "card": "220x67, gap 8",
+          "pause-position": "right of the tiles"
+        },
+        "milo": {
+          "padding-top": "calc(64 + 80)",
+          "padding-inline": "8.333%",
+          "content-max": 662,
+          "body-max": 484,
+          "card": "flex 1, 131–220, gap 8",
+          "height": "100vh",
+          "max-width": 1920
+        }
+      },
+      "1920": {
+        "redesign": {
+          "padding": "160 64 80 64",
+          "copy-width": 667,
+          "copy-gap": 32,
+          "card": "220x67, gap 8"
+        },
+        "milo": {
+          "same-as": "1440",
+          "max-width": 1920
+        }
+      }
+    },
+    "open": [
+      "Side padding: redesign 64px at 1024–1920, Milo 8.333% (120px at 1440). Will decides.",
+      "Top padding: redesign 160px, Milo calc(64+80)=144 desktop and 88 below. Will decides.",
+      "Neither uses a grid token: Milo's 8.333% is a literal; the redesign binds spacing tokens, not grid columns."
+    ]
+  },
+  "motion": {
+    "source": "milo",
+    "swappable": "Every value below is a token or recipe in acom/tokens/motion.json. Change the token, not the block, if Milo turns out to be wrong.",
+    "values": {
+      "autoplay-interval": {
+        "milo": "5000ms",
+        "token": "acom-motion-duration-dwell"
+      },
+      "first-frame-fallback": {
+        "milo": "8000ms"
+      },
+      "slide": {
+        "milo": "transform translateX(±100%) 300ms cubic-bezier(0.42, 0, 0, 1)",
+        "token": "acom-motion-use-marquee-slide"
+      },
+      "content-stagger": {
+        "milo": "eyebrow/title/body/ctas from translateX(60/80/100/120px) to 0 over 1000ms, same start; distance makes the stagger",
+        "tokens": [
+          "acom-motion-use-marquee-copy-in",
+          "acom-marquee-stagger-base",
+          "acom-marquee-stagger-step"
+        ]
+      },
+      "progress": {
+        "milo": "transform translateX(-101% → 0) 5000ms linear; RTL from +101%",
+        "override": "progress-bar/marquee-timer",
+        "token": "acom-motion-use-marquee-timer"
+      },
+      "card-track": {
+        "milo": "translateX 300ms expressive, below 1280",
+        "token": "acom-motion-use-marquee-track"
+      },
+      "swipe": {
+        "milo": "touchend, |dx| >= 100 and |dx| > |dy|; swiping pauses for good"
+      }
+    },
+    "reduced-motion": "Milo: no autoplay, starts paused, no slide or stagger transforms, no first video play. Keep all of it, and add a CSS prefers-reduced-motion rule (Milo has none in CSS).",
+    "rule": "Only transform and opacity animate. No layout properties (the motion layer refuses them).",
+    "checks": {
+      "$comment": "What the motion eval (acom/scripts/check-motion.mjs) holds Figma, the Figma video and the code to. One slide's life: copy enters, the timer runs, the slide leaves. Values name tokens, resolved from the built tokens (out/tokens.css): {name} is a token, \"use\" is a motion recipe that gives the duration and the curve. Times come out in ms, distances in px; a plain number or percentage is written as is.",
+      "tracks": [
+        {
+          "id": "copy-eyebrow",
+          "piece": "acom-rm-eyebrow",
+          "what": "enters",
+          "property": "translateX",
+          "from": "{acom-marquee-stagger-base}",
+          "to": 0,
+          "start": 0,
+          "use": "acom-motion-use-marquee-copy-in"
+        },
+        {
+          "id": "copy-title",
+          "piece": "acom-rm-title",
+          "what": "enters",
+          "property": "translateX",
+          "from": "{acom-marquee-stagger-base} + 1 * {acom-marquee-stagger-step}",
+          "to": 0,
+          "start": 0,
+          "use": "acom-motion-use-marquee-copy-in"
+        },
+        {
+          "id": "copy-body",
+          "piece": "acom-rm-body",
+          "what": "enters",
+          "property": "translateX",
+          "from": "{acom-marquee-stagger-base} + 2 * {acom-marquee-stagger-step}",
+          "to": 0,
+          "start": 0,
+          "use": "acom-motion-use-marquee-copy-in"
+        },
+        {
+          "id": "copy-ctas",
+          "piece": "acom-rm-ctas",
+          "what": "enters",
+          "property": "translateX",
+          "from": "{acom-marquee-stagger-base} + 3 * {acom-marquee-stagger-step}",
+          "to": 0,
+          "start": 0,
+          "use": "acom-motion-use-marquee-copy-in"
+        },
+        {
+          "id": "timer",
+          "piece": "acom-rm-card-progress",
+          "what": "fills",
+          "property": "progress",
+          "from": 0,
+          "to": 1,
+          "start": 0,
+          "use": "acom-motion-use-marquee-timer"
+        },
+        {
+          "id": "slide-out",
+          "piece": "acom-rm-slide",
+          "what": "leaves",
+          "property": "translateX",
+          "from": "0%",
+          "to": "-100%",
+          "start": "{acom-motion-duration-dwell}",
+          "use": "acom-motion-use-marquee-slide"
+        }
+      ],
+      "figma": {
+        "file": "s2a x s2 x forge x milo",
+        "stage": "16612:201177",
+        "layers": {
+          "copy-eyebrow": "16612:201182",
+          "copy-title": "16612:201184",
+          "copy-body": "16612:201185",
+          "copy-ctas": "16612:201186",
+          "slide-out": "16612:201180",
+          "timer": "acom/MarqueeTimer .fill"
+        },
+        "timerComponent": "16612:202621",
+        "timeline": {
+          "stage": "16660:214428",
+          "slides": 6,
+          "$comment": "All six slides in one loop, for people to watch. Not read by the check; its keyframes are written by scripts/figma-motion-keyframes.mjs."
+        },
+        "snapshot": "evidence/figma-motion.json",
+        "video": "evidence/figma-motion-1440.mp4"
+      },
+      "tolerance": {
+        "time-ms": 20,
+        "distance-px": 1,
+        "video-progress": 0.06
+      }
+    },
+    "figma": "Figma Motion keyframes cannot bind to variables, so each keyframe is typed in with the token’s value; the Motion collection (VariableCollectionId:16612:201092) holds the same tokens by name (motion/use/marquee-*). check-motion.mjs holds the keyframes, Figma’s video and the code to checks.tracks."
+  },
+  "a11y": {
+    "policy": "Zero regression. Everything listed under 'floor' is what production does today, vetted with Adobe's accessibility team; the rebuild must keep every item. 'gaps' are things production lacks; closing them is allowed, removing a floor item is not.",
+    "floor": [
+      {
+        "id": "a11y-tabs",
+        "rule": "Tile row is role=tablist; each tile role=tab with aria-selected; each slide role=tabpanel with aria-roledescription=slide",
+        "wcag": [
+          "1.3.1",
+          "4.1.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-tab-name",
+        "rule": "Each tile's accessible name is 'eyebrow, label'",
+        "wcag": [
+          "2.4.6",
+          "4.1.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-inactive-inert",
+        "rule": "Inactive slides are aria-hidden and inert",
+        "wcag": [
+          "1.3.1",
+          "2.4.3"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-pause",
+        "rule": "A pause/play button whose name switches between Pause and Play; a user pause is sticky across breakpoints",
+        "wcag": [
+          "2.2.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-autoplay-stops",
+        "rule": "Autoplay pauses on focus inside the block, on hover over a link or button, and when the next section is 30% in view",
+        "wcag": [
+          "2.2.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-sr-hint",
+        "rule": "Visually hidden note that autoplay is on and Pause helps, hidden once paused",
+        "wcag": [
+          "2.2.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-reduced-motion",
+        "rule": "prefers-reduced-motion: no autoplay, no slide or stagger motion, no video autoplay",
+        "wcag": [
+          "2.3.3"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-focus-ring",
+        "rule": "Pause button and CTAs: 2px knockout outline, 2px offset, plus a 2px inverse ring",
+        "wcag": [
+          "2.4.7",
+          "2.4.11"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-video",
+        "rule": "Video is muted and playsinline",
+        "wcag": [
+          "1.4.2"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      },
+      {
+        "id": "a11y-contrast",
+        "rule": "White text over media stays at 4.5:1 through the overlay",
+        "wcag": [
+          "1.4.3"
+        ],
+        "check": "browser: scripts/check-blocks-browser.mjs"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "gap-keys",
+        "what": "No arrow-key support in the tablist (APG tabs pattern expects it)",
+        "wcag": [
+          "2.1.1"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "gap-controls",
+        "what": "No aria-controls or id linking tab to tabpanel",
+        "status": "open"
+      },
+      {
+        "id": "gap-hover-select",
+        "what": "A tile is chosen by hover only; there is no click or keyboard selection (tiles are links that navigate)",
+        "wcag": [
+          "2.1.1"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "gap-i18n",
+        "what": "Pause, Play, 'Back to first', 'Next card' and the screen-reader note are English-only strings in the code",
+        "wcag": [
+          "3.1.2"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "gap-dup-names",
+        "what": "Pause icon alt duplicates the button name; tile icon alt duplicates the visible label",
+        "status": "open"
+      },
+      {
+        "id": "gap-card-focus",
+        "what": "No focus-visible style found for tiles, reset or next",
+        "wcag": [
+          "2.4.7"
+        ],
+        "status": "open"
+      },
+      {
+        "id": "gap-video-hidden",
+        "what": "Decorative background video is not aria-hidden",
+        "status": "open"
+      }
+    ],
+    "check": "Each floor item becomes an automated assertion (axe plus DOM checks) run on the Storybook story and the Milo page."
+  },
+  "performance": {
+    "policy": "Budget = Milo's router-marquee as shipped. Ours must be equal or lower on every line.",
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 10382,
+        "measured-from": "context/milo/libs/c2/blocks/router-marquee/router-marquee.js @ 37a5f8e5a, whole-line comments stripped as ours are (build-blocks stripJsComments), gzip -9, 2026-12-04. Was 12163 with comments, @ e524fd090."
+      },
+      "css-gzip-bytes": {
+        "max": 2385,
+        "measured-from": "router-marquee.css @ e524fd090, gzip -9"
+      },
+      "lcp": {
+        "max": "Milo's own block on the same page (see same-page)",
+        "todo": "field numbers (CrUX or RUM) for the live page; the lab numbers are in live-lab"
+      },
+      "cls": {
+        "max": "Milo's own block on the same page (see same-page)",
+        "todo": "field numbers (CrUX or RUM) for the live page; the lab numbers are in live-lab"
+      },
+      "inp": {
+        "max": "Milo's own block on the same page (see same-page)",
+        "todo": "field numbers (CrUX or RUM) for the live page; the lab numbers are in live-lab"
+      }
+    },
+    "must-keep": [
+      "Only the first visible slide's image loads eagerly; the rest wait (data-lazy-*)",
+      "Video preload=none until its slide is active or next; posters after the first are deferred",
+      "Desktop warm-up of the other slides through requestIdleCallback",
+      "Per-viewport controllers created on first use",
+      "Resize work debounced"
+    ],
+    "watch": [
+      "Milo builds three DOM trees, one per viewport, and hides two. Candidate to beat the budget.",
+      "Hero image gets no fetchpriority=high. Candidate for LCP.",
+      "Forced reflow before every transition."
+    ],
+    "live-lab": {
+      "what": "adobe.com's homepage, headed Chrome on the owner's machine, 3 runs per width, 2026-11-30 (a Cyber Monday promo slide was live). Lab numbers for the whole page, not field data.",
+      "desktop": {
+        "lcp-ms": 1168,
+        "cls": 0.05,
+        "pause-click-ms": 64,
+        "block-dom-nodes": 799
+      },
+      "phone": {
+        "lcp-ms": 1100,
+        "cls": 0.2326,
+        "pause-click-ms": 56,
+        "block-dom-nodes": 798
+      },
+      "lcp-element": "an image, not the heading",
+      "note": "One desktop run had CLS 0.26; the other two 0.05."
+    },
+    "same-page": {
+      "what": "The gate for LCP, CLS and interaction: ours and Milo's own block on the same Milo page, same content, same loader (acom/milo, scripts/measure-milo.mjs, 5 runs, local, no throttling). Ours must be equal or lower.",
+      "result": {
+        "ours desktop": {
+          "lcp-ms": 56,
+          "cls": 0,
+          "interaction-ms": 56,
+          "dom-nodes": 143,
+          "block-requests": 2,
+          "block-bytes": 53788
+        },
+        "ours phone": {
+          "lcp-ms": 52,
+          "cls": 0,
+          "interaction-ms": 56,
+          "dom-nodes": 143,
+          "block-requests": 2,
+          "block-bytes": 53788
+        },
+        "milo desktop": {
+          "lcp-ms": 60,
+          "cls": 0,
+          "interaction-ms": 56,
+          "dom-nodes": 393,
+          "block-requests": 2,
+          "block-bytes": 52142
+        },
+        "milo phone": {
+          "lcp-ms": 56,
+          "cls": 0,
+          "interaction-ms": 48,
+          "dom-nodes": 394,
+          "block-requests": 2,
+          "block-bytes": 52142
+        }
+      }
+    },
+    "open": [
+      "CSS alone is still over Milo's block file (5,017 B against 2,385 B): 2,088 B is the block, the rest is three atoms and the tokens they read. Milo's block file carries no button styles; those are in its global stylesheet (10,217 B, every page). Decide whether atom CSS ships inside each block (today) or once per page, shared, as Milo does.",
+      "No field data (CrUX or RUM) yet."
+    ],
+    "milo-folder": {
+      "what": "What a Milo page loads for this block, its three Spectrum atoms included, gzip. Built by scripts/build-blocks.mjs; scripts/check-milo-trim.mjs proves the trimmed CSS styles every element the same as the untrimmed CSS.",
+      "js-gzip-bytes": 7818,
+      "css-gzip-bytes": 5017,
+      "css-gzip-bytes-untrimmed": 8307,
+      "requests": 2,
+      "milo": {
+        "js-gzip-bytes": 12163,
+        "css-gzip-bytes": 2385,
+        "requests": 2
+      },
+      "together": "12,835 B against Milo's 14,548 B"
+    }
+  },
+  "tokens-to-add": {
+    "rule": "S2 values win where S2 has a token, even off our 4/8 grid. Every literal left over becomes an --acom- token in the thin layer.",
+    "candidates": [
+      {
+        "name": "acom-overlay-hero",
+        "milo": "linear-gradient(108deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,0) 98.86%) desktop; .60 below 1280"
+      },
+      {
+        "name": "acom-overlay-hero-rtl",
+        "milo": "rgba(0,0,0,.75) 45% start"
+      },
+      {
+        "name": "acom-card-surface",
+        "milo": "rgba(0,0,0,.44) + backdrop blur(12px)"
+      },
+      {
+        "name": "acom-card-surface-active-blur",
+        "milo": "blur(156px)"
+      },
+      {
+        "name": "acom-card-edge",
+        "milo": "inset 0 0 0 1px rgba(255,255,255,.11)"
+      },
+      {
+        "name": "acom-card-radius",
+        "milo": "border-radius-8",
+        "redesign": "8, bound to '4 XS'"
+      },
+      {
+        "name": "acom-cta-radius",
+        "redesign": "75px literal (pill)",
+        "s2": "check S2 Button's own radius first"
+      },
+      {
+        "name": "acom-content-max",
+        "milo": "484px below 1280, 662px desktop"
+      },
+      {
+        "name": "acom-card-width",
+        "milo": "131–220px"
+      },
+      {
+        "name": "acom-foreground-height-sm",
+        "milo": "362px"
+      }
+    ]
+  },
+  "drift": [
+    {
+      "id": "d-cta-fill-token",
+      "where": "redesign",
+      "what": "'Learn more' fill is button/background/primary/solid/on-dark at 1920 but the primitive S2AC/Palette/static/white at 1440, 1024, 375",
+      "fix": "S2 Button Primary - Static white, Fill"
+    },
+    {
+      "id": "d-primitives",
+      "where": "redesign",
+      "what": "CTA text, outline and pause button bind primitives (S2AC/Palette/*), not semantic tokens"
+    },
+    {
+      "id": "d-cta-radius",
+      "where": "redesign",
+      "what": "CTA radius is a literal 75px"
+    },
+    {
+      "id": "d-cta-classes",
+      "where": "milo",
+      "what": "Primary CTA carries both fill and outline classes"
+    },
+    {
+      "id": "d-padding",
+      "where": "both",
+      "what": "Side and top padding disagree (see layout.open)",
+      "decision": {
+        "ask": "Side and top padding: the redesign's numbers or Milo's?",
+        "decider": "Will",
+        "measured": "Side: redesign 64px at 1024 to 1920, Milo 8.333% (120px at 1440). Top: redesign 160px, Milo 144 desktop and 88 below.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pause-placement",
+      "where": "both",
+      "what": "Redesign puts pause above the tiles at 1024 and 375; Milo puts it first in the controls column below 1280. Check whether those agree.",
+      "decision": {
+        "ask": "Below 1280, where does the pause control sit: above the cards (redesign) or first in the controls column (Milo)?",
+        "decider": "Will",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-cta-hidden",
+      "where": "milo",
+      "what": "Below 1280 Milo hides the secondary CTA unless the author adds show-cta; the redesign shows both at 1024 and 375",
+      "status": "resolved in code: both CTAs show at every width, as the redesign draws them; show-cta is no longer needed"
+    },
+    {
+      "id": "d-progress-width",
+      "where": "redesign",
+      "what": "Timer bar is a fixed 96px rectangle (a snapshot of progress), 3px at some sizes and 4px at others"
+    },
+    {
+      "id": "d-mobile-fallback",
+      "where": "milo",
+      "what": "No fallback when the mobile group is missing; the decorator throws",
+      "status": "resolved in code: the smallest authored group stands in for a missing one"
+    },
+    {
+      "id": "d-parallax-var",
+      "where": "milo",
+      "what": "Background reads --parallax-y, which nothing in c2 defines"
+    },
+    {
+      "id": "d-s2-white-fill",
+      "where": "s2",
+      "what": "S2 'Static white' fill is Palette/transparent-white/800 (white at 85%), not solid white; over video it reads light gray. Redesign and Milo use solid white.",
+      "fix": "an adobe.com override: solid white",
+      "decision": {
+        "ask": "Spectrum 2's white button is 85% white, so over video it reads light gray. Take that, or keep solid white?",
+        "decider": "Chip",
+        "recommend": "no-go",
+        "why": "Solid white is what the redesign and production both show; the gray is visible over a dark video.",
+        "see": [
+          "16644:203691 (original)",
+          "16644:203381 (rebuild)"
+        ],
+        "status": "pending"
+      },
+      "built-2026-12-01": "Override acom-cta-solid in atoms/button/overrides.json, applied to the fill button. Matches the recommendation; Chip still confirms."
+    },
+    {
+      "id": "d-s2-button-type",
+      "where": "s2",
+      "what": "S2 Button Large label is Adobe Clean Spectrum VF Bold 16/20; redesign label is 14/18. Button is 111px wide vs 117 (Learn more), 97 vs 105 (See plans).",
+      "fix": "owner: lean to S2 (16/20) unless the redesign team objects",
+      "decision": {
+        "ask": "The two hero buttons get a bigger label and come out a little narrower. OK?",
+        "decider": "Chip",
+        "recommend": "no-go",
+        "why": "The redesign and live Milo agree on 14/18 Adobe Clean with 24px side padding; only Spectrum's Large button differs (16/20, Spectrum variable font, 16px). The owner had leaned toward Spectrum's on 2026-11-30, then saw the overlays on 2026-12-01 and asked for a thin override.",
+        "measured": "2026-12-01 at 1920, 'See offers': Milo 110 x 40, 14px/18px, Adobe Clean, padding 24. Ours before: 111.3 x 40, 16px/20px, Spectrum VF, padding 16. Ours with the acom-cta override: see built-2026-12-01.",
+        "see": [
+          "16644:203691 (original)",
+          "16644:203381 (rebuild)"
+        ],
+        "status": "pending"
+      },
+      "built-2026-12-01": "Override acom-cta in atoms/button/overrides.json, applied by the block to both buttons. Remove the class to get Spectrum's button back."
+    },
+    {
+      "id": "d-s2-button-radius",
+      "where": "s2",
+      "what": "S2 Button Large radius is a literal 20 (no variable bound), i.e. a pill at 40px. Redesign used a literal 75.",
+      "fix": "same shape; tokenize as acom-cta-radius → full"
+    },
+    {
+      "id": "d-s2-pause-shape",
+      "where": "s2",
+      "what": "S2 Action button is a rounded square (Corner radius/600 = 9px) on transparent-white/100; redesign and Milo use a circle on rgba(0,0,0,.44) with a 1px white/11% edge.",
+      "fix": "override action-button/media-control (already built in code); Figma needs the same change",
+      "decision": {
+        "ask": "Spectrum 2's pause control is a rounded square. Take that, or keep the circle?",
+        "decider": "Chip",
+        "recommend": "no-go",
+        "why": "The circle on a dark scrim is the redesign's and production's look, and it is already built as acom/MediaControl.",
+        "measured": "Same 40px box in the same place either way.",
+        "see": [
+          "16644:203691 (original)",
+          "16644:203381 (rebuild)"
+        ],
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-s2-progress-color",
+      "where": "s2",
+      "what": "S2 Progress bar has no brand color. Static white vanishes on the white active tile; Static black is used in the rebuild. Redesign and Milo use Adobe red, 3–4px, no visible track.",
+      "fix": "override progress-bar/marquee-timer (built in code); Figma needs the same change",
+      "decision": {
+        "ask": "Spectrum 2's progress bar has no brand color. Take neutral, or keep the Adobe red timer?",
+        "decider": "Chip",
+        "recommend": "no-go",
+        "why": "Red is the redesign's and production's timer; S2's white bar vanishes on the white active card.",
+        "see": [
+          "16644:203691 (original)",
+          "16644:203381 (rebuild)"
+        ],
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-s2-primitives",
+      "where": "s2",
+      "what": "S2's own static-color variants bind Palette/🚫 primitives (transparent-white/800, black, white). That is S2's choice, not ours to change; our overrides should target semantic names."
+    },
+    {
+      "id": "d-lockup-label-unwired",
+      "where": "s2a-figma",
+      "what": "ProductLockup — v2 (11272:217527), Style=knockout: the Label text layer is not connected to the Label property, so setting Label does nothing on dark cards. Worked around in the rebuild with a direct text override.",
+      "fix": "owner: wire Label in the knockout variants (same bug class as Button v2, fixed 2026-07-28)",
+      "status": "fixed 2026-11-30: ProductLockup — v2 2.0.1 wires Label in all 8 knockout and inverse variants"
+    },
+    {
+      "id": "d-reset-button",
+      "where": "redesign",
+      "what": "At 375 the last item in the card row is the reset button, drawn as 'Card 6'. Milo has it as rm-card-reset (ours: acom-rm-card-reset) ('Back to first'). It is not in the contract's pieces yet.",
+      "size": "Design 46 x 46, beside 46px cards. Milo 46. Ours was 48 x 48 (component-height-300), and the row stretched every card to 48. Fixed 2026-12-02: the reset is now the card's padding plus its icon (12 + 16 + 18 = 46) on each side. Measured 46 x 46, cards 46, at 375 and 1024."
+    },
+    {
+      "id": "d-label-decision",
+      "where": "decision",
+      "what": "Owner 2026-11-30: lean to S2 on the CTA label (16/20), not the redesign's 14/18."
+    },
+    {
+      "id": "d-icon-chevron",
+      "where": "s2a-figma",
+      "what": "The card arrow changes. The redesign drew a 3x6 hairline arrow. The rebuild uses Spectrum 2's S2_Icon_UIChevron_Size300_N (8x8 box, heavier, rounded ends), inside an S2A wrapper, S2a_Icon_Chevron_Right, that adds nothing but a color override (s2a/color/content/knockout).",
+      "fix": "swap the wrapper for the S2 icon inside ProductLockup — v2 (one place, five cards); take the color from S2",
+      "decision": {
+        "ask": "The arrow on each nav card becomes Spectrum 2's chevron: heavier, with rounded ends. OK?",
+        "decider": "Chip",
+        "recommend": "go",
+        "why": "It is the S2 icon as is, and the redesign's arrow is a one-off drawing with no component behind it.",
+        "measured": "3x6 before, 8x8 box now; it sits 5px further left and 2px higher.",
+        "see": [
+          "16644:203691 (original)",
+          "16644:203381 (rebuild)"
+        ],
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-icon-app",
+      "where": "s2a-figma",
+      "what": "Spectrum 2 has no app icon component (checked all 144 sets in S2 / Web, 2026-12-01; Thumbnail and Avatar are different jobs). The rebuild uses S2A's AppIcon, a sizing wrapper around the Adobe library logo (B_app_*).",
+      "fix": "drop the wrapper and place the library logo directly, or keep the wrapper as acom/AppIcon",
+      "decision": {
+        "ask": "App logos on the cards: place the library logo directly, or keep a wrapper as acom/AppIcon?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "The wrapper only sets a size. 'Go' here means drop it.",
+        "measured": "Logo is 18x18 in the rebuild, 18.7x18 in the redesign.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-lockup-no-s2",
+      "where": "s2",
+      "what": "Spectrum 2 has nothing that pairs an app icon with a product name. ProductLockup — v2 is S2A's.",
+      "fix": "recorded as piece acom-rm-card-lockup with its no-s2-match proof; becomes acom/ProductLockup: the library logo plus S2 text and the S2 chevron",
+      "decision": {
+        "ask": "Product lockup stays adobe.com's own piece, renamed acom/ProductLockup. OK?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "It is real drift: S2 is built for apps and has no lockup.",
+        "status": "go",
+        "date": "2026-12-02",
+        "by": "owner",
+        "note": "\"do it\" (2026-12-02): built as adobe.com’s own atom, acom.product-lockup."
+      }
+    },
+    {
+      "id": "d-card-height",
+      "where": "s2a-figma",
+      "what": "The nav card is 68px tall in the rebuild and 67px in the redesign, and sits 0.7px higher.",
+      "fix": "done for desktop. Open: 48px in code vs 46px in the design at phone width (the reset button's height stretches the row); the acom/RouterCard component's inline variant is 48.",
+      "measured-2026-12-01": "Original design (9672:83669) at 1920/1440/1024: tile 67px, padding 12/12/16/12, icon 18, icon-to-label 12, label box 9px (leading trim: cap height), row gap 8 (bound). At 375: horizontal tile 46px, row gap 4 (raw). Code before: 76px at desktop because the label kept its full 18px line. Code now: 67.2px; the label is trimmed to cap height with margin-block: calc((1cap - 1lh) / 2).",
+      "final-design-2026-12-02": "The final design still draws the card 67 (67.7 in places). Owner set the S2 rebuild in Figma to 68, a multiple of 4, so it sits on the 4px grid; comment left beside the rebuild's cards asking design to adopt 68. Code renders 67.2."
+    },
+    {
+      "id": "d-layout-literals",
+      "where": "redesign",
+      "what": "Three layout numbers in the hero are raw, bound to no variable: a 229px gap between copy and cards, a 24px gap in the card row, and a -40px overlap on the hero frame. Same in the original and the rebuild.",
+      "fix": "name them in layout and tokenize",
+      "decision": {
+        "ask": "Three raw layout numbers in the hero (229 gap, 24 gap, -40 overlap): are these intended, and what should they be tied to?",
+        "decider": "Will",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-token-bindings",
+      "where": "s2a-figma",
+      "what": "In the 1920 rebuild (16644:203381), 351 of 412 variable bindings outside S2's own components still point at S2A variables; 56 are S2, 5 are S2C. The acom wrappers themselves bind s2a/spacing, s2a/color and s2a/border.",
+      "fix": "a register of every S2A binding with its S2 match or an acom token; it is the migration list for the new Figma file"
+    },
+    {
+      "id": "d-card-label-clamp",
+      "where": "milo",
+      "what": "Milo lets a long card label wrap to two lines at desktop ('PDF and document essentials'), which makes every card in the row taller than the pause control beside it. Ours keeps the label to one line and ends it with an ellipsis; a cut label shows the full text in the browser's tooltip.",
+      "fix": "done in the block; replace the browser tooltip with a tooltip component when adobe.com has one (the browser's does not show on keyboard focus or touch; the card's accessible name already carries the full label)",
+      "decision": {
+        "ask": "Card labels: one line with an ellipsis, or wrap like Milo?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "The owner asked for it: wrapped labels make the tiles too tall next to the pause control.",
+        "status": "go",
+        "date": "2026-12-01",
+        "by": "owner",
+        "note": "Browser tooltip for now; a real tooltip component later."
+      },
+      "figma-2026-12-02": "acom/RouterCard 0.1.2: the label is one line with an ending ellipsis in all four variants (it wrapped before, so 'PDF and document essentials' made the card taller in every Figma frame)."
+    },
+    {
+      "id": "d-tile-tablet-layout",
+      "where": "code",
+      "what": "At 1024 the design keeps the desktop tile: stacked (icon above label), tiles fill the row at 172.8px, row gap 8, row starts 64px in. The code switches to the phone tile at 1024: inline, hug width, row gap 4, 48px tall. Milo's breakpoints put 1024 with phone; the design puts it with desktop.",
+      "fix": "a layout decision: which side of the tablet boundary 1024 sits on",
+      "decision": {
+        "ask": "At 1024, stacked desktop tiles (the design) or inline phone tiles (Milo and the code today)?",
+        "decider": "Will",
+        "recommend": "go",
+        "why": "Figma is the design truth for our own pieces, and the design is explicit at 1024.",
+        "measured": "design 1024: tile 172.8 x 67, vertical, gap 8, left 64. code 1024: inline, hug, 48 tall, gap 4, left 85.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tile-phone-gap",
+      "where": "code",
+      "what": "At 375 the design has 12px between the app icon and the label; the code has 8px (spacing-100). The gap from label to chevron matches at 12.",
+      "fix": "use spacing-200 for the tile's gap at phone width, after the 1024 question is answered, since both come from the same rule"
+    },
+    {
+      "id": "d-title-display-face",
+      "what": "The title is set in Adobe Clean Display Black in the redesign and in Milo. Spectrum 2 has no display face. Our block never named the font, so outside a Milo page it fell back to Adobe Clean at weight 900, which is wider (first line 597px against 568px at 1920).",
+      "where": "acom-rm-title",
+      "redesign": "Adobe Clean Display Black, text style title-1",
+      "milo": "--heading-font-family (Adobe Clean Display Black)",
+      "s2": "none",
+      "fix": "New token --acom-display-font-family, set on the title in the block's own stylesheet.",
+      "measured-2026-12-01": "Same browser, slide 1 at 1920: size, line height, weight and letter-spacing identical; only the family differed.",
+      "decision": {
+        "ask": "Add an adobe.com display font token, since Spectrum 2 has none?",
+        "decider": "owner",
+        "status": "go",
+        "date": "2026-12-01",
+        "by": "owner",
+        "note": "A clear divergence between Spectrum 2 and the redesign. Open: Milo swaps headings to the body font for some locales (styles.css:478-491); the token does not do that yet."
+      }
+    },
+    {
+      "id": "d-body-paragraph-gap",
+      "what": "Space between body paragraphs at 1280 and up. Milo leaves 32px (router-marquee.css:112); under 1280 it leaves 8px. Ours left 8px at every width, so the price line and the button sat 24px higher than Milo's on slides with two paragraphs.",
+      "where": "acom-rm-body",
+      "redesign": "not shown: the design's hero has one body paragraph",
+      "milo": "32px at 1280 and up, 8px below",
+      "s2": "spacing-500 (32px), spacing-100 (8px)",
+      "fix": "gap: var(--s2-spacing-500) at 1280 and up.",
+      "measured-2026-12-01": "Live Milo and our build, slides 2 and 3 at 1920, 1024 and 375: paragraph gap, body to button gap, type and link style now all equal.",
+      "decision": {
+        "ask": "Match Milo's paragraph spacing where the design is silent?",
+        "decider": "owner",
+        "status": "go",
+        "date": "2026-12-01",
+        "by": "owner",
+        "note": "Owner: align with Milo on these."
+      }
+    },
+    {
+      "id": "d-button-border-width",
+      "what": "Milo's white hero button is 4px wider than ours and than the design's. Milo draws a 2px white border around the white fill; it cannot be seen, white on white, but it adds 2px to each side. Label and padding are identical on all three.",
+      "where": "acom-rm-cta-primary",
+      "redesign": "No border in the width: 'Learn more' is 117 = 69 label + 24 + 24 padding (8278:188667).",
+      "milo": "'See offers' 110 wide = 58 label + 24 + 24 padding + 2 + 2 border (.con-button.fill.outline, border 2px solid #fff).",
+      "s2": "No border on the fill button.",
+      "code": "'See offers' 106 wide = 58 label + 24 + 24 padding. Matches the design.",
+      "measured-2026-12-01": "Live Milo and our build at 1920, 1024 and 375: Milo 110 x 40, ours 106 x 40, same left edge, so Milo's runs 4px further right and its label sits 2px further right.",
+      "effect": "In a Milo and code overlay the button's right edge and label look slightly doubled. Not a visible difference to a visitor.",
+      "decision": {
+        "ask": "Milo's white button carries an invisible 2px border that makes it 4px wider. Keep ours at the design's width?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Ours matches the design and Spectrum. The border is a side effect of how Milo styles its buttons, not something the design asks for.",
+        "measured": "'See offers' at 1920: Milo 110 wide, ours 106, design's formula 106.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-router-card-size",
+      "flag": "major",
+      "what": "Milo's router card is bigger than the design's in both directions. The first major place where what Milo ships and what the redesign specifies disagree, and the design wins.",
+      "where": "acom-rm-card",
+      "redesign": "220 x 67.7 at 1920 and 1440. 220 is the whole card, padding included. Label trimmed to cap height (about 9px).",
+      "milo": "244 x 76. Its 'max 220' is counted inside the 12px padding (content-box), so the card comes out 244. The label keeps its full 18px line. A long label wraps to two lines.",
+      "s2": "No router card in Spectrum 2; an adobe.com piece built from Spectrum tokens.",
+      "code": "220 x 67.2. Matches the design.",
+      "tokens": "Identical on both sides: padding 12 / 12 / 16, gap 12, radius 8. Only how they add up differs.",
+      "measured-2026-12-01": "Live Milo and our build at 1920, all six cards. Label text, font, size, weight, color and ink width identical. Milo's row sits 9px higher; each Milo card starts 24px further right than ours, 120px by the sixth.",
+      "effect": "In a Milo and code overlay the whole card row looks doubled. Against the design it lines up.",
+      "decision": {
+        "ask": "Router card size: the design's 220 x 67, or Milo's 244 x 76?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "The design is the source of truth where it speaks. Milo's size comes from how its CSS counts padding and line height, not from a design choice.",
+        "measured": "Design 220 x 67.7, ours 220 x 67.2, Milo 244 x 76.",
+        "status": "go",
+        "date": "2026-12-01",
+        "by": "owner",
+        "note": "Owner: align with the design; this is our first major flag. Chip may still overturn it with his source-of-truth answer."
+      }
+    },
+    {
+      "id": "d-pause-control-size-icon",
+      "what": "Two faults in our pause control, both ours. (1) It was 38.4 x 40, an oval: the card row squeezed it. (2) Its icon was drawn at Spectrum workflow-icon scale (bars 13px tall, glyph 10 x 13), about 60% bigger than the redesign's and Milo's.",
+      "where": "acom-rm-pause-play",
+      "redesign": "40 x 40 circle, black 44%, 1px white 11% edge inside, background blur 24 (12px in CSS). Pause glyph two bars 8px tall, 5px apart (8278:188667 'Play / Pause').",
+      "milo": "42 x 42: a 40px circle plus a 1px border outside it. Same fill, edge and blur. Glyph 6.4 x 8.5 in a 20px image (accessibility-pause.svg).",
+      "s2": "Action button, Large, is 40px; workflow icons fill a 20px box.",
+      "code": "Now 40 x 40. Pause glyph 7 x 8, play 6 x 9. Edge is drawn inside the 40px, like the design.",
+      "measured-2026-12-01": "At 1920 all three center the control on the card row. Milo's sits 4.5px higher only because its cards are taller (d-router-card-size). Right edge: 160 from the side in Milo and ours, 64 in the design (d-padding, Will).",
+      "decision": {
+        "ask": "Fix the oval and size the pause and play glyphs to the redesign's?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "The redesign and Milo agree on a small glyph in a 40px circle. Ours differed by accident, not by choice.",
+        "status": "go",
+        "date": "2026-12-01",
+        "by": "owner",
+        "note": "Fixed under the standing rules of 2026-12-01: the design wins where it speaks; the owner asked what was off on this control."
+      },
+      "figma-2026-12-02": "acom/MediaControl 0.1.1 uses acom/Icon/Pause (new, the code's path: two 2 x 8 bars in 20). acom/Icon/Play added with the code's play path. It used Spectrum 2's larger Pause icon before."
+    },
+    {
+      "id": "d-controls-fit",
+      "what": "What happens when the row of router cards does not fit, or the copy would meet the controls. The redesign does not say: it draws five cards at 1440, which fit. The live page has six.",
+      "where": "acom-rm-controls, acom-rm-content-wrapper",
+      "redesign": "Silent. Five cards in a row at 1440, pause control at the right.",
+      "milo": "In script. (1) Side padding + cards at 220 + gaps + pause control wider than the window: pause control goes above the cards. (2) Copy within 24 of the controls: top gap 144 becomes 88, and the hero grows to fit; back to 144 with 80 to spare.",
+      "code": "Same two rules, same numbers (classes is-stacked, is-compact; min-block-size on the viewport). Re-measures once after the top gap changes.",
+      "measured-2026-12-01": "1440 x 810, six cards: both stack; cards 193 wide in both. Slide 1 copy top is 88 in Milo and 144 in ours because Milo's stacked controls are 29 taller; ours tightens below about 803 tall.",
+      "decision": {
+        "ask": "When six cards do not fit: stack the pause control like Milo (type jumps 56px on some slides), or keep it on the row (type stays put, cards narrower)?",
+        "decider": "Chip, Mariah",
+        "recommend": "no-go",
+        "why": "No-go on Milo's stacking: keep the pause control on the row. The design draws it there, and stacking is what makes the hero type jump between slides.",
+        "status": "pending",
+        "note": "Owner first said align with Milo (2026-12-01), then saw the type jump and asked for Chip's and Mariah's view. Figma comments on the six 1440 overlay frames."
+      },
+      "proposal-2026-12-01": "Keep the pause control on the row (block option stack: false; story 'Proposed: controls stay in one row'; Figma section 16656:210041). The controls stay one row, so the copy never meets them and the type never jumps between slides. Cost: six cards about 183 wide, longest label cut. Milo's stacking is what makes its type jump: on slides 1, 3 and 5 at 1440 the two-row controls touch the copy and the top drops 144 to 88."
+    },
+    {
+      "id": "d-checkout-label-min-width",
+      "what": "A hero button that is a checkout link gets a 66px minimum label width in Milo, from its commerce stylesheet. Short labels like \"Free trial\" make that button wider.",
+      "where": "acom-rm-cta-primary",
+      "redesign": "Silent. Buttons are padding plus label.",
+      "milo": "merch.css: a[is=\"checkout-link\"].con-button > span { min-width: 66px; text-align: center }. \"Free trial\" (52.8 wide) becomes a 118px button.",
+      "code": "Plain Spectrum button: 101px for \"Free trial\".",
+      "measured-2026-12-01": "Slide 4 at 1440 and 1024: same label, same font, 52.8 wide in both; button 118 in Milo, 101 in ours.",
+      "decision": {
+        "ask": "Copy Milo's 66px minimum label width on checkout buttons?",
+        "decider": "owner",
+        "recommend": "no-go",
+        "why": "It comes from Milo's commerce library, not the hero design, and only touches short labels. The design does not ask for it.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-title-tracking-phone",
+      "where": "milo",
+      "what": "On phones, live Milo's hero title has no letter spacing. Its CSS asks for --s2a-font-letter-spacing-neg-1_2, which live adobe.com does not define, so the browser drops it. The -1.68 and -3.2 tokens exist, so 1024 and 1440 are fine.",
+      "redesign": "-1.68px at sm in the final design (Home — A.com, page Home — Final, 8473:16494: s2a/typography/letter-spacing/heading-1). The older 'Original Design Specs' frames said -1.2 (title-1).",
+      "milo": "Asks for -1.2px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:434); renders 'normal' because the token is missing.",
+      "code": "-1.68px since 2026-12-02 (was -1.2, from Milo's CSS). Matches the final design.",
+      "measured-2026-12-02": "375 x 690: title lines 291 / 291 / 67 wide in ours, 310 / 311 / 72 in Milo; same font, size, weight and line height. On slide 2 Milo's 'Save 57% for a year.' wraps to two lines and pushes the body and button down 40px.",
+      "effect": "In the 375 overlay every title looks doubled from the second word on, and slide 2's copy is offset. Against the design ours lines up.",
+      "fix": "Ours: done. Milo: define the token and use -1.68 to match the final design.",
+      "corrected-2026-12-02": "Entry first said the design was -1.2; that came from the outdated design frames."
+    },
+    {
+      "id": "d-eyebrow-tracking",
+      "where": "code",
+      "what": "Eyebrow letter spacing. The final design uses 0 at every width; Milo and our build used -0.2.",
+      "redesign": "0 (s2a/typography/letter-spacing/eyebrow) in the final design, Home — A.com, Home — Final. The older frames said -0.2.",
+      "milo": "-0.2px (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:99), rendered on live.",
+      "code": "0px since 2026-12-02 (token marquee-eyebrow-tracking). Matches the final design.",
+      "effect": "About 1px narrower per 5 letters in Milo; hard to see."
+    },
+    {
+      "id": "d-design-source",
+      "where": "redesign",
+      "what": "The design source of truth is the final file, Home — A.com (fMKQndDRSNu4yTjDYyiQoN), page 'Home — Final' (8450:13352), not 'Home — Original Design Specs' (9672:83669). Hero changes in the final: body text color content/default (white on the dark hero; the old frames used content/body-strong, which is #131313 in dark mode, failing contrast on every slide), eyebrow tracking 0, title on heading-1 (-1.68 at md and sm), one button instead of two. Card sizes unchanged.",
+      "did-2026-12-02": "Our design copies (16649:205092, 24 frames) and the S2 rebuild in Figma (16612:28177) updated to the final values. The original frames on Playground left as they were."
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-11-30",
+      "by": "owner",
+      "what": "CTA label follows S2 (16/20)."
+    },
+    {
+      "date": "2026-11-30",
+      "by": "owner",
+      "what": "Figma carries adobe.com overrides by wrapping S2 instances, for now; extending S2's variable collection is the later option."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Every visible or structural difference gets a go or no-go from a named person before the contract can be signed. Design calls go to Chip, layout to Will. They live on the drift entries as 'decision' and scripts/decisions.mjs writes the sheet."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "\"Look\" is renamed \"override\" everywhere: atoms/<slug>/overrides.json, <slug>.overrides.css, the override field on a piece. It is Spectrum 2's component with a few things overridden, and a no-go on a drift decision keeps or creates one. Figma's 'wrappers' are the same decision under Figma's name."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "The block's inner classes and keyframes are prefixed acom-rm- (were rm-, Milo's names). Why: S2A's older RouterMarquee component and Milo's own block both style .rm-slide and friends; in Storybook the older stylesheet overrode ours and squeezed the hero to a fifth of the width. The root class and the private --rm- custom properties are unchanged."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Card labels are clamped to one line with an ellipsis at every width; a cut label gets the browser's tooltip. Milo wraps them. A tooltip component replaces the browser's later."
+    },
+    {
+      "date": "2026-12-01",
+      "what": "The title names its own font through --acom-display-font-family. Spectrum 2 has no display face, so this is an adobe.com token.",
+      "by": "owner"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "For what the copy says, lean on Milo: the words, links, prices and paragraphs come from the live page. Tokens and look stay ours.",
+      "revisit": "If the redesign ships its own copy."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Where the design is silent, align with Milo. First case: body paragraphs are 32px apart at 1280 and up (d-body-paragraph-gap).",
+      "revisit": "When Chip answers the source-of-truth question (design or live Milo), and when the design shows a two-paragraph slide."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Spectrum's button gets a thin adobe.com override for the hero CTAs: label 14/18 in Adobe Clean, 24px side padding, solid white fill. This replaces the 2026-11-30 lean toward Spectrum's Large button as shipped.",
+      "revisit": "When Chip answers d-s2-button-type and d-s2-white-fill. If he takes Spectrum's button, delete the two overrides."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Router cards follow the design (220 x 67), not Milo (244 x 76). First major flag: Milo's shipped size disagrees with the redesign and the design wins. The piece is called a router card everywhere, not a tile or nav item.",
+      "revisit": "When Chip answers the source-of-truth question."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "When the router cards or the copy do not fit, the S2 rebuild follows Milo's two fit rules (stack the pause control; tighten the top and grow the hero).",
+      "revisit": "Ask design what six cards should do at 1440. Decide whether a long card label wraps (Milo) or is cut (ours)."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "owner",
+      "what": "Stacking the pause control goes to Chip and Mariah, with a proposal to keep it on the row so the hero type never jumps.",
+      "revisit": "When they answer: flip the block's default and remove the stack option, or keep Milo's."
+    }
+  ],
+  "figma-rebuild": {
+    "where": "'Home — Rebuild S2' 16612:28177 (copy). Heroes: 16612:28182 (1920), 16612:28710 (1440), 16612:29230 (1024), 16612:29808 (375). Originals untouched.",
+    "done": "2026-11-30, two passes. Pass 1: CTAs are S2 / Web Button instances. Pass 2 (owner: wrap for now): pause button, router cards and timer are adobe.com wrapper components that contain S2 parts. All four sizes. Replaced frames are hidden and renamed '[old] …', never deleted. The 375 reset button ('Card 6') is left as drawn.",
+    "instances": {
+      ".cta-primary": "S2 Button — Large, Primary - Static white, Fill",
+      ".cta-secondary": "S2 Button — Large, Primary - Static white, Outline",
+      ".pause-play": "acom/MediaControl",
+      ".router-card": "acom/RouterCard (block at 1920/1440/1024, inline at 375); active card timer at 50%"
+    },
+    "not-yet": [
+      "eyebrow/title/body type styles",
+      "overlay and padding tokens",
+      "375 reset button (Milo: rm-card-reset)",
+      "acom variables in Figma (wrappers bind s2a/ variables for now)"
+    ],
+    "wrappers": {
+      "section": "'acom — S2 wrappers' 16612:198389, above the rebuild section",
+      "acom/MarqueeTimer": "16612:198390 — S2 Progress bar (Small, exposed) with fill bound to s2a/color/background/brand and a clear track",
+      "acom/MediaControl": "16612:198409 — S2 Action button (Large, Static white, Quiet, exposed) inside a 40px circle: s2a/color/transparent/black/48 fill, transparent/white/12 edge, radius/round",
+      "acom/RouterCard": "16612:198433 — clone of S2A RouterNavItem — v2 (Orientation block|inline × State default|active); its S2A ProgressBar swapped for acom/MarqueeTimer, shown on active only; product lockup exposed",
+      "note": "Wrapper overrides bind S2A variables (s2a/…), since no --acom- variables exist in Figma yet. Each wrapper carries an s2a:meta block at 0.1.0 draft."
+    }
+  },
+  "code": {
+    "where": "acom/src/blocks/router-marquee/router-marquee.{js,css}",
+    "built": "acom/generated/blocks/router-marquee/",
+    "checks": [
+      "scripts/build-blocks.mjs: tokens only, motion tokens only, only transform and opacity move, reduced-motion rule, every piece named, size budget",
+      "scripts/check-blocks-browser.mjs: each a11y floor item, at 1440 and 390, plus reduced motion",
+      "scripts/check-milo-trim.mjs: trimmed CSS against untrimmed, computed styles of every element, 13 states, 2 widths, light and dark",
+      "scripts/measure-milo.mjs: ours against Milo's own block on the same Milo page; fails if ours is worse"
+    ],
+    "measured": {
+      "js-gzip-bytes": 6498,
+      "css-gzip-bytes": 2104,
+      "note": "Block files alone, as Milo's budget was measured. With the three Spectrum atoms the page also loads 2,948 B of JS and about 7,500 B of CSS that Milo carries in its global button styles; that comparison is not made yet."
+    },
+    "not-yet": [
+      "a live Milo page (loader from context/milo/libs)",
+      "live LCP, CLS, INP",
+      "video and promo slides exercised in the browser check",
+      "gap items in a11y.gaps, except gap-keys and gap-dup-names, which the code closes"
+    ],
+    "atoms": {
+      "why": "What this block sets on each atom: its props, as the data attributes the contract names (docs/decisions/milo-props-as-data-attributes.md), and the part classes. The Milo build ships only the atom rules these can match; check-milo-trim.mjs proves in a browser that nothing in use was cut.",
+      "button": [
+        "[data-variant=\"primary\"]",
+        "[data-fill-style=\"outline\"]",
+        "[data-static-color=\"white\"]",
+        "[data-size=\"l\"]",
+        "label"
+      ],
+      "action-button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]",
+        "icon"
+      ],
+      "progress-bar": [
+        "[data-size=\"s\"]",
+        "track",
+        "fill"
+      ],
+      "product-lockup": [
+        "acom-product-lockup",
+        "[data-orientation-xl=\"vertical\"]",
+        "acom-product-lockup-icon",
+        "acom-product-lockup-label-row",
+        "acom-product-lockup-label",
+        "acom-product-lockup-chevron"
+      ],
+      "overrides": [
+        "[data-treatment=\"cta\"]",
+        "[data-treatment=\"cta-solid\"]",
+        "[data-treatment=\"marquee-timer\"]",
+        "[data-treatment=\"media-control\"]"
+      ]
+    }
+  },
+  "must-keep": [
+    {
+      "id": "mk-rm-first-poster",
+      "rule": "The first slide shows its poster first; its video file waits until the page has loaded.",
+      "check": "manual: the test pages carry no video (live media isn't committed), so no script proves this yet; open since 2026-12-08"
+    },
+    {
+      "id": "mk-rm-held",
+      "rule": "Other slides' pictures and videos wait until their slide shows.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-rm-other-size",
+      "rule": "The other screen size's picture never downloads (found live: a 102 KB phone image on desktop).",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "$comment": "Block contract (defs) for the homepage's Products section: the dark hero and the grid of product cards. Judgment only. Written by the Products build, 2026-12-08.",
+  "id": "acom.products",
+  "tier": "block",
+  "slug": "products",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "milo": {
+    "name": "explore-card (x9) + rich-content (hero)",
+    "block": "explore-card",
+    "path": "context/milo/libs/c2/blocks/explore-card/ (80 lines JS, 204 CSS)",
+    "authored-as": "Two sections. The page's own: 'rich-content center dark hero body-lg button-lg container' (h2, a line, p > em > a 'See all products'), section style 'spacing-4xl-top, parallax-garage-door-reveal', a background picture. Then the fragment /…/all-products-card/: nine explore-card tables (icon link, h3, p, p > a; a background picture), section style 'three-up, container, dark, parallax stagger ltr', background #000.",
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-garage-door-reveal on the hero section, parallax-stagger-ltr on the grid) and explore-card.css (the picture's fade on hover)."
+  },
+  "names": {
+    "code": "products",
+    "milo": "explore-card",
+    "design": "Product Router"
+  },
+  "content": null,
+  "composition": [
+    {
+      "name": "hero",
+      "treatment": "contract",
+      "id": "acom.rich-content",
+      "note": "its dark hero shape: heading-2, a body-lg line and an outline white button (acom.button, cta), centered, over the section's picture; the garage-door reveal is the section's"
+    },
+    {
+      "name": "product grid",
+      "treatment": "internal",
+      "why": "Milo's three-up section with the design's width and gap; the stagger is Milo's page styles, as News's row"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.product-card",
+      "count": 9,
+      "note": "one per explore-card table; three across from 768, one below"
+    }
+  ],
+  "pieces": [
+    {
+      "part": "acom-product-card",
+      "what": "One card: Milo's explore-card block, frosted glass (acom.product-card)",
+      "source": "acom",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-08",
+        "checked": 1,
+        "looked-for": "a card that is one link: icon at the top, title and a line at the foot, a picture behind that shows on hover",
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc) and contracts/s2 (card)",
+        "ruled-out": [
+          {
+            "component": "s2.card",
+            "why": "media first then copy, a drop shadow on hover, padding 12 / 16 / 20 by density, a web component script; kept its titleAsLink idea"
+          }
+        ],
+        "recheck": "when Spectrum 2's card takes a background picture"
+      }
+    },
+    {
+      "part": "acom-product-card-link",
+      "what": "The whole card, one link named by its text",
+      "source": "milo"
+    },
+    {
+      "part": "acom-product-card-icon",
+      "what": "The app icon, 32 px, decorative",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-product-card-copy",
+      "what": "Title and line, at the card's foot",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-product-card-title",
+      "what": "The product's name (the author's h3)",
+      "type-role": "heading-5"
+    },
+    {
+      "part": "acom-product-card-body",
+      "what": "One line, white at 64%",
+      "type-role": "body-md"
+    },
+    {
+      "part": "acom-product-card-background",
+      "what": "The picture behind, shown on hover and keyboard focus, under the design's scrim",
+      "source": "milo"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "Grid is Will's call (C2-13)."
+    },
+    "per-breakpoint": {
+      "1920": {
+        "design": "1480 wide at 220; cards 488 x 255, 8 apart",
+        "milo": "1592 at 160; cards 528 x 360"
+      },
+      "1440": {
+        "design": "1192 at 124; cards 392 x 254",
+        "milo": "1200 at 120; cards 394.7 x 300"
+      },
+      "1024": {
+        "design": "848 at 88; cards 277 x 217",
+        "milo": "853 at 85.3; cards 279 x 240"
+      },
+      "375": {
+        "design": "359 at 8, one column; cards 172 tall, padded 16",
+        "milo": "327 at 24; cards 240 tall, padded 24"
+      }
+    },
+    "spacing": "icon at the card's top, title and line at its foot (8 between); hero: heading, line 8 below, button 24 below the line. Phones: the grid is 8 from every edge."
+  },
+  "motion": {
+    "source": "fixtures/milo-scroll.json (recorded live 2026-12-08) and Milo's styles.css",
+    "milo": {
+      "hero": "parallax-garage-door-reveal: the section rises 16vh (capped 100 px, 60 below 1280) as it enters; its picture drifts up 12% of two screens; the copy drifts 32 px (24 on phones); heading, line and button fade and rise in turn.",
+      "grid": "parallax-stagger-ltr on the three-up section, as News's row.",
+      "hover": "the card's picture fades in over 0.5 s (Milo's parallax easing)."
+    },
+    "ours": "The hero keeps Milo's .foreground and .content classes as hooks, and the grid keeps the section's classes, so Milo's page styles move ours as they move Milo's. The hover fade is ours: motion-duration-reveal (Spectrum's duration-1000, 500 ms) on motion-easing-expressive.",
+    "reduced-motion": "Nothing moves: Milo's page styles only run with no-preference; ours stops any animation on the cards and drops the fade.",
+    "hover": "The picture and its scrim fade in; keyboard focus does the same."
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it.",
+    "floor": [
+      {
+        "id": "a11y-pc-one-link",
+        "rule": "Each card is one link, named by its visible text (the title, then the line), WCAG 2.5.3; no second link or control.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-title-level",
+        "rule": "Each card's title keeps the author's heading level (h3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-decorative",
+        "rule": "The icon and the background picture are decoration: empty alt, never read, no media URL in any name.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-focus",
+        "rule": "Each card shows Spectrum's focus ring on keyboard focus, inside the card, and the cards are in reading order.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-hero",
+        "rule": "The hero keeps the author's h2, and its button is a link named by its text.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-contrast",
+        "rule": "White text on the glass card and over the hovered picture's scrim meets 4.5:1.",
+        "check": "manual: axe can't read text on a photo; checked by eye on the overlays at 1920, 1440, 1024 and 375 (2026-12-08)"
+      },
+      {
+        "id": "a11y-pc-axe",
+        "rule": "No serious or critical axe finding in the grid or the hero (WCAG 2.2 AA rules).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-reflow",
+        "rule": "Nothing scrolls sideways at 320 wide (WCAG 1.4.10).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-pc-reduced-motion",
+        "rule": "Under reduced motion nothing in the hero or the grid moves as it scrolls in, and the hover picture shows without a fade.",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-pc-lazy",
+      "rule": "Every card picture and icon loads lazily, as Milo's.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-pc-tracking",
+      "rule": "Each card's link carries Milo's data-tracking-label (the title), so analytics still names the card.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 1181,
+        "measured-from": "context/milo/libs/c2/blocks/explore-card/explore-card.js @ a49d45b1a, whole-line comments stripped, gzip -9, 2026-12-08. Milo's file alone (it also calls decorate.js helpers, as News's did: d-news-budget)."
+      },
+      "css-gzip-bytes": {
+        "max": 1100,
+        "measured-from": "context/milo/libs/c2/blocks/explore-card/explore-card.css @ a49d45b1a, gzip -9, 2026-12-08."
+      }
+    },
+    "note": "The hero is weighed with rich-content's own budget (its hero shape lives there)."
+  },
+  "code": {
+    "where": "acom/src/blocks/products/products.{js,css}: one explore-card block is one card",
+    "built": "acom/generated/blocks/products/ and acom/milo/blocks/acom-products/",
+    "atoms": {
+      "why": "What this block sets on each atom. None: the card is a link, text and pictures."
+    },
+    "drop-in": {
+      "replaces": "explore-card",
+      "authored-as": "Milo's tables, unchanged",
+      "fallback": "none: ours builds the homepage card's shape only (all nine). Another explore-card shape (a video, a foreground row, screen-size rows, show-link, center) is left as authored. Handing it to Milo's explore-card, as rich-content does, costs 276 B gzip and put the card over Milo's budget (1241 against 1181)."
+    }
+  },
+  "evidence": {
+    "design": "products.figma.evidence.json (scripts/read-figma-block.mjs --slug=products)",
+    "milo": "src/blocks/products/fixtures/milo-layout.json, milo-scroll.json",
+    "fragment": "src/blocks/products/fixtures/live-fragment.plain.html; the hero, authored in the page: live-hero.plain.html"
+  },
+  "drift": [
+    {
+      "id": "d-pc-width",
+      "where": "milo",
+      "what": "Ours takes the design's container (1480 / 1192 / 848, margins 220 / 124 / 88); Milo's is 1592 / 1200 / 853.",
+      "fix": "tokens products-margin, -tablet, products-max"
+    },
+    {
+      "id": "d-pc-glass",
+      "where": "milo",
+      "what": "The card is frosted glass, as the design: white at 8% and a 16.5 px backdrop blur (Figma 33). Milo draws the same fill and no blur.",
+      "fix": "semantic tokens surface-glass, surface-glass-blur (owner, 2026-12-08: make it a token; Spectrum 2 has none)"
+    },
+    {
+      "id": "d-pc-height",
+      "where": "design",
+      "what": "The design's cards are 254 / 217 / 172 tall; Milo's at least 300 / 240 / 240 (360 from 1920). Ours follows the design.",
+      "fix": "product-card-height tokens",
+      "decision": {
+        "ask": "Card height: the design's 254 (1440) or Milo's 300?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "The design draws every card at 254 and the copy fits; the picture still fills the card.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pc-phone-margin",
+      "where": "design",
+      "what": "The design's phone grid is 8 from the edge, cards padded 16; Milo 24, padded 24. Ours follows the design.",
+      "fix": "products-margin-phone, product-card-pad-phone",
+      "decision": {
+        "ask": "Phone margin 8 (design) or 24 (Milo and the page's other blocks' 16 to 40)?",
+        "decider": "Will",
+        "recommend": "no-go",
+        "why": "Every other block on the page keeps 16 or more from the edge on phones; 8 looks like a leftover.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pc-body-opacity",
+      "where": "milo",
+      "what": "The line is white at 64% (design body-subtle); Milo 50%, 70% on hover.",
+      "fix": "product-card-subtle-opacity"
+    },
+    {
+      "id": "d-pc-scrim",
+      "where": "milo",
+      "what": "The hover scrim runs clear to black at 79% over the whole card (the design's hovered card); Milo's clear to 59% from 39% to 70%.",
+      "fix": "product-card-scrim"
+    },
+    {
+      "id": "d-pc-hero-frame",
+      "where": "design",
+      "what": "The design draws two heroes at 1920, 1440 and 1024: 'Hero' (no picture, shorter) and 'Desktop Wide' / 'Tablet' (1040, the picture, as live). Ours builds the second.",
+      "fix": "",
+      "decision": {
+        "ask": "Is the older 'Hero' frame a leftover?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "'Desktop Wide' matches the live page.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pc-shapes",
+      "where": "milo",
+      "what": "Ours builds one explore-card shape (the homepage's); Milo's builds videos, foreground rows, screen-size rows, show-link and center too. Another shape is left as authored.",
+      "fix": "",
+      "decision": {
+        "ask": "Keep the card to the homepage's shape (within Milo's budget), or add the hand-back to Milo's explore-card for other shapes (276 B over)?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Only the homepage swaps explore-card; a Milo page opts in by authoring acom-products, so no other page meets an unsupported shape.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pc-hero-top",
+      "where": "milo",
+      "what": "The hero's copy starts 160 / 124 / 80 below the section's top (design at 1440, 1024, 375); Milo's authored spacing-4xl-top gives 128 / 80 / 64. Ours follows the design.",
+      "fix": "tokens rich-content-hero-top, -tablet, -phone",
+      "decision": {
+        "ask": "Hero copy top: the design's 160 (1440) or Milo's 128?",
+        "decider": "Will",
+        "recommend": "go",
+        "why": "The design draws it at every width; the section's height is the same either way.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-pc-arrow-icon",
+      "where": "design",
+      "what": "The All products card's arrow: the design draws it at 24, Milo and ours at the app icons' 32. Also, one 1920 card (Creative Cloud) has a small label beside its icon that the live content has not.",
+      "fix": "",
+      "decision": {
+        "ask": "Should the All products arrow be 24 (design) or 32 like the app icons (Milo)?",
+        "decider": "design",
+        "recommend": "no-go",
+        "why": "One size for every card's icon keeps the row even; the live page draws 32.",
+        "status": "pending"
+      }
+    }
+  ]
+}

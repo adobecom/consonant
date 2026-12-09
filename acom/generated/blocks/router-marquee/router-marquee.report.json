@@ -1,0 +1,44 @@
+{
+  "slug": "router-marquee",
+  "atoms": [
+    "button",
+    "action-button",
+    "progress-bar",
+    "product-lockup"
+  ],
+  "milo": {
+    "name": "acom-router-marquee",
+    "js-gzip-bytes": 9227,
+    "css-gzip-bytes": 2572,
+    "css-gzip-bytes-one-file": 5522,
+    "css-gzip-bytes-untrimmed": 10149,
+    "requests": 2,
+    "trimmed": {
+      "selectors": 236,
+      "rules": 138,
+      "properties": 280
+    }
+  },
+  "size": {
+    "js-gzip-bytes": 7976,
+    "css-gzip-bytes": 2248
+  },
+  "budget": {
+    "js-gzip-bytes": 10382,
+    "css-gzip-bytes": 2385
+  },
+  "withAtoms": {
+    "js-gzip-bytes": 12051,
+    "css-gzip-bytes": 10680
+  },
+  "unmeasured": [],
+  "own-pieces-without-proof": [
+    "acom-rm-background",
+    "acom-rm-overlay",
+    "acom-rm-card",
+    "acom-rm-cards",
+    "acom-rm-sr-hint",
+    "acom-rm-card-reset"
+  ],
+  "refused": []
+}

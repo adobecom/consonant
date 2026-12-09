@@ -1,0 +1,128 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-news's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+:root {
+  --acom-news-margin: 124px;
+  --acom-news-margin-tablet: 88px;
+  --acom-news-margin-phone: var(--s2-spacing-600);
+  --acom-news-max: 1480px;
+  --acom-news-icon: 24px;
+  --acom-news-content: var(--s2-gray-1000);
+  --acom-news-subtle-opacity: var(--s2-opacity-800);
+}
+.acom-news {
+  --acom-news-pad: var(--s2-spacing-400);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  inline-size: min(100% - var(--acom-news-margin) * 2, var(--acom-news-max));
+  margin-inline: auto;
+  color: var(--acom-news-content);
+}
+
+.container:has(> .acom-news) {
+  padding-inline: 0;
+}
+
+.acom-news-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news-icon {
+  inline-size: var(--acom-news-icon);
+  block-size: var(--acom-news-icon);
+}
+
+.acom-news-eyebrow {
+  margin: 0;
+  font: var(--acom-type-eyebrow-weight) var(--acom-type-eyebrow-size)/var(--acom-type-eyebrow-line) var(--acom-type-eyebrow-family);
+  letter-spacing: normal;
+  opacity: var(--acom-news-subtle-opacity);
+}
+
+.acom-news .acom-news-items {
+  display: grid;
+  grid-template-columns: repeat(var(--acom-news-count, 3), minmax(0, 1fr));
+  gap: var(--s2-spacing-100);
+}
+
+.acom-news-item {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news-title {
+  margin: 0 0 var(--s2-spacing-100);
+  font: var(--acom-type-heading-5-weight) var(--acom-type-heading-5-size)/var(--acom-type-heading-5-line) var(--acom-type-heading-5-family);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+.acom-news-body {
+  display: -webkit-box;
+  margin: 0 0 var(--s2-spacing-400);
+  overflow: hidden;
+  font: var(--acom-type-body-md-weight) var(--acom-type-body-md-size)/var(--acom-type-body-md-line) var(--acom-type-body-md-family);
+  opacity: var(--acom-news-subtle-opacity);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.acom-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  align-self: flex-start;
+  margin-block-start: auto;
+  font: var(--acom-type-label-weight) var(--acom-type-label-size)/var(--acom-type-label-line) var(--acom-type-label-family);
+  color: inherit;
+  text-decoration: none;
+}
+
+.acom-news-link-text {
+  text-box: trim-both cap alphabetic;
+}
+
+.acom-news-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-indicator-thickness);
+}
+
+.acom-news-link svg {
+  inline-size: 3px;
+  block-size: 6px;
+}
+
+.acom-news-link:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+@media (width < 1280px) {
+  .acom-news {
+    --acom-news-pad: var(--s2-spacing-300);
+    inline-size: min(100% - var(--acom-news-margin-tablet) * 2, var(--acom-news-max));
+  }
+}
+
+@media (width < 768px) {
+  .acom-news {
+    --acom-news-pad: 0;
+    gap: var(--s2-spacing-600);
+    inline-size: calc(100% - var(--acom-news-margin-phone) * 2);
+  }
+
+  .acom-news .acom-news-items {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2-spacing-600);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-news .acom-news-items > * {
+    animation: none;
+  }
+}

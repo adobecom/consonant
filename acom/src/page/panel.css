@@ -1,0 +1,96 @@
+/*
+ * The page panel: the white panel every section below the hero sits in (design: "Body", Home —
+ * Final 8473:17133 at 1440). Rounded where it overlaps the hero above it and the dark section
+ * after it. Not part of any block: four sections share it (category router, What's New, Social
+ * proof, News), so it is built once, here, and goes in the shared sheet.
+ *
+ * Authors mark the panel's first and last sections with Milo's section styles, unchanged:
+ * rounded-corners-top and rounded-corners-bottom. Only the values are ours (decision 2026-12-04):
+ * 32 at 768 and up, 16 on phones, as the design (Milo: 32, and 22 at 1024 and on phones).
+ * Milo's own rules for these styles load after this sheet, so every rule here starts at main to
+ * win; what Milo sets that this file doesn't (z-index, clipping) still applies.
+ */
+
+main { --acom-panel-r: var(--acom-panel-radius); }
+
+@media (width < 768px) {
+  main { --acom-panel-r: var(--acom-panel-radius-phone); }
+}
+
+main .section.rounded-corners-top,
+main .section.rounded-corners-bottom {
+  position: relative;
+  z-index: 3;
+  overflow: clip;
+  background-color: var(--acom-panel-background);
+}
+
+/* The top edge overlaps the section above by its own radius, so the corners sit on the hero. */
+main .section.rounded-corners-top {
+  border-start-start-radius: var(--acom-panel-r);
+  border-start-end-radius: var(--acom-panel-r);
+  margin-block-start: calc(-1 * var(--acom-panel-r));
+  /* The design's Body frame is padded: content starts 128 below the panel's edge (80 below
+     1280). This replaces whatever top spacing the section's metadata asks for (Milo's
+     spacing-*-top), which would butt the heading against the edge. */
+  padding-block-start: var(--acom-panel-padding);
+}
+
+/* The bottom edge overlaps the section below it the same way. */
+main .section.rounded-corners-bottom {
+  border-end-start-radius: var(--acom-panel-r);
+  border-end-end-radius: var(--acom-panel-r);
+  margin-block-end: calc(-1 * var(--acom-panel-r));
+  padding-block-end: var(--acom-panel-padding);
+}
+
+/* The section the panel overlaps grows by the same amount (Milo adds this room as an empty
+   block), so the panel covers its background and never its content. */
+main .section:has(+ .section.rounded-corners-top)::after,
+main .section.rounded-corners-bottom + .section::before {
+  block-size: var(--acom-panel-r);
+}
+
+/*
+ * The hero rolls under the panel: Milo's section style parallax-move-up-fast, kept by name, as
+ * authors already set it on the hero's section. The hero pins to the top, rises 35vh and darkens
+ * over the first 80vh of scroll while the panel (z-index 3, above) slides up over it. Our motion
+ * recipes hero-move-up and hero-fade-to-dark (tokens/motion.json), on transform and opacity only.
+ * Not done: Milo's promo-bar offset and its 50vh rise on short laptop screens (STATUS).
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .section.parallax-move-up-fast {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 0;
+      --acom-hero-move-up-to: -35vh;
+      animation: acom-hero-move-up auto var(--acom-motion-easing-hero-exit) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 80vh;
+    }
+
+    /* The darkening: ::before, because ::after is the room the panel overlaps. On a Milo page,
+       Milo's own rule draws its overlay on ::after; it is put back to that room here so the hero
+       doesn't darken twice. */
+    main .section.parallax-move-up-fast::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: var(--acom-panel-hero-dim);
+      --acom-hero-fade-to-dark-to: 0.75;
+      animation: acom-hero-fade-to-dark auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 80vh;
+    }
+
+    main .section.parallax-move-up-fast::after {
+      position: static;
+      background: none;
+      opacity: 1;
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,956 @@
+{
+  "$schema": "s2a-code-evidence/1",
+  "extractedAt": "2026-10-28T16:23:04.275Z",
+  "extractor": {
+    "script": "packages/components/scripts/code-evidence.mjs",
+    "version": "1"
+  },
+  "component": {
+    "slug": "checkbox",
+    "name": "Checkbox",
+    "cssClass": "c-checkbox",
+    "importPath": "packages/components/src/checkbox/checkbox.js",
+    "exports": [
+      "Checkbox"
+    ],
+    "render": "Checkbox",
+    "otherRenders": [],
+    "spec": {
+      "path": "packages/components/src/checkbox/checkbox.spec.json",
+      "storybookId": "checkbox",
+      "figmaNodeId": "10559:113870"
+    }
+  },
+  "sources": {
+    "packages/components/src/checkbox/index.js": "sha256:4ee814c7ef1fe7cb9f39971d95f33c9ae5535d0d1215da0ddab959d12975308f",
+    "packages/components/src/checkbox/checkbox.js": "sha256:675c8b0ce7a00b2962b58861ebbeffa5c969f8666452058d883dddc7ce5f7e07",
+    "packages/components/src/checkbox/checkbox.css": "sha256:8265c9bce51a9edb3036906ab83e504022aa23df40802fd4169acc8a88833278"
+  },
+  "props": [
+    {
+      "name": "label",
+      "default": "\"Label\"",
+      "type": "string"
+    },
+    {
+      "name": "checked",
+      "default": "false",
+      "type": "boolean"
+    },
+    {
+      "name": "disabled",
+      "default": "false",
+      "type": "boolean"
+    },
+    {
+      "name": "tile",
+      "default": "false",
+      "type": "boolean"
+    },
+    {
+      "name": "icon",
+      "default": "null",
+      "type": "expression"
+    },
+    {
+      "name": "name",
+      "default": "undefined",
+      "type": "expression"
+    },
+    {
+      "name": "value",
+      "default": "undefined",
+      "type": "expression"
+    }
+  ],
+  "attributes": {
+    "data-disabled": {
+      "values": [
+        ""
+      ],
+      "dynamic": true,
+      "sources": [
+        "runtime",
+        "stylesheet",
+        "template"
+      ],
+      "onRoot": true
+    },
+    "data-force-state": {
+      "values": [
+        "focus"
+      ],
+      "dynamic": false,
+      "sources": [
+        "stylesheet"
+      ],
+      "onRoot": false
+    },
+    "data-style": {
+      "values": [
+        "default"
+      ],
+      "dynamic": false,
+      "sources": [
+        "runtime"
+      ],
+      "onRoot": true
+    },
+    "data-tile": {
+      "values": [
+        ""
+      ],
+      "dynamic": true,
+      "sources": [
+        "runtime",
+        "stylesheet",
+        "template"
+      ],
+      "onRoot": true
+    }
+  },
+  "parts": {
+    "template": [
+      "c-checkbox",
+      "c-checkbox__box",
+      "c-checkbox__check",
+      "c-checkbox__icon",
+      "c-checkbox__input",
+      "c-checkbox__label"
+    ],
+    "stylesheet": [
+      "c-checkbox",
+      "c-checkbox__box",
+      "c-checkbox__check",
+      "c-checkbox__icon",
+      "c-checkbox__input",
+      "c-checkbox__label"
+    ],
+    "runtime": [
+      "c-checkbox",
+      "c-checkbox__box",
+      "c-checkbox__check",
+      "c-checkbox__input",
+      "c-checkbox__label"
+    ],
+    "own": [
+      "c-checkbox",
+      "c-checkbox__box",
+      "c-checkbox__check",
+      "c-checkbox__icon",
+      "c-checkbox__input",
+      "c-checkbox__label"
+    ]
+  },
+  "aria": {
+    "roles": [],
+    "attributes": [
+      "aria-hidden"
+    ],
+    "tags": [
+      "input"
+    ]
+  },
+  "imports": [
+    "./checkbox.css"
+  ],
+  "tokens": {
+    "references": {
+      "--s2a-border-radius-2xs": {
+        "fallback": false
+      },
+      "--s2a-border-radius-xs": {
+        "fallback": false
+      },
+      "--s2a-border-width-md": {
+        "fallback": false
+      },
+      "--s2a-border-width-sm": {
+        "fallback": false
+      },
+      "--s2a-color-background-default": {
+        "fallback": false
+      },
+      "--s2a-color-border-subtle": {
+        "fallback": false
+      },
+      "--s2a-color-content-default": {
+        "fallback": false
+      },
+      "--s2a-color-content-disabled": {
+        "fallback": false
+      },
+      "--s2a-color-focus-ring-default": {
+        "fallback": false
+      },
+      "--s2a-font-family-label": {
+        "fallback": false
+      },
+      "--s2a-font-weight-label": {
+        "fallback": false
+      },
+      "--s2a-spacing-2xs": {
+        "fallback": false
+      },
+      "--s2a-spacing-md": {
+        "fallback": false
+      },
+      "--s2a-spacing-sm": {
+        "fallback": false
+      },
+      "--s2a-spacing-xs": {
+        "fallback": false
+      },
+      "--s2a-typography-font-size-label": {
+        "fallback": false
+      },
+      "--s2a-typography-letter-spacing-label": {
+        "fallback": false
+      },
+      "--s2a-typography-line-height-label": {
+        "fallback": false
+      }
+    },
+    "custom": [],
+    "raw": []
+  },
+  "stylesheet": {
+    "rules": [
+      {
+        "selector": ".c-checkbox",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--s2a-spacing-xs)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "-webkit-user-select",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__input",
+        "declarations": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0 0 0 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__box",
+        "declarations": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "flex",
+            "value": "none"
+          },
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "border",
+            "value": "var(--s2a-border-width-md) solid var(--s2a-color-content-default)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--s2a-border-radius-2xs)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "transition",
+            "value": "background-color 130ms ease,\n    border-color 130ms ease"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__check",
+        "declarations": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "color",
+            "value": "var(--s2a-color-background-default)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition",
+            "value": "opacity 130ms ease"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__input:checked + .c-checkbox__box",
+        "declarations": [
+          {
+            "prop": "background-color",
+            "value": "var(--s2a-color-content-default)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__input:checked + .c-checkbox__box .c-checkbox__check",
+        "declarations": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__label",
+        "declarations": [
+          {
+            "prop": "font-family",
+            "value": "var(--s2a-font-family-label)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--s2a-font-weight-label)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--s2a-typography-font-size-label)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--s2a-typography-line-height-label)"
+          },
+          {
+            "prop": "letter-spacing",
+            "value": "var(--s2a-typography-letter-spacing-label)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--s2a-color-content-default)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox__input:focus-visible + .c-checkbox__box,\n.c-checkbox[data-force-state=\"focus\"] .c-checkbox__box",
+        "declarations": [
+          {
+            "prop": "box-shadow",
+            "value": "0 0 0 var(--s2a-spacing-2xs) var(--s2a-color-focus-ring-default)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-disabled]",
+        "declarations": [
+          {
+            "prop": "cursor",
+            "value": "not-allowed"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-disabled] .c-checkbox__box",
+        "declarations": [
+          {
+            "prop": "border-color",
+            "value": "var(--s2a-color-content-disabled)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-disabled] .c-checkbox__input:checked + .c-checkbox__box",
+        "declarations": [
+          {
+            "prop": "background-color",
+            "value": "var(--s2a-color-content-disabled)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-disabled] .c-checkbox__label",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--s2a-color-content-disabled)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-tile]",
+        "declarations": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--s2a-spacing-md) var(--s2a-spacing-sm)"
+          },
+          {
+            "prop": "border",
+            "value": "var(--s2a-border-width-sm) solid var(--s2a-color-border-subtle)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--s2a-border-radius-xs)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--s2a-color-background-default)"
+          }
+        ]
+      },
+      {
+        "selector": ".c-checkbox[data-tile] .c-checkbox__icon",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          },
+          {
+            "prop": "color",
+            "value": "var(--s2a-color-content-default)"
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    ":checked",
+    ":focus"
+  ],
+  "queries": [],
+  "stories": [
+    {
+      "id": "generated-checkbox--default",
+      "name": "Default",
+      "args": {},
+      "root": {
+        "tag": "input",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "style": "default"
+        }
+      },
+      "attributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "rootAttributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "classes": [
+        "c-checkbox"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 1
+    },
+    {
+      "id": "generated-checkbox--state-matrix",
+      "name": "State matrix",
+      "args": {},
+      "root": {
+        "tag": "input",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "style": "default"
+        }
+      },
+      "attributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "rootAttributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "classes": [
+        "c-checkbox"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 1
+    },
+    {
+      "id": "generated-checkbox--style-default",
+      "name": "style: default",
+      "args": {
+        "style": "default"
+      },
+      "root": {
+        "tag": "input",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "style": "default"
+        }
+      },
+      "attributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "rootAttributes": {
+        "data-style": [
+          "default"
+        ]
+      },
+      "classes": [
+        "c-checkbox"
+      ],
+      "roles": [],
+      "aria": [],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 1
+    },
+    {
+      "id": "atoms-checkbox--unchecked",
+      "name": "Unchecked",
+      "args": {
+        "label": "Label",
+        "checked": false,
+        "disabled": false,
+        "tile": false
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {}
+      },
+      "attributes": {},
+      "rootAttributes": {},
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--checked",
+      "name": "Checked",
+      "args": {
+        "label": "Label",
+        "checked": true,
+        "disabled": false,
+        "tile": false
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {}
+      },
+      "attributes": {},
+      "rootAttributes": {},
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--disabled",
+      "name": "Disabled",
+      "args": {
+        "label": "Label",
+        "checked": false,
+        "disabled": true,
+        "tile": false
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "disabled": ""
+        }
+      },
+      "attributes": {
+        "data-disabled": [
+          ""
+        ]
+      },
+      "rootAttributes": {
+        "data-disabled": [
+          ""
+        ]
+      },
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": true
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--disabled-checked",
+      "name": "Disabled Checked",
+      "args": {
+        "label": "Label",
+        "checked": true,
+        "disabled": true,
+        "tile": false
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "disabled": ""
+        }
+      },
+      "attributes": {
+        "data-disabled": [
+          ""
+        ]
+      },
+      "rootAttributes": {
+        "data-disabled": [
+          ""
+        ]
+      },
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": true
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--tile",
+      "name": "Tile",
+      "args": {
+        "label": "Photography",
+        "checked": false,
+        "disabled": false,
+        "tile": true
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "tile": ""
+        }
+      },
+      "attributes": {
+        "data-tile": [
+          ""
+        ]
+      },
+      "rootAttributes": {
+        "data-tile": [
+          ""
+        ]
+      },
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--tile-checked",
+      "name": "Tile Checked",
+      "args": {
+        "label": "Photography",
+        "checked": true,
+        "disabled": false,
+        "tile": true
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {
+          "tile": ""
+        }
+      },
+      "attributes": {
+        "data-tile": [
+          ""
+        ]
+      },
+      "rootAttributes": {
+        "data-tile": [
+          ""
+        ]
+      },
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 6
+    },
+    {
+      "id": "atoms-checkbox--group",
+      "name": "Group",
+      "args": {
+        "label": "Label",
+        "checked": false,
+        "disabled": false,
+        "tile": false
+      },
+      "root": {
+        "tag": "label",
+        "classes": [
+          "c-checkbox"
+        ],
+        "dataset": {}
+      },
+      "attributes": {},
+      "rootAttributes": {},
+      "classes": [
+        "c-checkbox",
+        "c-checkbox__box",
+        "c-checkbox__check",
+        "c-checkbox__input",
+        "c-checkbox__label"
+      ],
+      "roles": [],
+      "aria": [
+        "aria-hidden"
+      ],
+      "interactive": [
+        {
+          "tag": "input",
+          "role": null,
+          "name": "",
+          "disabled": false
+        }
+      ],
+      "nodes": 6
+    }
+  ],
+  "counts": {
+    "props": 7,
+    "attributes": 4,
+    "parts": 6,
+    "tokenReferences": 18,
+    "tokenReferencesWithoutFallback": 18,
+    "raw": 0,
+    "stories": 10,
+    "storiesWithErrors": 0
+  },
+  "provenance": {
+    "hash": "sha256:83754ab37739d8e4e590e395946323594c4a6985161f3d6db8986965fe72cbc0"
+  }
+}

@@ -1,0 +1,123 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-rich-content's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+:root {
+  --acom-rich-content-heading: var(--s2-gray-1000);
+  --acom-rich-content-body: var(--s2-gray-900);
+  --acom-rich-content-eyebrow-opacity: var(--s2-opacity-800);
+  --acom-rich-content-body-width: 680px;
+  --acom-rich-content-hero-overlay: rgb(0 0 0);
+  --acom-rich-content-hero-height: 1040px;
+  --acom-rich-content-hero-height-phone: 640px;
+  --acom-rich-content-hero-cta-gap: var(--s2-spacing-300);
+  --acom-rich-content-hero-content: var(--s2-transparent-static-white-1000);
+  --acom-rich-content-hero-top: 160px;
+  --acom-rich-content-hero-top-tablet: 124px;
+  --acom-rich-content-hero-top-phone: var(--s2-spacing-900);
+}
+.acom-rc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2-spacing-100);
+  color: var(--acom-rich-content-heading);
+}
+
+.rich-content.center .acom-rc {
+  align-items: center;
+  text-align: center;
+}
+
+.acom-rc > * {
+  margin: 0;
+}
+
+.acom-rc-eyebrow {
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+  opacity: var(--acom-rich-content-eyebrow-opacity);
+}
+
+.acom-rc-heading {
+  font-family: var(--acom-type-heading-2-family);
+  font-size: var(--acom-type-heading-2-size);
+  font-weight: var(--acom-type-heading-2-weight);
+  line-height: var(--acom-type-heading-2-line);
+  letter-spacing: var(--acom-type-heading-2-tracking);
+  text-wrap: balance;
+}
+
+.acom-rc-body {
+  max-inline-size: var(--acom-rich-content-body-width);
+  font-family: var(--acom-type-body-lg-family);
+  font-size: var(--acom-type-body-lg-size);
+  font-weight: var(--acom-type-body-lg-weight);
+  line-height: var(--acom-type-body-lg-line);
+  color: var(--acom-rich-content-body);
+  text-wrap: pretty;
+}
+
+.section:has(> .acom-rc-hero) {
+  box-sizing: border-box;
+  block-size: var(--acom-rich-content-hero-height-phone);
+}
+
+.section:has(> .acom-rc-hero > .foreground) {
+  padding-block-start: var(--acom-rich-content-hero-top-phone);
+}
+
+.section:has(> .acom-rc-hero) .section-background {
+  z-index: 1;
+  max-inline-size: 100vw;
+  margin-inline: auto;
+}
+
+.section:has(> .acom-rc-hero) .section-background img {
+  object-position: top center;
+}
+
+.section:has(> .acom-rc-hero) .section-background picture::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--acom-rich-content-hero-overlay) 10.13%, transparent 70.89%, transparent 75.53%, var(--acom-rich-content-hero-overlay) 95%);
+  content: '';
+}
+
+.acom-rc-hero .acom-rc {
+  z-index: 2;
+  color: var(--acom-rich-content-hero-content);
+}
+
+.acom-rc-hero .acom-rc-body {
+  color: inherit;
+}
+
+.acom-rc-cta {
+  margin-block-start: var(--acom-rich-content-hero-cta-gap);
+}
+
+@media (width >= 768px) {
+  .section:has(> .acom-rc-hero > .foreground) {
+    padding-block-start: var(--acom-rich-content-hero-top-tablet);
+  }
+}
+
+@media (width >= 1024px) {
+  .section:has(> .acom-rc-hero) {
+    block-size: var(--acom-rich-content-hero-height);
+  }
+}
+
+@media (width >= 1280px) {
+  .section:has(> .acom-rc-hero > .foreground) {
+    padding-block-start: var(--acom-rich-content-hero-top);
+  }
+}
+
+@media (width >= 1920px) {
+  .section:has(> .acom-rc-hero) .section-background img {
+    object-position: unset;
+  }
+}

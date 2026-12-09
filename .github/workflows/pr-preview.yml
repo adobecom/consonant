@@ -8,7 +8,17 @@ permissions:
   contents: write
   pull-requests: write
 
+# A newer push to the same PR cancels the older preview build; nobody needs the stale one.
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event.action != 'closed' }}
+
 jobs:
+  # Runs beside the preview, not before it: the checks still pass or fail on the PR, but the
+  # preview goes up in about a minute instead of waiting ~6 for the speed tests (2026-12-08).
+  authoring-quality:
+    if: github.event.action != 'closed'
+    uses: ./.github/workflows/authoring-checks.yml
   preview:
     runs-on: ubuntu-latest
     env:
@@ -17,27 +27,62 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The What's New and homepage stories read Milo's own page stylesheet from the submodule
+      # (context/milo/libs/c2/styles/styles.css). `submodules: true` fails here: see acom-scorecard.yml.
+      - name: Fetch the Milo submodule
+        if: github.event.action != 'closed'
+        run: git submodule update --init --depth=1 context/milo
+
       - name: Setup Node
         if: github.event.action != 'closed'
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: npm
 
       - name: Install dependencies
         if: github.event.action != 'closed'
-        run: npm install
+        run: npm ci
 
       - name: Build tokens
         if: github.event.action != 'closed'
         run: npm run tokens:build
 
+      # Spectrum 2 as Adobe ships it, pinned in acom/source/s2. Storybook's Spectrum
+      # section and the acom atoms read it from there; it is not in the root install.
+      - name: Install Spectrum 2 (acom/source/s2)
+        if: github.event.action != 'closed'
+        run: npm ci --prefix acom/source/s2
+
+      # The preview mirrors the main site: a landing page at pr-preview/pr-N/
+      # with storybook/, contract-book/, authoring/ and scorecard/ beside it, so a reviewer
+      # sees exactly what merging will publish. Storybook deep links on the old
+      # preview root (?path=...) are redirected into storybook/ by the landing page.
       - name: Build Storybook
         if: github.event.action != 'closed'
         run: npm run storybook:build
         env:
-          STORYBOOK_BASE_PATH: /consonant/pr-preview/pr-${{ github.event.pull_request.number }}/
+          STORYBOOK_BASE_PATH: /consonant/pr-preview/pr-${{ github.event.pull_request.number }}/storybook/
+
+      - name: Build Contract Book (read-only snapshot)
+        if: github.event.action != 'closed'
+        run: npm run contract-book:build
+        env:
+          CONTRACT_BOOK_BASE_PATH: /consonant/pr-preview/pr-${{ github.event.pull_request.number }}/contract-book/
+
+      - name: Build S2A Studio
+        if: github.event.action != 'closed'
+        run: npx nx run authoring-poc:build
+
+      - name: Build the acom scorecard dashboard
+        if: github.event.action != 'closed'
+        run: npx nx build scorecard
+
+      - name: Stage the site
+        if: github.event.action != 'closed'
+        run: node scripts/stage-site.mjs
 
       - name: Deploy PR preview
         uses: rossjrw/pr-preview-action@v1
         with:
-          source-dir: storybook-static
+          source-dir: site

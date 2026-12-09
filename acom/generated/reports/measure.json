@@ -1,0 +1,74 @@
+{
+  "runs": 5,
+  "note": "Local, one machine, Chromium, no throttling. Compares the two blocks; not field data.",
+  "report": {
+    "ours desktop": {
+      "lcp-ms": 48,
+      "lcp-element": "h1.acom-rm-title",
+      "cls": 0.0056,
+      "interaction-ms": 64,
+      "controls-ready-ms": 42,
+      "dom-nodes": 148,
+      "block-requests": 2,
+      "block-bytes": 61504,
+      "status": "loaded",
+      "failed": null,
+      "pause-button-after-click": "Play",
+      "errors": [
+        "Cannot read properties of null (reading 'insertAdjacentHTML')",
+        "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+      ]
+    },
+    "ours phone": {
+      "lcp-ms": 48,
+      "lcp-element": "h1.acom-rm-title",
+      "cls": 0,
+      "interaction-ms": 56,
+      "controls-ready-ms": 43,
+      "dom-nodes": 148,
+      "block-requests": 2,
+      "block-bytes": 61504,
+      "status": "loaded",
+      "failed": null,
+      "pause-button-after-click": "Play",
+      "errors": [
+        "Cannot read properties of null (reading 'insertAdjacentHTML')",
+        "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+      ]
+    },
+    "milo desktop": {
+      "lcp-ms": 56,
+      "lcp-element": "h1.rm-title",
+      "cls": 0,
+      "interaction-ms": 56,
+      "controls-ready-ms": 45,
+      "dom-nodes": 393,
+      "block-requests": 2,
+      "block-bytes": 52142,
+      "status": "loaded",
+      "failed": null,
+      "pause-button-after-click": "Play",
+      "errors": [
+        "Cannot read properties of null (reading 'insertAdjacentHTML')",
+        "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+      ]
+    },
+    "milo phone": {
+      "lcp-ms": 52,
+      "lcp-element": "h1.rm-title",
+      "cls": 0,
+      "interaction-ms": 48,
+      "controls-ready-ms": 44,
+      "dom-nodes": 394,
+      "block-requests": 2,
+      "block-bytes": 52142,
+      "status": "loaded",
+      "failed": null,
+      "pause-button-after-click": "Play",
+      "errors": [
+        "Cannot read properties of null (reading 'insertAdjacentHTML')",
+        "error loading script: https://www.adobe.com/marketingtech/main.standard.qa.min.js"
+      ]
+    }
+  }
+}

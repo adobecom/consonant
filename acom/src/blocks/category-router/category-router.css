@@ -1,0 +1,436 @@
+/*
+ * Category router: adobe.com block on Spectrum 2. Values from the final design (Home — Final,
+ * 8473:17134 at 1440, 8473:18202 at 1024, 8473:16613 at 375); see the contract.
+ * Static for now: the scroll effect and the card widening's motion come next, on transform and
+ * opacity only. The lockup is the shared product-lockup atom; type is the --acom-type-* roles.
+ */
+
+/* The section heading: our type roles, centered, as the design sets it (gap 8 between title and
+   body; 64 to the cards at desktop, 40 at tablet, 32 on phones). */
+.acom-cr-intro {
+  /* Above the section's background: Milo draws an authored background (the live page's #fff) as
+     an absolutely positioned layer, which covers anything in the section that isn't positioned. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  margin: 0 auto var(--acom-category-intro-gap);
+  padding-inline: var(--acom-category-intro-padding);
+  text-align: center;
+  color: var(--acom-category-intro-content);
+}
+
+.acom-cr-heading {
+  max-inline-size: var(--acom-category-heading-width);
+  margin: 0;
+  font-family: var(--acom-type-heading-2-family);
+  font-size: var(--acom-type-heading-2-size);
+  font-weight: var(--acom-type-heading-2-weight);
+  line-height: var(--acom-type-heading-2-line);
+  letter-spacing: var(--acom-type-heading-2-tracking);
+  text-wrap: balance;
+}
+
+.acom-cr-intro-body {
+  max-inline-size: var(--acom-category-intro-body-width);
+  margin: 0;
+  font-family: var(--acom-type-body-lg-family);
+  font-size: var(--acom-type-body-lg-size);
+  font-weight: var(--acom-type-body-lg-weight);
+  line-height: var(--acom-type-body-lg-line);
+  color: var(--acom-category-intro-body-content);
+  text-wrap: pretty;
+}
+
+.acom-cr-list {
+  display: flex;
+  justify-content: center;
+  gap: var(--s2-spacing-100);
+  margin: 0;
+  /* Clipped at the sides only, like Milo's, so the focus ring still shows above and below with no
+     padding (the design puts the cards 64 below the heading's block, 40 at tablet, 32 on phones). */
+  padding: 0;
+  overflow-x: clip;
+  list-style: none;
+  /* The row with one card open: how far it runs past the screen on each side (none where it
+     fits). Read by the shift below; 100cqw is this row's own width. Five cards, four gaps. */
+  container-type: inline-size;
+  --cr-open-row: calc(4 * var(--acom-category-card-width) + var(--acom-category-card-width-active) + 4 * var(--s2-spacing-100));
+  --cr-overflow: max(0px, (var(--cr-open-row) - 100cqw) / 2);
+}
+
+/* The row stays centered, so an open card grows from its center: the cards on its left move
+   left, those on its right move right, by half the growth each (design, 2026-12-04). The first
+   and last cards are the exception: the row shifts by its overflow so they open fully on
+   screen, pushing the rest off the far side. --cr-pin is 1 for the first, -1 for the last. */
+.acom-cr-item {
+  flex-shrink: 0;
+  translate: calc(var(--cr-overflow) * var(--cr-pin, 0) * var(--cr-sign));
+  transition: translate var(--acom-motion-duration-control) var(--acom-motion-easing-expressive);
+}
+
+.acom-cr-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  inline-size: var(--acom-category-card-width);
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: var(--s2-corner-radius-800);
+  background: var(--acom-category-card-background);
+  color: var(--acom-category-card-content);
+  text-decoration: none;
+  /* Milo's widening: width and the dark fill ease together, on Milo's own curve. */
+  transition: inline-size var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), background-color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive), color var(--acom-motion-duration-control) var(--acom-motion-easing-expressive); /* layout: the card's width is the effect (design and Milo); five cards, contained, only while one opens */
+}
+
+.acom-cr-card:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-indicator-thickness);
+}
+
+/* The shared lockup atom sets the layout; the card sets its padding, gap, icon size and type. One
+   class, as the card contract names it: the block's sheet loads after the atom's, so it wins. */
+.acom-cr-lockup {
+  gap: var(--s2-spacing-300);
+  padding: var(--s2-spacing-400);
+}
+
+.acom-cr-icon {
+  inline-size: var(--acom-category-card-icon);
+  block-size: var(--acom-category-card-icon);
+  object-fit: contain;
+}
+
+.acom-cr-label {
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  font-weight: var(--acom-type-label-weight);
+  line-height: var(--acom-type-label-line);
+}
+
+.acom-cr-media { display: block; }
+
+.acom-cr-video,
+.acom-cr-poster {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--acom-category-card-media-height);
+  object-fit: cover;
+  border-radius: var(--s2-corner-radius-800);
+}
+
+/* The text keeps the resting card's width when the card widens, so it never rewraps, and leaves
+   room at the end for the arrow (Milo's README holds the same rule). */
+.acom-cr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-75);
+  box-sizing: border-box;
+  inline-size: var(--acom-category-card-width);
+  padding: var(--s2-spacing-400);
+}
+
+.acom-cr-title {
+  margin: 0;
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+  /* The role has no tracking (design: 0); Milo's page styles give every h3 its own. */
+  letter-spacing: normal;
+}
+
+.acom-cr-description {
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+  opacity: var(--acom-category-card-description-opacity);
+}
+
+/* At 1280 and up the design clamps the description to two lines with an ellipsis (maxLines 2 at
+   1440 and 1920), which keeps every card 577 tall. Milo's narrower copy wraps to three or four. */
+@media (width >= 1280px) {
+  .acom-cr-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--acom-category-card-description-lines);
+    line-clamp: var(--acom-category-card-description-lines);
+  }
+}
+
+/* The arrow: a disc in the card's text color, shown on the active card only. */
+.acom-cr-arrow {
+  display: flex;
+  position: absolute;
+  inset-block-end: var(--s2-spacing-400);
+  inset-inline-end: var(--s2-spacing-400);
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--acom-category-card-icon);
+  block-size: var(--acom-category-card-icon);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--acom-category-card-content-active);
+  color: var(--acom-category-card-background-active);
+  opacity: 0;
+}
+
+.acom-cr-card:dir(rtl) .acom-cr-arrow svg { transform: scaleX(-1); }
+
+/* The active card: hovered (with a mouse) or keyboard focused. Wider, dark, with the arrow. */
+.acom-cr-card:focus-visible {
+  inline-size: var(--acom-category-card-width-active);
+  background: var(--acom-category-card-background-active);
+  color: var(--acom-category-card-content-active);
+}
+
+.acom-cr-card:focus-visible .acom-cr-arrow { opacity: 1; }
+
+/* The active card trades the lockup's chevron for the arrow (design). */
+.acom-cr-card:focus-visible .acom-product-lockup-chevron { visibility: hidden; }
+
+@media (hover: hover) {
+  .acom-cr-card:hover {
+    inline-size: var(--acom-category-card-width-active);
+    background: var(--acom-category-card-background-active);
+    color: var(--acom-category-card-content-active);
+  }
+
+  .acom-cr-card:hover .acom-cr-arrow { opacity: 1; }
+  .acom-cr-card:hover .acom-product-lockup-chevron { visibility: hidden; }
+}
+
+/* Tablet (design 1024): narrower cards, 16 padding, shorter media. */
+@media (768px <= width < 1280px) {
+  .acom-cr-card,
+  .acom-cr-copy { inline-size: var(--acom-category-card-width-tablet); }
+
+  .acom-cr-lockup,
+  .acom-cr-copy { padding: var(--s2-spacing-300); }
+
+  .acom-cr-arrow {
+    inset-block-end: var(--s2-spacing-300);
+    inset-inline-end: var(--s2-spacing-300);
+  }
+
+  .acom-cr-video,
+  .acom-cr-poster { block-size: var(--acom-category-card-media-height-tablet); }
+
+  .acom-cr-card:focus-visible { inline-size: var(--acom-category-card-width-active-tablet); }
+
+  .acom-cr-list { --cr-open-row: calc(4 * var(--acom-category-card-width-tablet) + var(--acom-category-card-width-active-tablet) + 4 * var(--s2-spacing-100)); }
+}
+
+@media (768px <= width < 1280px) {
+  .acom-cr-intro { margin-block-end: var(--acom-category-intro-gap-tablet); }
+}
+
+@media (width < 768px) {
+  .acom-cr-intro {
+    margin-block-end: var(--acom-category-intro-gap-phone);
+    padding-inline: var(--acom-category-intro-padding-phone);
+  }
+}
+
+@media (hover: hover) and (768px <= width < 1280px) {
+  .acom-cr-card:hover { inline-size: var(--acom-category-card-width-active-tablet); }
+}
+
+/* Phones (design 375): a column of dark cards, full width, the arrow always shown. The sticky
+   stack is the scroll effect, which comes with the motion. */
+@media (width < 768px) {
+  .acom-cr-list {
+    flex-direction: column;
+    margin-inline: var(--s2-spacing-100);
+  }
+
+  .acom-cr-card,
+  .acom-cr-card:focus-visible,
+  .acom-cr-copy {
+    inline-size: auto;
+  }
+
+  .acom-cr-card {
+    background: var(--acom-category-card-background-active);
+    color: var(--acom-category-card-content-active);
+  }
+
+  .acom-cr-arrow { opacity: 1; }
+
+  /* The arrow is always shown here, so the text leaves room for it. */
+  .acom-cr-copy { padding-inline-end: calc(var(--s2-spacing-400) + var(--acom-category-card-icon) + var(--s2-spacing-300)); }
+
+  /* The design's phone picture (351x279), not Milo's taller 394: the posters' own shape. Their
+     built-in side bars are black on the black open card. */
+  .acom-cr-video,
+  .acom-cr-poster { block-size: var(--acom-category-card-media-height-phone); border-radius: var(--s2-corner-radius-0); }
+
+  /* Inset 4 at each side (design 375: the front card's media frame, padding 0 4). */
+  .acom-cr-media { padding-inline: var(--s2-spacing-75); }
+}
+
+@media (hover: hover) and (width < 768px) {
+  .acom-cr-card:hover { inline-size: auto; }
+}
+
+/* Which end pins the row: the first card's open, or the last's. Phones stack instead. */
+@media (hover: hover) and (width >= 768px) {
+  .acom-cr-list:has(.acom-cr-item:first-child .acom-cr-card:hover) { --cr-pin: 1; }
+  .acom-cr-list:has(.acom-cr-item:last-child .acom-cr-card:hover) { --cr-pin: -1; }
+}
+
+@media (width >= 768px) {
+  .acom-cr-list:has(.acom-cr-item:first-child .acom-cr-card:focus-visible) { --cr-pin: 1; }
+  .acom-cr-list:has(.acom-cr-item:last-child .acom-cr-card:focus-visible) { --cr-pin: -1; }
+}
+
+/*
+ * Scroll motion, recorded from Milo's block on live adobe.com (fixtures/milo-scroll.json) and
+ * rebuilt on transform and opacity only. Milo moves margins (layout every frame) and runs a
+ * contrast filter (paint every frame). Scroll-driven, so there is no duration: the scroll is the clock.
+ */
+.acom-cr-item {
+  /* Where each card starts, as Milo's widening gaps (44, 36, 28, 16, 8px each side) closing to
+     4px place it around the row's center: the gaps' extra width summed, less half the total. */
+  --cr-from: -72px; /* hardcoded: Milo's start gaps, see above */
+  --cr-sign: 1;
+}
+
+.acom-cr-item:nth-child(2) { --cr-from: 0px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(3) { --cr-from: 56px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(4) { --cr-from: 92px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:nth-child(5) { --cr-from: 108px; /* hardcoded: Milo's start gaps */ }
+.acom-cr-item:dir(rtl) { --cr-sign: -1; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (width >= 768px) {
+    /* Two parts, on two ranges, as Milo's: the gaps close by 40% of the card's pass across the
+       screen; the row slides in from the right and fades in on a range that starts 20% later. */
+    /* The range runs from a card's entry to its exit, so it grows with the card. Milo's cards are
+       623 tall (four-line descriptions), ours 578 (the design's two-line clamp): the exit moves
+       out by the difference so the motion keeps Milo's pace over the same scroll. */
+    .acom-cr-item {
+      animation-name: acom-cr-gaps;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit calc(100% + var(--acom-category-motion-range-extra));
+    }
+
+    .acom-cr-card {
+      animation-name: acom-cr-arrive;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      /* 20% into the entry, measured on Milo's card: 20% of ours plus 20% of the difference. */
+      animation-range: entry calc(20% + 0.2 * var(--acom-category-motion-range-extra)) exit calc(100% + var(--acom-category-motion-range-extra));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (width < 768px) {
+    .acom-cr-item {
+      animation-name: acom-cr-stack;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .acom-cr-item:first-child { animation-name: acom-cr-stack-first; }
+
+    .acom-cr-card::after {
+      animation-name: acom-cr-dim;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: --acom-cr-item;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes acom-cr-gaps {
+  0% { transform: translateX(calc(var(--cr-from) * var(--cr-sign))); }
+  40% { transform: none; }
+  100% { transform: none; }
+}
+
+@keyframes acom-cr-arrive {
+  0% { transform: translateX(calc(var(--acom-category-slide-from) * var(--cr-sign))); opacity: 0; }
+  20% { opacity: 1; }
+  40% { transform: none; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Phones: Milo's stack. Each card sits a little lower than the one before (10, 16, 22, 28, 34px),
+   moves up 50px as the next covers it, and shrinks (the design draws covered cards smaller); the
+   gray layer stands in for Milo's falling contrast; the first card fades to 20%. */
+@keyframes acom-cr-stack {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: 1; }
+}
+
+@keyframes acom-cr-stack-first {
+  0% { transform: translateY(var(--cr-stack-y)); opacity: 1; }
+  20% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift) * 0.2)) scale(1); opacity: 1; }
+  100% { transform: translateY(calc(var(--cr-stack-y) - var(--acom-category-stack-lift))) scale(var(--cr-stack-scale)); opacity: var(--acom-category-card-description-opacity-stack); }
+}
+
+@keyframes acom-cr-dim {
+  0% { opacity: 0; }
+  20% { opacity: 0; }
+  100% { opacity: var(--cr-stack-dim); }
+}
+
+@media (width < 768px) {
+  .acom-cr-list {
+    /* A column (set with the phone layout above): the sticky stack needs no grid. */
+    display: flex;
+    gap: var(--acom-category-stack-gap);
+    overflow: visible;
+  }
+
+  .acom-cr-item {
+    position: sticky;
+    /* As Milo: never so low that the card's bottom leaves the screen (24 above it); --cr-h is the
+       card's own height, set by the block's script. */
+    inset-block-start: min(var(--acom-category-stack-top), calc(100dvh - var(--cr-h, 0px) - var(--s2-spacing-400)));
+    transform-origin: top center;
+    view-timeline: --acom-cr-item block;
+    /* Card 1 of 5; Milo's numbers for each (offset, how far its width shrinks out of the card's,
+       how far its contrast falls), with the width as a scale so only transform moves. */
+    --cr-stack-y: 10px; /* hardcoded: Milo's --stack-offset for card 1 */
+    --cr-stack-scale: 0.74; /* hardcoded: Milo's 3rem shrink each side of a 366px card */
+    --cr-stack-dim: 1; /* hardcoded: Milo's contrast 0 */
+  }
+
+  .acom-cr-item:nth-child(2) { --cr-stack-y: 16px; --cr-stack-scale: 0.8; --cr-stack-dim: 0.75; /* hardcoded: Milo's card 2 */ }
+  .acom-cr-item:nth-child(3) { --cr-stack-y: 22px; --cr-stack-scale: 0.87; --cr-stack-dim: 0.5; /* hardcoded: Milo's card 3 */ }
+  .acom-cr-item:nth-child(4) { --cr-stack-y: 28px; --cr-stack-scale: 0.93; --cr-stack-dim: 0.25; /* hardcoded: Milo's card 4 */ }
+  .acom-cr-item:nth-child(5) { --cr-stack-y: 34px; --cr-stack-scale: 1; --cr-stack-dim: 0; /* hardcoded: Milo's card 5 */ }
+
+  /* The gray layer over a covered card; transparent until the motion fades it in. */
+  .acom-cr-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--acom-category-stack-dim);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Reduced motion: the finished state, nothing moves. (Milo's site-wide rule freezes the start
+   instead: wide gaps on desktop.) The phone stack stays: it is scrolling, not motion. */
+@media (prefers-reduced-motion: reduce) {
+  .acom-cr-item,
+  .acom-cr-card,
+  .acom-cr-card::after {
+    animation: none;
+    transition: none;
+  }
+}

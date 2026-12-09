@@ -1,0 +1,382 @@
+{
+  "$comment": "Judgment for the social proof block (Milo's carousel-c2 with testimonial slides). Started by the teardown, 2026-12-08; the build fills pieces, motion, a11y, performance and drift. Evidence: social-proof.figma.evidence.json, social-proof.milo.evidence.json, WORKLOG 1.",
+  "id": "acom.social-proof",
+  "tier": "block",
+  "slug": "social-proof",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "milo": {
+    "block": "carousel-c2",
+    "drop-in": "planned: Milo's tables and names unchanged, only the code inside swapped (as C2-6)",
+    "source": "context/milo/libs/c2/blocks/carousel-c2/",
+    "name": "carousel-c2 (+ a dark rich-content per slide)",
+    "path": "context/milo/libs/c2/blocks/carousel-c2/",
+    "authored-as": "Fragment /homepage/fragments/loggedout/redesign/default/customer-testimonials/: a carousel-c2 table (homepage-carousel | Customer testimonials) in the first section; three slide sections, each a 'rich-content dark button-lg' with section metadata background (2 pictures) and carousel: homepage-carousel.",
+    "motion-lives-in": "carousel-c2.css (view timeline --carousel-wrapper: slide-spread, slide-enter, button-enter, content-enter; translate transition 500ms) and carousel-c2.js (clones, moves, swipe)"
+  },
+  "composition": [
+    {
+      "name": "carousel",
+      "treatment": "contract",
+      "id": "acom.carousel",
+      "note": "Milo's carousel-c2 table in its own section names the carousel; the slides that name it join it"
+    },
+    {
+      "name": "slides",
+      "treatment": "contract",
+      "id": "acom.testimonial-slide",
+      "count": "one per slide (3 live)",
+      "note": "each its own section, authored as today"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "Grid is Will's call (C2-13)."
+    },
+    "per-breakpoint": {
+      "1920": {
+        "design": "slide 1480x824 at 220; arrows at 132 / 1748",
+        "milo": "slide 1600x890 at 160 (1600/890 shape, page minus 8.333% sides); arrows at 72 / 1808"
+      },
+      "1440": {
+        "design": "slide 1192x664 at 124; arrows at 56 / 1344; content padding 80",
+        "milo": "slide 1200x668 at 120; arrows at 32 / 1368; content padding 80"
+      },
+      "1024": {
+        "design": "slide 848x472 at 88; arrows at 20 / 964; quote 40",
+        "milo": "slide 853x542 at 85 (542 minimum from 768); arrows 17 / 967; quote 48; content padding 64"
+      },
+      "375": {
+        "design": "slide 327x542 at 24; no arrows",
+        "milo": "same; swipe"
+      }
+    },
+    "open": [
+      "Slide width and side margins: Will (C2-13).",
+      "1024 height 472 (design) vs 542 (Milo): Will or design.",
+      "Phone quote size: design (the 375 frame reads 'cc')."
+    ]
+  },
+  "evidence": {
+    "design": "social-proof.figma.evidence.json (scripts/read-figma-block.mjs --slug=social-proof)",
+    "milo": "social-proof.milo.evidence.json (scripts/read-milo-social-proof.mjs)",
+    "fragment": "src/blocks/social-proof/fixtures/live-fragment.plain.html",
+    "overlay": "scripts/overlay-social-proof.mjs (2026-12-08): design 19/22, 22/22, 22/22, 15/16 at 1920/1440/1024/375; against Milo's carousel-c2 every difference named. Board 10.3, section 16976:200159."
+  },
+  "pieces": [
+    {
+      "part": "acom-sp-track",
+      "what": "The row of slides; one transition on translate moves it a slide at a time",
+      "source": "acom",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-08",
+        "checked": 1,
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc) and @adobe/spectrum-design-data's 97 components",
+        "ruled-out": [],
+        "recheck": "when Spectrum 2 ships a carousel",
+        "looked-for": "a carousel or slideshow"
+      }
+    },
+    {
+      "part": "acom-sp-slide",
+      "what": "One testimonial: Milo's slide section, photo under a dark gradient, 16 corners",
+      "source": "milo"
+    },
+    {
+      "part": "acom-sp-copy",
+      "what": "Quote, name, title and button, at the slide's left (bottom on phones)",
+      "source": "acom",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-08",
+        "checked": 1,
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc) and @adobe/spectrum-design-data's 97 components",
+        "ruled-out": [],
+        "recheck": "when Spectrum 2 ships a carousel",
+        "looked-for": "copy over a photo with a scrim"
+      }
+    },
+    {
+      "part": "acom-sp-quote",
+      "what": "The quote (blockquote around the authored heading)",
+      "type-role": "title-2"
+    },
+    {
+      "part": "acom-sp-name",
+      "what": "The person's name",
+      "type-role": "eyebrow"
+    },
+    {
+      "part": "acom-sp-title",
+      "what": "Their title",
+      "type-role": "body-md"
+    },
+    {
+      "part": "acom-sp-cta",
+      "what": "The button: white pill, black label",
+      "atom": "button",
+      "source": "acom",
+      "notes": "Spectrum 2's button with adobe.com's cta and cta-solid treatments, as the hero's."
+    },
+    {
+      "part": "acom-sp-arrow",
+      "what": "Previous and next, from 768 up, on the peeking neighbors",
+      "atom": "action-button",
+      "source": "acom",
+      "notes": "The carousel-arrow treatment. The design's arrow is 'glass' (a background blur) over a solid white fill, which shows nothing; no blur is drawn."
+    },
+    {
+      "part": "acom-dot-pagination",
+      "what": "One dot per slide; the current one white, the others white at 64%",
+      "source": "acom",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-08",
+        "checked": 1,
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc) and @adobe/spectrum-design-data's 97 components",
+        "ruled-out": [],
+        "recheck": "when Spectrum 2 ships a carousel",
+        "looked-for": "a page or slide indicator"
+      },
+      "notes": "Contract acom.dot-pagination (S2A's DotPagination's shape)."
+    }
+  ],
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 4758,
+        "measured-from": "context/milo/libs/c2/blocks/carousel-c2/carousel-c2.js @ 8128ea41b, whole-line comments stripped as ours are (build-blocks stripJsComments), gzip -9, 2026-12-08. 4974 with comments."
+      },
+      "css-gzip-bytes": {
+        "max": 2180,
+        "measured-from": "context/milo/libs/c2/blocks/carousel-c2/carousel-c2.css @ 8128ea41b, gzip -9, 2026-12-08."
+      }
+    },
+    "note": "Milo's slide copy is also styled by rich-content.css (Milo's, loaded for the slides' tables) and styles.css; ours styles the copy itself and the slides' tables load no rich-content CSS of their own (our rich-content leaves a built table alone).",
+    "shared": "Type roles, Spectrum tokens, the button and the action button come from the shared sheet (milo/styles/acom-shared.css)."
+  },
+  "code": {
+    "where": "acom/src/blocks/social-proof/social-proof.{js,css}",
+    "built": "acom/generated/blocks/social-proof/ and acom/milo/blocks/acom-social-proof/",
+    "atoms": {
+      "why": "What this block sets on each atom.",
+      "button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]",
+        "[data-variant=\"primary\"]",
+        "[data-fill-style]"
+      ],
+      "action-button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]"
+      ],
+      "overrides": [
+        "[data-treatment=\"cta\"]",
+        "[data-treatment=\"cta-solid\"]",
+        "[data-treatment=\"carousel-arrow\"]"
+      ]
+    },
+    "drop-in": {
+      "replaces": "carousel-c2",
+      "authored-as": "Milo's tables, unchanged",
+      "note": "The slides' rich-content tables are built by this block and marked data-acom-built; our rich-content leaves them alone (it must ship with this block). carousel-c2 on other pages not checked yet."
+    },
+    "not-yet": [
+      "test page, story, overlays, scroll-driven entry (stage 4), speed"
+    ]
+  },
+  "names": {
+    "code": "social proof",
+    "milo": "carousel-c2",
+    "design": "Section - Social Proof"
+  },
+  "drift": [
+    {
+      "id": "d-sp-milo-button",
+      "where": "code vs milo",
+      "what": "The button is Spectrum 2's at size l with adobe.com's cta label and padding (14 bold, 24 each side, the design's); Milo's con-button pads 28.",
+      "decider": "none: the design's value",
+      "status": "known"
+    },
+    {
+      "id": "d-sp-milo-name-gap",
+      "where": "code vs milo",
+      "what": "Phones: the name sits 16 under the quote, as the design; Milo 8.",
+      "decider": "none: the design's value",
+      "status": "known"
+    },
+    {
+      "id": "d-sp-figma-phone-padding",
+      "where": "figma vs code",
+      "what": "The design's 375 slide frame has 2 px of padding top and bottom, so its button sits 26 above the slide's foot; ours and Milo's 24.",
+      "decider": "none: a frame detail",
+      "status": "known"
+    },
+    {
+      "id": "d-sp-copy-wrap",
+      "where": "code vs milo",
+      "what": "The live quote wraps one more line in the design's 510 copy column than in Milo's 512, so our copy box is 504 tall to Milo's 448: same rise, started sooner (up to 0.21 of the way at 1440).",
+      "decider": "none: the design's width",
+      "status": "known"
+    },
+    {
+      "id": "d-sp-phone-quote",
+      "where": "design",
+      "what": "The 375 design frame shows the desktop quote size (56) on every slide and 'cc' as the active quote.",
+      "fix": "Build 32/32 (heading-2, as Milo) until design answers; the 375 frame shows the desktop 56 and a placeholder quote.",
+      "decision": {
+        "ask": "What size is the quote on phones?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Build 32/32 (heading-2, as Milo) until design answers; the 375 frame shows the desktop 56 and a placeholder quote."
+      }
+    },
+    {
+      "id": "d-sp-width",
+      "where": "design",
+      "what": "Slide margins: design 124 / 88 / 24 with a 1480 cap; Milo 8.333% with a 1600 cap.",
+      "fix": "Keep the design's margins, as built (C2-13).",
+      "decision": {
+        "ask": "Which grid do the slides follow?",
+        "decider": "Will",
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the design's margins, as built (C2-13)."
+      }
+    },
+    {
+      "id": "d-sp-arrow-1920",
+      "where": "design",
+      "what": "At 1920 the design's arrows sit 88 outside the slide (68 at 1024 and 1440). Ours: 68 everywhere.",
+      "fix": "One offset, 68, as built at every width.",
+      "decision": {
+        "ask": "One offset, or 88 at 1920?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "One offset, 68, as built at every width."
+      }
+    },
+    {
+      "id": "d-sp-copy-1920",
+      "where": "design",
+      "what": "The copy column is 532 at 1920, 510 at 1440. Ours: 510 from 1280 up.",
+      "fix": "One width, 510, as built from 1280 up.",
+      "decision": {
+        "ask": "One width?",
+        "decider": "design",
+        "recommend": "go",
+        "status": "pending",
+        "why": "One width, 510, as built from 1280 up."
+      }
+    }
+  ],
+  "motion": {
+    "source": "Milo carousel-c2.css (slide-spread, slide-enter, image-enter, button-enter, content-enter), re-measured 2026-12-08 by scripts/check-social-proof-motion.mjs",
+    "scroll-in": {
+      "timeline": "the carousel's own view timeline",
+      "range": "entry 10% to contain 60% (copy: its own view, entry 0% to cover 30%)",
+      "easing": "{acom.motion-easing-expressive}",
+      "moves": [
+        "the showing slide from the carousel's width to its own (scale; its photo counter-scaled)",
+        "each neighbor from half a screen further out (translate)",
+        "the arrows from 70% of the screen out (translate)",
+        "the copy from translate(-5%, 70%) to rest"
+      ]
+    },
+    "move": {
+      "what": "one slide per arrow, key or swipe: the track's translate",
+      "duration": "{acom.motion-duration-move}",
+      "easing": "{acom.motion-easing-expressive}"
+    },
+    "neighbors": "their copy fades out ({acom.motion-duration-move}, {acom.motion-easing-standard}); Milo hides it too",
+    "reduced-motion": "nothing moves: no scroll-in, no glide, no fade; everything rests where motion ends",
+    "not-copied": "Milo grows the quote's line height from 200%: that moves layout, so ours doesn't."
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-sp-carousel",
+        "rule": "The carousel is a group with the role description 'carousel', named by the author's screen-reader label (the table's second cell).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-slide",
+        "rule": "Each slide is a group with the role description 'slide', named '1 of 3' and so on.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-inert",
+        "rule": "Slides not showing are inert: out of the tab order and hidden from screen readers. The copies made for the loop are hidden and carry no ids.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-arrows",
+        "rule": "The arrows are buttons named 'Previous slide' and 'Next slide', their icon hidden. Tab meets previous, the showing slide's button, then next.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-keys",
+        "rule": "The left and right arrow keys move one slide, mirrored right to left.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-live",
+        "rule": "After a move, a polite live region says 'Slide 2 of 3'.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-dots",
+        "rule": "The showing slide's dot has aria-current; each dot carries a hidden 'Slide 1 of 3'.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-reduced-motion",
+        "rule": "Under reduced motion, no glide between slides and no scroll-in.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-quote-level",
+        "rule": "The quote keeps the author's heading level.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-focus-ring",
+        "rule": "Arrows and buttons show a visible focus ring on keyboard focus (WCAG 2.4.7).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-axe",
+        "rule": "No serious or critical axe-core problems (WCAG 2.2 A and AA), at 1440 and 390.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-sp-contrast",
+        "rule": "White text over the photo keeps 4.5:1 through Milo's left-to-right gradient.",
+        "check": "manual: axe can't read text over a photo; checked by eye on the overlays at 1920, 1440, 1024 and 375 (2026-12-08)"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-sp-lazy",
+      "rule": "Slide pictures load lazily, as authored: none before the carousel nears the screen.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-sp-other-size",
+      "rule": "The picture for the other screen size isn't fetched.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-sp-copies-late",
+      "rule": "The loop copies are made on the first move, not on load.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ]
+}

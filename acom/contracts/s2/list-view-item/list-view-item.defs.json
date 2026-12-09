@@ -1,0 +1,155 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "List view item",
+  "slug": "list-view-item",
+  "status": "curated-draft",
+  "archetype": "list",
+  "tier": "atom",
+  "description": "List view item, from the S2 Figma library, in its plain form: a row of text. Adobe ships no web code for it.",
+  "curated": {
+    "by": "written from the S2 Figma evidence, 2026-11-04",
+    "date": "2026-11-04"
+  },
+  "x-authored": {
+    "selector": "li",
+    "sample": "<ul style=\"list-style:none;margin:0;padding:0;width:100%\"><li>Feature item 1</li><li>Feature item 2</li><li>Feature item 3</li></ul>"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+      "kind": "component-set",
+      "nodeId": "10108:5873",
+      "nodeName": "List view item",
+      "componentSetKey": "75f7cbc2f4cce63ee78ce50e6dc9409ef120089c"
+    },
+    "code": {
+      "importPath": "",
+      "export": "",
+      "cssClass": "s2a-list-view-item",
+      "pending": true
+    }
+  },
+  "props": [
+    {
+      "name": "label",
+      "lever": true,
+      "type": "string",
+      "default": "List item",
+      "figma": {
+        "kind": "TEXT",
+        "property": "Label#69428:2"
+      },
+      "code": {
+        "prop": "default"
+      },
+      "notes": "What the author wrote in the list item."
+    },
+    {
+      "name": "dividers",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "divided",
+        "plain"
+      ],
+      "default": "divided",
+      "figma": "NONE",
+      "code": {
+        "prop": "dividers"
+      },
+      "notes": "S2 has no property for this. In Figma, plain is a stroke cleared on each instance; here it is one class."
+    }
+  ],
+  "states": [],
+  "anatomy": {
+    "root": {
+      "selector": ".s2a-list-view-item",
+      "figma": "/List view contents",
+      "element": "li",
+      "layout": {
+        "display": "flex",
+        "align": "center"
+      },
+      "tokens": {
+        "box-sizing": "raw:border-box",
+        "min-block-size": "{swc.component.height.200}",
+        "padding-inline": "{swc.list.item.padding.horizontal}",
+        "padding-block": "{swc.list.item.padding.vertical.regular}",
+        "border-block-end-width": "{swc.border.width.100}",
+        "border-block-end-style": "raw:solid",
+        "border-block-end-color": "{swc.gray.300}",
+        "margin": "raw:0"
+      },
+      "tokensByProp": [
+        {
+          "prop": "dividers",
+          "map": {
+            "plain": {
+              "border-block-end-style": "raw:none"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "label": {
+          "selector": ".s2a-list-view-item .label",
+          "figma": "/List view contents/Content/Visual + Text + Actions/Visual + Text/Text frame/Text",
+          "element": "span",
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.regular.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "margin": "raw:0",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral-subdued.content.color.default}",
+            "padding-inline-end": "{swc.list.item.gap.medium}",
+            "padding-block": "raw:4px"
+          },
+          "slot": {
+            "name": "label",
+            "accepts": [
+              "kind:text"
+            ],
+            "acceptsMode": "restrict",
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "listitem",
+    "wcag": [
+      "1.3.1",
+      "1.4.3"
+    ],
+    "keyboard": [],
+    "notes": [
+      "Static rows: the list keeps its native list semantics."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "lv-static-only",
+      "question": "Figma also has Hover, Dragged, Disabled, Checkbox and Highlight selection, a drag handle, a leading visual, actions and a navigation indicator. Feature rows do none of that.",
+      "chose": "built the plain row only, with no hover, because nothing here responds to a pointer",
+      "status": "open"
+    },
+    {
+      "id": "lv-min-height",
+      "question": "The row is 40 tall in Figma with 26 of content and 8 of padding: no variable sets the 40.",
+      "chose": "component height 200, which is 40",
+      "confidence": "medium",
+      "status": "open"
+    },
+    {
+      "id": "lv-text-padding",
+      "question": "The text frame's 4 top and bottom padding is unbound in Figma.",
+      "chose": "literal 4px",
+      "status": "decided",
+      "decision": "literal 4px"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "$comment": "Molecule contract (defs) for the category card: one card in the category router's row. Judgment only: which parts it has, which atom each part is, what its props mean, and what is still open. Every token and literal in the derived contract is read from the block's CSS by selector (scripts/derive-contracts.mjs); none is typed here. Figma: acom/CategoryCard 16776:202928 in 's2a x s2 x forge x milo' (State default | active, Breakpoint desktop | mobile). Written 2026-12-04, after the block: the step the router marquee had and this block skipped.",
+  "id": "acom.category-card",
+  "tier": "molecule",
+  "name": "Category card",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-04, not yet reviewed",
+  "description": "One card in the category router: a product lockup (app icon, category, chevron) over a poster or video, then a title and a short description. The whole card is one link. Open (hover or keyboard focus) it widens, turns dark, shows an arrow and plays its video; at rest it is light. Phones show it open, always.",
+  "composition": [
+    {
+      "name": "product lockup",
+      "treatment": "contract",
+      "id": "acom.product-lockup",
+      "note": "icon, category and chevron"
+    },
+    {
+      "name": "media",
+      "treatment": "internal",
+      "why": "the poster, or a video over it: plain picture and video elements (Milo's media pattern); Spectrum 2 has no media component"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "eyebrow"
+    },
+    {
+      "name": "description",
+      "treatment": "internal",
+      "role": "body-md"
+    },
+    {
+      "name": "arrow",
+      "treatment": "icon",
+      "note": "shows while the card is open"
+    }
+  ],
+  "usedBy": [
+    "acom.category-card-row"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-04",
+    "against": "s2.card (Spectrum 2 Card, @adobe/spectrum-wc 'swc-card')",
+    "verdict": "ours, as the router card",
+    "why": [
+      "Anatomy: S2's Card puts media first, then title, description, actions, footer; this card has its lockup row above the media.",
+      "States: S2's Card answers hover with a drop shadow; this card widens, turns dark, shows an arrow and plays a video.",
+      "Values: S2 pads content 12 / 16 / 20 (compact, regular, spacious) and sets the description at 12px; the design pads 24 and sets it 16/20."
+    ],
+    "kept": "Spectrum's gray-50, which is S2 Card's secondary fill and the design's 1024 card fill (#f8f8f8); Milo's #f3f3f3 is Spectrum's gray-75 (drift d-cr-fill)."
+  },
+  "code": {
+    "css": "src/blocks/category-router/category-router.css",
+    "js": "src/blocks/category-router/category-router.js",
+    "builder": "buildCard()"
+  },
+  "archetype": "card",
+  "semantics": {
+    "element": "a"
+  },
+  "props": [
+    {
+      "name": "category",
+      "type": "text",
+      "description": "The category ('Creativity and design'). The lockup's label; one line.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "category"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon's image URL. Decoration: the category says the same, so its alt is empty.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The card's title, an h3. 2 lines at most at every width the design draws.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "title"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "One or two short sentences. Two lines at 1280 and up, then an ellipsis (the design's clamp).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card links. The whole card is the link, named by its own text in reading order (WCAG 2.5.3).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      },
+      "required": true
+    },
+    {
+      "name": "poster",
+      "type": "text",
+      "description": "The picture shown at rest, and before the video loads.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "poster"
+        }
+      }
+    },
+    {
+      "name": "video",
+      "type": "text",
+      "description": "A short loop. Fetched only on first hover or focus; plays only while open, never under reduced motion; back to its start when left.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "video"
+        }
+      }
+    },
+    {
+      "name": "state",
+      "type": {
+        "enum": [
+          "default",
+          "active"
+        ]
+      },
+      "default": "default",
+      "description": "Active while hovered or keyboard-focused (one at a time). Phones show every card active.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "State",
+          "values": {
+            "default": "default",
+            "active": "active"
+          }
+        },
+        "code": {
+          "prop": "state",
+          "values": {
+            "default": "rest",
+            "active": ":hover, :focus-visible"
+          }
+        }
+      }
+    },
+    {
+      "name": "breakpoint",
+      "type": {
+        "enum": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ]
+      },
+      "default": "desktop",
+      "description": "Set by the viewport, not by an author: desktop from 1280px, tablet 768 to 1279, mobile below 768.",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Breakpoint",
+          "values": {
+            "desktop": "desktop",
+            "mobile": "mobile"
+          }
+        },
+        "code": {
+          "prop": "viewport",
+          "values": {
+            "desktop": "width >= 1280px",
+            "tablet": "768px <= width < 1280px",
+            "mobile": "width < 768px"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "state": {
+      "active": {
+        "selectorSuffix": ":focus-visible"
+      }
+    },
+    "breakpoint": {
+      "tablet": {
+        "media": "(768px <= width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-cr-card",
+      "element": "a",
+      "description": "The card: rounded, filled, one link. Its width in the row (resting and open) belongs to the row's contract (`except`).",
+      "states": {
+        "focus-visible": ":focus-visible"
+      },
+      "parts": {
+        "lockup": {
+          "selector": ".acom-cr-lockup",
+          "element": "span",
+          "description": "adobe.com's product lockup atom: icon, category and chevron. The card sets its padding, gap, icon size and type; the chevron hides while the card is open (the arrow takes over).",
+          "component": {
+            "id": "acom.product-lockup",
+            "props": {
+              "label": "{category}",
+              "orientation": "horizontal",
+              "showIconEnd": true
+            }
+          },
+          "parts": {
+            "icon": {
+              "selector": ".acom-cr-icon",
+              "element": "img",
+              "description": "The app icon, 24px."
+            },
+            "label": {
+              "selector": ".acom-cr-label",
+              "element": "span",
+              "description": "The category: the label type role."
+            }
+          }
+        },
+        "media": {
+          "selector": ".acom-cr-media",
+          "element": "span",
+          "description": "The poster, or the video over it. 394 tall at desktop, 325 at tablet, rounded 16.",
+          "parts": {
+            "video": {
+              "selector": ".acom-cr-video",
+              "element": "video",
+              "description": "Muted, looping, aria-hidden, out of the tab order.",
+              "attrs": {
+                "aria-hidden": "true",
+                "tabindex": "-1"
+              }
+            },
+            "poster": {
+              "selector": ".acom-cr-poster",
+              "element": "img",
+              "description": "When there is no video."
+            }
+          }
+        },
+        "copy": {
+          "selector": ".acom-cr-copy",
+          "element": "span",
+          "description": "Title and description. Keeps the resting card's width when the card opens, so the text never rewraps while it widens (Milo's rule; the design at 1024 rewraps: d-cr-tablet-active-copy).",
+          "parts": {
+            "title": {
+              "selector": ".acom-cr-title",
+              "element": "h3",
+              "description": "The eyebrow type role, no tracking."
+            },
+            "description": {
+              "selector": ".acom-cr-description",
+              "element": "span",
+              "description": "The body-md type role at the card's description opacity; clamped to 2 lines at 1280 and up."
+            }
+          }
+        },
+        "arrow": {
+          "selector": ".acom-cr-arrow",
+          "element": "span",
+          "description": "A 24px disc in the card's text color with an arrow. Shown only while open. Decoration.",
+          "attrs": {
+            "aria-hidden": "true"
+          }
+        }
+      },
+      "except": [
+        "inline-size",
+        "flex-shrink"
+      ]
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order. Focus opens it as hover does.",
+    "notes": "Named by its own text (category, title, description), WCAG 2.5.3. The icon, arrow and video are hidden from assistive tech. The video never plays under reduced motion (WCAG 2.2.2)."
+  },
+  "figma": {
+    "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+    "nodeId": "16776:202928",
+    "componentSetKey": "7141f68e856653380faef43c9b0afbb1009507f4"
+  },
+  "drift": [
+    {
+      "id": "d-cc-fill",
+      "where": "design vs Milo",
+      "what": "Resting fill: design #f6f6f6 at 1440/1920 and Spectrum gray-50 (#f8f8f8) at 1024; Milo #f3f3f3 (Spectrum gray-75). Ours: background-layer-1-color, gray-50 in light. Same as the block's d-cr-fill.",
+      "decider": "design",
+      "status": "open"
+    },
+    {
+      "id": "d-cc-copy-gap",
+      "where": "design",
+      "what": "Title to description: 4 at 1440, 2 at 1920 and 1024. Ours 4. Same as d-cr-copy-gap-1920.",
+      "decider": "design",
+      "status": "open"
+    },
+    {
+      "id": "d-cc-tablet-type",
+      "where": "design",
+      "what": "At 1024 the design's cards use older styles (s2c/typography/body-sm 14/18.2, title 16/20.8, palette grays). Ours keeps 16/20, the styles the desktop and phone cards use.",
+      "decider": "design",
+      "status": "open"
+    },
+    {
+      "id": "d-cc-figma-breakpoint",
+      "where": "figma vs code",
+      "what": "acom/CategoryCard has desktop and mobile variants; code also has tablet (243 wide, padding 16, media 325). Add a tablet variant.",
+      "decider": "owner",
+      "status": "closed 2026-12-04 (acom/CategoryCard 0.2.0)"
+    },
+    {
+      "id": "d-cc-figma-mobile-state",
+      "where": "figma vs code",
+      "what": "acom/CategoryCard's mobile variant is State=default (light); on phones the code shows every card open (dark, arrow showing), as the design's front card. Make the mobile variant active.",
+      "decider": "owner",
+      "status": "closed 2026-12-04 (acom/CategoryCard 0.2.0)"
+    },
+    {
+      "id": "d-cc-phone-media",
+      "where": "milo vs design",
+      "what": "On phones the picture is the design's 351x279 (inset 4 each side), not Milo's 394: the posters' own shape. Their built-in black side bars show, black on the black open card.",
+      "decider": "owner",
+      "status": "closed 2026-12-04 (design over Milo)"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+/*
+ * Social Proof: adobe.com on Spectrum 2 (drop-in for Milo's carousel-c2). Values from the final
+ * design (Home — Final, Section - Social Proof), type in the --acom-type-* roles, carousel parts in
+ * --acom-carousel-*. Layout is Will's call (C2-13): design values until he signs.
+ */
+
+.acom-social-proof {
+  /* The slide: the page less its side margins, capped. */
+  --acom-sp-w: min(100% - var(--acom-carousel-slide-margin) * 2, var(--acom-carousel-slide-max)); /* hardcoded: one margin each side */
+
+  position: relative;
+  overflow: clip;
+}
+
+.acom-sp-sr {
+  position: absolute;
+  inline-size: 1px; /* hardcoded: visually hidden, still read */
+  block-size: 1px; /* hardcoded: visually hidden, still read */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Rest: the second child is centered with a neighbor peeking on each side. A move hands the
+   track its old place (--acom-sp-shift: 1 or -1) without transition, then glides it to 0. */
+.acom-sp-track {
+  display: flex;
+  gap: var(--acom-carousel-gap);
+  touch-action: pan-y;
+  translate: calc((100% - var(--acom-sp-w)) / 2 - (var(--acom-sp-w) + var(--acom-carousel-gap)) * (1 - var(--acom-sp-shift, 0))) 0; /* hardcoded: centering arithmetic, halves and one step */
+  transition: translate var(--acom-motion-duration-move) var(--acom-motion-easing-expressive);
+}
+
+.acom-sp-track.acom-sp-jump { transition: none; }
+
+.acom-sp-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--acom-sp-w);
+  align-items: flex-end;
+  block-size: var(--acom-carousel-slide-height-phone);
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border-radius: var(--acom-carousel-radius);
+  /* Each slide repaints on its own while the scroll-in runs; nothing in it draws outside it. */
+  contain: paint;
+}
+
+.acom-sp-slide > .rich-content {
+  position: relative;
+  padding: var(--acom-carousel-copy-padding);
+  background: none; /* hardcoded: the slide's photo shows through; Milo's dark tables paint their own */
+}
+
+/* The photo, from the slide's section metadata: Milo builds the layer, the slide owns how it sits,
+   so the slide reads the same on any page. The phone picture below 768, the other from 768. */
+.acom-sp-slide > .section-background,
+.acom-sp-slide > .section-background > picture {
+  position: absolute;
+  inset: 0;
+}
+
+.acom-sp-slide > .section-background img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.acom-sp-slide > .section-background > .tablet-only { display: none; }
+
+.acom-sp-slide > .section-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--acom-carousel-scrim), transparent); /* hardcoded: Milo's direction, left (the copy) dark */
+}
+
+.acom-sp-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--acom-carousel-cta-gap);
+  /* The padding sits on the slide's table, so the copy's box is the text alone: the scroll-in
+     times the rise on it, as Milo times its .content. */
+  max-inline-size: var(--acom-carousel-copy-width);
+  color: var(--acom-carousel-content);
+}
+
+.acom-sp-said {
+  display: flex;
+  flex-direction: column;
+  gap: var(--acom-carousel-copy-gap);
+}
+
+.acom-sp-said :is(blockquote, p, h1, h2, h3, h4, h5, h6),
+.acom-sp-cta { margin: 0; }
+
+.acom-sp-quote-text {
+  font-family: var(--acom-type-title-2-family);
+  font-size: var(--acom-type-title-2-size);
+  font-weight: var(--acom-type-title-2-weight);
+  line-height: var(--acom-type-title-2-line);
+  letter-spacing: var(--acom-type-title-2-tracking);
+  color: inherit;
+}
+
+/* The opening mark hangs outside the text, so the letters line up with the name below. */
+.acom-sp-open-quote {
+  position: absolute;
+  translate: -100% 0; /* hardcoded: its own width */
+}
+
+:dir(rtl) .acom-sp-open-quote { translate: 100% 0; } /* hardcoded: mirrored for right-to-left */
+
+.acom-sp-name {
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+}
+
+.acom-sp-title {
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+}
+
+/* Arrows sit on the peeking neighbors, from 768 up; phones swipe. Scoped to the block so it
+   outranks the action button's own position. */
+.acom-social-proof .acom-sp-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc((100% - var(--acom-sp-w)) / 2 - var(--acom-carousel-arrow-offset)); /* hardcoded: half the peek */
+  z-index: 1;
+  display: none;
+  translate: 0 -50%; /* hardcoded: centered on its own height */
+}
+
+.acom-social-proof .acom-sp-next {
+  inset-inline-start: auto;
+  inset-inline-end: calc((100% - var(--acom-sp-w)) / 2 - var(--acom-carousel-arrow-offset)); /* hardcoded: half the peek */
+}
+
+.acom-sp-prev svg { scale: -1 1; } /* hardcoded: one arrow, mirrored */
+
+.acom-dot-pagination {
+  position: absolute;
+  display: none; /* phones swipe, as Milo: no dots, no arrows */
+  inset-block-end: var(--acom-carousel-dots-inset);
+  inset-inline: 0;
+  justify-content: center;
+  gap: var(--acom-carousel-dot-size);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.acom-dot-pagination-dot {
+  inline-size: var(--acom-carousel-dot-size);
+  block-size: var(--acom-carousel-dot-size);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--acom-carousel-dot-dim);
+}
+
+.acom-dot-pagination-dot[data-state="active"] { background: var(--acom-carousel-dot); }
+
+:dir(rtl) .acom-sp-arrow svg { scale: -1 1; } /* hardcoded: mirrored for right-to-left */
+:dir(rtl) .acom-sp-prev svg { scale: 1 1; } /* hardcoded: mirrored for right-to-left */
+
+@media (width < 1280px) {
+  .acom-social-proof { --acom-sp-w: min(100% - var(--acom-carousel-slide-margin-tablet) * 2, var(--acom-carousel-slide-max)); } /* hardcoded: one margin each side */
+  .acom-sp-copy { max-inline-size: var(--acom-carousel-copy-width-tablet); }
+}
+
+@media (width < 768px) {
+  .acom-social-proof { --acom-sp-w: calc(100% - var(--acom-carousel-slide-margin-phone) * 2); } /* hardcoded: one margin each side */
+
+  .acom-sp-copy { max-inline-size: var(--acom-carousel-copy-width-phone); }
+  .acom-sp-slide > .rich-content { padding: var(--acom-carousel-copy-padding-phone); }
+
+  .acom-sp-said { gap: var(--acom-carousel-copy-gap-phone); }
+}
+
+@media (width >= 768px) {
+  .acom-sp-slide {
+    align-items: center;
+    block-size: auto;
+    aspect-ratio: 1600 / 890; /* hardcoded: Milo's slide shape, which the design draws too (1192x664, 848x472, 1480x824) */
+  }
+
+  .acom-sp-slide > .rich-content { padding-block: 0; }
+  .acom-sp-slide > .section-background > .mobile-only { display: none; }
+  .acom-sp-slide > .section-background > .tablet-only { display: block; }
+  .acom-social-proof .acom-sp-arrow { display: inline-flex; }
+  .acom-dot-pagination { display: flex; }
+}
+
+/* Only the showing slide's copy is seen; the neighbors show their photos (Milo hides theirs too). */
+.acom-sp-slide[inert] .acom-sp-copy { opacity: 0; }
+
+/*
+ * Motion, from Milo's carousel-c2.css: the scroll is the clock, on the carousel's own view
+ * timeline, from 10% into view until 60% contained (Milo's --carousel-animation-range). Transform
+ * and opacity only.
+ *   - The showing slide starts as wide as the carousel and narrows (scale, its photo counter-scaled
+ *     so it doesn't squash); the neighbors start half a screen further out and close in.
+ *   - The arrows fly in from 70% of the screen away.
+ *   - The copy rises in, on the slide's own view: from entering until 30% covered.
+ * Milo also grows the quote's line height from 200%; that moves layout, so it isn't copied.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .acom-social-proof { view-timeline: --acom-sp-view block; }
+
+    .acom-sp-slide,
+    .acom-sp-slide > .section-background,
+    .acom-social-proof .acom-sp-arrow {
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: --acom-sp-view;
+      animation-range: entry 10% contain 60%;
+    }
+
+    .acom-sp-slide { animation-name: acom-sp-spread; }
+    .acom-sp-slide > .section-background { animation-name: acom-sp-photo; }
+    .acom-social-proof .acom-sp-prev { animation-name: acom-sp-arrow-prev; }
+    .acom-social-proof .acom-sp-next { animation-name: acom-sp-arrow-next; }
+
+    .acom-sp-copy { transition: opacity var(--acom-motion-duration-move) var(--acom-motion-easing-standard); }
+
+    /* The rise runs on the showing slide's copy only: the neighbors' copy is hidden. */
+    .acom-sp-slide:not([inert]) .acom-sp-copy {
+      animation-name: acom-sp-copy-rise;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes acom-sp-spread {
+  from {
+    translate: calc(50vw * var(--acom-sp-side, 0)) 0; /* hardcoded: Milo's spread, half a screen per slide */
+    scale: var(--acom-sp-grow, 1) 1;
+  }
+
+  to {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+
+@keyframes acom-sp-photo {
+  from { scale: 1 var(--acom-sp-grow, 1); }
+  to { scale: 1 1; }
+}
+
+@keyframes acom-sp-arrow-prev {
+  from { translate: -70vw -50%; } /* hardcoded: Milo's start, 70% of the screen out; centered on its own height */
+  to { translate: 0 -50%; } /* hardcoded: centered on its own height */
+}
+
+@keyframes acom-sp-arrow-next {
+  from { translate: 70vw -50%; } /* hardcoded: Milo's start, 70% of the screen out; centered on its own height */
+  to { translate: 0 -50%; } /* hardcoded: centered on its own height */
+}
+
+@keyframes acom-sp-copy-rise {
+  from { transform: translate(-5%, 70%); }
+  to { transform: none; }
+}
+
+:dir(rtl) .acom-social-proof .acom-sp-prev { animation-name: acom-sp-arrow-next; }
+:dir(rtl) .acom-social-proof .acom-sp-next { animation-name: acom-sp-arrow-prev; }
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-sp-track,
+  .acom-sp-copy { transition: none; }
+
+  .acom-sp-slide,
+  .acom-sp-slide > .section-background,
+  .acom-sp-copy,
+  .acom-social-proof .acom-sp-arrow { animation-name: none; }
+}

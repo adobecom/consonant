@@ -1,0 +1,134 @@
+{
+  "$comment": "Molecule contract (defs) for one News story. Judgment only. Written by the News teardown, 2026-12-08.",
+  "id": "acom.news-item",
+  "tier": "molecule",
+  "name": "News item",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "One story: a title, up to three lines of body, and a quiet 'Read story' link with a chevron at the item's foot. No surface, no media.",
+  "composition": [
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "heading-5",
+      "note": "black (content/heading); 20 in the md mode, as the design"
+    },
+    {
+      "name": "body",
+      "treatment": "internal",
+      "role": "body-md",
+      "note": "black at 64% (content/body-subtle); three lines, then cut"
+    },
+    {
+      "name": "link",
+      "treatment": "internal",
+      "role": "label",
+      "why": "a text link with a chevron, trimmed to its capitals, as What's New's (no-s2-match on whats-new's acom-wn-link); shared part pending (d-news-link-shared)"
+    }
+  ],
+  "usedBy": [
+    "acom.news"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "s2.card, s2.list-view-item",
+    "verdict": "ours",
+    "why": [
+      "No surface, no media, no selection: text in its type roles and a link."
+    ],
+    "kept": "the type roles and Spectrum tokens"
+  },
+  "code": {
+    "css": "src/blocks/news/news.css",
+    "js": "src/blocks/news/news.js",
+    "builder": "buildItem()"
+  },
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The story's title: the author's heading, kept at its level (h3 on the homepage).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "the row's heading"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "description": "Up to three lines; longer text is cut with an ellipsis.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Body"
+        },
+        "code": {
+          "prop": "the row's paragraph"
+        }
+      }
+    },
+    {
+      "name": "link",
+      "type": "text",
+      "description": "The link's visible text ('Read story'); its name comes from the author's text after the bar.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Link"
+        },
+        "code": {
+          "prop": "the row's link"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-news-item",
+      "element": "div",
+      "description": "A column; its width belongs to the row.",
+      "parts": {
+        "title": {
+          "selector": ".acom-news-title",
+          "element": "h3",
+          "description": "The author's heading"
+        },
+        "body": {
+          "selector": ".acom-news-body",
+          "element": "p",
+          "description": "Three lines, then cut"
+        },
+        "link": {
+          "selector": ".acom-news-link",
+          "element": "a",
+          "description": "'Read story' and a chevron; named by the author's text after the bar"
+        }
+      }
+    }
+  },
+  "conditions": {
+    "breakpoint": {
+      "tablet": {
+        "media": "(width < 1280px)"
+      },
+      "mobile": {
+        "media": "(width < 768px)"
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per item, in the tab order.",
+    "notes": "The link's visible text is part of its name (WCAG 2.5.3); the name should say which story (2.4.4, d-news-link-names)."
+  }
+}

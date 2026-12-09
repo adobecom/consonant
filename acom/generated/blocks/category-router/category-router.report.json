@@ -1,0 +1,38 @@
+{
+  "slug": "category-router",
+  "atoms": [
+    "product-lockup"
+  ],
+  "milo": {
+    "name": "acom-category-router",
+    "js-gzip-bytes": 2835,
+    "css-gzip-bytes": 2508,
+    "css-gzip-bytes-one-file": 3365,
+    "css-gzip-bytes-untrimmed": 5630,
+    "requests": 2,
+    "trimmed": {
+      "selectors": 26,
+      "rules": 16,
+      "properties": 206
+    }
+  },
+  "size": {
+    "js-gzip-bytes": 2271,
+    "css-gzip-bytes": 2261
+  },
+  "budget": {
+    "js-gzip-bytes": 2835,
+    "css-gzip-bytes": 3087
+  },
+  "withAtoms": {
+    "js-gzip-bytes": 3280,
+    "css-gzip-bytes": 3047
+  },
+  "unmeasured": [],
+  "own-pieces-without-proof": [
+    "acom-cr-lockup",
+    "acom-cr-list",
+    "acom-cr-item"
+  ],
+  "refused": []
+}

@@ -1,0 +1,273 @@
+{
+  "$comment": "Block contract (defs) for adobe.com's News, a drop-in for Milo's news block: Milo's table and name unchanged, our code inside. Judgment only; values are read from the design and Milo. Written by the teardown and build, 2026-12-08.",
+  "id": "acom.news",
+  "tier": "block",
+  "slug": "news",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, teardown and build, not yet signed off",
+  "milo": {
+    "name": "news",
+    "block": "news",
+    "path": "context/milo/libs/c2/blocks/news/ (52 lines JS, 83 CSS)",
+    "authored-as": "Fragment /homepage/fragments/loggedout/redesign/default/news/: one 'news quiet' table: a headline row (a link to an SVG icon, an h2 'Adobe News'), then one row per story (h3, p, p with a 'Read story | Read story about …' link). Section style 'container, rounded-corners-bottom, spacing-3xl-bottom', background #ffffff: the page panel's last section.",
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (parallax-stagger-ltr with two-up | three-up | four-up | six-up, inside @supports animation-timeline), added by news.js on the items row."
+  },
+  "names": {
+    "code": "news",
+    "milo": "news",
+    "design": "Section - News"
+  },
+  "content": null,
+  "composition": [
+    {
+      "name": "icon",
+      "treatment": "icon",
+      "note": "24 px, the author's SVG; decorative (empty alt), the eyebrow names the section"
+    },
+    {
+      "name": "eyebrow",
+      "treatment": "internal",
+      "role": "eyebrow",
+      "note": "black at 64% (content/eyebrow); the design's phone frame sets it in label (d-news-phone-eyebrow)"
+    },
+    {
+      "name": "items",
+      "treatment": "contract",
+      "id": "acom.news-item",
+      "count": 3,
+      "note": "one per authored row, two to six in a row (one column on phones); the stagger is Milo's page styles"
+    }
+  ],
+  "pieces": [
+    {
+      "part": "acom-news-headline",
+      "what": "The icon and the eyebrow, in a row",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-news-icon",
+      "what": "The section's 24 px icon",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-news-eyebrow",
+      "what": "The section's name (the authored heading)",
+      "type-role": "eyebrow"
+    },
+    {
+      "part": "acom-news-items",
+      "what": "The row of stories; Milo's n-up and parallax-stagger-ltr classes kept for the page's stagger",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-news-item",
+      "what": "One story (acom.news-item)",
+      "source": "acom",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-08",
+        "checked": 1,
+        "looked-for": "a text-only teaser: title, three lines of body, a quiet link with a chevron",
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc) and contracts/s2 (card, list-view-item)",
+        "ruled-out": [
+          {
+            "component": "s2.card",
+            "why": "a surface with media and padding by density; the item has no surface and no media"
+          },
+          {
+            "component": "s2.list-view-item",
+            "why": "a selectable row in a list view, not a teaser"
+          }
+        ],
+        "recheck": "when Spectrum 2 ships a text card"
+      }
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "Grid is Will's call (C2-13)."
+    },
+    "per-breakpoint": {
+      "1920": {
+        "design": "1480 wide at 220; items 488 (8 apart), padded 24",
+        "milo": "1600 at 160; items 528"
+      },
+      "1440": {
+        "design": "1192 at 124; items 392, padded 24",
+        "milo": "1200 at 120; items 394.7"
+      },
+      "1024": {
+        "design": "848 at 88; items 277, padded 16",
+        "milo": "853 at 85.3; items 279, padded 24"
+      },
+      "375": {
+        "design": "295 at 40, one column, 40 apart; headline 40 above",
+        "milo": "the same"
+      }
+    },
+    "spacing": "headline 24 above the items (40 on phones); title 8 above the body; body 24 above the link; the link sits at the item's foot so a row's links line up."
+  },
+  "motion": {
+    "source": "fixtures/milo-scroll.json (recorded live 2026-12-08, scripts/record-milo-block.mjs --slug=news) and Milo's styles.css",
+    "milo": {
+      "row": "parallax-stagger-ltr: the items start 72, 156 and 264 px low (index 1.5, 3.25, 5.5 x 48 px) and settle over the row's entry (view timeline, inset 40% 10%), at 768 and up (phones: none, recorded); easing Milo's parallax easing."
+    },
+    "ours": "The same classes on the same row, so Milo's page styles move ours exactly as they move Milo's (as What's New's row). Our recipe .acom-stagger (tokens/motion.json) holds the same numbers for when the page styles go.",
+    "reduced-motion": "Nothing moves: Milo's styles only run with no-preference, and ours stops any animation on the items under reduce.",
+    "hover": "None (Milo's link changes nothing on hover)."
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-news-eyebrow-level",
+        "rule": "The eyebrow keeps the author's element and level (an h2 on the homepage), so the page's outline is unchanged.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-title-level",
+        "rule": "Each story's title keeps the author's heading level (h3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-link-name",
+        "rule": "Each link's accessible name is the author's text after the bar when there is one, and its visible text ('Read story') is part of that name (WCAG 2.5.3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-icon",
+        "rule": "The icon is decoration: an empty alt, never read.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-focus",
+        "rule": "Each link shows Spectrum's focus ring on keyboard focus, and the links are in reading order.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-reduced-motion",
+        "rule": "Under reduced motion nothing in the block moves, and every piece stays painted above the section's background.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-axe",
+        "rule": "axe finds no serious or critical problem at desktop and phone.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-news-reflow",
+        "rule": "At 320 px wide nothing runs past the screen's edge (WCAG 1.4.10).",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-news-nothing-else",
+      "rule": "The block loads nothing but its icon: no other pictures, no fonts or files of its own.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-news-clamp",
+      "rule": "A long body stops at three lines, as Milo.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 1312,
+        "measured-from": "context/milo/libs/c2/blocks/news/news.js + decorateBlockText from libs/utils/decorate.js (the code news.js calls to set its type classes) @ b6fb76700, whole-line comments stripped, gzip -9 together, 2026-12-08. Pending the owner (d-news-budget); news.js alone is 885."
+      },
+      "css-gzip-bytes": {
+        "max": 1177,
+        "measured-from": "context/milo/libs/c2/blocks/news/news.css + the rules of libs/c2/styles/styles.css that style its parts (.heading-1-6 and h5/.heading-5, .eyebrow, .label, a.standalone-link and .quiet) @ b6fb76700, gzip -9 together, 2026-12-08. Pending the owner (d-news-budget); news.css alone is 582."
+      }
+    },
+    "milo-alone": {
+      "js-gzip-bytes": 885,
+      "css-gzip-bytes": 582
+    },
+    "note": "Milo's news sets almost none of its own type: its page styles and decorate.js do. Ours carries its type, link and chevron in its own files."
+  },
+  "code": {
+    "where": "acom/src/blocks/news/news.{js,css}",
+    "built": "acom/generated/blocks/news/ and acom/milo/blocks/acom-news/",
+    "atoms": {
+      "why": "What this block sets on each atom. None: text and a link."
+    }
+  },
+  "evidence": {
+    "design": "news.figma.evidence.json (scripts/read-figma-block.mjs --slug=news)",
+    "milo": "src/blocks/news/fixtures/milo-layout.json (scripts/read-milo-block.mjs --slug=news), milo-scroll.json (record-milo-block.mjs)",
+    "fragment": "src/blocks/news/fixtures/live-fragment.plain.html"
+  },
+  "drift": [
+    {
+      "id": "d-news-width",
+      "where": "milo",
+      "what": "Ours takes the design's container (1480 / 1192 / 848, margins 220 / 124 / 88); Milo's is 1600 / 1200 / 853.",
+      "fix": "tokens news-margin, -tablet, -phone, news-max"
+    },
+    {
+      "id": "d-news-pad-tablet",
+      "where": "milo",
+      "what": "Items pad 16 below 1280, as the design; Milo pads 24 at every width.",
+      "fix": "--acom-news-pad"
+    },
+    {
+      "id": "d-news-phone-eyebrow",
+      "where": "design",
+      "what": "The design's phone frame sets 'Adobe News' in label (14/18); every other width, and Milo, in eyebrow (16/20). Ours keeps eyebrow.",
+      "fix": "",
+      "decision": {
+        "ask": "Should the phone eyebrow be label (14/18) as the 375 frame draws, or eyebrow (16/20) as every other width and Milo?",
+        "decider": "design",
+        "recommend": "no-go",
+        "why": "One role at every width, as the other widths and the live page; the phone frame looks like a leftover.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-news-link-names",
+      "where": "content",
+      "what": "The live page's link names describe a different story from each item ('Read story about Adobe brings docs into focus…' under 'Create and edit videos…'). Ours, like Milo, reads the authored name.",
+      "fix": "",
+      "decision": {
+        "ask": "Fix the three link names in the news fragment so each names its own story (WCAG 2.4.4)?",
+        "decider": "content authors",
+        "recommend": "go",
+        "why": "A screen-reader user hears the wrong story's name; the fix is authoring only.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-news-link-shared",
+      "where": "acom",
+      "what": "The quiet link with a chevron is now in two blocks (What's New's acom-wn-link, News's acom-news-link), copied: about 12 lines.",
+      "fix": "",
+      "decision": {
+        "ask": "Make the quiet link one shared part (an own atom in the shared sheet) now, or when a third block needs it?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Make it shared when a third block needs it (the profile's rule for scripts): today's copy is 12 lines, and moving What's New's link means re-running its overlays.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-news-budget",
+      "where": "acom",
+      "what": "Ours is 930 B JS and 868 B CSS gzip; Milo's news files alone are 885 and 582, but they lean on decorate.js and the page's type and link styles for every part.",
+      "fix": "",
+      "decision": {
+        "ask": "Measure News against Milo's news files plus the shared code and page styles they use (1312 JS, 1177 CSS), as What's New's budget was (d-wn-budget)?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Like for like: those rules are what draw Milo's news. Against them ours is 382 B lighter in JS and 309 B in CSS; against the files alone it is 45 and 286 B heavier.",
+        "status": "pending"
+      }
+    }
+  ]
+}

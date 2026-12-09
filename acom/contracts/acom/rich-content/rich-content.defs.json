@@ -1,0 +1,266 @@
+{
+  "$comment": "Block contract (defs) for adobe.com's rich-content, a drop-in for Milo's: our code runs where Milo would load rich-content. It builds one shape, the section heading; every other shape is handed back to Milo's own rich-content. Built 2026-12-07; overlays and live speed next.",
+  "id": "acom.rich-content",
+  "tier": "block",
+  "slug": "rich-content",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-07, teardown, not yet signed off",
+  "milo": {
+    "name": "rich-content",
+    "path": "context/milo/libs/c2/blocks/rich-content/ (267 lines JS, 986 CSS; 3033 B + 4628 B gzip)",
+    "authored-as": "One table per use, usually its own section. Homepage uses, checked live 2026-12-07: two section headings ('rich-content center container wide parallax-line-height' above the category router; 'rich-content center container' above What's New), three customer quotes ('rich-content dark' in carousel slides), one dark hero ('rich-content center dark hero container', 'Tools that work for you.').",
+    "also-does": "jump links, media cells, opening-quote hanging, price (mas) fields, a hero overlay and nav-height offsets; used on other pages."
+  },
+  "drop-in": {
+    "replaces": "rich-content",
+    "authored-as": "Milo's tables, unchanged",
+    "ours": "Two shapes. The section heading: one row, one cell, optional eyebrow p, then an h1 or h2, then one or more p, nothing else. The dark hero (from 2026-12-08, Products): 'rich-content center dark hero', one row, one cell, an h1-h3, text p's, then one button p (em > a outline, strong > a solid).",
+    "fallback": "any other shape (a quote, media, jump links, a mas field, a hero that isn't dark or has more than one button): our code loads Milo's own rich-content.js and .css for that block and hands it over."
+  },
+  "composition": [
+    {
+      "name": "eyebrow",
+      "treatment": "internal",
+      "role": "eyebrow",
+      "note": "optional; black at 64% (design content/eyebrow)"
+    },
+    {
+      "name": "heading",
+      "treatment": "internal",
+      "role": "heading-2",
+      "note": "black (design content/heading); no width limit, as Milo (the design's 984 is wider than both headings today)"
+    },
+    {
+      "name": "paragraph",
+      "treatment": "internal",
+      "role": "body-lg",
+      "note": "gray-900 (design content/body-strong); up to 680 wide, Milo's limit, for now (d-rc-body-width; the design draws 791 and 736)"
+    },
+    {
+      "name": "button",
+      "treatment": "contract",
+      "id": "acom.button",
+      "note": "the dark hero's only: one Large white button, outline (em) or solid (strong), the cta treatment"
+    }
+  ],
+  "s2Fit": {
+    "checked": "2026-12-07",
+    "against": "Spectrum 2 web components (contracts/s2)",
+    "verdict": "no component",
+    "why": "Spectrum 2 has no section-heading component; this is text in its type roles (eyebrow, heading-2, body-lg), which the shared sheet already carries.",
+    "kept": "the type roles and Spectrum tokens"
+  },
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "Grid is Will's call."
+    },
+    "design": "Centered. Eyebrow to heading 8, heading to paragraph 8 (What's New on phones: 4). Paragraph up to 680 (Milo's, for now; the design draws 791 and 736); heading unlimited, as Milo. Space above and below: the section's (Milo's section styles, from section metadata)."
+  },
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 3033,
+        "measured-from": "context/milo/libs/c2/blocks/rich-content/rich-content.js, gzip -9, 2026-12-07"
+      },
+      "css-gzip-bytes": {
+        "max": 4628,
+        "measured-from": "context/milo/libs/c2/blocks/rich-content/rich-content.css, gzip -9, 2026-12-07"
+      }
+    },
+    "fallback-cost": "A fallback block loads our file, then Milo's two: one more round trip for 4 of the 6 homepage uses (the quotes and the dark hero, all below the first screen). To measure in the live swap.",
+    "live": {
+      "date": "2026-12-07",
+      "run": "scorecard/live-swap.mjs --loads=60 --arms=milo,ours,ours-norc (adobe.com, cold loads, phone 4x CPU); raw generated/scorecard/live-swap/loads.json",
+      "rich-content's own cost (ours vs ours-norc)": "none measurable on phone or desktop: hero, LCP, FCP, TBT, CLS and block-ready differences all inside their 95% ranges, fallback round trip included",
+      "all our blocks vs Milo": "no measurable speed cost on desktop; on phone the hero shows ~61 ms sooner (95% range 23-90), cause unproven, not quoted",
+      "claim": "no measurable speed cost"
+    }
+  },
+  "code": {
+    "where": "acom/src/blocks/rich-content/rich-content.{js,css}",
+    "built": "acom/generated/blocks/rich-content/ and acom/milo/blocks/acom-rich-content/",
+    "atoms": {
+      "why": "What this block sets on each atom: the dark hero's button (one outline or solid white Large button, the cta treatment).",
+      "button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]",
+        "[data-variant=\"primary\"]",
+        "[data-fill-style]"
+      ],
+      "overrides": [
+        "[data-treatment=\"cta\"]",
+        "[data-treatment=\"cta-solid\"]"
+      ]
+    }
+  },
+  "evidence": {
+    "design": "the two headings as built and overlaid within 1px inside the category router (2026-12-04) and What's New (2026-12-06): git c8e8701a, category-router.css .acom-cr-intro and whats-new.css .acom-wn-intro, tokens category-intro-* and whats-new-heading-width, -intro-body-width, -content-strong, -subtle-opacity",
+    "live": "homepage rich-content uses, 2026-12-07 (above)"
+  },
+  "pieces": [
+    {
+      "part": "acom-rc",
+      "what": "The heading cell: eyebrow, heading and paragraph, stacked; centered with Milo's center class",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-rc-eyebrow",
+      "what": "The short line above the heading (optional)",
+      "type-role": "eyebrow"
+    },
+    {
+      "part": "acom-rc-heading",
+      "what": "Section heading (h1-h3)",
+      "type-role": "heading-2"
+    },
+    {
+      "part": "acom-rc-body",
+      "what": "The paragraph(s) under it",
+      "type-role": "body-lg"
+    },
+    {
+      "part": "acom-rc-hero",
+      "what": "The dark hero: its section's height (640, 1040 from 1024) and the overlay on the section's picture; the garage-door reveal is Milo's page styles, on the .foreground and .content classes the hero keeps as hooks",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-rc-cta",
+      "what": "The hero's button: acom.button, Large, static white, cta treatment; 40 below the line (design)",
+      "source": "redesign"
+    }
+  ],
+  "figma": {
+    "component": "acom/SectionHeading",
+    "file": "BbK14RqKK7Cz1NoXl8AVnj",
+    "node": "16895:14235",
+    "section": "acom — S2 wrappers (16612:198389)",
+    "version": "0.1.0",
+    "variants": "Breakpoint=desktop|tablet|mobile, pinned to the S2A Responsive modes lg, md, sm",
+    "properties": "Show Eyebrow (boolean); Eyebrow, Heading, Body (text)",
+    "note": "Text styles balanced/heading-2, eyebrow, pretty/body-lg; colors content/heading, content/eyebrow, content/body-strong; gap spacing/xs. Heights equal the code's at each width (116 / 108 / 88)."
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-rc-heading-level",
+        "rule": "The heading keeps the author's level (h1, h2 or h3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-eyebrow",
+        "rule": "The eyebrow stays a paragraph, so it is not announced as a heading.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-reflow",
+        "rule": "At 320 wide the text wraps and nothing scrolls sideways (WCAG 1.4.10).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-axe",
+        "rule": "No serious or critical axe-core problems, color contrast included, at 1440 and 390.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-rc-fallback",
+        "rule": "Any shape ours doesn't build is Milo's own block, unchanged, so its accessibility is Milo's.",
+        "check": "unit: scripts/rich-content.test.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-rc-no-media",
+      "rule": "A heading loads nothing: no pictures, no other files.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-rc-fallback-only",
+      "rule": "Milo's rich-content files load only when a block on the page needs the fallback: a page of headings asks for none.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "motion": {
+    "source": "Milo's rich-content on the homepage: the heading has no motion of its own; 'parallax-line-height' is a class Milo's page styles answer.",
+    "ours": "None. The class is kept, so the page styles still apply.",
+    "reduced-motion": "Nothing moves."
+  },
+  "drift": [
+    {
+      "id": "d-rc-fallback",
+      "where": "design",
+      "what": "Ours builds the section heading only; every other shape falls back to Milo's rich-content.",
+      "fix": "",
+      "decision": {
+        "ask": "Build the heading shape now and hand every other shape back to Milo's own block?",
+        "decider": "owner",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('go, fallback')",
+        "why": "Ours covers the two homepage headings; every other shape keeps Milo's behavior unchanged."
+      }
+    },
+    {
+      "id": "d-rc-body-width",
+      "where": "design",
+      "what": "The design draws the paragraph 791 wide above the category router and 736 above What's New, same type and centering.",
+      "fix": "Milo uses one paragraph limit, 680, for every centered rich-content, and no heading limit. The design's 791 and 736 are logged to revisit (backlog C2-9). Seen today: the category router's paragraph wraps at 680 instead of 791; What's New's is shorter than either.",
+      "decision": {
+        "ask": "One paragraph width for every section heading, or keep both?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('for now align with milo and log it')",
+        "why": "Milo's 680 for now. Milo uses one paragraph limit, 680, for every centered rich-content, and no heading limit. The design's 791 and 736 are logged to revisit (backlog C2-9). Seen today: the category router's paragraph wraps at 680 instead of 791; What's New's is shorter than either."
+      }
+    },
+    {
+      "id": "d-rc-fallback-cost",
+      "where": "design",
+      "what": "A handed-back block loads our file, then Milo's two: one more round trip (homepage: the 3 quotes and the dark hero, all below the first screen).",
+      "fix": "",
+      "decision": {
+        "ask": "Build the fallback and measure it in the live swap?",
+        "decider": "owner",
+        "recommend": "go",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('3 yes')",
+        "measure": "live swap, 60 loads per arm per width",
+        "result": "measured 2026-12-07: no measurable cost (ours vs ours-norc, 60 loads per arm per width)",
+        "why": "Build it, then measure the extra round trip in the live swap."
+      }
+    },
+    {
+      "id": "d-rc-phone-gap",
+      "where": "design",
+      "what": "Phones: the design puts the paragraph 4 under the heading above What's New and 8 above the category router. Ours and Milo use 8 for both.",
+      "fix": "",
+      "decision": {
+        "ask": "One gap for every section heading on phones?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Take 8 for every heading: Milo's value and the category router's design."
+      }
+    },
+    {
+      "id": "d-rc-heading-wrap-1024",
+      "where": "design",
+      "what": "At 1024 the design wraps 'Everything you need to make anything.' to two lines in a 776 box; at 48px it fits on one line (774), as ours and Milo render it.",
+      "fix": "",
+      "decision": {
+        "ask": "Is the two-line heading at 1024 intended (a narrower box), or a Figma wrap?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Keep one line, as rendered: at 48px it fits in 774 of the 776 box, so the design's wrap is likely Figma's."
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+/*
+ * What's New: adobe.com block on Spectrum 2. Values from the final design (Home — Final,
+ * 8473:17744 at 1920, 8473:17209 at 1440, 8473:18328 at 1024, 8473:16727 at 375); see the contract.
+ * Type is the --acom-type-* roles; the pause control is the shared action button.
+ *
+ * A drop-in for Milo's base-card: this sheet styles one card. The section around it (the
+ * rich-content heading, the container width, the three-up grid, the gaps, the featured card's
+ * scale and the cards' stagger on scroll) is Milo's section styles, unchanged.
+ */
+
+/* One block is one card. */
+.acom-wn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--acom-whats-new-content);
+}
+
+/* Corners are a clip, as Milo's: the media inside scales without showing past them. clip, not
+   hidden: hidden makes the box a scroll container, and the picture's view timeline would watch it
+   instead of the page. */
+.acom-wn-media {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--s2-corner-radius-800);
+  aspect-ratio: 4 / 3; /* hardcoded: the design's media shape (488x366, 392x294, 277x208, 327x245) */
+}
+
+.acom-wn-frame,
+.acom-wn-frame picture {
+  display: block;
+  block-size: 100%;
+}
+
+.acom-wn-frame img,
+.acom-wn-video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The featured card's media for the other screen size: hidden, so it never loads. */
+.acom-wn-wide { display: none; }
+
+.acom-wn-icon {
+  position: absolute;
+  inset-block-start: var(--s2-spacing-400);
+  inset-inline-start: var(--s2-spacing-400);
+  inline-size: var(--acom-whats-new-icon);
+  block-size: var(--acom-whats-new-icon);
+}
+
+/* Above the link's ::before, which covers the card. Milo's place: 32 in at 1280 and up.
+   Two classes: the shared sheet (the action button's own rules) can load after this file. */
+.acom-wn-media .acom-wn-pause {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: var(--s2-spacing-500);
+  inset-inline-end: var(--s2-spacing-500);
+}
+
+.acom-wn-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2-spacing-400);
+  padding: var(--s2-spacing-400) var(--s2-spacing-400) 0;
+}
+
+.acom-wn-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+  inline-size: 100%;
+}
+
+.acom-wn-title {
+  margin: 0;
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  font-weight: var(--acom-type-heading-5-weight);
+  line-height: var(--acom-type-heading-5-line);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+.acom-wn-description {
+  margin: 0;
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+  opacity: var(--acom-whats-new-subtle-opacity);
+}
+
+.acom-wn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  font-weight: var(--acom-type-label-weight);
+  line-height: var(--acom-type-label-line);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The design trims the link's text to its capitals (Figma's vertical trim): its box runs from the
+   cap height to the baseline, the spacing around it is measured from there, and the chevron is
+   centered on it. Browsers without text-box draw the full line (the text sits 4 lower). */
+.acom-wn-link-text { text-box: trim-both cap alphabetic; }
+
+/* The whole card is the link's target; its name stays the link's own text (WCAG 2.5.3). */
+.acom-wn-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.acom-wn-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-indicator-thickness);
+}
+
+.acom-wn-link:dir(rtl) svg { transform: scaleX(-1); }
+
+@media (width >= 768px) {
+  .acom-wn-phone { display: none; }
+  .acom-wn-wide { display: block; }
+
+  .acom-wn-featured .acom-wn-media {
+    aspect-ratio: 1480 / 670; /* hardcoded: the design's featured shape (1480x670, 1192x539.6, 848x383.9: 2.209) */
+  }
+
+  /* Featured: title and description on the left, the link on the right, on the title's baseline
+     (the design: 11 below the title at 1440, 8 at 1024, its label's baseline on the title's). */
+  .acom-wn-featured .acom-wn-copy {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .acom-wn-featured .acom-wn-description { max-inline-size: var(--acom-whats-new-featured-description-width); }
+
+  .acom-wn-featured .acom-wn-link { flex-shrink: 0; }
+}
+
+@media (width < 1280px) {
+  .acom-wn-copy { padding-inline: var(--s2-spacing-300); }
+
+  .acom-wn-icon {
+    inset-block-start: var(--s2-spacing-300);
+    inset-inline-start: var(--s2-spacing-300);
+  }
+
+  /* Milo's place below 1280: 24 in from 768, 16 on phones (blocks/video/video.css). */
+  .acom-wn-media .acom-wn-pause {
+    inset-block-end: var(--s2-spacing-400);
+    inset-inline-end: var(--s2-spacing-400);
+  }
+}
+
+/* Section rules Milo keeps in base-card.css, which ours replaces: phones stack the cards 40 apart
+   (the design's 375 frame). */
+@media (width < 768px) {
+  div.section.base-card-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2-spacing-600);
+  }
+
+  /* The featured card is its own section, so the 40 to the cards below is its own padding, as
+     Milo's featured foreground pads its bottom. */
+  .acom-wn-featured .acom-wn-copy { padding-block-end: var(--s2-spacing-600); }
+
+  .acom-wn-media .acom-wn-pause {
+    inset-block-end: var(--s2-spacing-300);
+    inset-inline-end: var(--s2-spacing-300);
+  }
+}
+
+/*
+ * Motion, from Milo's section styles (styles.css: parallax-scale-down-grid, parallax-scale-down,
+ * parallax-stagger-ltr) and recorded live (fixtures/milo-scroll.json). Transform only. Scroll
+ * driven: the scroll is the clock. Milo's ranges: entry, on a view timeline inset 40% 10%.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Every picture starts 10% oversized and settles; a video doesn't (Milo scales the picture
+       only: base-card.js gives it parallax-scale-down). */
+    .acom-wn-frame > picture {
+      animation-name: acom-wn-scale-down;
+      animation-fill-mode: both;
+      animation-timing-function: var(--acom-motion-easing-expressive);
+      animation-timeline: view(block 40% 10%);
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* The three cards' pictures zoom while the card is hovered or its link focused. */
+    .acom-wn-card:not(.acom-wn-featured) .acom-wn-frame img {
+      transition: transform var(--acom-motion-duration-media) var(--acom-motion-easing-media-hover);
+    }
+
+    .acom-wn-card:not(.acom-wn-featured):has(.acom-wn-link:focus-visible) .acom-wn-frame img { transform: scale(1.03); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .acom-wn-card:not(.acom-wn-featured):hover .acom-wn-frame img { transform: scale(1.03); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-wn-frame > picture { animation-name: none; }
+
+  .acom-wn-frame img { transition: none; }
+}
+
+@keyframes acom-wn-scale-down {
+  from { transform: scale(1.1); }
+  to { transform: none; }
+}
