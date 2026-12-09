@@ -4,7 +4,7 @@
 // screen in 12px steps, one frame each, and reads Chrome's own counters (style, layout, all
 // main-thread work) and the frame times. Hover: the pointer rests on each card in turn, then leaves.
 // Medians of --runs (default 5). Phone runs at 4x slower CPU. Lab numbers on this machine, not field data.
-//   node scripts/measure-block.mjs --slug=category-router|whats-new|social-proof [--runs=5] [--no-video]
+//   node scripts/measure-block.mjs --slug=category-router|whats-new|social-proof|news [--runs=5] [--no-video]
 // --no-video: video files refused in both arms, to separate playing video from the block's own work.
 // Was measure-category-router.mjs until What's New, the third block (2026-12-07).
 import { chromium } from 'playwright';
@@ -29,6 +29,11 @@ const BLOCKS = {
   'social-proof': {
     ours: { file: 'social-proof.html', card: '.acom-sp-arrow', span: '.carousel-c2' },
     milo: { file: 'social-proof-milo.html', card: '.carousel-c2 button.prev, .carousel-c2 button.next', span: '.carousel-c2' },
+  },
+  // News: hover rests on each story's link (nothing changes on hover, in either).
+  news: {
+    ours: { file: 'news.html', card: '.acom-news-link', span: '.news' },
+    milo: { file: 'news-milo.html', card: '.news-item-link a', span: '.news' },
   },
 };
 const slug = arg('slug');

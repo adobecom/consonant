@@ -81,6 +81,21 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Social Proof complete (2026-12-08, late):** all stages, the Figma rebuild included
+  (acom/TestimonialSlide 16982:197471, board 10.2; WORKLOG 7). Only the optional Figma motion is left.
+  Next block: News.
+
+- **News, the fifth block (2026-12-08, night, uncommitted):** all stages. Drop-in
+  for Milo's news; new molecule `acom.news-item` (S2 has no text teaser). JS 930 / 913 B CSS gzip
+  against a like-for-like budget of 1312 / 1177 (owner call d-news-budget). a11y 10/10, motion
+  239/239 (Milo's stagger, 768 up), overlays 0 open at 4 widths, unit 4/4, lab no slow frames.
+  Figma: `acom/NewsItem` 0.1.1 (16983:197800) and frames at four widths, 224/224 within 1px of the
+  code; board chapter 11 (16983:197801). On the homepage story. Live: no measurable speed cost, desktop +21 ms, phone -41 (WORKLOG 9). check:all 20/20.
+  Calls: d-news-phone-eyebrow (design), d-news-link-names (authors), d-news-link-shared and
+  d-news-budget (owner). Next block: Products (Milo block not confirmed).
+- **Progress video (2026-12-08):** `context/private/acom-progress/video/` (gitignored), 14 scenes:
+  `python3 assemble.py` then `node render.mjs voice|stills|video` from `acom/`. 17 scenes, 6:44; on the board in "Start here" (frame 16983:198178, below the first video; everything below moved down 1414).
+
 - **Rules and checks caught up across all blocks (2026-12-08, late, uncommitted).** Every block
   contract now has `a11y.floor` and `must-keep` as items with an id and the check that proves it
   (51 rules: 48 in a browser, 1 unit, 2 by hand: router marquee poster-first, the test pages have no

@@ -1151,6 +1151,55 @@
       "reason": "Milo: context/milo/libs/c2/blocks/carousel-c2/carousel-c2.css: the slide's photo darkens from black at its left edge to 9% at its right (linear-gradient). The design fills the slide with photos, 10% black and a black-to-clear gradient. Milo's gradient is the stronger of the two and keeps white text above 4.5:1 on light photos.",
       "tier": "component",
       "part": "testimonial-slide"
+    },
+    {
+      "name": "news-margin",
+      "value": "124px",
+      "reason": "Design: Home — Final, Section - News (8473:17301 at 1440, 8473:18418 at 1024, 8473:16802 at 375, 8473:17834 at 1920; news.figma.evidence.json): the block starts 124 from the page edge at 1440 (1192 wide), the panel's container as every block below the hero. Milo: 120 (8.333%). Layout is Will's call (C2-13); design values until he signs.",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-margin-tablet",
+      "value": "88px",
+      "reason": "Design at 1024: 88 (848 wide). Milo 85.3 (8.333%). Layout is Will's call (C2-13).",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-margin-phone",
+      "ref": "spacing-600",
+      "reason": "Design at 375: 40 (295 wide); Milo 24 + 16, the same 40.",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-max",
+      "value": "1480px",
+      "reason": "Design at 1920: 1480 (220 margins), as Social Proof. Milo caps at 1600. Layout is Will's call (C2-13).",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-icon",
+      "value": "24px",
+      "reason": "The headline's icon: 24x24 at every width (design and Milo).",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-content",
+      "ref": "gray-1000",
+      "reason": "Titles and the link: black (design content/heading and content/label, #000).",
+      "tier": "component",
+      "part": "news"
+    },
+    {
+      "name": "news-subtle-opacity",
+      "ref": "opacity-800",
+      "reason": "Eyebrow and body: black at 64% (design content/eyebrow and content/body-subtle, #000000a3; Milo's body the same).",
+      "tier": "component",
+      "part": "news"
     }
   ],
   "notApplied": [

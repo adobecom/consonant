@@ -26,6 +26,8 @@ const CHECKS = [
   ['category router motion', 'node scripts/check-category-router-motion.mjs', 'browser'],
   ["What's New motion", 'node scripts/check-whats-new-motion.mjs', 'browser'],
   ['Social Proof motion', 'node scripts/check-social-proof-motion.mjs', 'browser'],
+  ['News motion', 'node scripts/check-news-motion.mjs', 'browser'],
+  ['News against the design', 'node scripts/overlay-news.mjs', 'browser'],
   ['Milo trim', 'node scripts/check-milo-trim.mjs', 'browser'],
   // Storybook on 6006.
   ['stories in Storybook', 'node scripts/check-storybook.mjs', 'storybook'],

@@ -65,6 +65,25 @@ export const BLOCKS = {
       },
     },
   },
+  news: {
+    name: 'News',
+    // Milo: one news block ("news quiet"): a headline row (icon + "Adobe News"), then one row per item
+    // (headline, body, link), laid out two-, three-, four- or six-up. It sits in the page panel's last
+    // section (rounded-corners-bottom).
+    fragment: `${FRAGMENTS}news/news.plain.html`,
+    figma: {
+      375: { section: '8473:16802', panel: '8473:16612' },
+      1024: { section: '8473:18418', panel: '8473:18201' },
+      1440: { section: '8473:17301', panel: '8473:17133' },
+      1920: { section: '8473:17834', panel: '8473:17666' },
+    },
+    milo: {
+      heading: null,
+      // The headline row and each item, measured as "cards" in reading order.
+      cards: '.news-headline, .news-item',
+      parts: { icon: 'img.icon', eyebrow: '.eyebrow', title: '.news-item-headline', body: '.news-item-body', link: '.news-item-link a' },
+    },
+  },
 };
 
 export function block(slug = process.argv.find((a) => a.startsWith('--slug='))?.slice(7)) {
@@ -73,10 +92,12 @@ export function block(slug = process.argv.find((a) => a.startsWith('--slug='))?.
   return { slug, ...b };
 }
 
-/** In the page (pass to evaluate): the sections a block spans, from its heading's to the last with a card. */
+/** In the page (pass to evaluate): the sections a block spans, from its heading's (or, with no
+ * heading, the block's own) to the last with a card. */
 export const SPAN = ([heading, cards]) => {
-  const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim() === heading);
   const all = [...document.querySelectorAll('main .section')].filter((s) => !s.querySelector('.section'));
+  // No section heading (Social Proof, News): the block's own section.
+  const h = heading ? [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim() === heading) : document.querySelector(`main ${cards}`);
   const first = all.indexOf(h?.closest('.section'));
   if (first < 0) return null;
   let last = first;

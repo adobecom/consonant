@@ -47,7 +47,11 @@ From the third block on (2026-12-06), evidence scripts take `--slug` and read
 there first. `fetch-block-fragment.mjs`, `read-figma-block.mjs`, `read-milo-block.mjs`,
 `record-milo-block.mjs`. Overlay scripts for What's New (`overlay-whats-new.mjs`,
 `overlay-whats-new-milo.mjs`, `check-whats-new-storybook.mjs`) are the newest to copy; motion and
-speed are still the category router's.
+speed are still the category router's. News (2026-12-08) is the smallest full set to copy for a
+block with no section heading (`blocks.mjs` falls back to the block's own section): `overlay-news.mjs`
+(design, plus a links-line-up check), `check-news-motion.mjs` (compares at the same point of each
+row's own entry, not the same scroll, when the rows differ in height), `news.test.mjs`, its
+`check-a11y.mjs` entry, and a `live-swap.mjs` arm without the block (`ours-nonews`) for its own cost.
 
 ### The category router's (copy for a new block)
 | Stage | Script or command | Notes |

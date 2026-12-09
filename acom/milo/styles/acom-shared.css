@@ -68,6 +68,11 @@
   --s2-corner-radius-full: 50%;
   --s2-focus-indicator-thickness: 2px;
   --s2-spacing-75: 4px;
+  --acom-type-heading-5-family: var(--acom-display-font-family);
+  --acom-type-heading-5-size: 24px;
+  --acom-type-heading-5-line: var(--s2-line-height-font-size-400);
+  --acom-type-heading-5-weight: var(--s2-black-font-weight);
+  --acom-type-heading-5-tracking: -0.48px;
   --s2-base-gap-large: 6px;
   --s2-base-gap-medium: 6px;
   --s2-base-padding-vertical-large: 10px;
@@ -140,11 +145,6 @@
   --acom-motion-duration-move: var(--s2-animation-duration-1000);
   --acom-motion-primitive-easing-standard: cubic-bezier(0.45, 0.05, 0.25, 0.95);
   --acom-motion-easing-standard: var(--acom-motion-primitive-easing-standard);
-  --acom-type-heading-5-family: var(--acom-display-font-family);
-  --acom-type-heading-5-size: 24px;
-  --acom-type-heading-5-line: var(--s2-line-height-font-size-400);
-  --acom-type-heading-5-weight: var(--s2-black-font-weight);
-  --acom-type-heading-5-tracking: -0.48px;
   --acom-motion-duration-media: 750ms;
   --acom-motion-easing-media-hover: ease;
 }
@@ -284,6 +284,18 @@ main .section.rounded-corners-bottom + .section::before {
     --acom-type-body-lg-size: var(--s2-font-size-200);
     --acom-type-body-lg-line: var(--s2-line-height-font-size-200);
     --acom-type-heading-2-tracking: -0.96px;
+  }
+}
+@media (768px <= width < 1280px) {
+  :root {
+    --acom-type-heading-5-size: var(--s2-font-size-400);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
+  }
+}
+@media (width < 768px) {
+  :root {
+    --acom-type-heading-5-size: var(--s2-font-size-300);
+    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
   }
 }
 .s2a-button [hidden],
@@ -719,16 +731,4 @@ main .section.rounded-corners-bottom + .section::before {
 .s2a-action-button[data-size="l"][data-treatment="carousel-arrow"]:active {
   background-color: var(--s2-transparent-static-black-1000);
   color: var(--s2-transparent-static-white-1000);
-}
-@media (768px <= width < 1280px) {
-  :root {
-    --acom-type-heading-5-size: var(--s2-font-size-400);
-    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
-  }
-}
-@media (width < 768px) {
-  :root {
-    --acom-type-heading-5-size: var(--s2-font-size-300);
-    --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
-  }
 }

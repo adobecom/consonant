@@ -9,7 +9,20 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **Latest, December 8, 2026, late night (Claude Code, Opus 5.5), pushed `2ddeb203` `8c947b73`:**
+- **Latest, December 8, 2026, night (Claude Code, Opus 5.5), uncommitted (last commit `fdf7f3db`):**
+  Social Proof finished in Figma (acom/TestimonialSlide 0.1.1, within 1px at every width, WORKLOG 7).
+  **News, the fifth block, complete (every stage):** drop-in for Milo's news, new
+  molecule `acom.news-item`; a11y 10/10, motion 239/239, overlays 0 open, unit 4/4 (90/90 overall),
+  lab no slow frames; Figma `acom/NewsItem` 0.1.1 + frames 224/224 within 1px of the code; board
+  chapter 11 (16983:197801); on the homepage story. Details: acom/STATUS.md Now, News WORKLOG 1–9.
+  **Live speed done (WORKLOG 9, board 11.5):** all five blocks ours vs Milo, desktop +21 ms
+  [-52, 106], phone -41 [-106, 20]; News's own +56 / -40, opposite ways: noise. Claim holds (approved
+  wording). Logs in `acom/generated/scorecard/live-swap/news-2026-12-08/`. **Progress video rendered**
+  (5:16, 14 scenes): `context/private/acom-progress/video/out/acom-progress-2026-12-08.mp4`; rebuild
+  with `python3 assemble.py`, then `node render.mjs voice|video` from `acom/`. `check:all` 20/20.
+  Backlog C2-15 (designers using our blocks in Figma) logged. **Pick up:** owner's notes on the video;
+  commit when asked (leave `token-pipeline.png` and `context/milo` out). Next block: Products.
+- **Earlier, December 8, 2026, late night (Claude Code, Opus 5.5), pushed `2ddeb203` `8c947b73`:**
   Social Proof stage 5 speed done: no measurable speed cost, all four blocks, phone and desktop, 60
   loads (FINDINGS 2026-12-08, WORKLOG 6). Scroll tuned (copy rise on the showing slide only,
   `contain: paint`): scroll work now below Milo's. CSS ledger now swaps all four blocks. Board

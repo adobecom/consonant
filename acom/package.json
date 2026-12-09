@@ -21,6 +21,8 @@
     "check:category-router-motion": "node scripts/check-category-router-motion.mjs",
     "check:whats-new-motion": "node scripts/check-whats-new-motion.mjs",
     "check:social-proof-motion": "node scripts/check-social-proof-motion.mjs",
+    "check:news-motion": "node scripts/check-news-motion.mjs",
+    "overlay:news": "node scripts/overlay-news.mjs",
     "check:typography": "node scripts/check-typography.mjs",
     "read:figma-type": "node scripts/read-figma-type.mjs",
     "figma:motion": "node scripts/figma-motion-keyframes.mjs",

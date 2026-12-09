@@ -1,0 +1,143 @@
+{
+  "id": "acom.news-item",
+  "name": "News item",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One story: a title, up to three lines of body, and a quiet 'Read story' link with a chevron at the item's foot. No surface, no media. Composed of its own parts. Derived from contracts/acom/news-item/news-item.defs.json; every value is read from src/blocks/news/news.css.",
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The story's title: the author's heading, kept at its level (h3 on the homepage).",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "the row's heading"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "description": "Up to three lines; longer text is cut with an ellipsis.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Body"
+        },
+        "code": {
+          "prop": "the row's paragraph"
+        }
+      }
+    },
+    {
+      "name": "link",
+      "type": "text",
+      "description": "The link's visible text ('Read story'); its name comes from the author's text after the bar.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Link"
+        },
+        "code": {
+          "prop": "the row's link"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "A column; its width belongs to the row. Code: .acom-news-item.",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "literals": {
+        "align-self": "stretch",
+        "padding-inline": "var(--acom-news-pad)"
+      },
+      "parts": {
+        "title": {
+          "description": "The author's heading Code: .acom-news-title.",
+          "element": "h3",
+          "tokens": {
+            "letter-spacing": "{acom.type.heading.5.tracking}"
+          },
+          "literals": {
+            "margin": "0 0 var(--s2-spacing-100)",
+            "font": "var(--acom-type-heading-5-weight) var(--acom-type-heading-5-size)/var(--acom-type-heading-5-line) var(--acom-type-heading-5-family)"
+          }
+        },
+        "body": {
+          "description": "Three lines, then cut Code: .acom-news-body.",
+          "element": "p",
+          "tokens": {
+            "opacity": "{acom.news.subtle.opacity}"
+          },
+          "literals": {
+            "display": "-webkit-box",
+            "margin": "0 0 var(--s2-spacing-400)",
+            "overflow": "hidden",
+            "font": "var(--acom-type-body-md-weight) var(--acom-type-body-md-size)/var(--acom-type-body-md-line) var(--acom-type-body-md-family)",
+            "line-clamp": "3"
+          }
+        },
+        "link": {
+          "description": "'Read story' and a chevron; named by the author's text after the bar Code: .acom-news-link.",
+          "element": "a",
+          "layout": {
+            "display": "inline-flex",
+            "align": "center"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.100}"
+          },
+          "literals": {
+            "align-self": "flex-start",
+            "margin-block-start": "auto",
+            "font": "var(--acom-type-label-weight) var(--acom-type-label-size)/var(--acom-type-label-line) var(--acom-type-label-family)",
+            "color": "inherit",
+            "text-decoration": "none"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per item, in the tab order.",
+    "notes": "The link's visible text is part of its name (WCAG 2.5.3); the name should say which story (2.4.4, d-news-link-names)."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/news/news.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:d08fd59aa572e7a9061cdcf81d6858feb79b6173119b5b708e889c6708a289a8",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:53f390d3fba1b517cdead7b4730e618147574049c069699623b8df3963831af4"
+    }
+  }
+}

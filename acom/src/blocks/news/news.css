@@ -1,0 +1,124 @@
+/*
+ * News: adobe.com on Spectrum 2 (drop-in for Milo's news). Values from the final design (Home —
+ * Final, Section - News), type in the --acom-type-* roles, sizes in --acom-news-*. The stagger on
+ * scroll is Milo's page styles (parallax-stagger-ltr), unchanged. Layout is Will's call (C2-13):
+ * design values until he signs.
+ */
+
+.acom-news {
+  --acom-news-pad: var(--s2-spacing-400);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  inline-size: min(100% - var(--acom-news-margin) * 2, var(--acom-news-max)); /* hardcoded: one margin each side */
+  margin-inline: auto;
+  color: var(--acom-news-content);
+}
+
+/* The section's container class (authored, kept) pads by Milo's grid; the block takes the design's
+   own width instead, from the page's edge. */
+.container:has(> .acom-news) { padding-inline: 0; }
+
+.acom-news-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news-icon {
+  inline-size: var(--acom-news-icon);
+  block-size: var(--acom-news-icon);
+}
+
+.acom-news-eyebrow {
+  margin: 0;
+  font: var(--acom-type-eyebrow-weight) var(--acom-type-eyebrow-size)/var(--acom-type-eyebrow-line) var(--acom-type-eyebrow-family);
+  /* The authored element is an h2: the page's heading tracking would reach it (eyebrow: none). */
+  letter-spacing: normal;
+  opacity: var(--acom-news-subtle-opacity);
+}
+
+/* Milo's n-up classes make this a grid too; ours sets the columns and the design's gap. */
+.acom-news .acom-news-items {
+  display: grid;
+  grid-template-columns: repeat(var(--acom-news-count, 3), minmax(0, 1fr)); /* hardcoded: one column per item, as Milo's n-up */
+  gap: var(--s2-spacing-100);
+}
+
+/* Every item as tall as the row, so the links (at each foot) line up; on the item itself, so Milo's
+   n-up align-items: start can't undo it. */
+.acom-news-item {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news-title {
+  margin: 0 0 var(--s2-spacing-100);
+  font: var(--acom-type-heading-5-weight) var(--acom-type-heading-5-size)/var(--acom-type-heading-5-line) var(--acom-type-heading-5-family);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+/* Three lines, then cut (design: truncate; Milo: line-clamp 3). */
+.acom-news-body {
+  display: -webkit-box;
+  margin: 0 0 var(--s2-spacing-400);
+  overflow: hidden;
+  font: var(--acom-type-body-md-weight) var(--acom-type-body-md-size)/var(--acom-type-body-md-line) var(--acom-type-body-md-family);
+  opacity: var(--acom-news-subtle-opacity);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* hardcoded: three lines, the design's and Milo's */
+  line-clamp: 3; /* hardcoded: three lines */
+}
+
+/* The link sits at the item's foot, so the links line up across a row (Milo: margin-top auto). */
+.acom-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  align-self: flex-start;
+  margin-block-start: auto;
+  font: var(--acom-type-label-weight) var(--acom-type-label-size)/var(--acom-type-label-line) var(--acom-type-label-family);
+  color: inherit;
+  text-decoration: none;
+}
+
+.acom-news-link-text { text-box: trim-both cap alphabetic; }
+
+.acom-news-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-indicator-thickness);
+}
+
+.acom-news-link svg { inline-size: 3px; block-size: 6px; } /* hardcoded: the design's chevron, 3x6 */
+
+.acom-news-link:dir(rtl) svg { transform: scaleX(-1); }
+
+@media (width < 1280px) {
+  .acom-news {
+    --acom-news-pad: var(--s2-spacing-300);
+
+    inline-size: min(100% - var(--acom-news-margin-tablet) * 2, var(--acom-news-max)); /* hardcoded: one margin each side */
+  }
+}
+
+@media (width < 768px) {
+  .acom-news {
+    --acom-news-pad: 0;
+
+    gap: var(--s2-spacing-600);
+    inline-size: calc(100% - var(--acom-news-margin-phone) * 2); /* hardcoded: one margin each side */
+  }
+
+  .acom-news .acom-news-items {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2-spacing-600);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-news .acom-news-items > * { animation: none; }
+}

@@ -191,6 +191,13 @@
   --acom-carousel-dot-dim: var(--s2-transparent-static-white-800);
   --acom-carousel-content: var(--s2-transparent-static-white-1000);
   --acom-carousel-scrim: var(--s2-transparent-static-black-1000);
+  --acom-news-margin: 124px;
+  --acom-news-margin-tablet: 88px;
+  --acom-news-margin-phone: var(--s2-spacing-600);
+  --acom-news-max: 1480px;
+  --acom-news-icon: 24px;
+  --acom-news-content: var(--s2-gray-1000);
+  --acom-news-subtle-opacity: var(--s2-opacity-800);
   --s2-neutral-background-color-default: var(--s2-gray-1000);
   --s2-neutral-background-color-down: var(--s2-gray-1000);
   --s2-neutral-background-color-hover: var(--s2-transparent-neutral-800);

@@ -1,0 +1,4162 @@
+{
+  "$comment": "Read from Figma by scripts/read-figma-block.mjs --slug=news. Do not edit.",
+  "file": "fMKQndDRSNu4yTjDYyiQoN",
+  "read": "2026-12-08",
+  "widths": {
+    "375": {
+      "panel": {
+        "id": "8473:16612",
+        "name": "Body",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 4041,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 80,
+          "padding": [
+            80,
+            0,
+            80,
+            0
+          ],
+          "main": "CENTER",
+          "cross": "MIN"
+        },
+        "sizing": [
+          "FIXED",
+          "HUG"
+        ],
+        "radius": 16,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#ffffff"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "s2c/layout/sm",
+          "paddingTop": "s2c/layout/sm",
+          "paddingBottom": "s2c/layout/sm"
+        },
+        "sections": [
+          {
+            "id": "8473:16613",
+            "name": "Section – Audience Router",
+            "y": 80,
+            "h": 696
+          },
+          {
+            "id": "8473:16727",
+            "name": "Section – What's New",
+            "y": 856,
+            "h": 1836
+          },
+          {
+            "id": "8473:16774",
+            "name": "Section – Social Proof",
+            "y": 2772,
+            "h": 542
+          },
+          {
+            "id": "8473:16802",
+            "name": "Section – News",
+            "y": 3394,
+            "h": 567
+          }
+        ]
+      },
+      "section": {
+        "id": "8473:16802",
+        "name": "Section – News",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 567,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 40,
+          "padding": [
+            0,
+            40,
+            0,
+            40
+          ],
+          "main": "CENTER",
+          "cross": "MIN"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": 24,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#ffffff",
+            "variable": "S2AC/Palette/static/white"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "s2c/spacing/2xl",
+          "paddingLeft": "M",
+          "paddingRight": "M",
+          "fills": [
+            "S2AC/Palette/static/white"
+          ]
+        },
+        "children": [
+          {
+            "id": "8473:16803",
+            "name": "Frame 2085665359",
+            "type": "FRAME",
+            "x": 40,
+            "y": 0,
+            "w": 295,
+            "h": 24,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "CENTER"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/md",
+              "strokes": [
+                "2X Light"
+              ]
+            },
+            "children": [
+              {
+                "id": "8473:16804",
+                "name": "B_app_ExperiencePlatform",
+                "type": "INSTANCE",
+                "x": 40,
+                "y": 0,
+                "w": 24,
+                "h": 24,
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "component": "B_app_ExperiencePlatform",
+                "children": [
+                  {
+                    "name": "tile",
+                    "type": "VECTOR"
+                  },
+                  {
+                    "name": "mnemonic_logo",
+                    "type": "GROUP"
+                  }
+                ]
+              },
+              {
+                "id": "8473:16805",
+                "name": "Headline",
+                "type": "TEXT",
+                "x": 80,
+                "y": 7.5,
+                "w": 75,
+                "h": 9,
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#000000a3",
+                    "variable": "s2a/color/content/eyebrow"
+                  }
+                ],
+                "text": {
+                  "characters": "Adobe News",
+                  "style": "s2a/typography/label",
+                  "family": "Adobe Clean",
+                  "weight": 700,
+                  "size": 14,
+                  "line": 18,
+                  "tracking": 0,
+                  "align": "LEFT"
+                },
+                "variables": {
+                  "fills": [
+                    "s2a/color/content/eyebrow"
+                  ],
+                  "lineHeight": [
+                    "s2a/typography/line-height/label"
+                  ],
+                  "letterSpacing": [
+                    "s2a/typography/letter-spacing/label"
+                  ],
+                  "fontFamily": [
+                    "s2a/font/family/label"
+                  ],
+                  "fontSize": [
+                    "s2a/typography/font-size/label"
+                  ],
+                  "fontStyle": [
+                    "s2a/font/weight/label"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "8473:16806",
+            "name": "Frame 2087327735",
+            "type": "FRAME",
+            "x": 40,
+            "y": 64,
+            "w": 295,
+            "h": 141,
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 24,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/lg"
+            },
+            "children": [
+              {
+                "id": "8473:16807",
+                "name": "Frame 2087327754",
+                "type": "FRAME",
+                "x": 40,
+                "y": 64,
+                "w": 295,
+                "h": 108,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16808",
+                    "name": "Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 64,
+                    "w": 295,
+                    "h": 40,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/heading"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Adobe apps are top choice for Sundance filmmakers.",
+                      "style": "s2a/typography/heading-5",
+                      "family": "Adobe Clean Display",
+                      "weight": 900,
+                      "size": 24,
+                      "line": 24,
+                      "tracking": -0.48,
+                      "align": "LEFT"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/heading"
+                      ],
+                      "lineHeight": [
+                        "s2a/typography/line-height/heading-5"
+                      ],
+                      "letterSpacing": [
+                        "s2a/font/letter-spacing/4xl"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/heading"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/heading-5"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/heading"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16809",
+                    "name": "Sub Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 112,
+                    "w": 295,
+                    "h": 60,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000a3",
+                        "variable": "s2a/color/content/body-subtle"
+                      }
+                    ],
+                    "text": {
+                      "characters": "85% of Sundance Filmmakers Choose Adobe as Company Releases New AI Video Innovations and $10M in Creator Grants",
+                      "style": "s2a/typography/body-md",
+                      "family": "Adobe Clean",
+                      "weight": 400,
+                      "size": 16,
+                      "line": 20,
+                      "tracking": 0,
+                      "align": "LEFT",
+                      "truncate": 3
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/body-subtle"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                      ],
+                      "letterSpacing": [
+                        "s2a/typography/letter-spacing/body-md"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/body"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/body-md"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/body"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8473:16810",
+                "name": "Frame 2087327632",
+                "type": "FRAME",
+                "x": 40,
+                "y": 196,
+                "w": 74,
+                "h": 9,
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "CENTER"
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16811",
+                    "name": "Call to Action",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 196,
+                    "w": 63,
+                    "h": 9,
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Read story",
+                      "style": "s2c/typography/label",
+                      "family": "Adobe Clean",
+                      "weight": 700,
+                      "size": 14,
+                      "line": 18.2,
+                      "tracking": 0,
+                      "align": "CENTER"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/label"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6a238051daa9cf237347faf1bedba48b52251f9e/4501:44"
+                      ],
+                      "letterSpacing": [
+                        "VariableID:94c780a75d72fce6cdab9d59c62a9a145c48ec6e/4501:56"
+                      ],
+                      "fontFamily": [
+                        "VariableID:22415a08867c0f647fac238a68d2fa12f6bcfea6/4501:195"
+                      ],
+                      "fontSize": [
+                        "VariableID:653f5263b61a7cb35164809105453bbb134b5800/4501:222"
+                      ],
+                      "fontStyle": [
+                        "VariableID:01119ebac5be6819b9114255a13d599fa343e093/4501:210"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16812",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "x": 111,
+                    "y": 197.5,
+                    "w": 3,
+                    "h": 6,
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "strokeWeight": 1.5,
+                    "variables": {
+                      "strokes": [
+                        "s2a/color/content/label"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "8473:16813",
+            "name": "Frame 2087327735",
+            "type": "FRAME",
+            "x": 40,
+            "y": 245,
+            "w": 295,
+            "h": 141,
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 24,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/lg"
+            },
+            "children": [
+              {
+                "id": "8473:16814",
+                "name": "Frame 2087327754",
+                "type": "FRAME",
+                "x": 40,
+                "y": 245,
+                "w": 295,
+                "h": 108,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16815",
+                    "name": "Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 245,
+                    "w": 295,
+                    "h": 40,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/heading"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Adobe’s new Incubator creates the future.",
+                      "style": "s2a/typography/heading-5",
+                      "family": "Adobe Clean Display",
+                      "weight": 900,
+                      "size": 24,
+                      "line": 24,
+                      "tracking": -0.48,
+                      "align": "LEFT"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/heading"
+                      ],
+                      "lineHeight": [
+                        "s2a/typography/line-height/heading-5"
+                      ],
+                      "letterSpacing": [
+                        "s2a/font/letter-spacing/4xl"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/heading"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/heading-5"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/heading"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16816",
+                    "name": "Sub Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 293,
+                    "w": 295,
+                    "h": 60,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000a3",
+                        "variable": "s2a/color/content/body-subtle"
+                      }
+                    ],
+                    "text": {
+                      "characters": "At Adobe, innovating for our customers has always been our north star. From pioneering digital creativity to reimagining the future of customer engagement, our ",
+                      "style": "s2a/typography/body-md",
+                      "family": "Adobe Clean",
+                      "weight": 400,
+                      "size": 16,
+                      "line": 20,
+                      "tracking": 0,
+                      "align": "LEFT",
+                      "truncate": 3
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/body-subtle"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                      ],
+                      "letterSpacing": [
+                        "s2a/typography/letter-spacing/body-md"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/body"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/body-md"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/body"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8473:16817",
+                "name": "Frame 2087327632",
+                "type": "FRAME",
+                "x": 40,
+                "y": 377,
+                "w": 74,
+                "h": 9,
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "CENTER"
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16818",
+                    "name": "Call to Action",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 377,
+                    "w": 63,
+                    "h": 9,
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Read story",
+                      "style": "s2c/typography/label",
+                      "family": "Adobe Clean",
+                      "weight": 700,
+                      "size": 14,
+                      "line": 18.2,
+                      "tracking": 0,
+                      "align": "CENTER"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/label"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6a238051daa9cf237347faf1bedba48b52251f9e/4501:44"
+                      ],
+                      "letterSpacing": [
+                        "VariableID:94c780a75d72fce6cdab9d59c62a9a145c48ec6e/4501:56"
+                      ],
+                      "fontFamily": [
+                        "VariableID:22415a08867c0f647fac238a68d2fa12f6bcfea6/4501:195"
+                      ],
+                      "fontSize": [
+                        "VariableID:653f5263b61a7cb35164809105453bbb134b5800/4501:222"
+                      ],
+                      "fontStyle": [
+                        "VariableID:01119ebac5be6819b9114255a13d599fa343e093/4501:210"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16819",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "x": 111,
+                    "y": 378.5,
+                    "w": 3,
+                    "h": 6,
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "strokeWeight": 1.5,
+                    "variables": {
+                      "strokes": [
+                        "s2a/color/content/label"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "8473:16820",
+            "name": "Frame 2087327735",
+            "type": "FRAME",
+            "x": 40,
+            "y": 426,
+            "w": 295,
+            "h": 141,
+            "layout": {
+              "mode": "VERTICAL",
+              "gap": 24,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/lg"
+            },
+            "children": [
+              {
+                "id": "8473:16821",
+                "name": "Frame 2087327754",
+                "type": "FRAME",
+                "x": 40,
+                "y": 426,
+                "w": 295,
+                "h": 108,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16822",
+                    "name": "Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 426,
+                    "w": 295,
+                    "h": 40,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/heading"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Adobe partners with OpenAI to test ads in ChatGPT",
+                      "style": "s2a/typography/heading-5",
+                      "family": "Adobe Clean Display",
+                      "weight": 900,
+                      "size": 24,
+                      "line": 24,
+                      "tracking": -0.48,
+                      "align": "LEFT"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/heading"
+                      ],
+                      "lineHeight": [
+                        "s2a/typography/line-height/heading-5"
+                      ],
+                      "letterSpacing": [
+                        "s2a/font/letter-spacing/4xl"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/heading"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/heading-5"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/heading"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16823",
+                    "name": "Sub Headline",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 474,
+                    "w": 295,
+                    "h": 60,
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000a3",
+                        "variable": "s2a/color/content/body-subtle"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Adobe empowers marketing professionals with AI-driven Customer Experience Orchestration to create, deliver and optimize personalized digital experiences. As a p",
+                      "style": "s2a/typography/body-md",
+                      "family": "Adobe Clean",
+                      "weight": 400,
+                      "size": 16,
+                      "line": 20,
+                      "tracking": 0,
+                      "align": "LEFT",
+                      "truncate": 3
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/body-subtle"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                      ],
+                      "letterSpacing": [
+                        "s2a/typography/letter-spacing/body-md"
+                      ],
+                      "fontFamily": [
+                        "s2a/font/family/body"
+                      ],
+                      "fontSize": [
+                        "s2a/typography/font-size/body-md"
+                      ],
+                      "fontStyle": [
+                        "s2a/font/weight/body"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8473:16824",
+                "name": "Frame 2087327632",
+                "type": "FRAME",
+                "x": 40,
+                "y": 558,
+                "w": 74,
+                "h": 9,
+                "layout": {
+                  "mode": "HORIZONTAL",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "main": "MIN",
+                  "cross": "CENTER"
+                },
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "variables": {
+                  "itemSpacing": "s2a/spacing/xs"
+                },
+                "children": [
+                  {
+                    "id": "8473:16825",
+                    "name": "Call to Action",
+                    "type": "TEXT",
+                    "x": 40,
+                    "y": 558,
+                    "w": 63,
+                    "h": 9,
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "text": {
+                      "characters": "Read story",
+                      "style": "s2c/typography/label",
+                      "family": "Adobe Clean",
+                      "weight": 700,
+                      "size": 14,
+                      "line": 18.2,
+                      "tracking": 0,
+                      "align": "CENTER"
+                    },
+                    "variables": {
+                      "fills": [
+                        "s2a/color/content/label"
+                      ],
+                      "lineHeight": [
+                        "VariableID:6a238051daa9cf237347faf1bedba48b52251f9e/4501:44"
+                      ],
+                      "letterSpacing": [
+                        "VariableID:94c780a75d72fce6cdab9d59c62a9a145c48ec6e/4501:56"
+                      ],
+                      "fontFamily": [
+                        "VariableID:22415a08867c0f647fac238a68d2fa12f6bcfea6/4501:195"
+                      ],
+                      "fontSize": [
+                        "VariableID:653f5263b61a7cb35164809105453bbb134b5800/4501:222"
+                      ],
+                      "fontStyle": [
+                        "VariableID:01119ebac5be6819b9114255a13d599fa343e093/4501:210"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "8473:16826",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "x": 111,
+                    "y": 559.5,
+                    "w": 3,
+                    "h": 6,
+                    "sizing": [
+                      "FIXED",
+                      "FIXED"
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": "#000000",
+                        "variable": "s2a/color/content/label"
+                      }
+                    ],
+                    "strokeWeight": 1.5,
+                    "variables": {
+                      "strokes": [
+                        "s2a/color/content/label"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "1024": {
+      "panel": {
+        "id": "8473:18201",
+        "name": "Body",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 2803.02,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 80,
+          "padding": [
+            80,
+            0,
+            80,
+            0
+          ],
+          "main": "MIN",
+          "cross": "CENTER"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": 32,
+        "clips": true,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#ffffff"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "s2c/layout/sm",
+          "paddingTop": "s2c/layout/sm",
+          "paddingBottom": "s2c/layout/sm"
+        },
+        "sections": [
+          {
+            "id": "8473:18202",
+            "name": "Section - Hub Router",
+            "y": 80,
+            "h": 702
+          },
+          {
+            "id": "8473:18328",
+            "name": "Section - What's New",
+            "y": 862,
+            "h": 1036.89
+          },
+          {
+            "id": "8473:18378",
+            "name": "Section - Social Proof",
+            "y": 1978.89,
+            "h": 472.13
+          },
+          {
+            "id": "8473:18418",
+            "name": "Section - News",
+            "y": 2531.02,
+            "h": 192
+          }
+        ]
+      },
+      "section": {
+        "id": "8473:18418",
+        "name": "Section - News",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 192,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            0,
+            88,
+            0,
+            88
+          ],
+          "main": "MIN",
+          "cross": "CENTER"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "variables": {
+          "itemSpacing": "s2a/spacing/lg",
+          "paddingTop": "s2c/spacing/none",
+          "paddingBottom": "s2c/spacing/none"
+        },
+        "children": [
+          {
+            "id": "8473:18419",
+            "name": "Header",
+            "type": "FRAME",
+            "x": 88,
+            "y": 0,
+            "w": 848,
+            "h": 24,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                16,
+                0,
+                16
+              ],
+              "main": "MIN",
+              "cross": "CENTER"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/md",
+              "paddingLeft": "s2a/spacing/md",
+              "paddingRight": "s2a/spacing/md",
+              "strokes": [
+                "2X Light"
+              ]
+            },
+            "children": [
+              {
+                "id": "8473:18420",
+                "name": "B_app_ExperienceCloud",
+                "type": "INSTANCE",
+                "x": 104,
+                "y": 0,
+                "w": 24,
+                "h": 24,
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "component": "B_app_ExperienceCloud",
+                "children": [
+                  {
+                    "name": "tile",
+                    "type": "VECTOR"
+                  },
+                  {
+                    "name": "mnemonic_logo",
+                    "type": "GROUP"
+                  }
+                ]
+              },
+              {
+                "id": "8473:18421",
+                "name": "Headline",
+                "type": "TEXT",
+                "x": 144,
+                "y": 2,
+                "w": 86,
+                "h": 20,
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#000000a3",
+                    "variable": "s2a/color/content/eyebrow"
+                  }
+                ],
+                "text": {
+                  "characters": "Adobe News",
+                  "style": "s2a/typography/eyebrow",
+                  "family": "Adobe Clean",
+                  "weight": 700,
+                  "size": 16,
+                  "line": 20,
+                  "tracking": 0,
+                  "align": "LEFT"
+                },
+                "variables": {
+                  "fills": [
+                    "s2a/color/content/eyebrow"
+                  ],
+                  "lineHeight": [
+                    "s2a/typography/line-height/eyebrow"
+                  ],
+                  "letterSpacing": [
+                    "s2a/typography/letter-spacing/eyebrow"
+                  ],
+                  "fontFamily": [
+                    "s2a/font/family/eyebrow"
+                  ],
+                  "fontSize": [
+                    "s2a/typography/font-size/eyebrow"
+                  ],
+                  "fontStyle": [
+                    "s2a/font/weight/eyebrow"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "8473:18422",
+            "name": "News List",
+            "type": "FRAME",
+            "x": 88,
+            "y": 48,
+            "w": 848,
+            "h": 144,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 8,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/xs"
+            },
+            "children": [
+              {
+                "id": "8473:18423",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 88,
+                "y": 48,
+                "w": 277.33,
+                "h": 144,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    16,
+                    0,
+                    16
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/md",
+                  "paddingRight": "s2a/spacing/md"
+                },
+                "children": [
+                  {
+                    "id": "8473:18424",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 104,
+                    "y": 48,
+                    "w": 245.33,
+                    "h": 111,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:18425",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 104,
+                        "y": 48,
+                        "w": 245.33,
+                        "h": 40,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe apps are top choice for Sundance filmmakers.",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18426",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 104,
+                        "y": 96,
+                        "w": 245.33,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "85% of Sundance Filmmakers Choose Adobe as Company Releases New AI Video Innovations and $10M in Creator Grants.",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:18427",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 104,
+                    "y": 183,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:18428",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 104,
+                        "y": 183,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18429",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 175,
+                        "y": 184.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:18430",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 373.33,
+                "y": 48,
+                "w": 277.33,
+                "h": 144,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    16,
+                    0,
+                    16
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/md",
+                  "paddingRight": "s2a/spacing/md"
+                },
+                "children": [
+                  {
+                    "id": "8473:18431",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 389.33,
+                    "y": 48,
+                    "w": 245.33,
+                    "h": 111,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:18432",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 389.33,
+                        "y": 48,
+                        "w": 245.33,
+                        "h": 40,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe’s new Incubator creates the future.",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18433",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 389.33,
+                        "y": 96,
+                        "w": 245.33,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "At Adobe, innovating for our customers has always been our north star. From pioneering digital creativity to reimagining the future of customer engagement, our ",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:18434",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 389.33,
+                    "y": 183,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:18435",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 389.33,
+                        "y": 183,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18436",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 460.33,
+                        "y": 184.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:18437",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 658.67,
+                "y": 48,
+                "w": 277.33,
+                "h": 144,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    16,
+                    0,
+                    16
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/md",
+                  "paddingRight": "s2a/spacing/md"
+                },
+                "children": [
+                  {
+                    "id": "8473:18438",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 674.67,
+                    "y": 48,
+                    "w": 245.33,
+                    "h": 111,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:18439",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 674.67,
+                        "y": 48,
+                        "w": 245.33,
+                        "h": 40,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe partners with OpenAI to test ads in ChatGPT",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18440",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 674.67,
+                        "y": 96,
+                        "w": 245.33,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe empowers marketing professionals with AI-driven Customer Experience Orchestration to create, deliver and optimize personalized digital experiences. As a p",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:18441",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 674.67,
+                    "y": 183,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:18442",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 674.67,
+                        "y": 183,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:18443",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 745.67,
+                        "y": 184.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "1440": {
+      "panel": {
+        "id": "8473:17133",
+        "name": "Body",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 3572.28,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 124,
+          "padding": [
+            128,
+            0,
+            128,
+            0
+          ],
+          "main": "MIN",
+          "cross": "CENTER"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": 32,
+        "clips": true,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#ffffff",
+            "variable": "s2a/color/background/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "s2c/layout/lg",
+          "paddingTop": "s2a/layout/lg",
+          "paddingBottom": "s2a/layout/lg",
+          "fills": [
+            "s2a/color/background/default"
+          ]
+        },
+        "sections": [
+          {
+            "id": "8473:17134",
+            "name": "Section - Hub Router",
+            "y": 128,
+            "h": 754
+          },
+          {
+            "id": "8473:17209",
+            "name": "Section - What's New",
+            "y": 1006,
+            "h": 1326.62
+          },
+          {
+            "id": "8473:17259",
+            "name": "Section - Social Proof",
+            "y": 2456.62,
+            "h": 663.65
+          },
+          {
+            "id": "8473:17301",
+            "name": "Section - News",
+            "y": 3244.28,
+            "h": 200
+          }
+        ]
+      },
+      "section": {
+        "id": "8473:17301",
+        "name": "Section - News",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 200,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            0,
+            124,
+            0,
+            124
+          ],
+          "main": "MIN",
+          "cross": "CENTER"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "variables": {
+          "itemSpacing": "s2a/spacing/lg",
+          "paddingLeft": "s2c/layout/lg",
+          "paddingTop": "s2c/spacing/none",
+          "paddingRight": "s2c/layout/lg",
+          "paddingBottom": "s2c/spacing/none"
+        },
+        "children": [
+          {
+            "id": "8473:17302",
+            "name": "Header",
+            "type": "FRAME",
+            "x": 124,
+            "y": 0,
+            "w": 1192,
+            "h": 24,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "main": "MIN",
+              "cross": "CENTER"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/md",
+              "paddingLeft": "s2a/spacing/lg",
+              "paddingRight": "s2a/spacing/lg",
+              "strokes": [
+                "2X Light"
+              ]
+            },
+            "children": [
+              {
+                "id": "8473:17303",
+                "name": "B_app_ExperienceCloud",
+                "type": "INSTANCE",
+                "x": 148,
+                "y": 0,
+                "w": 24,
+                "h": 24,
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "component": "B_app_ExperienceCloud",
+                "children": [
+                  {
+                    "name": "tile",
+                    "type": "VECTOR"
+                  },
+                  {
+                    "name": "mnemonic_logo",
+                    "type": "GROUP"
+                  }
+                ]
+              },
+              {
+                "id": "8473:17304",
+                "name": "Headline",
+                "type": "TEXT",
+                "x": 188,
+                "y": 2,
+                "w": 86,
+                "h": 20,
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#000000a3",
+                    "variable": "s2a/color/content/eyebrow"
+                  }
+                ],
+                "text": {
+                  "characters": "Adobe News",
+                  "style": "s2a/typography/eyebrow",
+                  "family": "Adobe Clean",
+                  "weight": 700,
+                  "size": 16,
+                  "line": 20,
+                  "tracking": 0,
+                  "align": "LEFT"
+                },
+                "variables": {
+                  "fills": [
+                    "s2a/color/content/eyebrow"
+                  ],
+                  "lineHeight": [
+                    "s2a/typography/line-height/eyebrow"
+                  ],
+                  "letterSpacing": [
+                    "s2a/typography/letter-spacing/eyebrow"
+                  ],
+                  "fontFamily": [
+                    "s2a/font/family/eyebrow"
+                  ],
+                  "fontSize": [
+                    "s2a/typography/font-size/eyebrow"
+                  ],
+                  "fontStyle": [
+                    "s2a/font/weight/eyebrow"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "8473:17305",
+            "name": "News List",
+            "type": "FRAME",
+            "x": 124,
+            "y": 48,
+            "w": 1192,
+            "h": 152,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 8,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/xs"
+            },
+            "children": [
+              {
+                "id": "8473:17306",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 124,
+                "y": 48,
+                "w": 392,
+                "h": 152,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17307",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 148,
+                    "y": 48,
+                    "w": 344,
+                    "h": 119,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17308",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 148,
+                        "y": 48,
+                        "w": 344,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe apps are top choice for Sundance filmmakers.",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17309",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 148,
+                        "y": 104,
+                        "w": 344,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "85% of Sundance Filmmakers Choose Adobe as Company Releases New AI Video Innovations and $10M in Creator Grants.",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17310",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 148,
+                    "y": 191,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17311",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 148,
+                        "y": 191,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17312",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 219,
+                        "y": 192.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:17313",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 524,
+                "y": 48,
+                "w": 392,
+                "h": 152,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17314",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 548,
+                    "y": 48,
+                    "w": 344,
+                    "h": 119,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17315",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 548,
+                        "y": 48,
+                        "w": 344,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe’s new Incubator creates the future.",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17316",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 548,
+                        "y": 104,
+                        "w": 344,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "At Adobe, innovating for our customers has always been our north star. From pioneering digital creativity to reimagining the future of customer engagement, our ",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17317",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 548,
+                    "y": 191,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17318",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 548,
+                        "y": 191,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17319",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 619,
+                        "y": 192.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:17320",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 924,
+                "y": 48,
+                "w": 392,
+                "h": 152,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17321",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 948,
+                    "y": 48,
+                    "w": 344,
+                    "h": 119,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17322",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 948,
+                        "y": 48,
+                        "w": 344,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe partners with OpenAI to test ads in ChatGPT",
+                          "style": null,
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/title"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17323",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 948,
+                        "y": 104,
+                        "w": 344,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe empowers marketing professionals with AI-driven Customer Experience Orchestration to create, deliver and optimize personalized digital experiences. As a p",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17324",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 948,
+                    "y": 191,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17325",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 948,
+                        "y": 191,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17326",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 1019,
+                        "y": 192.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "1920": {
+      "panel": {
+        "id": "8473:17666",
+        "name": "Body",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 3921,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 128,
+          "padding": [
+            128,
+            0,
+            128,
+            0
+          ],
+          "main": "MIN",
+          "cross": "MIN"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": 32,
+        "clips": true,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#ffffff",
+            "variable": "s2a/color/background/default"
+          }
+        ],
+        "variables": {
+          "itemSpacing": "s2a/section-spacing/3xl",
+          "paddingTop": "s2a/section-spacing/3xl",
+          "paddingBottom": "s2a/section-spacing/3xl",
+          "fills": [
+            "s2a/color/background/default"
+          ]
+        },
+        "sections": [
+          {
+            "id": "8473:17667",
+            "name": "Section - Hub Router",
+            "y": 128,
+            "h": 752
+          },
+          {
+            "id": "8473:17744",
+            "name": "Section - What's New",
+            "y": 1008,
+            "h": 1505
+          },
+          {
+            "id": "8473:17794",
+            "name": "Section - Social Proof",
+            "y": 2641,
+            "h": 824
+          },
+          {
+            "id": "8473:17834",
+            "name": "Section - News",
+            "y": 3593,
+            "h": 200
+          }
+        ]
+      },
+      "section": {
+        "id": "8473:17834",
+        "name": "Section - News",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 200,
+        "layout": {
+          "mode": "VERTICAL",
+          "gap": 24,
+          "padding": [
+            0,
+            220,
+            0,
+            220
+          ],
+          "main": "MIN",
+          "cross": "CENTER"
+        },
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "radius": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "variables": {
+          "itemSpacing": "s2a/spacing/lg",
+          "paddingTop": "s2c/spacing/none",
+          "paddingBottom": "s2c/spacing/none"
+        },
+        "children": [
+          {
+            "id": "8473:17835",
+            "name": "Header",
+            "type": "FRAME",
+            "x": 220,
+            "y": 0,
+            "w": 1480,
+            "h": 24,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 16,
+              "padding": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "main": "MIN",
+              "cross": "CENTER"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/md",
+              "paddingLeft": "s2a/spacing/lg",
+              "paddingRight": "s2a/spacing/lg",
+              "strokes": [
+                "2X Light"
+              ]
+            },
+            "children": [
+              {
+                "id": "8473:17836",
+                "name": "B_app_ExperienceCloud",
+                "type": "INSTANCE",
+                "x": 244,
+                "y": 0,
+                "w": 24,
+                "h": 24,
+                "sizing": [
+                  "FIXED",
+                  "FIXED"
+                ],
+                "component": "B_app_ExperienceCloud",
+                "children": [
+                  {
+                    "name": "tile",
+                    "type": "VECTOR"
+                  },
+                  {
+                    "name": "mnemonic_logo",
+                    "type": "GROUP"
+                  }
+                ]
+              },
+              {
+                "id": "8473:17837",
+                "name": "Headline",
+                "type": "TEXT",
+                "x": 284,
+                "y": 2,
+                "w": 86,
+                "h": 20,
+                "sizing": [
+                  "HUG",
+                  "HUG"
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": "#000000a3",
+                    "variable": "s2a/color/content/eyebrow"
+                  }
+                ],
+                "text": {
+                  "characters": "Adobe News",
+                  "style": "s2a/typography/eyebrow",
+                  "family": "Adobe Clean",
+                  "weight": 700,
+                  "size": 16,
+                  "line": 20,
+                  "tracking": 0,
+                  "align": "LEFT"
+                },
+                "variables": {
+                  "fills": [
+                    "s2a/color/content/eyebrow"
+                  ],
+                  "lineHeight": [
+                    "s2a/typography/line-height/eyebrow"
+                  ],
+                  "letterSpacing": [
+                    "s2a/typography/letter-spacing/eyebrow"
+                  ],
+                  "fontFamily": [
+                    "s2a/font/family/eyebrow"
+                  ],
+                  "fontSize": [
+                    "s2a/typography/font-size/eyebrow"
+                  ],
+                  "fontStyle": [
+                    "s2a/font/weight/eyebrow"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "8473:17838",
+            "name": "News List",
+            "type": "FRAME",
+            "x": 220,
+            "y": 48,
+            "w": 1480,
+            "h": 152,
+            "layout": {
+              "mode": "HORIZONTAL",
+              "gap": 8,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "main": "MIN",
+              "cross": "MIN"
+            },
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "variables": {
+              "itemSpacing": "s2a/spacing/xs"
+            },
+            "children": [
+              {
+                "id": "8473:17839",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 220,
+                "y": 48,
+                "w": 488,
+                "h": 131,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17840",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 244,
+                    "y": 48,
+                    "w": 440,
+                    "h": 98,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17841",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 244,
+                        "y": 48,
+                        "w": 440,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe apps are top choice for Sundance filmmakers. ",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17842",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 244,
+                        "y": 104,
+                        "w": 440,
+                        "h": 42,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "85% of Sundance Filmmakers Choose Adobe as Company Releases New AI Video Innovations and $10M in Creator Grants.",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17843",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 244,
+                    "y": 170,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17844",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 244,
+                        "y": 170,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17845",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 315,
+                        "y": 171.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:17846",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 716,
+                "y": 48,
+                "w": 488,
+                "h": 152,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17847",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 740,
+                    "y": 48,
+                    "w": 440,
+                    "h": 119,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17848",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 740,
+                        "y": 48,
+                        "w": 440,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe’s new Incubator creates the future.",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17849",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 740,
+                        "y": 104,
+                        "w": 440,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "At Adobe, innovating for our customers has always been our north star. From pioneering digital creativity to reimagining the future of customer engagement, our ",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17850",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 740,
+                    "y": 191,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17851",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 740,
+                        "y": 191,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17852",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 811,
+                        "y": 192.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "8473:17853",
+                "name": "News Item",
+                "type": "FRAME",
+                "x": 1212,
+                "y": 48,
+                "w": 488,
+                "h": 152,
+                "layout": {
+                  "mode": "VERTICAL",
+                  "gap": 24,
+                  "padding": [
+                    0,
+                    24,
+                    0,
+                    24
+                  ],
+                  "main": "MIN",
+                  "cross": "MIN"
+                },
+                "sizing": [
+                  "FILL",
+                  "HUG"
+                ],
+                "radius": 16,
+                "variables": {
+                  "itemSpacing": "s2c/spacing/lg",
+                  "paddingLeft": "s2a/spacing/lg",
+                  "paddingRight": "s2a/spacing/lg"
+                },
+                "children": [
+                  {
+                    "id": "8473:17854",
+                    "name": "Frame 2087327754",
+                    "type": "FRAME",
+                    "x": 1236,
+                    "y": 48,
+                    "w": 440,
+                    "h": 119,
+                    "layout": {
+                      "mode": "VERTICAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "MIN"
+                    },
+                    "sizing": [
+                      "FILL",
+                      "HUG"
+                    ],
+                    "variables": {
+                      "itemSpacing": "s2a/spacing/xs"
+                    },
+                    "children": [
+                      {
+                        "id": "8473:17855",
+                        "name": "Headline",
+                        "type": "TEXT",
+                        "x": 1236,
+                        "y": 48,
+                        "w": 440,
+                        "h": 48,
+                        "sizing": [
+                          "FILL",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/heading"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe partners with OpenAI to test ads in ChatGPT",
+                          "style": "s2a/typography/heading-5",
+                          "family": "Adobe Clean Display",
+                          "weight": 900,
+                          "size": 24,
+                          "line": 24,
+                          "tracking": -0.48,
+                          "align": "LEFT"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/heading"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/heading-5"
+                          ],
+                          "letterSpacing": [
+                            "s2a/font/letter-spacing/4xl"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/heading"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/heading-5"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/heading"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17856",
+                        "name": "Sub Headline",
+                        "type": "TEXT",
+                        "x": 1236,
+                        "y": 104,
+                        "w": 440,
+                        "h": 63,
+                        "sizing": [
+                          "FILL",
+                          "FIXED"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000a3",
+                            "variable": "s2a/color/content/body-subtle"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Adobe empowers marketing professionals with AI-driven Customer Experience Orchestration to create, deliver and optimize personalized digital experiences. As a p",
+                          "style": "s2a/typography/body-md",
+                          "family": "Adobe Clean",
+                          "weight": 400,
+                          "size": 16,
+                          "line": 20,
+                          "tracking": 0,
+                          "align": "LEFT",
+                          "truncate": true
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/body-subtle"
+                          ],
+                          "lineHeight": [
+                            "VariableID:6867e317bac7e5df3b3b3b8fea5cbe1f5ff96569/9979:409"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/body-md"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/body"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/body-md"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/body"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "8473:17857",
+                    "name": "Frame 2087327632",
+                    "type": "FRAME",
+                    "x": 1236,
+                    "y": 191,
+                    "w": 74,
+                    "h": 9,
+                    "layout": {
+                      "mode": "HORIZONTAL",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "main": "MIN",
+                      "cross": "CENTER"
+                    },
+                    "sizing": [
+                      "HUG",
+                      "HUG"
+                    ],
+                    "children": [
+                      {
+                        "id": "8473:17858",
+                        "name": "Call to Action",
+                        "type": "TEXT",
+                        "x": 1236,
+                        "y": 191,
+                        "w": 63,
+                        "h": 9,
+                        "sizing": [
+                          "HUG",
+                          "HUG"
+                        ],
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "text": {
+                          "characters": "Read story",
+                          "style": "s2a/typography/label",
+                          "family": "Adobe Clean",
+                          "weight": 700,
+                          "size": 14,
+                          "line": 18,
+                          "tracking": 0,
+                          "align": "CENTER"
+                        },
+                        "variables": {
+                          "fills": [
+                            "s2a/color/content/label"
+                          ],
+                          "lineHeight": [
+                            "s2a/typography/line-height/label"
+                          ],
+                          "letterSpacing": [
+                            "s2a/typography/letter-spacing/label"
+                          ],
+                          "fontFamily": [
+                            "s2a/font/family/label"
+                          ],
+                          "fontSize": [
+                            "s2a/typography/font-size/label"
+                          ],
+                          "fontStyle": [
+                            "s2a/font/weight/label"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "8473:17859",
+                        "name": "Vector",
+                        "type": "VECTOR",
+                        "x": 1307,
+                        "y": 192.5,
+                        "w": 3,
+                        "h": 6,
+                        "sizing": [
+                          "FIXED",
+                          "FIXED"
+                        ],
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": "#000000",
+                            "variable": "s2a/color/content/label"
+                          }
+                        ],
+                        "strokeWeight": 1.5,
+                        "variables": {
+                          "strokes": [
+                            "s2a/color/content/label"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

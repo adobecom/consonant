@@ -29,6 +29,10 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-08: `adobe.com/Blocks/News`** (Live adobe.com, Phone) from the live fragment: section
+  metadata to classes, the icon link to a picture (local Experience Cloud icon), link names split as
+  Milo's loader does. On the homepage story after Social Proof (`renderNews({ tag: 'div' })`);
+  the News placeholder is gone, Products is the last one.
 - **2026-12-08: `adobe.com/Blocks/Social Proof`** (Content only, Live adobe.com, Phone). The story
   builds each slide's `.section-background` as Milo's loader does, then runs our carousel. It
   reuses What's New's scoped Milo stylesheet through a new `miloStyle` export (excluded from

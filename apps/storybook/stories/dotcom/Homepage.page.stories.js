@@ -7,9 +7,9 @@ import { renderRouterMarquee } from './RouterMarquee.stories.js';
 import { renderCategoryRouter } from './CategoryRouter.stories.js';
 import { renderWhatsNew } from './WhatsNew.stories.js';
 import { renderSocialProof } from './SocialProof.stories.js';
+import { renderNews } from './News.stories.js';
 
 const NEXT = [
-  { name: 'News', milo: 'news' },
   { name: 'Products', milo: 'not confirmed: base-card, explore-card or hover-list' },
 ];
 
@@ -35,7 +35,7 @@ export default {
   title: 'adobe.com/Pages/Homepage',
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: "The adobe.com homepage on Spectrum 2, built up one block at a time. Built so far: the router marquee, the category router, What's New (its heading is our rich-content, inside Milo's own sections) and Social Proof (the testimonials carousel), with today's live content and assets from adobe.com. Navigation and footer are the shared ones every adobe.com page loads, outside this rebuild." } },
+    docs: { description: { component: "The adobe.com homepage on Spectrum 2, built up one block at a time. Built so far: the router marquee, the category router, What's New (its heading is our rich-content, inside Milo's own sections), Social Proof (the testimonials carousel) and News, with today's live content and assets from adobe.com. Navigation and footer are the shared ones every adobe.com page loads, outside this rebuild." } },
   },
 };
 
@@ -54,6 +54,8 @@ export const Homepage = {
     page.append(renderWhatsNew({ media, tag: 'div' }));
     // Social Proof: the testimonials fragment, one section per slide, with our carousel built over it.
     page.append(renderSocialProof({ media, tag: 'div' }));
+    // News: Milo's news table with our code inside; the stories rise in Milo's stagger.
+    page.append(renderNews({ tag: 'div' }));
     // The rest of the panel: the sections not built yet sit on it, and it closes the page's
     // panel (rounded-corners-bottom), so the pinned hero never shows behind them.
     const rest = document.createElement('div');

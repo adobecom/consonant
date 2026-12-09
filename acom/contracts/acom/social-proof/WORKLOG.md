@@ -279,3 +279,25 @@ reduced motion (Spectrum's atom as shipped; not the block's motion).
 10.2 design file, not rebuilt yet (16982:6073), 10.3 overlays (16976:200159, moved down), 10.4 motion
 (16982:6103), 10.5 speed (16982:6142), 10.6 decisions (16982:6184). Screenshot-checked. 10.5 says
 "a desktop rerun" nowhere yet: update it when the rerun lands.
+
+## 7. The block rebuilt in Figma (2026-12-08, late)
+
+- **Component:** `acom/TestimonialSlide` 0.1.1 (16982:197471, in "acom — S2 wrappers"): Breakpoint
+  desktop (1440 and 1920) | tablet | mobile, each pinned to its mode of S2C / Responsive / Grid /
+  Typography, so the quote is title-2 at 56 / 40 / 32 as the code. Built from the design's own slide
+  frames (this file's copy of Home — Final, page "Current Progress"), which keep their bound text
+  styles and colors. Layers `.copy` > `.said` > `.quote`, `.who` > `.name`, `.title`; `.cta` > `.label`.
+  Text properties Quote, Name, Title, Button.
+- **Frames:** in board section 16982:6073 (10.2), 1920 / 1440 / 1024 / 375, from the design's
+  sections with each slide swapped for the component (each slide's own photo kept), live copy from
+  the test page, side slides' copy hidden as the code does, dots as S2A's Dot component (where our
+  dot-pagination atom came from), arrows the design's carousel buttons named `.prev` / `.next` (a
+  stray third arrow in the design's 1440 frame removed).
+- **Against the code** (`scripts/measure-social-proof-code.mjs`, the showing slide's pieces from its
+  top left): 1920, 1440 and 1024 24 of 24 within 1px; 375 every text and the button within 1px after
+  name and title were set to fill the column (the design frame hugged them at 196; the code is 279).
+  The phone copy box differs only in where its 24 padding sits (on the copy in Figma, on its wrapper
+  in code).
+- **Changed from the design frames:** the phone frame's 2px padding dropped (d-sp-figma-phone-padding);
+  desktop and tablet buttons take the phone button's bound white (the design left them unbound).
+- **Not done:** the motion in Figma (optional; What's New's and the category router's exist).

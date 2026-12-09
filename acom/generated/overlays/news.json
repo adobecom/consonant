@@ -1,0 +1,1044 @@
+{
+  "read": "2026-12-08",
+  "widths": {
+    "375": {
+      "same": 50,
+      "total": 56,
+      "known": [
+        {
+          "piece": "eyebrow.y",
+          "ok": false,
+          "ours": 2,
+          "design": 8,
+          "known": "the design sets the phone eyebrow in label (14/18), ours in eyebrow (16/20) as every other width: d-news-phone-eyebrow"
+        },
+        {
+          "piece": "eyebrow.w",
+          "ok": false,
+          "ours": 85,
+          "design": 75,
+          "known": "the design sets the phone eyebrow in label (14/18), ours in eyebrow (16/20) as every other width: d-news-phone-eyebrow"
+        },
+        {
+          "piece": "eyebrow.h",
+          "ok": false,
+          "ours": 20,
+          "design": 9,
+          "known": "the design sets the phone eyebrow in label (14/18), ours in eyebrow (16/20) as every other width: d-news-phone-eyebrow"
+        },
+        {
+          "piece": "item#3.h",
+          "ok": false,
+          "ours": 121,
+          "design": 141,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#3.h",
+          "ok": false,
+          "ours": 40,
+          "design": 60,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#3.y",
+          "ok": false,
+          "ours": 538,
+          "design": 558,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        }
+      ],
+      "open": [],
+      "ours": {
+        "icon": [
+          40,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          80,
+          2,
+          85,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              40,
+              64,
+              295,
+              141
+            ],
+            "title": [
+              40,
+              64,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              112,
+              295,
+              60
+            ],
+            "link": [
+              40,
+              196,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              40,
+              245,
+              295,
+              141
+            ],
+            "title": [
+              40,
+              245,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              293,
+              295,
+              60
+            ],
+            "link": [
+              40,
+              377,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              40,
+              426,
+              295,
+              121
+            ],
+            "title": [
+              40,
+              426,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              474,
+              295,
+              40
+            ],
+            "link": [
+              40,
+              538,
+              63,
+              9
+            ]
+          }
+        ]
+      },
+      "design": {
+        "icon": [
+          40,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          80,
+          8,
+          75,
+          9
+        ],
+        "items": [
+          {
+            "item": [
+              40,
+              64,
+              295,
+              141
+            ],
+            "title": [
+              40,
+              64,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              112,
+              295,
+              60
+            ],
+            "link": [
+              40,
+              196,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              40,
+              245,
+              295,
+              141
+            ],
+            "title": [
+              40,
+              245,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              293,
+              295,
+              60
+            ],
+            "link": [
+              40,
+              377,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              40,
+              426,
+              295,
+              141
+            ],
+            "title": [
+              40,
+              426,
+              295,
+              40
+            ],
+            "body": [
+              40,
+              474,
+              295,
+              60
+            ],
+            "link": [
+              40,
+              558,
+              63,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    "1024": {
+      "same": 44,
+      "total": 57,
+      "known": [
+        {
+          "piece": "item#1.h",
+          "ok": false,
+          "ours": 161,
+          "design": 144,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#1.h",
+          "ok": false,
+          "ours": 60,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#1.y",
+          "ok": false,
+          "ours": 200,
+          "design": 183,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#2.h",
+          "ok": false,
+          "ours": 161,
+          "design": 144,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "title#2.h",
+          "ok": false,
+          "ours": 60,
+          "design": 40,
+          "known": "the copy: the design's stories are older, so titles wrap differently"
+        },
+        {
+          "piece": "body#2.y",
+          "ok": false,
+          "ours": 116,
+          "design": 96,
+          "known": "follows the title's height (the copy)"
+        },
+        {
+          "piece": "body#2.h",
+          "ok": false,
+          "ours": 60,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#2.y",
+          "ok": false,
+          "ours": 200,
+          "design": 183,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#3.h",
+          "ok": false,
+          "ours": 161,
+          "design": 144,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "title#3.h",
+          "ok": false,
+          "ours": 60,
+          "design": 40,
+          "known": "the copy: the design's stories are older, so titles wrap differently"
+        },
+        {
+          "piece": "body#3.y",
+          "ok": false,
+          "ours": 116,
+          "design": 96,
+          "known": "follows the title's height (the copy)"
+        },
+        {
+          "piece": "body#3.h",
+          "ok": false,
+          "ours": 40,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#3.y",
+          "ok": false,
+          "ours": 200,
+          "design": 183,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        }
+      ],
+      "open": [],
+      "ours": {
+        "icon": [
+          104,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          144,
+          2,
+          85,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              88,
+              48,
+              277,
+              161
+            ],
+            "title": [
+              104,
+              48,
+              245,
+              40
+            ],
+            "body": [
+              104,
+              96,
+              245,
+              60
+            ],
+            "link": [
+              104,
+              200,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              373,
+              48,
+              277,
+              161
+            ],
+            "title": [
+              389,
+              48,
+              245,
+              60
+            ],
+            "body": [
+              389,
+              116,
+              245,
+              60
+            ],
+            "link": [
+              389,
+              200,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              659,
+              48,
+              277,
+              161
+            ],
+            "title": [
+              675,
+              48,
+              245,
+              60
+            ],
+            "body": [
+              675,
+              116,
+              245,
+              40
+            ],
+            "link": [
+              675,
+              200,
+              63,
+              9
+            ]
+          }
+        ]
+      },
+      "design": {
+        "icon": [
+          104,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          144,
+          2,
+          86,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              88,
+              48,
+              277,
+              144
+            ],
+            "title": [
+              104,
+              48,
+              245,
+              40
+            ],
+            "body": [
+              104,
+              96,
+              245,
+              63
+            ],
+            "link": [
+              104,
+              183,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              373,
+              48,
+              277,
+              144
+            ],
+            "title": [
+              389,
+              48,
+              245,
+              40
+            ],
+            "body": [
+              389,
+              96,
+              245,
+              63
+            ],
+            "link": [
+              389,
+              183,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              659,
+              48,
+              277,
+              144
+            ],
+            "title": [
+              675,
+              48,
+              245,
+              40
+            ],
+            "body": [
+              675,
+              96,
+              245,
+              63
+            ],
+            "link": [
+              675,
+              183,
+              63,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    "1440": {
+      "same": 48,
+      "total": 57,
+      "known": [
+        {
+          "piece": "item#1.h",
+          "ok": false,
+          "ours": 149,
+          "design": 152,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#1.h",
+          "ok": false,
+          "ours": 60,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#1.y",
+          "ok": false,
+          "ours": 188,
+          "design": 191,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#2.h",
+          "ok": false,
+          "ours": 149,
+          "design": 152,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#2.h",
+          "ok": false,
+          "ours": 60,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#2.y",
+          "ok": false,
+          "ours": 188,
+          "design": 191,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#3.h",
+          "ok": false,
+          "ours": 149,
+          "design": 152,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#3.h",
+          "ok": false,
+          "ours": 40,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#3.y",
+          "ok": false,
+          "ours": 188,
+          "design": 191,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        }
+      ],
+      "open": [],
+      "ours": {
+        "icon": [
+          148,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          188,
+          2,
+          85,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              124,
+              48,
+              392,
+              149
+            ],
+            "title": [
+              148,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              148,
+              104,
+              344,
+              60
+            ],
+            "link": [
+              148,
+              188,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              524,
+              48,
+              392,
+              149
+            ],
+            "title": [
+              548,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              548,
+              104,
+              344,
+              60
+            ],
+            "link": [
+              548,
+              188,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              924,
+              48,
+              392,
+              149
+            ],
+            "title": [
+              948,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              948,
+              104,
+              344,
+              40
+            ],
+            "link": [
+              948,
+              188,
+              63,
+              9
+            ]
+          }
+        ]
+      },
+      "design": {
+        "icon": [
+          148,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          188,
+          2,
+          86,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              124,
+              48,
+              392,
+              152
+            ],
+            "title": [
+              148,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              148,
+              104,
+              344,
+              63
+            ],
+            "link": [
+              148,
+              191,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              524,
+              48,
+              392,
+              152
+            ],
+            "title": [
+              548,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              548,
+              104,
+              344,
+              63
+            ],
+            "link": [
+              548,
+              191,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              924,
+              48,
+              392,
+              152
+            ],
+            "title": [
+              948,
+              48,
+              344,
+              48
+            ],
+            "body": [
+              948,
+              104,
+              344,
+              63
+            ],
+            "link": [
+              948,
+              191,
+              63,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    "1920": {
+      "same": 48,
+      "total": 57,
+      "known": [
+        {
+          "piece": "item#1.h",
+          "ok": false,
+          "ours": 129,
+          "design": 131,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#1.h",
+          "ok": false,
+          "ours": 40,
+          "design": 42,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#1.y",
+          "ok": false,
+          "ours": 168,
+          "design": 170,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#2.h",
+          "ok": false,
+          "ours": 129,
+          "design": 152,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#2.h",
+          "ok": false,
+          "ours": 40,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#2.y",
+          "ok": false,
+          "ours": 168,
+          "design": 191,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        },
+        {
+          "piece": "item#3.h",
+          "ok": false,
+          "ours": 129,
+          "design": 152,
+          "known": "the row is as tall as its tallest item (the copy)"
+        },
+        {
+          "piece": "body#3.h",
+          "ok": false,
+          "ours": 20,
+          "design": 63,
+          "known": "the copy wraps differently (and the design's text box is 63 for three 20 px lines)"
+        },
+        {
+          "piece": "link#3.y",
+          "ok": false,
+          "ours": 168,
+          "design": 191,
+          "known": "the link sits at the item's foot, under the tallest item's copy (Milo: margin-top auto)"
+        }
+      ],
+      "open": [],
+      "ours": {
+        "icon": [
+          244,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          284,
+          2,
+          85,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              220,
+              48,
+              488,
+              129
+            ],
+            "title": [
+              244,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              244,
+              104,
+              440,
+              40
+            ],
+            "link": [
+              244,
+              168,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              716,
+              48,
+              488,
+              129
+            ],
+            "title": [
+              740,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              740,
+              104,
+              440,
+              40
+            ],
+            "link": [
+              740,
+              168,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              1212,
+              48,
+              488,
+              129
+            ],
+            "title": [
+              1236,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              1236,
+              104,
+              440,
+              20
+            ],
+            "link": [
+              1236,
+              168,
+              63,
+              9
+            ]
+          }
+        ]
+      },
+      "design": {
+        "icon": [
+          244,
+          0,
+          24,
+          24
+        ],
+        "eyebrow": [
+          284,
+          2,
+          86,
+          20
+        ],
+        "items": [
+          {
+            "item": [
+              220,
+              48,
+              488,
+              131
+            ],
+            "title": [
+              244,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              244,
+              104,
+              440,
+              42
+            ],
+            "link": [
+              244,
+              170,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              716,
+              48,
+              488,
+              152
+            ],
+            "title": [
+              740,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              740,
+              104,
+              440,
+              63
+            ],
+            "link": [
+              740,
+              191,
+              63,
+              9
+            ]
+          },
+          {
+            "item": [
+              1212,
+              48,
+              488,
+              152
+            ],
+            "title": [
+              1236,
+              48,
+              440,
+              48
+            ],
+            "body": [
+              1236,
+              104,
+              440,
+              63
+            ],
+            "link": [
+              1236,
+              191,
+              63,
+              9
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

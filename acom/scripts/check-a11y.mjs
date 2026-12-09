@@ -345,6 +345,64 @@ const BLOCKS = {
     }
   },
 
+  // ─── News (news's place) ──────────────────────────────────────────────────────────────────
+  'news': async () => {
+    const raw = await (await fetch(`${base}/news.html`)).text();
+    const names = [...raw.matchAll(/<a [^>]*>Read story \| ([^<]+)<\/a>/g)].map((m) => m[1].trim());
+    for (const [where, viewport] of Object.entries({ ...WIDTHS, reflow: { width: 320, height: 640 } })) {
+      const { page, ctx, requests } = await open('news.html', viewport);
+      await page.waitForSelector('.acom-news-item');
+      await page.locator('.acom-news').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => [...document.querySelectorAll('.acom-news img')].every((i) => i.complete));
+      await settle(page, 800);
+      if (where === 'reflow') {
+        const sideways = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        expect('a11y-news-reflow', where, !sideways, 'something scrolls sideways at 320');
+        await ctx.close();
+        continue;
+      }
+      const s = await page.evaluate(() => {
+        const block = document.querySelector('.acom-news');
+        const links = [...block.querySelectorAll('.acom-news-link')];
+        return {
+          eyebrow: block.querySelector('.acom-news-eyebrow')?.tagName,
+          titles: [...block.querySelectorAll('.acom-news-title')].map((t) => t.tagName),
+          links: links.map((a) => ({ text: a.textContent.trim(), name: a.getAttribute('aria-label') })),
+          order: links.map((a) => { const r = a.getBoundingClientRect(); return [r.top + scrollY, r.left]; }),
+          icons: [...block.querySelectorAll('img')].map((i) => i.getAttribute('alt')),
+          media: [...block.querySelectorAll('img, picture, video, iframe')].length,
+        };
+      });
+      expect('a11y-news-eyebrow-level', where, s.eyebrow === 'H2', `the eyebrow is a ${s.eyebrow}, authored H2`);
+      expect('a11y-news-title-level', where, s.titles.length === 3 && s.titles.every((t) => t === 'H3'), `titles ${s.titles.join(', ')}, authored H3`);
+      expect('a11y-news-link-name', where, s.links.length === names.length && s.links.every((l, i) => l.name === names[i] && l.name.toLowerCase().includes(l.text.toLowerCase())), JSON.stringify(s.links));
+      expect('a11y-news-icon', where, s.icons.length === 1 && s.icons[0] === '', `icon alts: ${JSON.stringify(s.icons)}`);
+      const inOrder = s.order.every((p, i) => i === 0 || p[0] > s.order[i - 1][0] + 1 || (Math.abs(p[0] - s.order[i - 1][0]) <= 1 && p[1] > s.order[i - 1][1]));
+      const reached = await tabTo(page, '.acom-news-link');
+      const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; });
+      expect('a11y-news-focus', where, inOrder && reached && ring, `order ${inOrder}, reached by Tab ${reached}, ring ${ring}`);
+      const severe = await axe(page, '.acom-news');
+      expect('a11y-news-axe', where, severe.length === 0, severe.join('; '));
+      const fetched = requests.filter((u) => /\.(png|jpe?g|webp|gif|avif|svg|mp4|webm)(\?|$)/.test(u));
+      expect('mk-news-nothing-else', where, s.media === 1 && fetched.length === 1 && /experience-cloud/.test(fetched[0]), `media ${s.media}, fetched ${fetched.map((u) => u.split('/').pop()).join(', ')}`);
+      const clamp = await page.evaluate(() => {
+        const b = document.querySelector('.acom-news-body');
+        b.textContent = 'A body far longer than any story would carry, so it must stop. '.repeat(12);
+        return b.getBoundingClientRect().height / parseFloat(getComputedStyle(b).lineHeight);
+      });
+      expect('mk-news-clamp', where, Math.round(clamp) === 3, `${clamp.toFixed(2)} lines`);
+      await ctx.close();
+      // Reduced motion: nothing in the block moves while it scrolls in.
+      const r = await open('news.html', viewport, { reduced: true });
+      await r.page.waitForSelector('.acom-news-item');
+      await r.page.evaluate(() => { const n = document.querySelector('.acom-news'); scrollTo(0, n.getBoundingClientRect().top + scrollY - innerHeight * 0.8); });
+      await settle(r.page, 600);
+      const moving = await r.page.evaluate(() => [...document.querySelectorAll('.acom-news *')].filter((e) => e.getAnimations().length || getComputedStyle(e).transform !== 'none').map((e) => e.className));
+      expect('a11y-news-reduced-motion', where, moving.length === 0, `moving under reduce: ${moving.slice(0, 3).join(', ')}`);
+      await r.ctx.close();
+    }
+  },
+
   // ─── Router marquee: its must-keeps (the floor is check-blocks-browser.mjs) ───────────────
   'router-marquee': async () => {
     for (const [where, viewport] of Object.entries(WIDTHS)) {
