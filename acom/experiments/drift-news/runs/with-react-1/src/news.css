@@ -1,0 +1,151 @@
+/* News's own tokens (inputs/contract/news-tokens.css); not on the page, so they live here. */
+.news.acom-news {
+  --acom-news-margin: 124px;
+  --acom-news-margin-tablet: 88px;
+  --acom-news-margin-phone: var(--s2-spacing-600);
+  --acom-news-max: 1480px;
+  --acom-news-icon: 24px;
+  --acom-news-content: var(--s2-gray-1000);
+  --acom-news-subtle-opacity: var(--s2-opacity-800);
+  --acom-news-subtle: color-mix(in srgb, var(--acom-news-content) calc(var(--acom-news-subtle-opacity) * 100%), transparent);
+  --acom-news-pad: var(--s2-spacing-400);
+  --_m: var(--acom-news-margin);
+  --_w: min(var(--acom-news-max), 100vw - 2 * var(--_m));
+
+  /* The design's container, measured from the viewport, centered whatever Milo's section pads. */
+  position: relative;
+  box-sizing: border-box;
+  width: var(--_w);
+  margin-inline: calc((100% - var(--_w)) / 2);
+  color: var(--acom-news-content);
+}
+
+.acom-news-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  margin-block-end: var(--s2-spacing-400);
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news-icon {
+  display: block;
+  inline-size: var(--acom-news-icon);
+  block-size: var(--acom-news-icon);
+}
+
+.acom-news .acom-news-eyebrow {
+  margin: 0;
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+  letter-spacing: normal;
+  color: var(--acom-news-subtle);
+}
+
+.acom-news .acom-news-items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--s2-spacing-100);
+}
+
+.acom-news .acom-news-item {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  align-self: stretch;
+  min-width: 0;
+  padding-inline: var(--acom-news-pad);
+}
+
+.acom-news .acom-news-title {
+  margin: 0 0 var(--s2-spacing-100);
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  font-weight: var(--acom-type-heading-5-weight);
+  line-height: var(--acom-type-heading-5-line);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+  color: var(--acom-news-content);
+}
+
+.acom-news .acom-news-body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0 0 var(--s2-spacing-400);
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+  letter-spacing: normal;
+  color: var(--acom-news-subtle);
+}
+
+/* Quiet standalone link with a chevron, trimmed to its capitals; sits at the item's foot. */
+.acom-news .acom-news-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--s2-spacing-100);
+  margin-block-start: auto;
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  font-weight: var(--acom-type-label-weight);
+  line-height: var(--acom-type-label-line);
+  letter-spacing: normal;
+  color: var(--acom-news-content);
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  border-radius: var(--s2-corner-radius-100);
+}
+
+.acom-news .acom-news-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-ring-gap);
+}
+
+.acom-news-chevron {
+  /* hardcoded: the design's chevron glyph (3x6 vector plus stroke); no S2 icon-size token this small. */
+  inline-size: 4px;
+  block-size: 7px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.25; /* hardcoded: glyph stroke, part of the icon drawing */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (width < 1280px) {
+  .news.acom-news {
+    --_m: var(--acom-news-margin-tablet);
+    --acom-news-pad: var(--s2-spacing-300);
+  }
+}
+
+@media (width < 768px) {
+  .news.acom-news {
+    --_m: var(--acom-news-margin-phone);
+    --acom-news-pad: 0;
+  }
+
+  .acom-news-headline {
+    margin-block-end: var(--s2-spacing-600);
+  }
+
+  .acom-news .acom-news-items {
+    grid-auto-flow: row;
+    gap: var(--s2-spacing-600);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-news .acom-news-item {
+    animation: none;
+    transform: none;
+    translate: none;
+  }
+}

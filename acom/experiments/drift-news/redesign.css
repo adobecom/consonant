@@ -1,0 +1,45 @@
+/* A mock redesign for the drift experiment: only Spectrum 2's own tokens change, nothing else.
+ * Not a design anyone asked for. Navy text, a serif face, type one step larger (x1.125), spacing
+ * looser (x1.25). A block built on the tokens follows it; one with typed-in values does not. */
+:root {
+  --s2-gray-1000: rgb(16, 32, 96);
+  --s2-gray-900: rgb(24, 44, 116);
+  --s2-gray-800: rgb(36, 58, 132);
+  --s2-gray-700: rgb(60, 82, 150);
+  --s2-sans-serif-font-family: Georgia, 'Times New Roman', serif;
+  --s2-default-font-family: Georgia, 'Times New Roman', serif;
+  --acom-display-font-family: Georgia, 'Times New Roman', serif;
+  --s2-font-size-25: 11px;
+  --s2-font-size-50: 12px;
+  --s2-font-size-75: 14px;
+  --s2-font-size-100: 16px;
+  --s2-font-size-200: 18px;
+  --s2-font-size-300: 20px;
+  --s2-font-size-400: 22px;
+  --s2-font-size-500: 25px;
+  --s2-font-size-600: 28px;
+  --s2-font-size-700: 32px;
+  --s2-font-size-800: 36px;
+  --s2-font-size-900: 40px;
+  --s2-font-size-1000: 45px;
+  --s2-font-size-1100: 51px;
+  --s2-font-size-1200: 57px;
+  --s2-font-size-1300: 65px;
+  --s2-font-size-1400: 73px;
+  --s2-font-size-1500: 82px;
+  --s2-spacing-25: 1px;
+  --s2-spacing-50: 2px;
+  --s2-spacing-75: 5px;
+  --s2-spacing-85: 8px;
+  --s2-spacing-100: 10px;
+  --s2-spacing-200: 15px;
+  --s2-spacing-300: 20px;
+  --s2-spacing-350: 25px;
+  --s2-spacing-400: 30px;
+  --s2-spacing-500: 40px;
+  --s2-spacing-600: 50px;
+  --s2-spacing-700: 60px;
+  --s2-spacing-800: 80px;
+  --s2-spacing-900: 100px;
+  --s2-spacing-1000: 120px;
+}
