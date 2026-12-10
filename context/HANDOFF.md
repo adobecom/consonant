@@ -9,6 +9,29 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 10 (Claude Code, Opus 5.5), committed, not pushed.** The merch card is built from one contract
+  (plain, Lit, and a stand-in for M@S's file), overlaid against the design, and swapped into the live
+  plans page: 60 loads per arm, cards ready about 250 ms sooner on a phone, same LCP, lab numbers.
+  Engineer feedback turned into docs: `docs/decisions/exceptions-and-hotfixes.md` (a proposal) and
+  "Questions engineers ask" in `acom/docs/build-a-block.md`. New backlog items: C2-40 to C2-44.
+  **Pick up:**
+  1. Board, done: the "Questions engineers ask" card is in "Start here", `17129:6596`, under the
+     build-a-block card. It has no link yet: add one to the new section of
+     `acom/docs/build-a-block.md` once that file is pushed.
+  2. Board: the merch card's speed card in the Plans section `17086:199632`. Offered, not asked for.
+  3. C2-40, then C2-44.
+  **Watch:** Storybook (6006) stopped with the restart. **Engineers stay anonymous** in this repo and on
+  the board (owner, December 10): name the role or the ticket, never the person.
+  **Before pushing:** the repo is public. The December 10 work is in three local commits, with internal
+  material taken out. The plans-page speed findings are in `context/private/acom-plans-perf/`. Still the
+  owner's to confirm: that the merch card's speed numbers can be public. Board slides 8 and 9 in the
+  Plans section (`17089:218441`) are hidden until they are exported again without a name.
+  Detail: `acom/STATUS.md`, "Now".
+
+- **End of day, December 9:** pushed `6c6b936f` (the MAS correction: transcripts, the live-swap
+  comment, export-to-milo's note). Board is current. **Pick up:** the offered
+  as-authored live run with all six blocks at 60 loads (about 2 hours, headed Chrome), then the
+  analytics check across the six blocks. This note and `acom/STATUS.md` are uncommitted.
 - **Correction (December 9, evening, uncommitted): the hero does read MAS fields.** It has since
   2026-12-03 (router-marquee WORKLOG 34; live as-authored run, 15 loads, hero only, no measurable
   gap). A stale comment in `scorecard/live-swap.mjs` said otherwise and the claim "ours does not
@@ -17,8 +40,7 @@ write, keep the other session's entries, and add your own.
   regenerated, comment fixed, POC commit 3 amended (`bf41a50c5`). True limits now: the 60-load
   six-block run uses pre-resolved hero text and leaves the promo out; as-authored is 15 loads on
   the hero alone. Still open on the hero: Korea free-trial rule, MEP preview clone event, CSS 187 B
-  over, not run from a Milo checkout against real MAS. If the Slack note to Chip was already sent,
-  it carried the wrong line.
+  over, not run from a Milo checkout against real MAS.
 - **Opener added to videos 4 and 5 (December 9, evening, uncommitted):** a "What this is for" scene
   after the title (two goals, what a contract is, not a decision). Now 3:33 and 3:47; replaced on
   the board, labels and the engineer card updated ("Three steps, 10 minutes": goal pictures, video
@@ -85,18 +107,17 @@ write, keep the other session's entries, and add your own.
   not yet confirmed on the homepage site).
 - **Where it stands, December 9, afternoon:** everything below is committed and pushed as
   `83287994` on `acom/router-marquee` (not `token-pipeline.png`, not `context/milo`). The page for
-  Megan is live at `acom/docs/build-a-block.md` on that branch, and the board's "Start here" has a
+  Milo engineers is live at `acom/docs/build-a-block.md` on that branch, and the board's "Start here" has a
   new card for it, "Build a block for Milo with this" (17007:199273), under the contracts links
-  card. A note for Mariah asking her to send the page to Megan was put on the owner's clipboard;
-  whether it was sent is not known here. Uncommitted: this file and `acom/STATUS.md`.
-  **Pick up:** the second call with Megan (middle of next week); how the files would land in Milo
+  card. Uncommitted: this file and `acom/STATUS.md`.
+  **Pick up:** the second call with the first engineer (middle of next week); how the files would land in Milo
   itself is still nobody's written decision; the progress video's Products line is stale.
 - **Then, December 9 (same session):** the owner shared the transcript of a first one-on-one
-  walkthrough with Megan (Express developer, earlier Bacom). Her worry: a file per component means
-  extra requests. Written for her: `acom/docs/build-a-block.md` (what a Milo page loads, a block's
+  walkthrough with an Express developer. Their worry: a file per component means
+  extra requests. Written for them: `acom/docs/build-a-block.md` (what a Milo page loads, a block's
   code, the steps, what changes in Milo, what is measured, what is not done), linked from
   `acom/README.md`. A second call with
-  her is planned for the middle of next week. Not decided anywhere: how these files would land in
+  them is planned for the middle of next week. Not decided anywhere: how these files would land in
   Milo itself.
 - **Latest, December 9, 2026, midday (Claude Code, Fable 5.2), uncommitted:** C2-38 done. Products
   is rebuilt in the board file: `acom/ProductCard` 0.1.0 (17001:198544, "acom — S2 wrappers") and
@@ -419,7 +440,7 @@ write, keep the other session's entries, and add your own.
 ### Touched
 
 - **Lab + field added to the scorecard**: `acom/scorecard/MEASUREMENT.md` maps every source measuring adobe.com (AEM RUM, Lana pageperf at 20% on the homepage, CrUX, PageSpeed, Search Console, Contentsquare, AEP, Akamai, Preflight, Nala). New checks lighthouse / stability / field; fixed a 0.18 card-row shift at 1280-1440. Waiting on the owner: `GOOGLE_API_KEY` (in .env + repo secret) and access asks listed in MEASUREMENT.md. `/scorecard` skill at `.claude/skills/scorecard/`. Figma panel `16705:199816` refreshed.
-- **Scorecard built** (`acom/scorecard/`, `npm run scorecard` in acom; CI `.github/workflows/acom-scorecard.yml`, nightly + PRs, not pushed). Router marquee vs Milo's own: 35 pass, 3 fail, 23 tracked (2 runs in `history.jsonl`). Fixed: reset button inside the tablist (axe critical). Open fails: style + layout (ours 18.6 vs 13.3 ms desktop; the label's `1cap` trim; total main thread within 8%), block bytes (not like for like). Token section is **current Milo only** (Rares's claim): css/dev vs css/core = 0 pixels, same LCP, style + layout within 1 ms, +1.5 KB gzip. Figma: decision moved to its own section `16703:199814`. Next: the owner's call on which findings go to leadership; extend to the next homepage block.
+- **Scorecard built** (`acom/scorecard/`, `npm run scorecard` in acom; CI `.github/workflows/acom-scorecard.yml`, nightly + PRs, not pushed). Router marquee vs Milo's own: 35 pass, 3 fail, 23 tracked (2 runs in `history.jsonl`). Fixed: reset button inside the tablist (axe critical). Open fails: style + layout (ours 18.6 vs 13.3 ms desktop; the label's `1cap` trim; total main thread within 8%), block bytes (not like for like). Token section is **current Milo only** (the Milo engineer's claim): css/dev vs css/core = 0 pixels, same LCP, style + layout within 1 ms, +1.5 KB gzip. Figma: decision moved to its own section `16703:199814`. Next: the owner's call on which findings go to leadership; extend to the next homepage block.
 - **Props are data attributes in Milo** (owner decision; `docs/decisions/milo-props-as-data-attributes.md`). The spec-dictionary Milo renderer writes `data-<prop>` for the `s2` system only; S2A stays on classes and its output is unchanged. Treatments are `data-treatment`, the lockup's xl orientation is `data-orientation-xl`, the router card's state is `aria-selected`. Benchmark `acom/scripts/measure-prop-attributes.mjs`: no measurable style cost; bundle CSS +37 B gzip. All checks green (acom 47/47, specs 85/86 with the old token-map failure, blocks, trim, motion, atoms, storybook). Also fixed render headers that said `--system=s2`. Figma: panel "Why props are data attributes in Milo" `16703:199675` in the build-up board `16699:198372`. Files: acom/STATUS.md, WORKLOG 29, packages/spec-dictionary/STATUS.md.
 - **Build-up board** done earlier the same day: tree + seven contract sheets (section `16699:198372`).
 
@@ -459,8 +480,8 @@ write, keep the other session's entries, and add your own.
 - **Motion tokens renamed in code and Figma** to the Motion Design System's tiers, with Milo's values kept and the `--acom-` prefix (owner). **On a real Milo page:** `packages/dotcom/milo/` runs ours (`acom-router-marquee`) and Milo's own block through Milo's loader; `npm run measure:milo` holds ours to equal or better. Live lab numbers are in the contract.
 - **Live page checked.** adobe.com's hero is Milo's `router-marquee` on C2, six slides including a Cyber Monday promo.
 - **App icons.** Spectrum 2 ships no product icons; the cards keep S2A's `AppIcon` around Adobe's `B_app_*` brand icons.
-- **Tokens, Milo's complaint (December 1).** Checked Rares's points on MWPW-206973 against the repo and the main Figma file; all hold, and `content-inverse` is a real break in our own components. Nothing changed in Figma or the token source. Findings and the owner's decisions are in `packages/tokens/STATUS.md`; the review list is `docs/audits/component-token-tags-2026-12-01.md`. Router marquee: the Milo folder is trimmed and bundled (`packages/dotcom/STATUS.md`).
-- **Tokens 0.0.24 released (December 1).** The owner chose the smallest thing Milo asked for: `css/core/` is the 0.0.21 files plus two patches (tablet query 768, dark eyebrow 64); `css/dev` stays the full system with `content-inverse` fixed. On `main`, published, tarball checksum verified. Milo has not taken it yet: its script still pins 0.0.21 and reads `css/dev`, and its `s2a-tokens.css` tablet block is still 1024 (the update script matches breakpoints, it does not move them). The owner posts the reply to Rares himself. Detail in `packages/tokens/STATUS.md`.
+- **Tokens, Milo's complaint (December 1).** Checked the Milo engineer's points on MWPW-206973 against the repo and the main Figma file; all hold, and `content-inverse` is a real break in our own components. Nothing changed in Figma or the token source. Findings and the owner's decisions are in `packages/tokens/STATUS.md`; the review list is `docs/audits/component-token-tags-2026-12-01.md`. Router marquee: the Milo folder is trimmed and bundled (`packages/dotcom/STATUS.md`).
+- **Tokens 0.0.24 released (December 1).** The owner chose the smallest thing Milo asked for: `css/core/` is the 0.0.21 files plus two patches (tablet query 768, dark eyebrow 64); `css/dev` stays the full system with `content-inverse` fixed. On `main`, published, tarball checksum verified. Milo has not taken it yet: its script still pins 0.0.21 and reads `css/dev`, and its `s2a-tokens.css` tablet block is still 1024 (the update script matches breakpoints, it does not move them). The owner posts the reply to the Milo engineer himself. Detail in `packages/tokens/STATUS.md`.
 - **Figma, S2A / Foundations:** `content/inverse` restored, 190 variables tagged `COMPONENT TOKEN`. Library not published. The branch file "s2a x s2 x forge x milo" was cut before this and still has the old values and no tags; "update from main" in Figma would bring them in. Owner: keep working in that branch for now, never merge it back, move to a new file later.
 - **Human go or no-go on drift (December 1).** Drift entries in a block contract can carry a `decision` (question, decider, recommendation, status). `npm run decisions` in `packages/dotcom` checks them and writes `blocks/<slug>/<slug>.decisions.md`. Router marquee has 10 waiting: 5 for Chip, 3 for Will, 2 for the owner. Detail in `packages/dotcom/STATUS.md`.
 - **Mariah.** She asked on November 30 for a day to meet on the POC. The owner has a drafted reply offering Friday December 4 or early the next week, and naming the router marquee then the category router as the blocks. Whether it was sent is not known here.
@@ -470,8 +491,8 @@ write, keep the other session's entries, and add your own.
 ## Pick up here
 
 - **acom is built (2026-12-02).** `packages/dotcom` and `packages/spectrum2` are now `acom/` (read `acom/README.md`, then `acom/STATUS.md`). S2A is in maintenance in `packages/`. Contract ids for Spectrum 2 are `s2.<slug>`; tools still say `spectrum:<slug>`. The theming POC, toolkit-tokens and two unused plugins are in `archive/`. Board: "acom: where everything lives" `16683:11316` (first), and "Before" `16683:11028` (history). Nothing committed: git will see `packages/spectrum2` as deleted and `acom/` as new until it is staged together. Storybook was restarted on 6006.
-- **Rares on 0.0.24 (2026-12-02):** he reviewed `css/dev` (+166/−31), not `css/core` (0.0.21 + two lines). Reply drafted in chat, not sent; owner to confirm heading-1 tightening at 1280 with design, say what surface/page/content-on/section-default are for, and decide on legal type tokens for core. Agreed to per-release notes. Details: `packages/tokens/STATUS.md`.
-- **Derived acom contracts done (2026-12-02):** `acom/scripts/derive-contracts.mjs`, in `npm run build`; all 4 atoms and all 13 S2 contracts pass the golden schema after the `valueMap`→`values` fix in spec-dictionary (renders byte-identical). Figma "Before" map deleted. Router card and card row contracts done the same day (WORKLOG 28). Board for the build-up done: section `16699:198372` (tree + the seven contracts side by side). **Next in acom, waiting on the owner's yes:** a scorecard that runs constantly (nightly + PR): live Milo baseline vs our rebuild on lab LCP/CLS/INP/TBT, bytes, visual diff, axe, and the token-overhead claim Rares made (MWPW-206973; size so far: css/dev is +135 tokens, +4.6 KB gzip over css/core; runtime not yet measured). Milo itself has no perf budget, no visual regression and no lab vitals in CI; its field logging is LCP + CLS only. Then: re-derive product lockup on S2 tokens (it is still S2A's contract); owner to decide d-card-inline-padding.
+- **A Milo engineer on 0.0.24 (2026-12-02):** he reviewed `css/dev` (+166/−31), not `css/core` (0.0.21 + two lines). Reply drafted in chat, not sent; owner to confirm heading-1 tightening at 1280 with design, say what surface/page/content-on/section-default are for, and decide on legal type tokens for core. Agreed to per-release notes. Details: `packages/tokens/STATUS.md`.
+- **Derived acom contracts done (2026-12-02):** `acom/scripts/derive-contracts.mjs`, in `npm run build`; all 4 atoms and all 13 S2 contracts pass the golden schema after the `valueMap`→`values` fix in spec-dictionary (renders byte-identical). Figma "Before" map deleted. Router card and card row contracts done the same day (WORKLOG 28). Board for the build-up done: section `16699:198372` (tree + the seven contracts side by side). **Next in acom, waiting on the owner's yes:** a scorecard that runs constantly (nightly + PR): live Milo baseline vs our rebuild on lab LCP/CLS/INP/TBT, bytes, visual diff, axe, and the token-overhead claim the Milo engineer made (MWPW-206973; size so far: css/dev is +135 tokens, +4.6 KB gzip over css/core; runtime not yet measured). Milo itself has no perf budget, no visual regression and no lab vitals in CI; its field logging is LCP + CLS only. Then: re-derive product lockup on S2 tokens (it is still S2A's contract); owner to decide d-card-inline-padding.
 - **Pre-existing reds, not from the move:** specs:test token-map (S2A token `--s2a-play-pause-button-size`); gate SCHEMA_LOCK (S2A `button.spec.json` now rebuilt); S2A `milo-blocks/product-lockup` render stale after today's contract rebuild; Storybook production build stops on an `@property` rule in Spectrum's tokens.
 - **Then, if the owner still wants it:** the layout build-up, steps 2 to 4 (router card, card row with pause, marquee), each with its layout tokens in the contract and a board chapter.
 
@@ -493,7 +514,7 @@ write, keep the other session's entries, and add your own.
 - Not checked: the redesign's eyebrow is white at 64% in dark; ours is full white.
 - The fixture the accessibility, motion and Milo checks use still has placeholder copy and flat backgrounds. No pixel comparison against Figma yet.
 
-- **Tokens: 0.0.24 is released; what is left is on other people** (model: Fable 5.2). Rares needs to bump Milo's script (package name, checksum `a111bfa5…d68f` in `packages/tokens/STATUS.md`, folder `css/core`) and change Milo's tablet block to 768. If he objects to the folder, the fallback is a second tarball with the frozen files at `css/dev`. On sync, this branch's `2fdb8aa1` and `main`'s squashed release hold the same token files under different commits: take `main`'s side. Before publishing the Figma library, check for layers bound to `content/inverse` since September. Then freeze Foundations and start the new Figma file; the `COMPONENT TOKEN` tags are the list of what not to carry over. corp-jira needs the GlobalProtect tunnel connected.
+- **Tokens: 0.0.24 is released; what is left is on other people** (model: Fable 5.2). The Milo engineer needs to bump Milo's script (package name, checksum `a111bfa5…d68f` in `packages/tokens/STATUS.md`, folder `css/core`) and change Milo's tablet block to 768. If he objects to the folder, the fallback is a second tarball with the frozen files at `css/dev`. On sync, this branch's `2fdb8aa1` and `main`'s squashed release hold the same token files under different commits: take `main`'s side. Before publishing the Figma library, check for layers bound to `content/inverse` since September. Then freeze Foundations and start the new Figma file; the `COMPONENT TOKEN` tags are the list of what not to carry over. corp-jira needs the GlobalProtect tunnel connected.
 - **Router marquee decisions: take the sheet to Chip** (model: Fable 5.2). `packages/dotcom/blocks/router-marquee/router-marquee.decisions.md`. Record each answer on the drift entry in the contract (status, date, by) and rerun `npm run decisions`. Not built: a FigJam before-and-after for each diff on the POC board (`2692:4806`); measurements for the 1440, 1024 and 375 heroes (only 1920 is measured); the register of the 351 S2A bindings in the rebuild with their S2 match. Proposed, not approved and not done: swap `S2a_Icon_Chevron_Right` for `S2_Icon_UIChevron_Size300_N` inside ProductLockup — v2 (needs a version bump), and delete the eight hidden `[old]` layers in "Hero - S2 rebuild" (`16644:203381`). The second block after the marquee is the category router; which Milo block builds it is not confirmed.
 
 - **Router marquee, Figma rebuild done for controls and cards** (model: Fable 5.2). In "Home — Rebuild S2" the CTAs are S2 Button instances; pause, router cards and timer are wrappers from the new section "acom — S2 wrappers" (`16612:198389`). Owner decisions: S2's label size wins; wrap for now. Contract: `packages/dotcom/blocks/router-marquee/router-marquee.block.json` (25 drift items, 10 with a decision pending).

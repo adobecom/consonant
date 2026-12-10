@@ -102,6 +102,28 @@ button's CSS goes into the shared sheet, once.
 - **How these files would land in Milo itself is not decided.** Options are a folder in Milo, or a
   consumer's own `/blocks`. That is a call for Milo core.
 
+## Questions engineers ask
+
+**The built files say "Do not edit." What if one breaks at 2 a.m.?**
+Fix the live file. Then record the fix in the block's contract as an exception with an owner, so it
+goes back to the source and the next build keeps it. The steps are in
+[`docs/decisions/exceptions-and-hotfixes.md`](../../docs/decisions/exceptions-and-hotfixes.md).
+This is a proposal, and one piece is missing: today a rebuild replaces a hand edit without a warning.
+
+**Milo already has the C2 blocks. Is this starting over?**
+No. The homepage was rebuilt to prove the method works from end to end. Nothing here asks for the C2
+blocks to be redone. It can start at any point:
+
+1. Put contracts and drift checks on the blocks that exist. No block code changes.
+2. Keep their styles in line with Spectrum 2.
+3. Rebuild a block only when it is being redesigned anyway.
+
+**Won't this add weight to the page?**
+Not if every swap is a swap. When one of our blocks goes in, Milo's version of it stops loading on that page,
+and once no page uses the old one, its code comes out of Milo. Measured on the homepage with all six
+blocks ours: 108.3 KB of CSS against 107.9 KB with Milo's. A page with only some blocks swapped also
+carries the shared sheet (4.7 KB gzip), so swapping a whole page at a time is the goal.
+
 ## What has been measured
 
 - All six homepage blocks swapped into the live adobe.com homepage, 60 loads per width, phone and

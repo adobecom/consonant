@@ -81,6 +81,38 @@ Spectrum token it points at. On a page, load it after each atom's
 
 ## Now
 
+- **Merch card, two outputs from one contract (2026-12-10).** `contracts/acom/merch-card`
+  builds a plain Milo block, a Lit element and a stand-in for M@S's own `<merch-card>` file
+  (`src/blocks/merch-card/`, `lit/`, `mas/`). Evidence, build, overlays and the live swap are done;
+  detail in its `WORKLOG.md` (entries 7 to 11).
+  - Design overlay: all 16 pieces within 1 px at 375; every difference at the other widths is named.
+  - Live swap on the CC Pro plans page, lab, 60 loads per arm per device: cards priced and ready in
+    2,597 ms against 2,847 on a phone, 773 against 942 on desktop; LCP the same (it is not a card).
+    Script: `scorecard/merch-card-swap.mjs`; write-up in `scorecard/FINDINGS.md`.
+  - Open design calls: `d-mc-radius`, `d-mc-addon-price`, `cb-figma`.
+  - Not covered: INP, variants other than pro, quantity picker, modals, M@S's analytics events.
+  - Board: overlays in the Plans section, frame 17089:218451. No speed card there yet.
+- **Found: the shared sheet changes other pages (C2-40, P1).** `acom-shared.css` carries the
+  homepage's panel rules, which add 80 px above the plans page's tabs. The merch card's stand-in
+  file leaves them out; the sheet itself is not fixed.
+- **Built files and hotfixes (2026-12-10, proposed by the owner).** Ship the fix, record the exception
+  in the contract, lock it, open a ticket for its owner, put the answer back in the contract; ADRs and
+  contracts point at each other. `docs/decisions/exceptions-and-hotfixes.md`. Missing today: a rebuild
+  overwrites a hand edit without a warning (C2-44), and the automatic tickets (C2-43).
+- **The homepage is a proof, not a restart (2026-12-10, owner).** Contracts and drift checks can start
+  on existing blocks; styles next; a block is rebuilt only when it is being redesigned anyway. What
+  goes in replaces what comes out. Reason: engineers asked what "build" means and whether the C2 work
+  would be redone. In `docs/build-a-block.md`, "Questions engineers ask", and on the board in
+  "Start here", card 17129:6596 (no link until the doc is pushed).
+- **How to present it (2026-12-10, owner).** For engineers, lead with drift and keep size and speed as
+  backup.
+
+- **Hero and MAS, set straight (2026-12-09):** the hero has read MAS fields since 2026-12-03; a stale
+  comment in `scorecard/live-swap.mjs` said otherwise and is fixed. The 60-load six-block run still
+  uses pre-resolved hero text with the promo left out; as authored is 15 loads, hero only. Open:
+  one as-authored run with all six blocks at 60 loads; the Korea free-trial rule; the MEP preview
+  clone event; analytics attributes not audited across the six blocks.
+
 - **Material for Milo engineers (2026-12-09):** five videos on the board with transcripts in
   `docs/videos/` (one page each, and `all.md`); the board's "Start here" opens with the goal in
   four pictures: one shared system, and contracts so drift can be measured. The contract's
@@ -377,7 +409,7 @@ Spectrum token it points at. On a page, load it after each atom's
   `.github/workflows/acom-scorecard.yml`, nightly + PRs, not pushed). Our router marquee against
   Milo's own, same harness: performance (main-thread total, style + layout, LCP, CLS, blocking,
   interaction, bytes), axe, pixel parity, the existing checks as gates, and a separate
-  current-Milo section testing Rares's token claim with Milo's own sync script run unmodified.
+  current-Milo section testing a Milo engineer's token claim with Milo's own sync script run unmodified.
   History in `scorecard/history.jsonl`. What it found and fixed: the reset button sat inside the
   tablist (axe critical at phone width); now `.acom-rm-tabs` holds only the tabs, 0.000% pixel
   change. What it found and kept: the label's `1cap` trim costs style time, but a fixed margin
