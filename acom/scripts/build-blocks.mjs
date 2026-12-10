@@ -203,7 +203,7 @@ export function build() {
     for (const k of ['js', 'css']) { const n = gz(milo[`${name}.${k}`]); const max = budget[`${k}-gzip-bytes`]?.max; if (max != null && n > max) (k === 'js' ? refused : warnings).push(`the ${k.toUpperCase()} a Milo page loads (${name}.${k}, atoms included) is ${n} B gzip, over the budget of ${max}`); }
     const miloSize = { 'js-gzip-bytes': gz(milo[`${name}.js`]), 'css-gzip-bytes': gz(milo[`${name}.css`]), 'css-gzip-bytes-one-file': gz(trimmed.css), 'css-gzip-bytes-untrimmed': gz(fullCss), requests: 2, trimmed: trimmed.dropped };
     results.push({
-      slug, carriesShared: !!contract.milo?.['carries-shared-sheet'], refused, warnings, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
+      slug, page: contract.milo?.page ?? 'home', carriesShared: !!contract.milo?.['carries-shared-sheet'], refused, warnings, milo, miloFull: fullCss, miloOneFile: trimmed.css, sharedCss, miloName: name, files: { [`${slug}.js`]: outJs, [`${slug}.css`]: outCss, [`${slug}.tokens.css`]: tokensCss },
       report: { slug, atoms, milo: { name, ...miloSize }, size, budget: Object.fromEntries(Object.keys(size).map((k) => [k, budget[k]?.max ?? null])), withAtoms: { 'js-gzip-bytes': size['js-gzip-bytes'] + atomJs, 'css-gzip-bytes': size['css-gzip-bytes'] + atomCss + gz(tokensCss) }, unmeasured: Object.entries(budget).filter(([, b]) => b.max == null).map(([k]) => k), 'own-pieces-without-proof': unproven(contract.pieces), refused },
     });
   }
@@ -221,6 +221,38 @@ const topRules = (css) => {
   }
   return out;
 };
+
+/**
+ * What belongs in the shared sheet (owner, 2026-12-10, after the merch card added 415 B to every
+ * page). Blocks are grouped by the page they live on (the contract's milo.page, default "home").
+ * A rule or :root custom property stays shared when the page that carries the sheet (the hero's)
+ * uses it, or blocks on two or more pages do; one other page's alone moves into its blocks' own
+ * files. So the homepage loads what it did, and a plans page's card adds nothing to it.
+ * parts: [{ slug, page, css }] (slug null for the page pieces, always shared); home: the carrier's page.
+ */
+export function splitShared(parts, home = 'home') {
+  const read = (css) => {
+    const rules = [], props = [];
+    for (const r of topRules(css)) {
+      if (/^:root\s*\{/.test(r)) for (const m of r.slice(r.indexOf('{') + 1, -1).matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);?/g)) props.push([m[1], m[2].trim()]);
+      else rules.push(r);
+    }
+    return { rules, props };
+  };
+  const seen = parts.map((p) => ({ ...p, ...read(p.css) }));
+  const users = new Map();
+  const count = (key, page) => { if (!users.has(key)) users.set(key, new Set()); users.get(key).add(page); };
+  for (const p of seen) { const page = p.slug == null ? home : (p.page ?? home); p.rules.forEach((r) => count(`r:${r}`, page)); p.props.forEach(([n]) => count(`p:${n}`, page)); }
+  const sharedKey = (key, slug) => slug == null || users.get(key).has(home) || users.get(key).size > 1;
+  return {
+    parts: seen.map((p) => {
+      const keepR = p.rules.filter((r) => sharedKey(`r:${r}`, p.slug)), ownR = p.rules.filter((r) => !sharedKey(`r:${r}`, p.slug));
+      const keepP = p.props.filter(([n]) => sharedKey(`p:${n}`, p.slug)), ownP = p.props.filter(([n]) => !sharedKey(`p:${n}`, p.slug));
+      const root = (ps) => (ps.length ? `:root {\n${ps.map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n` : '');
+      return { slug: p.slug, shared: `${root(keepP)}${keepR.join('\n')}`, own: `${root(ownP)}${ownR.join('\n')}`.trim() };
+    }),
+  };
+}
 
 /**
  * The one shared sheet: every block's shared part, each rule once. Top-level :root blocks merge into
@@ -274,9 +306,28 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pageDir = join(PKG, 'src/page');
   const pageCss = existsSync(pageDir) ? readdirSync(pageDir).filter((f) => f.endsWith('.css')).sort().map((f) => readFileSync(join(pageDir, f), 'utf8')).join('\n') : '';
   const pagePart = pageCss ? trim([{ css: readFileSync(join(PKG, 'milo/tokens.css'), 'utf8'), keep: () => false }, { css: pageCss, keep: () => true }], { roots: [...pageCss.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]) }).css : '';
-  const shared = sharedSheet([...(pagePart ? [pagePart] : []), ...built.map((r) => r.sharedCss)]);
+  // What only another page's blocks use moves into its one block's file, before the
+  // block's own rules (so the block still overrides it, as it did across the two files).
+  const carrierPage = built.find((b) => b.carriesShared)?.page ?? 'home';
+  const split = splitShared([...(pagePart ? [{ slug: null, css: pagePart }] : []), ...[...built].sort((a, b) => (a.page === carrierPage ? 0 : 1) - (b.page === carrierPage ? 0 : 1)).map((r) => ({ slug: r.slug, page: r.page, css: r.sharedCss }))], carrierPage);
+  // The carrier page's blocks are read first, so the sheet keeps their rules in the order it always had:
+  // a rule read earlier from another page's block could otherwise move ahead of one it must follow.
+  for (const part of split.parts) {
+    const r = built.find((b) => b.slug === part.slug);
+    if (!r || !part.own) continue;
+    const file = join(PKG, 'milo/blocks', r.miloName, `${r.miloName}.css`);
+    const text = readFileSync(file, 'utf8').replace(/^(\/\*[\s\S]*?\*\/\n)/, `$1/* Shared parts only ${r.slug} uses (not in acom-shared.css): */\n${part.own}\n/* ${r.slug}'s own: */\n`);
+    writeFileSync(file, text);
+    r.milo[`${r.miloName}.css`] = text;
+    console.log(`  ${r.miloName}.css takes ${gz(part.own)} B gzip of shared parts only it uses: ${gz(text)} B gzip in all`);
+  }
+  const shared = sharedSheet(split.parts.map((p) => p.shared));
   for (const m of shared.refused) { bad++; console.log(`  REFUSED shared sheet: ${m}`); }
-  for (const r of built) for (const x of repeats({ shared: shared.css, block: r.milo[`${r.miloName}.css`] })) { bad++; console.log(`  REFUSED ${r.slug}: ${x.name} is defined in both the shared sheet and the block`); }
+  // Tokens (:root definitions) may live in one file only. A component's own variable set per state
+  // on its element (--s2a-button-bc on each button look) is not a token: once the looks only one
+  // block uses moved into its file (splitShared), it is set in both files, by design.
+  const rootOnly = (css) => topRules(css).filter((r) => /^:root\s*\{/.test(r)).join('\n');
+  for (const r of built) for (const x of repeats({ shared: rootOnly(shared.css), block: rootOnly(r.milo[`${r.miloName}.css`]) })) { bad++; console.log(`  REFUSED ${r.slug}: ${x.name} is defined in both the shared sheet and the block`); }
   mkdirSync(join(PKG, 'milo/styles'), { recursive: true });
   const marked = shared.css.replace(/^(\/\*[\s\S]*?\*\/\n)/, '$1:root { --acom-shared: 1; }\n');
   writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), marked);

@@ -410,6 +410,30 @@
       "tier": "semantic"
     },
     {
+      "name": "type-body-sm-family",
+      "ref": "default-font-family",
+      "reason": "Family of the design's text style s2a/typography/body-sm, 14/18 regular (Plans — A.com, December 2026 Updates, Merch Cards; read into contracts/acom/merch-card/merch-card.figma.evidence.json). Spectrum's default-font-family matches it. Added 2026-12-10 for the merch card.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-body-sm-size",
+      "ref": "font-size-100",
+      "reason": "Size of the design's text style s2a/typography/body-sm, 14/18 regular (Plans — A.com, December 2026 Updates, Merch Cards; read into contracts/acom/merch-card/merch-card.figma.evidence.json). Spectrum's font-size-100 matches it. Added 2026-12-10 for the merch card.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-body-sm-line",
+      "ref": "line-height-font-size-100",
+      "reason": "Line of the design's text style s2a/typography/body-sm, 14/18 regular (Plans — A.com, December 2026 Updates, Merch Cards; read into contracts/acom/merch-card/merch-card.figma.evidence.json). Spectrum's line-height-font-size-100 matches it. Added 2026-12-10 for the merch card.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-body-sm-weight",
+      "ref": "regular-font-weight",
+      "reason": "Weight of the design's text style s2a/typography/body-sm, 14/18 regular (Plans — A.com, December 2026 Updates, Merch Cards; read into contracts/acom/merch-card/merch-card.figma.evidence.json). Spectrum's regular-font-weight matches it. Added 2026-12-10 for the merch card.",
+      "tier": "semantic"
+    },
+    {
       "name": "type-heading-2-tracking",
       "value": "-1.68px",
       "reason": "Letter spacing of the final design's text style s2a/typography/heading-2 (Home — A.com, Home — Final; read into contracts/acom/typography/typography.figma.evidence.json): -1.68px (-3% of 56). Spectrum's headings set none.",

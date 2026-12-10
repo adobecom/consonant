@@ -80,6 +80,16 @@
         "weight": "type-title-2-weight",
         "tracking": "type-title-2-tracking"
       }
+    },
+    "body-sm": {
+      "figmaStyle": "s2a/typography/body-sm",
+      "use": "Small text on the merch card: its description, the secure-transaction line, the feature lists. 14/18 regular. Added 2026-12-10 (merch card); its tokens are written at build.",
+      "tokens": {
+        "family": "type-body-sm-family",
+        "size": "type-body-sm-size",
+        "line": "type-body-sm-line",
+        "weight": "type-body-sm-weight"
+      }
     }
   },
   "drift": [

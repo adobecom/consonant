@@ -2,7 +2,7 @@
 // many times with ours in its place, interleaved, everything else identical. Answers "does our
 // hero help or hurt the real page", which the test page can't.
 //
-//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,ours-two,milo+hint,ours+hint] [--check] [--hero-only]
+//   node scorecard/live-swap.mjs [--loads=20] [--only=phone|desktop] [--arms=milo,ours,ours-two,milo+hint,ours+hint] [--check] [--hero-only] [--as-authored] [--background]
 //   Arms: milo (all Milo), ours (hero, category router, What's New and the rich-content headings ours),
 //   ours-norc (the same without our rich-content), ours-two (hero and category router ours, What's New Milo's),
 //   ours-nosp (ours without Social Proof: carousel-c2 stays Milo's), ours-nonews (ours without News),
@@ -508,7 +508,15 @@ function compare(x, y) {
 const pct = (xs, p) => { const s = xs.filter((x) => x != null).sort((a, b) => a - b); if (!s.length) return null; return s[Math.min(s.length - 1, Math.ceil(p * s.length) - 1)]; };
 // Run only when called directly; scorecard/ledger.mjs imports the pieces above.
 if (import.meta.url === `file://${process.argv[1]}`) {
-const browser = await chromium.launch({ headless: false, channel: 'chrome' });
+// --background: the window opens off screen so the owner can keep working (2026-12-09). Chrome
+// slows painting and timers in windows it thinks are hidden, which would skew every timing, so
+// those slowdowns are turned off. Still headed: adobe.com refuses headless browsers.
+const BACKGROUND = process.argv.includes('--background');
+const browser = await chromium.launch({
+  headless: false,
+  channel: 'chrome',
+  args: BACKGROUND ? ['--window-position=-2400,-2400', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] : [],
+});
 const content = await resolveContent(browser);
 writeFileSync(join(OUT, 'hero-content.html'), content.html);
 console.log('hero media:', content.heroIds.join(', '), '| hint:', JSON.stringify(content.hintUrls));

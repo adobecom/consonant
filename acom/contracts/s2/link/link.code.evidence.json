@@ -1,0 +1,291 @@
+{
+  "$schema": "s2a-code-evidence/1",
+  "extractedAt": "2026-12-10T17:46:57.355Z",
+  "extractor": {
+    "script": "packages/components/scripts/code-evidence.mjs",
+    "version": "1"
+  },
+  "component": {
+    "slug": "link",
+    "name": "link",
+    "cssClass": "swc-Link",
+    "importPath": "acom/contracts/s2/link/link.js",
+    "exports": [],
+    "render": null,
+    "otherRenders": [],
+    "spec": null
+  },
+  "sources": {
+    "acom/contracts/s2/link/link.css": "sha256:f26621c056f8b655e46a3ca068e0082ceaa870618a7f37166ffbe857fc76c059"
+  },
+  "props": [],
+  "attributes": {},
+  "parts": {
+    "template": [],
+    "stylesheet": [
+      "swc-Link",
+      "swc-Link--quiet",
+      "swc-Link--secondary",
+      "swc-Link--standalone",
+      "swc-Link--staticBlack",
+      "swc-Link--staticWhite"
+    ],
+    "runtime": [],
+    "own": []
+  },
+  "aria": {
+    "roles": [],
+    "attributes": [],
+    "tags": []
+  },
+  "imports": [],
+  "tokens": {
+    "references": {},
+    "custom": [
+      "--swc-link-focus-indicator-color",
+      "--swc-link-text-color-default",
+      "--swc-link-text-color-down",
+      "--swc-link-text-color-focus",
+      "--swc-link-text-color-hover"
+    ],
+    "raw": []
+  },
+  "stylesheet": {
+    "rules": [
+      {
+        "selector": ".swc-Link",
+        "declarations": [
+          {
+            "prop": "inline-size",
+            "value": "-moz-fit-content"
+          },
+          {
+            "prop": "inline-size",
+            "value": "fit-content"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--swc-sans-font-family-stack)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--swc-font-size-100)"
+          },
+          {
+            "prop": "font-style",
+            "value": "normal"
+          },
+          {
+            "prop": "font-weight",
+            "value": "400"
+          },
+          {
+            "prop": "line-height",
+            "value": "1.30"
+          },
+          {
+            "prop": "color",
+            "value": "var(--swc-link-text-color-default, var(--swc-accent-color-900))"
+          },
+          {
+            "prop": "-webkit-text-decoration",
+            "value": "underline"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "underline"
+          },
+          {
+            "prop": "text-decoration-thickness",
+            "value": "1px"
+          },
+          {
+            "prop": "text-underline-offset",
+            "value": "1px"
+          },
+          {
+            "prop": "transition",
+            "value": "color 130ms ease-in-out"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link:hover",
+        "nestedIn": ".swc-Link",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-link-text-color-hover, var(--swc-accent-color-1000))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link:active",
+        "nestedIn": ".swc-Link",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-link-text-color-down, var(--swc-accent-color-1000))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link:focus-visible",
+        "nestedIn": ".swc-Link",
+        "declarations": [
+          {
+            "prop": "color",
+            "value": "var(--swc-link-text-color-focus, var(--swc-accent-color-1000))"
+          },
+          {
+            "prop": "border-radius",
+            "value": "4px"
+          },
+          {
+            "prop": "outline",
+            "value": "2px solid var(--swc-link-focus-indicator-color, var(--swc-blue-800))"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "2px"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link:lang(ja), .swc-Link:lang(zh), .swc-Link:lang(ko)",
+        "nestedIn": ".swc-Link",
+        "declarations": [
+          {
+            "prop": "line-height",
+            "value": "1.50"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--standalone",
+        "declarations": [
+          {
+            "prop": "font-weight",
+            "value": "500"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--secondary",
+        "declarations": [
+          {
+            "prop": "--swc-link-text-color-default",
+            "value": "var(--swc-gray-800)"
+          },
+          {
+            "prop": "--swc-link-text-color-hover",
+            "value": "var(--swc-gray-900)"
+          },
+          {
+            "prop": "--swc-link-text-color-down",
+            "value": "var(--swc-gray-900)"
+          },
+          {
+            "prop": "--swc-link-text-color-focus",
+            "value": "var(--swc-gray-900)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--staticWhite",
+        "declarations": [
+          {
+            "prop": "--swc-link-text-color-default",
+            "value": "var(--swc-transparent-static-white-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-hover",
+            "value": "var(--swc-transparent-static-white-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-down",
+            "value": "var(--swc-transparent-static-white-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-focus",
+            "value": "var(--swc-transparent-static-white-1000)"
+          },
+          {
+            "prop": "--swc-link-focus-indicator-color",
+            "value": "var(--swc-transparent-static-white-1000)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--staticBlack",
+        "declarations": [
+          {
+            "prop": "--swc-link-text-color-default",
+            "value": "var(--swc-transparent-static-black-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-hover",
+            "value": "var(--swc-transparent-static-black-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-down",
+            "value": "var(--swc-transparent-static-black-1000)"
+          },
+          {
+            "prop": "--swc-link-text-color-focus",
+            "value": "var(--swc-transparent-static-black-1000)"
+          },
+          {
+            "prop": "--swc-link-focus-indicator-color",
+            "value": "var(--swc-transparent-static-black-1000)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--quiet.swc-Link--standalone",
+        "declarations": [
+          {
+            "prop": "-webkit-text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Link--quiet.swc-Link--standalone:hover",
+        "declarations": [
+          {
+            "prop": "-webkit-text-decoration",
+            "value": "underline"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "underline"
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    ":active",
+    ":focus",
+    ":hover"
+  ],
+  "queries": [],
+  "counts": {
+    "props": 0,
+    "attributes": 0,
+    "parts": 0,
+    "tokenReferences": 0,
+    "tokenReferencesWithoutFallback": 0,
+    "raw": 0,
+    "stories": 0,
+    "storiesWithErrors": 0
+  },
+  "provenance": {
+    "hash": "sha256:284fbfc2ace45324dc5852e945eeaf1c167c8e3d0fbd70fc686f439aabafdb51"
+  }
+}

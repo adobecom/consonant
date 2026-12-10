@@ -1,0 +1,54 @@
+{
+  "$comment": "Molecule contract (defs) for the price group, a part of the merch card. Judgment only. Written by the merch card teardown, 2026-12-10.",
+  "id": "acom.price-group",
+  "tier": "molecule",
+  "name": "Price group",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-10, not yet reviewed",
+  "description": "A plan's price: the regular price struck through when there is a promo, the price, and the plan-type and tax line under it. The text comes from M@S's commerce code (inline-price), which fills it after the card draws; this contract owns the layout and type only. Every M@S card variant shows a price, so both outputs (Milo and Lit) share this one.",
+  "composition": [
+    {
+      "name": "strikethrough price",
+      "treatment": "internal",
+      "role": "body-sm",
+      "note": "promo only; 64% black, struck through"
+    },
+    {
+      "name": "price",
+      "treatment": "internal",
+      "why": "M@S commerce text; Display family, black weight, S2 font-size-300 (merch-card decision d-mc-price: no text style in the design, flagged)"
+    },
+    {
+      "name": "legal line",
+      "treatment": "internal",
+      "why": "M@S's plan-type and tax line ('Annual, billed monthly'); the design's local 'Legal' component, not a library part"
+    }
+  ],
+  "usedBy": [
+    "acom.merch-card"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-10",
+    "against": "Spectrum 2 components (@adobe/spectrum-wc) and design data",
+    "verdict": "ours",
+    "why": [
+      "Spectrum 2 has no price or currency component."
+    ],
+    "kept": "S2 type and color tokens"
+  },
+  "code": {
+    "css": "src/blocks/merch-card/merch-card.css",
+    "js": "src/blocks/merch-card/merch-card.js",
+    "pending": true
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "Not focusable: text only.",
+    "notes": "The strikethrough price is announced with words, not only struck through (WCAG 1.4.1): a visually hidden 'Regular price' before it. The 64% black text passes 4.5:1 on white (check at build). The price updates when commerce fills it; it is not a live region, since it fills before anyone reads it."
+  },
+  "planned": {
+    "by": "teardown 2026-12-10",
+    "stage": "build"
+  }
+}

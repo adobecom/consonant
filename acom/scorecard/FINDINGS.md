@@ -5,6 +5,31 @@ the full results are in `history.jsonl`. The Figma panel shows the newest sectio
 item as a full sentence a reader can take on its own. Keep it factual: what was measured, what
 changed, what is still open.
 
+## 2026-12-10 · Merch card on the plans page: cards ready 250 ms sooner on a phone, same LCP
+
+`node scorecard/merch-card-swap.mjs --loads=60`. The live CC Pro plans page, 60 loads per arm per
+device, arms alternating, fresh profile each load, phone at 4x slower CPU and a 4 Mbps / 150 ms
+connection. One file swapped: M@S's `/mas/libs/merch-card.js` (on Lit) against our drop-in
+(`src/blocks/merch-card/mas/merch-card.mas.js`, no Lit of its own). M@S's collection, commerce.js,
+prices and fragments are the page's own in both arms. Lab numbers, not field.
+
+- Cards ready (the first card's price written): phone 2,847 ms with M@S's card, 2,597 with ours
+  (middle half 2,836–2,872 against 2,592–2,610); desktop 942 against 773 (880–1,009 against 725–844).
+- LCP is the same in both (phone 1,868 vs 1,864 ms, desktop 562 vs 560). The largest element is the
+  page's heading or its subtitle, not a card, so the card can't move it. Both are under the Core Web Vitals line, 2.5 s.
+- Layout shift: 0 on phones in both arms; desktop 0.010 vs 0.012 (the page's own header, not the cards).
+  The Core Web Vitals line is 0.1.
+- Main-thread blocking before cards are ready: the same (40 ms phone, 0 desktop).
+- The card file: M@S's is 489 KB raw, 71 KB over the wire; ours is 45 KB raw, 7.6 KB with brotli.
+  The swap served ours uncompressed (45 KB), so its timings are conservative. Lit still loads in
+  both arms, because M@S's collection and sidenav import it.
+- Found on the way: our shared sheet restyles other pages' sections. It carries the homepage's
+  panel rules on Milo's `rounded-corners-top/-bottom` section styles, which the plans page also
+  uses: 80 px of padding above its tabs and 0.07 of layout shift. The card's file leaves them out;
+  the fix is backlog C2-40.
+- Not covered yet: INP (no taps timed), other card variants, the quantity selector, modals and
+  M@S's analytics events. The drop-in draws the pro variant only.
+
 ## 2026-12-09 · Whole-page CSS with all six blocks ours: 0.4 KB more than Milo's, of 108 KB
 
 `node scorecard/ledger.mjs`, which now swaps News and Products too (all six blocks and
@@ -584,3 +609,22 @@ adobe.com as Milo's, as one file.
 ### Current Milo (MWPW-206973)
 - Shipping css/dev instead of css/core through Milo's own sync changes no pixels at phone, tablet
   or desktop width, keeps the same largest paint, and adds 1.5 KB gzip.
+
+## All six blocks, as authored, 60 loads (2026-12-09)
+
+`live-swap.mjs --as-authored --arms=milo,ours --loads=60 --background`: the live homepage exactly as
+authored (merchandising fields resolved live, the promo row taken), all six of our blocks against
+Milo's own, 60 loads per arm per width, arms interleaved. Run with the window off screen
+(`--background`, Chrome's hidden-window slowdowns turned off) while the machine was in use.
+Every load drew; no page errors; no merchandising link left unresolved in the check pass.
+
+| Width | Hero shown | LCP | Blocking time |
+|---|---|---|---|
+| Phone | −6 ms, range −34 to +23, p 0.71: no difference | −8 ms, range −40 to +18: no difference | −14 ms, range −24 to −8: ours less |
+| Desktop | −37 ms, range −73 to −1, p 0.10 | −46 ms, range −84 to −10, p 0.03 | 0: no difference |
+
+- Claim, unchanged: **no measurable speed cost**, now with the page as authored and all six blocks.
+- Desktop came out ahead for ours in this run. Earlier runs' "sooner" readings did not repeat
+  (2026-12-03), and this one ran while the machine was in use, so it is not claimed.
+- Summary: `generated/scorecard/live-swap/summary-as-authored-six-2026-12-09.json`.
+  `summary.json` is put back to the pre-resolved run of 2026-12-09 (the dashboard's reference).

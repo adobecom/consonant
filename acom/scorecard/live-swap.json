@@ -1,35 +1,35 @@
 {
-  "at": "2026-12-09T04:23:23.669Z",
+  "at": "2026-12-09T21:29:05.585Z",
   "loads": 60,
   "url": "https://www.adobe.com/",
-  "asAuthored": false,
+  "asAuthored": true,
   "viewports": {
     "phone": {
       "milo": {
         "n": 60,
         "heroOnScreen": {
-          "p50": 956.4,
-          "p75": 1069.5
+          "p50": 751.1,
+          "p75": 812.6
         },
         "lcp": {
-          "p50": 980,
-          "p75": 1096
+          "p50": 792,
+          "p75": 856
         },
         "cls": {
           "p50": 0,
           "p75": 0
         },
         "fcp": {
-          "p50": 744,
-          "p75": 872
+          "p50": 792,
+          "p75": 856
         },
         "tbt": {
-          "p50": 372,
-          "p75": 381
+          "p50": 377,
+          "p75": 394
         },
         "blockReady": {
-          "p50": 662.8,
-          "p75": 789
+          "p50": 694.5,
+          "p75": 760
         },
         "errors": {
           "p50": 0,
@@ -40,60 +40,28 @@
       "ours": {
         "n": 60,
         "heroOnScreen": {
-          "p50": 918.2,
-          "p75": 1011
+          "p50": 746.9,
+          "p75": 789.7
         },
         "lcp": {
-          "p50": 936,
-          "p75": 1032
+          "p50": 784,
+          "p75": 824
         },
         "cls": {
           "p50": 0,
           "p75": 0
         },
         "fcp": {
-          "p50": 752,
-          "p75": 816
+          "p50": 784,
+          "p75": 824
         },
         "tbt": {
-          "p50": 366,
-          "p75": 377
+          "p50": 362,
+          "p75": 371
         },
         "blockReady": {
-          "p50": 676.3,
-          "p75": 733.1
-        },
-        "errors": {
-          "p50": 0,
-          "p75": 0
-        },
-        "lcpElement": "IMG"
-      },
-      "ours-nopc": {
-        "n": 60,
-        "heroOnScreen": {
-          "p50": 948.3,
-          "p75": 1056.7
-        },
-        "lcp": {
-          "p50": 964,
-          "p75": 1076
-        },
-        "cls": {
-          "p50": 0,
-          "p75": 0
-        },
-        "fcp": {
-          "p50": 764,
-          "p75": 884
-        },
-        "tbt": {
-          "p50": 367,
-          "p75": 375
-        },
-        "blockReady": {
-          "p50": 684.3,
-          "p75": 812.8
+          "p50": 678,
+          "p75": 727.1
         },
         "errors": {
           "p50": 0,
@@ -104,93 +72,33 @@
       "compare": {
         "ours vs milo": {
           "metric": "heroOnScreen",
-          "medianDiff": -35,
+          "medianDiff": -6,
           "ci95": [
-            -91,
-            60
+            -34,
+            23
           ],
-          "p": 0.567,
+          "p": 0.713,
           "real": false
         },
         "ours vs milo lcp": {
           "metric": "lcp",
-          "medianDiff": -40,
+          "medianDiff": -8,
           "ci95": [
-            -98,
-            54
+            -40,
+            18
           ],
-          "p": 0.492,
+          "p": 0.47,
           "real": false
         },
         "ours vs milo tbt": {
           "metric": "tbt",
-          "medianDiff": -6,
-          "ci95": [
-            -10,
-            3
-          ],
-          "p": 0.335,
-          "real": false
-        },
-        "ours vs ours-nopc": {
-          "metric": "heroOnScreen",
-          "medianDiff": -30,
-          "ci95": [
-            -107,
-            35
-          ],
-          "p": 0.326,
-          "real": false
-        },
-        "ours vs ours-nopc lcp": {
-          "metric": "lcp",
-          "medianDiff": -26,
-          "ci95": [
-            -112,
-            34
-          ],
-          "p": 0.31,
-          "real": false
-        },
-        "ours vs ours-nopc tbt": {
-          "metric": "tbt",
-          "medianDiff": -1,
-          "ci95": [
-            -5,
-            6
-          ],
-          "p": 0.582,
-          "real": false
-        },
-        "ours-nopc vs milo": {
-          "metric": "heroOnScreen",
-          "medianDiff": -5,
-          "ci95": [
-            -76,
-            90
-          ],
-          "p": 0.743,
-          "real": false
-        },
-        "ours-nopc vs milo lcp": {
-          "metric": "lcp",
           "medianDiff": -14,
           "ci95": [
-            -82,
-            90
+            -24,
+            -8
           ],
-          "p": 0.799,
-          "real": false
-        },
-        "ours-nopc vs milo tbt": {
-          "metric": "tbt",
-          "medianDiff": -5,
-          "ci95": [
-            -10,
-            3
-          ],
-          "p": 0.129,
-          "real": false
+          "p": 0,
+          "real": true
         }
       }
     },
@@ -198,28 +106,28 @@
       "milo": {
         "n": 60,
         "heroOnScreen": {
-          "p50": 570.2,
-          "p75": 630.8
+          "p50": 548.1,
+          "p75": 600
         },
         "lcp": {
-          "p50": 608,
-          "p75": 664
+          "p50": 588,
+          "p75": 640
         },
         "cls": {
-          "p50": 0,
-          "p75": 0
+          "p50": 0.001,
+          "p75": 0.001
         },
         "fcp": {
-          "p50": 608,
-          "p75": 664
+          "p50": 588,
+          "p75": 640
         },
         "tbt": {
-          "p50": 36,
-          "p75": 38
+          "p50": 34,
+          "p75": 35
         },
         "blockReady": {
-          "p50": 552.1,
-          "p75": 609.2
+          "p50": 530.6,
+          "p75": 581.5
         },
         "errors": {
           "p50": 0,
@@ -230,60 +138,28 @@
       "ours": {
         "n": 60,
         "heroOnScreen": {
-          "p50": 549.2,
-          "p75": 617
+          "p50": 511.4,
+          "p75": 566.8
         },
         "lcp": {
-          "p50": 580,
-          "p75": 644
+          "p50": 540,
+          "p75": 600
         },
         "cls": {
           "p50": 0,
           "p75": 0
         },
         "fcp": {
-          "p50": 580,
-          "p75": 644
+          "p50": 540,
+          "p75": 600
         },
         "tbt": {
-          "p50": 35,
-          "p75": 37
+          "p50": 34,
+          "p75": 36
         },
         "blockReady": {
-          "p50": 529.2,
-          "p75": 593.1
-        },
-        "errors": {
-          "p50": 0,
-          "p75": 0
-        },
-        "lcpElement": "VIDEO"
-      },
-      "ours-nopc": {
-        "n": 60,
-        "heroOnScreen": {
-          "p50": 554.6,
-          "p75": 653.4
-        },
-        "lcp": {
-          "p50": 588,
-          "p75": 684
-        },
-        "cls": {
-          "p50": 0,
-          "p75": 0
-        },
-        "fcp": {
-          "p50": 588,
-          "p75": 684
-        },
-        "tbt": {
-          "p50": 36,
-          "p75": 37
-        },
-        "blockReady": {
-          "p50": 537.6,
-          "p75": 632.6
+          "p50": 490.4,
+          "p75": 545.7
         },
         "errors": {
           "p50": 0,
@@ -294,92 +170,32 @@
       "compare": {
         "ours vs milo": {
           "metric": "heroOnScreen",
-          "medianDiff": -22,
+          "medianDiff": -37,
           "ci95": [
-            -43,
-            11
+            -73,
+            -1
           ],
-          "p": 0.367,
-          "real": false
+          "p": 0.095,
+          "real": true
         },
         "ours vs milo lcp": {
           "metric": "lcp",
-          "medianDiff": -28,
+          "medianDiff": -46,
           "ci95": [
-            -52,
-            4
+            -84,
+            -10
           ],
-          "p": 0.191,
-          "real": false
+          "p": 0.026,
+          "real": true
         },
         "ours vs milo tbt": {
           "metric": "tbt",
-          "medianDiff": -1,
-          "ci95": [
-            -1,
-            0
-          ],
-          "p": 0.135,
-          "real": false
-        },
-        "ours vs ours-nopc": {
-          "metric": "heroOnScreen",
-          "medianDiff": -7,
-          "ci95": [
-            -38,
-            33
-          ],
-          "p": 0.904,
-          "real": false
-        },
-        "ours vs ours-nopc lcp": {
-          "metric": "lcp",
-          "medianDiff": -10,
-          "ci95": [
-            -40,
-            32
-          ],
-          "p": 0.9,
-          "real": false
-        },
-        "ours vs ours-nopc tbt": {
-          "metric": "tbt",
-          "medianDiff": -1,
-          "ci95": [
-            -1,
-            0
-          ],
-          "p": 0.207,
-          "real": false
-        },
-        "ours-nopc vs milo": {
-          "metric": "heroOnScreen",
-          "medianDiff": -15,
-          "ci95": [
-            -52,
-            22
-          ],
-          "p": 0.611,
-          "real": false
-        },
-        "ours-nopc vs milo lcp": {
-          "metric": "lcp",
-          "medianDiff": -18,
-          "ci95": [
-            -60,
-            16
-          ],
-          "p": 0.367,
-          "real": false
-        },
-        "ours-nopc vs milo tbt": {
-          "metric": "tbt",
           "medianDiff": 0,
           "ci95": [
-            -1,
-            1
+            0,
+            2
           ],
-          "p": 0.805,
+          "p": 0.172,
           "real": false
         }
       }

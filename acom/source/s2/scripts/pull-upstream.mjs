@@ -31,7 +31,7 @@ const header = (from) => `/* Vendored from @adobe/spectrum-wc@${VERSION} — ${f
 // One standalone stylesheet per component that ships one. Components whose
 // styles live inside their Lit class (badge, icon) have no file to vendor and
 // are listed so the gap is visible rather than forgotten.
-const STYLESHEETS = { button: "global-button.css" };
+const STYLESHEETS = { button: "global-button.css", link: "link.css" };
 
 for (const [slug, file] of Object.entries(STYLESHEETS)) {
   const src = join(DIST, file);
@@ -61,6 +61,8 @@ const LIT_STYLESHEETS = {
   // Progress bar's sheet is split: the linear track and fill are shared with
   // meter, then progress-bar.js adds its own rules. Both are vendored, in order.
   "progress-bar": ["stylesheets/_lit-styles/linear-progress-base.js", "components/progress-bar/progress-bar.js"],
+  // Accordion is two elements, the group and each item; both sheets, in that order (2026-12-10, merch card).
+  accordion: ["components/accordion/accordion.js", "components/accordion/accordion-item.js"],
 };
 const unwrap = (js) => {
   const open = js.indexOf("`"), close = js.lastIndexOf("`");
@@ -97,6 +99,7 @@ const MODULES = {
   "button-group": "components/button-group/ButtonGroup.js",
   "action-button": "components/action-button/ActionButton.js",
   "progress-bar": "components/progress-bar/ProgressBar.js",
+  accordion: "components/accordion/Accordion2.js",
 };
 for (const [slug, rel] of Object.entries(MODULES)) {
   const src = join(DIST, rel);
@@ -160,6 +163,14 @@ const DECLARATIONS = {
     // colour are declared on the mixin, shared with meter, not on the class.
     ["@adobe/spectrum-wc-core", "dist/mixins/linear-progress-mixin.d.ts"],
   ],
+  accordion: [
+    ["@adobe/spectrum-wc", "dist/components/accordion/Accordion.d.ts"],
+    ["@adobe/spectrum-wc", "dist/components/accordion/AccordionItem.d.ts"],
+    ["@adobe/spectrum-wc-core", "dist/components/accordion/Accordion.base.d.ts"],
+    ["@adobe/spectrum-wc-core", "dist/components/accordion/AccordionItem.base.d.ts"],
+    ["@adobe/spectrum-wc-core", "dist/components/accordion/Accordion.types.d.ts"],
+  ],
+  // Link ships as a stylesheet only (global-link.css), styling a plain <a class="swc-Link">; no element, so no declarations.
   button: [
     ["@adobe/spectrum-wc", "dist/components/button/Button.d.ts"],
     ["@adobe/spectrum-wc-core", "dist/components/button/Button.base.d.ts"],

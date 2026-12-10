@@ -1,0 +1,924 @@
+{
+  "$schema": "s2a-code-evidence/1",
+  "extractedAt": "2026-12-10T17:46:33.961Z",
+  "extractor": {
+    "script": "packages/components/scripts/code-evidence.mjs",
+    "version": "1"
+  },
+  "component": {
+    "slug": "accordion",
+    "name": "accordion",
+    "cssClass": null,
+    "importPath": "acom/contracts/s2/accordion/accordion.js",
+    "exports": [
+      "Accordion"
+    ],
+    "render": null,
+    "otherRenders": [],
+    "spec": null
+  },
+  "sources": {
+    "acom/contracts/s2/accordion/accordion.js": "sha256:8f59feef98bebd671bf2a23a4fadf59f914863b20aaf0ffa96cb228ed68b7c88",
+    "acom/contracts/s2/accordion/accordion.css": "sha256:9094d1b32f7dbfeea926650ddf2e70043427ac8ef2dbda24cc7c5533b70256f9",
+    "acom/contracts/s2/accordion/accordion.d.ts": "sha256:3e4c286ad12838c9c89878d0e28a934a7942ebc90724623a9ab92fb858552394"
+  },
+  "props": [
+    {
+      "name": "allowMultiple",
+      "type": "boolean",
+      "description": "When set, multiple items may be open at the same time. By default only one item can be open."
+    },
+    {
+      "name": "level",
+      "type": "enum",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "description": "Heading level applied to every item header (2–6). Defaults to 3. Values outside that range are clamped."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "optional": true,
+      "description": "The size of the item. Inherited from the parent accordion; controls which chevron icon is displayed. Has no effect when the item is used standalone."
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "values": [
+        "compact",
+        "regular",
+        "spacious"
+      ],
+      "default": "regular",
+      "description": "Controls vertical spacing between items."
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "description": "Renders the accordion in its quiet (no-border) visual variant."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Whether the accordion item is disabled. A disabled item keeps its header in the tab order but blocks toggling."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether the accordion item panel is expanded."
+    },
+    {
+      "name": "default",
+      "type": "slot",
+      "description": "One or more `swc-accordion-item` elements."
+    },
+    {
+      "name": "label",
+      "type": "slot",
+      "description": "The heading text for this accordion item."
+    },
+    {
+      "name": "actions",
+      "type": "slot",
+      "description": "Optional actions rendered adjacent to the heading, outside"
+    },
+    {
+      "name": "default",
+      "type": "slot",
+      "description": "The panel content revealed when the item is open."
+    }
+  ],
+  "attributes": {},
+  "parts": {
+    "template": [
+      "swc-Accordion"
+    ],
+    "stylesheet": [
+      "swc-Accordion",
+      "swc-AccordionItem",
+      "swc-AccordionItem-actions",
+      "swc-AccordionItem-content",
+      "swc-AccordionItem-contentBody",
+      "swc-AccordionItem-header",
+      "swc-AccordionItem-heading",
+      "swc-AccordionItem-indicator",
+      "swc-AccordionItem-label",
+      "swc-AccordionItem-row"
+    ],
+    "runtime": [],
+    "own": [
+      "swc-Accordion"
+    ]
+  },
+  "declarations": {
+    "element": "swc-accordion",
+    "slots": [
+      {
+        "name": "default",
+        "description": "One or more `swc-accordion-item` elements."
+      },
+      {
+        "name": "label",
+        "description": "The heading text for this accordion item."
+      },
+      {
+        "name": "actions",
+        "description": "Optional actions rendered adjacent to the heading, outside"
+      },
+      {
+        "name": "default",
+        "description": "The panel content revealed when the item is open."
+      }
+    ],
+    "cssProps": [
+      "--swc-accordion-item-content-padding-inline",
+      "--swc-accordion-item-disclosure-indicator-gap",
+      "--swc-accordion-item-divider-color",
+      "--swc-accordion-item-edge-to-content-area",
+      "--swc-accordion-item-focus-indicator-corner-radius",
+      "--swc-accordion-item-header-corner-radius",
+      "--swc-accordion-item-header-font-size",
+      "--swc-accordion-item-padding-bottom",
+      "--swc-accordion-item-padding-top",
+      "--swc-accordion-min-inline-size"
+    ]
+  },
+  "aria": {
+    "roles": [],
+    "attributes": [],
+    "tags": []
+  },
+  "imports": [
+    "./accordion.js"
+  ],
+  "tokens": {
+    "references": {},
+    "custom": [],
+    "raw": []
+  },
+  "stylesheet": {
+    "rules": [
+      {
+        "selector": ":host",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "var(--swc-accordion-min-inline-size, var(--swc-accordion-minimum-width))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-Accordion",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-corner-radius",
+            "value": "8px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"s\"]) .swc-Accordion",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-corner-radius",
+            "value": "7px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"l\"]) .swc-Accordion",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-corner-radius",
+            "value": "9px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"xl\"]) .swc-Accordion",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-corner-radius",
+            "value": "10px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([quiet]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-divider-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "--swc-accordion-item-header-corner-radius",
+            "value": "var(--_swc-accordion-corner-radius)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"compact\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "7px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "7px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"spacious\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "13px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "13px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"compact\"][size=\"s\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "4px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "4px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"compact\"][size=\"l\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "10px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "10px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"compact\"][size=\"xl\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "13px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "13px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"spacious\"][size=\"s\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "10px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "10px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"spacious\"][size=\"l\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "15px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "15px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([density=\"spacious\"][size=\"xl\"]) ::slotted(swc-accordion-item)",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "19px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "19px"
+          }
+        ]
+      },
+      {
+        "selector": ":host",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          }
+        ]
+      },
+      {
+        "selector": "*",
+        "declarations": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-header-background",
+            "value": "transparent"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-text-color",
+            "value": "var(--swc-gray-800)"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "border-block-end",
+            "value": "1px solid var(--swc-accordion-item-divider-color, var(--swc-gray-200))"
+          }
+        ]
+      },
+      {
+        "selector": ":host(:first-child) .swc-AccordionItem",
+        "declarations": [
+          {
+            "prop": "border-block-start",
+            "value": "1px solid var(--swc-accordion-item-divider-color, var(--swc-gray-200))"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-row",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "gap",
+            "value": "8px"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-heading",
+        "declarations": [
+          {
+            "prop": "flex",
+            "value": "1 1 auto"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font",
+            "value": "inherit"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-header",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-padding-top",
+            "value": "var(--swc-accordion-item-padding-top, 10px)"
+          },
+          {
+            "prop": "--_swc-accordion-item-padding-bottom",
+            "value": "var(--swc-accordion-item-padding-bottom, 10px)"
+          },
+          {
+            "prop": "--_swc-accordion-item-disclosure-indicator-gap",
+            "value": "var(--swc-accordion-item-disclosure-indicator-gap, 6px)"
+          },
+          {
+            "prop": "--_swc-accordion-item-edge-to-content-area",
+            "value": "var(--swc-accordion-item-edge-to-content-area, 8px)"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-font-size",
+            "value": "var(--swc-accordion-item-header-font-size, var(--swc-font-size-200))"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--_swc-accordion-item-disclosure-indicator-gap)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--_swc-accordion-item-padding-top) var(--_swc-accordion-item-padding-bottom)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--_swc-accordion-item-edge-to-content-area)"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--_swc-accordion-item-header-font-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "700"
+          },
+          {
+            "prop": "line-height",
+            "value": "1.3"
+          },
+          {
+            "prop": "color",
+            "value": "var(--_swc-accordion-item-header-text-color)"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--_swc-accordion-item-header-background)"
+          },
+          {
+            "prop": "border",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--swc-accordion-item-header-corner-radius, 0)"
+          },
+          {
+            "prop": "-webkit-appearance",
+            "value": "none"
+          },
+          {
+            "prop": "-moz-appearance",
+            "value": "none"
+          },
+          {
+            "prop": "appearance",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem:has(.swc-AccordionItem-header:focus-visible)",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-header-background",
+            "value": "rgba(0, 0, 0, .08)"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-text-color",
+            "value": "var(--swc-gray-900)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-header:focus-visible",
+        "declarations": [
+          {
+            "prop": "border-radius",
+            "value": "var(--swc-accordion-item-focus-indicator-corner-radius, 8px)"
+          },
+          {
+            "prop": "outline",
+            "value": "2px solid var(--swc-blue-800)"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "-2px"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem:has(.swc-AccordionItem-header:hover)",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-header-background",
+            "value": "rgba(0, 0, 0, .08)"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-text-color",
+            "value": "var(--swc-gray-900)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem:has(.swc-AccordionItem-header:active)",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-header-background",
+            "value": "rgba(0, 0, 0, .16)"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-text-color",
+            "value": "var(--swc-gray-900)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem:has(.swc-AccordionItem-header[aria-disabled=true]),.swc-AccordionItem:has(.swc-AccordionItem-header[aria-disabled=true]:hover)",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-header-background",
+            "value": "transparent"
+          },
+          {
+            "prop": "--_swc-accordion-item-header-text-color",
+            "value": "var(--swc-gray-400)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-indicator",
+        "declarations": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "rotate",
+            "value": "0deg"
+          },
+          {
+            "prop": "transition",
+            "value": "rotate .13s cubic-bezier(.45,0,.4,1)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([open]) .swc-AccordionItem-indicator",
+        "declarations": [
+          {
+            "prop": "rotate",
+            "value": "90deg"
+          }
+        ]
+      },
+      {
+        "selector": ":host([open]):dir(rtl) .swc-AccordionItem-indicator",
+        "declarations": [
+          {
+            "prop": "rotate",
+            "value": "-90deg"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-label",
+        "declarations": [
+          {
+            "prop": "flex",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "selector": "::slotted([slot=\"label\"]:not([class]))",
+        "declarations": [
+          {
+            "prop": "margin",
+            "value": "0",
+            "important": true
+          },
+          {
+            "prop": "font",
+            "value": "inherit",
+            "important": true
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-actions",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex",
+            "value": "0 0 auto"
+          },
+          {
+            "prop": "gap",
+            "value": "8px"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "var(--swc-accordion-item-edge-to-content-area, 8px)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-content",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "selector": ":host([open]) .swc-AccordionItem-content",
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-contentBody",
+        "declarations": [
+          {
+            "prop": "--_swc-accordion-item-content-padding-inline",
+            "value": "var(--swc-accordion-item-content-padding-inline, 8px)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "8px 16px"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--_swc-accordion-item-content-padding-inline)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--swc-font-size-100)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "400"
+          },
+          {
+            "prop": "line-height",
+            "value": "1.3"
+          },
+          {
+            "prop": "color",
+            "value": "var(--swc-gray-700)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-contentBody ::slotted(:nth-child(1 of :not([slot])))",
+        "declarations": [
+          {
+            "prop": "margin-block-start",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-contentBody ::slotted(:last-child)",
+        "declarations": [
+          {
+            "prop": "margin-block-end",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"s\"])",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-focus-indicator-corner-radius",
+            "value": "7px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "7px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "7px"
+          },
+          {
+            "prop": "--swc-accordion-item-disclosure-indicator-gap",
+            "value": "6px"
+          },
+          {
+            "prop": "--swc-accordion-item-edge-to-content-area",
+            "value": "8px"
+          },
+          {
+            "prop": "--swc-accordion-item-header-font-size",
+            "value": "var(--swc-font-size-100)"
+          },
+          {
+            "prop": "--swc-accordion-item-content-padding-inline",
+            "value": "8px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"l\"])",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-focus-indicator-corner-radius",
+            "value": "9px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "13px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "13px"
+          },
+          {
+            "prop": "--swc-accordion-item-disclosure-indicator-gap",
+            "value": "6px"
+          },
+          {
+            "prop": "--swc-accordion-item-edge-to-content-area",
+            "value": "12px"
+          },
+          {
+            "prop": "--swc-accordion-item-header-font-size",
+            "value": "var(--swc-font-size-300)"
+          },
+          {
+            "prop": "--swc-accordion-item-content-padding-inline",
+            "value": "12px"
+          }
+        ]
+      },
+      {
+        "selector": ":host([size=\"xl\"])",
+        "declarations": [
+          {
+            "prop": "--swc-accordion-item-focus-indicator-corner-radius",
+            "value": "10px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-top",
+            "value": "15px"
+          },
+          {
+            "prop": "--swc-accordion-item-padding-bottom",
+            "value": "15px"
+          },
+          {
+            "prop": "--swc-accordion-item-disclosure-indicator-gap",
+            "value": "8px"
+          },
+          {
+            "prop": "--swc-accordion-item-edge-to-content-area",
+            "value": "16px"
+          },
+          {
+            "prop": "--swc-accordion-item-header-font-size",
+            "value": "var(--swc-font-size-400)"
+          },
+          {
+            "prop": "--swc-accordion-item-content-padding-inline",
+            "value": "16px"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-content",
+        "context": [
+          "@supports (height: calc-size(auto,size))"
+        ],
+        "declarations": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "transition",
+            "value": "height .13s cubic-bezier(.45,0,.4,1)"
+          }
+        ]
+      },
+      {
+        "selector": ":host([open]) .swc-AccordionItem-content",
+        "context": [
+          "@supports (height: calc-size(auto,size))"
+        ],
+        "declarations": [
+          {
+            "prop": "height",
+            "value": "calc-size(auto,size)"
+          }
+        ]
+      },
+      {
+        "selector": ".swc-AccordionItem-content",
+        "context": [
+          "@supports (height: calc-size(auto,size))",
+          "@media (prefers-reduced-motion:reduce)"
+        ],
+        "declarations": [
+          {
+            "prop": "transition",
+            "value": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    ":active",
+    ":focus",
+    ":hover",
+    "[aria-disabled=true]"
+  ],
+  "queries": [
+    "@media (prefers-reduced-motion:reduce)",
+    "@supports (height: calc-size(auto,size))"
+  ],
+  "counts": {
+    "props": 11,
+    "attributes": 0,
+    "parts": 1,
+    "tokenReferences": 0,
+    "tokenReferencesWithoutFallback": 0,
+    "raw": 0,
+    "stories": 0,
+    "storiesWithErrors": 0
+  },
+  "provenance": {
+    "hash": "sha256:8079853fb9644beb466caf85dc2090d292915ffd0c10dd26d7e9d61a912c7ad6"
+  }
+}
