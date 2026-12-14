@@ -10,9 +10,6 @@
   --s2-static-blue-1000: rgb(39, 77, 234);
   --s2-static-blue-900: rgb(59, 99, 251);
   --acom-static-blue-1100: rgb(29, 62, 207);
-  --acom-type-body-sm-family: var(--s2-default-font-family);
-  --acom-type-body-sm-size: var(--s2-font-size-100);
-  --acom-type-body-sm-line: var(--s2-line-height-font-size-100);
   --acom-type-body-sm-weight: var(--s2-regular-font-weight);
   --s2-accent-background-color-default: light-dark(var(--s2-accent-color-900), var(--s2-static-blue-900));
   --s2-accent-background-color-hover: light-dark(var(--s2-accent-color-1000), var(--s2-static-blue-1000));
@@ -22,8 +19,6 @@
   --s2-checkbox-control-size-medium: 16px;
   --s2-divider-thickness-small: 1px;
   --s2-focus-ring-gap: 2px;
-  --s2-gray-700: light-dark(rgb(80, 80, 80), rgb(175, 175, 175));
-  --s2-neutral-subdued-content-color-default: var(--s2-gray-700);
   --s2-spacing-25: 1px;
   --s2-spacing-50: 2px;
 }

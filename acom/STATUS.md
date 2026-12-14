@@ -1,5 +1,7 @@
 # acom: status
 
+**Pricing filter bar (2026-12-14).** Plans pages next, picked for speed; Pricing first. Bar only (owner). Built, in Figma, story, swapped live: desktop layout shift 0.176/0.156 → 0 on 60 of 60 loads, no measurable LCP cost; speed card on the board (`17200:198024`). Taps: the bar does not change INP; the field's 206 ms desktop INP is likely the global nav's mega menu (192 ms at 4x CPU, same on the homepage), kept in our notes only (owner, 2026-12-14) (`contracts/acom/pricing/WORKLOG.md` 1–10). Open: overlays, board chapter; two design calls (d-pb-1280-columns, d-pb-1920-frame).
+
 **Drop-ins (2026-12-07, owner: C2-6).** Our blocks replace only the code inside Milo's blocks;
 tables, block names and section styles stay Milo's. What's New is a drop-in for base-card (one
 block per card); every What's New script and the story read the new markup (motion 13/13,

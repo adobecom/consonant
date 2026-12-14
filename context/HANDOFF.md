@@ -9,6 +9,23 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 14 (Claude Code, Opus 5.5), uncommitted.** Next pages are the plans pages, picked for
+  speed (owner, with the manager's steer: the pages failing Core Web Vitals win buy-in). Field and lab
+  checks done; the one failure the lab reproduces and block code can fix is on Pricing (`/pricing.html`,
+  in an A/B test), so Pricing is next. Findings are private: `context/private/acom-plans-perf/findings-2026-12-14.md`.
+  New script `acom/scorecard/plans-interact.mjs` (tap timing and shifts, `--early=ms`).
+  `acom/scorecard/cls-hunt.mjs` no longer sends a phone user agent unless `--android-ua` (owner rule:
+  no spoofing on adobe.com); `plans-tests.mjs` and `lcp-breakdown.mjs` still do.
+  **Built** (owner: bar only; `acom/contracts/acom/pricing/WORKLOG.md` 1–4): our filter bar on the
+  live page shifts 0 at every width (Milo 0.156–0.179 on desktop), same boxes at rest, under Milo's
+  budget, 15/15 browser checks (`acom/scripts/check-pricing.mjs`). **Done since:** Figma rebuild (WORKLOG 5), speed (6: desktop shift → 0 on every load, no measurable
+  LCP cost), board speed card `17200:198024` (7), taps (8–9: the bar doesn't change INP; the 206 ms is
+  likely the global nav, notes only, owner's call), story (10: `apps/storybook/stories/dotcom/PricingBar.stories.js`,
+  4/4 pass; `check-storybook.mjs` now skips aria-hidden controls, as axe does). Storybook is running on 6006.
+  **Pick up:** overlays, then the board chapter. The Plans design file
+  is **read only**; our Figma work goes in "s2a x s2 x forge x milo". **Before pushing:** the repo
+  is public and `pricing.figma.evidence.json` holds a design that may not be released; ask first.
+
 - **December 10 (Claude Code, Opus 5.5), committed, not pushed.** The merch card is built from one contract
   (plain, Lit, and a stand-in for M@S's file), overlaid against the design, and swapped into the live
   plans page: 60 loads per arm, cards ready about 250 ms sooner on a phone, same LCP, lab numbers.

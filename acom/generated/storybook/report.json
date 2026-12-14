@@ -6,7 +6,9 @@
     "images": 50,
     "width": 1340,
     "page": 1340,
-    "problems": []
+    "problems": [
+      "request failed: http://localhost:6006/node_modules/.cache/storybook/10.6.3/1c3385a5d25e538d10b518b310c74d3ca2690b6aaffeadccd74"
+    ]
   },
   {
     "id": "adobe-com-blocks-category-router--default",
@@ -51,6 +53,42 @@
     "images": 1,
     "width": 390,
     "page": 390,
+    "problems": []
+  },
+  {
+    "id": "adobe-com-blocks-pricing-filter-bar--desktop-1440",
+    "title": "adobe.com/Blocks/Pricing filter bar / Desktop, 1440 (one row, 4 columns)",
+    "nodes": 61,
+    "images": 0,
+    "width": 1440,
+    "page": 1440,
+    "problems": []
+  },
+  {
+    "id": "adobe-com-blocks-pricing-filter-bar--desktop-1280",
+    "title": "adobe.com/Blocks/Pricing filter bar / Desktop, 1280 (one row, 3 columns)",
+    "nodes": 61,
+    "images": 0,
+    "width": 1280,
+    "page": 1280,
+    "problems": []
+  },
+  {
+    "id": "adobe-com-blocks-pricing-filter-bar--tablet",
+    "title": "adobe.com/Blocks/Pricing filter bar / Tablet, 1024 (stacked)",
+    "nodes": 61,
+    "images": 0,
+    "width": 1024,
+    "page": 1024,
+    "problems": []
+  },
+  {
+    "id": "adobe-com-blocks-pricing-filter-bar--phone",
+    "title": "adobe.com/Blocks/Pricing filter bar / Phone, 375 (stacked, pills scroll)",
+    "nodes": 61,
+    "images": 0,
+    "width": 375,
+    "page": 375,
     "problems": []
   },
   {

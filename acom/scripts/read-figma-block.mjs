@@ -13,7 +13,7 @@ import { block, FIGMA_FILE } from './blocks.mjs';
 const PKG = fileURLToPath(new URL('..', import.meta.url));
 const B = block();
 const OUT = join(PKG, `contracts/acom/${B.slug}/${B.slug}.figma.evidence.json`);
-const FILE = FIGMA_FILE;
+const FILE = B.file ?? FIGMA_FILE; // a block may come from another design file (read only)
 const FRAMES = B.figma;
 
 const envFile = join(PKG, '..', '.env');

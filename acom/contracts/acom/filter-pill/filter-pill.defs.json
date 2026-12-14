@@ -1,0 +1,111 @@
+{
+  "$comment": "Molecule contract (defs) for a filter pill. Judgment only. Written by the Pricing teardown, 2026-12-14.",
+  "id": "acom.filter-pill",
+  "tier": "molecule",
+  "name": "Filter pill",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-14, not yet reviewed",
+  "description": "A fully round, 40 px pill that picks one filter. Two kinds: an option (a radio, or a checkbox when its group can be cleared) and the trigger (a button with an icon that opens all filters). Selected options and the trigger are knockout (black, white text); unselected options are 4% black. The design draws it as the component 'Nav Filter / Property 1=Default'.",
+  "composition": [
+    {
+      "name": "input",
+      "treatment": "internal",
+      "why": "the native radio or checkbox the pill is the label for, visually hidden; option kind only. Native inputs give the group's arrow keys and checked state for free, as Milo"
+    },
+    {
+      "name": "label",
+      "treatment": "internal",
+      "role": "label",
+      "note": "Adobe Clean Bold 14 (s2a/typography/label in the design)"
+    },
+    {
+      "name": "icon",
+      "treatment": "icon",
+      "note": "trigger kind only: S2 'Properties' workflow icon, 16 in the design"
+    }
+  ],
+  "usedBy": [
+    "acom.pricing"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-14",
+    "against": "s2.action-button (@adobe/spectrum-wc), tag and segmented-control (design data only, no web code)",
+    "verdict": "ours",
+    "why": [
+      "s2.action-button is a button with an 8 px corner and gray fills; a pill that picks a filter is a radio or checkbox, and a button in its place loses the group's arrow keys and its checked state.",
+      "Tag is for removable keywords, not a choice; segmented control joins its segments into one bar. Neither ships web code."
+    ],
+    "kept": "action-button's sizes, label weight, focus ring and press feel as the reference; S2 tokens for color, height and padding"
+  },
+  "design": {
+    "component": "Nav Filter / Property 1=Default",
+    "file": "Plans — A.com (read only)",
+    "ours": {
+      "component": "17194:197907",
+      "file": "s2a x s2 x forge x milo (BbK14RqKK7Cz1NoXl8AVnj)",
+      "version": "0.1.0"
+    }
+  },
+  "props": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "values": [
+        "option",
+        "trigger"
+      ],
+      "description": "An option picks a filter; the trigger opens all filters."
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The option's name from M@S data, or 'All Filters (n)'.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        }
+      }
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": "Option kind: its input is checked. Knockout when true."
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-filter-pill",
+      "element": "label (option) or button (trigger)",
+      "parts": {
+        "input": {
+          "selector": ".acom-filter-pill input",
+          "element": "input"
+        },
+        "icon": {
+          "selector": ".acom-filter-pill-icon",
+          "element": "svg"
+        },
+        "label": {
+          "selector": ".acom-filter-pill-label",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Options: Tab into the group, arrows move and select (radios), Space toggles (checkboxes). Trigger: Enter or Space opens the drawer.",
+    "notes": "Category options keep Milo's name '<label> filter' (its 'filter-pill-suffix' placeholder). The trigger says it opens a dialog (aria-haspopup=dialog), no aria-expanded, as Milo. Target size 40 px meets 2.5.8."
+  },
+  "code": {
+    "css": "src/blocks/pricing/pricing.css",
+    "js": "src/blocks/pricing/pricing.js",
+    "builder": "buildPill()"
+  },
+  "planned": {
+    "by": "teardown 2026-12-14",
+    "stage": "built and in Figma 2026-12-14"
+  }
+}

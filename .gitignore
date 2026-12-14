@@ -126,3 +126,7 @@ acom/generated/scorecard/
 
 # Private working material (briefs, videos, notes); never committed
 context/private/
+
+# Pricing design evidence: kept local, the design shows filter labels not yet live (owner, 2026-12-14).
+# Rebuild with: node acom/scripts/read-figma-block.mjs --slug=pricing
+acom/contracts/acom/pricing/pricing.figma.evidence.json

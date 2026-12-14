@@ -29,6 +29,12 @@ goldens and `acom/source/s2/assets`; Vite aliases that resolve
 
 ## Now
 
+- **2026-12-14: `adobe.com/Blocks/Pricing filter bar`** (1440, 1280, 1024, 375; each sets its viewport,
+  since the bar's layout follows the window) from what the live page hands the bar
+  (`acom/src/blocks/pricing/fixtures/live-bar.json`). `acom/scripts/check-storybook.mjs` now skips
+  controls hidden from assistive tech on purpose (`aria-hidden`, out of the tab order), as axe does.
+  Check: 28 of 29 pass; the Homepage page story was refused for a failed Storybook cache request (not looked into).
+
 - **2026-12-08: `adobe.com/Blocks/News`** (Live adobe.com, Phone) from the live fragment: section
   metadata to classes, the icon link to a picture (local Experience Cloud icon), link names split as
   Milo's loader does. On the homepage story after Social Proof (`renderNews({ tag: 'div' })`);

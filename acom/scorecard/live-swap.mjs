@@ -485,7 +485,7 @@ async function load(browser, arm, vpName, content, shot) {
 
 // ---------- is a difference real? ----------
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-function compare(x, y) {
+export function compare(x, y) {
   if (!x.length || !y.length) return null;
   // Bootstrap the difference of medians (fixed seed, so a rerun of the same data says the same).
   let seed = 7;

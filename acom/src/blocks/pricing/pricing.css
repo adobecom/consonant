@@ -1,0 +1,214 @@
+/*
+ * Pricing filter bar on Spectrum 2 tokens. Values from the design (Plans — A.com, Pricing;
+ * contracts/acom/pricing/pricing.figma.evidence.json). Layout is decided here, never measured
+ * (mk-pb-first-layout): stacked below 1280, one row from 1280. Rules sit under .acom-pricing-bar
+ * so Milo's unscoped .product-pricing-pill rules (its sheet still loads, for the drawer) never win.
+ */
+.acom-pricing-bar {
+  --acom-pricing-cols: 3;
+  --acom-pricing-fade: var(--s2-gray-25);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  margin-block-end: var(--s2-spacing-400);
+}
+
+.acom-pricing-row {
+  display: flex;
+  position: relative; /* anchors the edge buttons */
+  max-inline-size: 100%;
+}
+
+.acom-pricing-pills,
+.acom-pricing-group {
+  display: flex;
+  gap: var(--s2-spacing-75);
+}
+
+.acom-pricing-pills {
+  min-inline-size: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  /* Room for the focus ring inside the scroller's clip. */
+  padding: var(--s2-spacing-75);
+  margin: calc(-1 * var(--s2-spacing-75));
+}
+
+/* Buttons and pills start bare. */
+.acom-pricing-bar :is(button, label) { padding: 0; border: 0; cursor: pointer; }
+
+/* Pills: the option (a label around a radio) and the trigger (a button). */
+.acom-pricing-bar .acom-filter-pill {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  block-size: var(--s2-component-height-200);
+  padding-inline: var(--s2-spacing-400);
+  border-radius: 75px; /* hardcoded: the design's pill; Spectrum's full radius is 50%, an ellipse on a wide pill */
+  background: var(--s2-gray-75);
+  color: var(--s2-gray-1000);
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  white-space: nowrap;
+}
+
+.acom-pricing-bar .acom-filter-pill-trigger { padding-inline: var(--s2-spacing-300); }
+
+.acom-pricing-bar .acom-filter-pill input {
+  position: absolute;
+  inline-size: 1px; /* hardcoded: visually hidden, still focusable */
+  block-size: 1px; /* hardcoded: as above */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.acom-pricing-bar .acom-filter-pill-trigger,
+.acom-pricing-bar .acom-filter-pill:has(input:checked) {
+  background: var(--s2-gray-1000);
+  color: var(--s2-gray-25);
+}
+
+.acom-pricing-bar .acom-filter-pill:has(input:checked:disabled) { background: var(--s2-gray-700); }
+
+/* Unusable pills, empty groups and the category's other options are hidden in the bar (as Milo). */
+.acom-pricing-bar .acom-filter-pill:has(input:disabled:not(:checked)),
+.acom-pricing-group:not(:has(input:is(:enabled, :checked))),
+.acom-pricing-group-active .acom-filter-pill:not(:has(input:checked)) {
+  display: none;
+}
+
+.acom-pricing-bar :is(.acom-filter-pill-trigger, .acom-search-field-clear):focus-visible,
+.acom-pricing-bar .acom-filter-pill:has(input:focus-visible) {
+  outline: 2px solid var(--acom-focus-ring); /* hardcoded: 2px, the ring every acom control draws */
+  outline-offset: 2px; /* hardcoded: as above */
+}
+
+.acom-pricing-icon { display: inline-flex; }
+
+/* Search: one card wide on one row, 327 when stacked (the design's width at every stacked size). */
+.acom-search-field {
+  display: flex;
+  order: -1;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  inline-size: 327px; /* hardcoded: the design's stacked search, at 1024, 767 and 375 */
+  max-inline-size: 100%;
+  block-size: var(--s2-component-height-200);
+  padding-inline: calc(var(--s2-spacing-300) - 1px); /* hardcoded: 1px, the border, so content sits 16 in */
+  border: 1px solid var(--s2-gray-300); /* hardcoded: 1px, the design's border */
+  border-radius: 75px; /* hardcoded: as the pills */
+  background: var(--s2-gray-50);
+}
+
+.acom-search-field:is(:focus-within, :has(input:not(:placeholder-shown))) { border-color: var(--s2-gray-1000); }
+.acom-search-field .acom-pricing-icon { color: var(--s2-gray-800); }
+
+.acom-search-field-input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--s2-gray-1000);
+  font-family: var(--acom-type-body-sm-family);
+  font-size: var(--acom-type-body-sm-size);
+  line-height: var(--acom-type-body-sm-line);
+}
+
+.acom-search-field-input::placeholder { color: var(--s2-neutral-subdued-content-color-default); opacity: 1; }
+.acom-search-field-input::-webkit-search-cancel-button { display: none; }
+
+.acom-search-field-clear {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--s2-spacing-400);
+  block-size: var(--s2-spacing-400);
+  margin-inline-end: calc(-1 * var(--s2-spacing-75));
+  background: none;
+  color: var(--s2-gray-1000);
+}
+
+/* Typing swaps the magnifier for the clear button; the button shows only once it has a name. */
+.acom-search-field:has(input:not(:placeholder-shown)) > .acom-pricing-icon { display: none; }
+.acom-search-field:has(input:not(:placeholder-shown)) .acom-search-field-clear[aria-label]:not([aria-label=""]) { display: inline-flex; }
+
+/* Edge fades and chevrons, shown while there is more row past that edge. */
+.acom-pricing-edge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inline-size: 80px; /* hardcoded: Milo's fade width */
+  block-size: var(--s2-component-height-200);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--acom-motion-duration-quick) var(--acom-motion-easing-exit);
+}
+
+.acom-pricing-edge[data-active] { opacity: 1; pointer-events: auto; }
+
+.acom-pricing-edge::after {
+  content: '';
+  position: absolute;
+  inset-block: 10px; /* hardcoded: centers the 20px chevron in the 40px row */
+  inline-size: 20px; /* hardcoded: Milo's chevron */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3l-5 5 5 5' stroke='%23292929' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat center / 20px; /* hardcoded: Milo's chevron, drawn in gray-800 */
+}
+
+/* One fade, drawn for the start edge; the end edge (and RTL) is the same button mirrored. */
+.acom-pricing-edge { background: linear-gradient(to left, transparent, var(--acom-pricing-fade) 70%); }
+.acom-pricing-edge::after { inset-inline-start: var(--s2-spacing-400); }
+.acom-pricing-edge-prev { inset-inline-start: 0; }
+.acom-pricing-edge-next { inset-inline-end: 0; }
+.acom-pricing-edge-next,
+[dir='rtl'] .acom-pricing-edge-prev { scale: -1 1; }
+[dir='rtl'] .acom-pricing-edge-next { scale: none; }
+
+/* Phones: the pill row bleeds to the viewport edges so the fades sit there; first pill in line with the cards. */
+@media (width < 600px) {
+  .acom-pricing-bar { align-items: stretch; }
+  .acom-pricing-bar .acom-search-field { align-self: center; }
+  .acom-pricing-pills {
+    margin-inline: calc(50% - 50vw); /* hardcoded: the container's margin, to reach the viewport edge */
+    padding-inline: calc(50vw - 50%); /* hardcoded: puts the first pill back in line with the cards */
+  }
+
+  .acom-pricing-edge-prev { inset-inline-start: calc(50% - 50vw); } /* hardcoded: the viewport edge */
+  .acom-pricing-edge-next { inset-inline-end: calc(50% - 50vw); } /* hardcoded: the viewport edge */
+  .acom-pricing-edge::after { inset-inline-start: var(--s2-spacing-100); }
+}
+
+/* One row from 1280: pills left, search one card wide on the right. If the pills ever outgrow the
+   row, the search wraps above them (wrap-reverse) instead of being measured into place. */
+@media (width >= 1280px) {
+  .acom-pricing-bar {
+    flex-flow: row wrap-reverse;
+    justify-content: space-between;
+    gap: var(--s2-spacing-300) var(--s2-spacing-100);
+  }
+
+  .acom-pricing-pills { overflow: visible; }
+  .acom-pricing-bar .acom-search-field {
+    order: 0;
+    inline-size: clamp(261px, calc((100% - (var(--acom-pricing-cols) - 1) * var(--s2-spacing-100)) / var(--acom-pricing-cols)), 474px); /* hardcoded: 261 and 474, MAS's card width limits */
+  }
+}
+
+@media (width >= 1440px) {
+  .acom-pricing-bar { --acom-pricing-cols: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acom-pricing-pills { scroll-behavior: auto; }
+  .acom-pricing-edge { transition: none; }
+}

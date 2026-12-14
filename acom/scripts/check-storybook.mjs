@@ -44,8 +44,9 @@ function inspect({ ours }) {
     if (!(img.complete && img.naturalWidth > 0)) problems.push(`image did not load: ${img.getAttribute('src').slice(0, 90)}`);
   }
 
-  // A control nobody can read: a link, button or tab with no text and no label.
-  const unnamed = [...root.querySelectorAll('a[href], button, [role="tab"], [role="button"]')].filter((e) => !(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.getAttribute('title') || e.textContent.trim() || e.querySelector('img[alt]:not([alt=""])')));
+  // A control nobody can read: a link, button or tab with no text and no label. One hidden from
+  // assistive tech on purpose (aria-hidden, out of the tab order) has no name to give, as in axe.
+  const unnamed = [...root.querySelectorAll('a[href], button, [role="tab"], [role="button"]')].filter((e) => !e.closest('[aria-hidden="true"]') && !(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.getAttribute('title') || e.textContent.trim() || e.querySelector('img[alt]:not([alt=""])')));
   if (unnamed.length) problems.push(`${unnamed.length} controls have no name or text, first: .${String(unnamed[0].className).split(' ')[0]}`);
 
   // Something that should be text but drew nothing: an element whose class says label, title or eyebrow.

@@ -11,6 +11,22 @@ export const WIDTHS = [1920, 1440, 1024, 375];
 const FRAGMENTS = 'https://www.adobe.com/homepage/fragments/loggedout/redesign/default/';
 
 export const BLOCKS = {
+  pricing: {
+    name: 'Pricing (product-pricing filter bar and card collection)',
+    // Another design file: Plans — A.com, page "↳ Updates 11/12/26", section "Pricing" (17489:26435).
+    // Read only (owner, 2026-12-14). Its lg frame is 1280 wide and its xl frame 2560, so the keys
+    // here are our widths and `frameWidth` says what the design drew.
+    file: 'brgxjoNmioT7z6zFk1QHbR',
+    live: 'https://www.adobe.com/pricing.html',
+    fragment: 'https://www.adobe.com/pricing.plain.html',
+    figma: {
+      375: { section: '17489:28326', panel: '17489:28298', frameWidth: 375 },
+      1024: { section: '17489:27548', panel: '17489:27526', frameWidth: 1024 },
+      1440: { section: '17489:26971', panel: '17489:26949', frameWidth: 1280 },
+      1920: { section: '17489:26458', panel: '17489:26437', frameWidth: 2560 },
+    },
+    milo: { bar: '.product-pricing-filter-bar', cards: 'merch-card' },
+  },
   'category-router': {
     name: 'Category router',
     fragment: `${FRAGMENTS}everything-you-need/everything-you-need.plain.html`,
