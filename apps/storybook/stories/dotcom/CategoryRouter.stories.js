@@ -97,7 +97,8 @@ export const renderCategoryRouter = ({ media = 'none', tag = 'div' } = {}) => {
 const withHeroAbove = (args) => {
   const page = document.createElement('main');
   const hero = document.createElement('div');
-  hero.className = 'section';
+  // Milo's parallax-move-up-fast, as the live hero's section: the panel draws only under that hero (C2-40).
+  hero.className = 'section parallax-move-up-fast';
   hero.style.cssText = 'block-size: 240px; background: #000';
   page.append(hero, renderCategoryRouter(args));
   return page;

@@ -26,7 +26,9 @@ prices and fragments are the page's own in both arms. Lab numbers, not field.
 - Found on the way: our shared sheet restyles other pages' sections. It carries the homepage's
   panel rules on Milo's `rounded-corners-top/-bottom` section styles, which the plans page also
   uses: 80 px of padding above its tabs and 0.07 of layout shift. The card's file leaves them out;
-  the fix is backlog C2-40.
+  the fix is backlog C2-40. Fixed 2026-12-15: the panel draws only under the homepage's rolling
+  hero; with our sheet the plans page's tabs section is as Milo's (padding 0), and the homepage is
+  unchanged (`scorecard/panel-scope.mjs`, one load per arm, 1440 plans; 1440, 1024, 375 home).
 - Not covered yet: INP (no taps timed), other card variants, the quantity selector, modals and
   M@S's analytics events. The drop-in draws the pro variant only.
 

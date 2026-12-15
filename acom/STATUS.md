@@ -94,9 +94,10 @@ Spectrum token it points at. On a page, load it after each atom's
   - Open design calls: `d-mc-radius`, `d-mc-addon-price`, `cb-figma`.
   - Not covered: INP, variants other than pro, quantity picker, modals, M@S's analytics events.
   - Board: overlays in the Plans section, frame 17089:218451. No speed card there yet.
-- **Found: the shared sheet changes other pages (C2-40, P1).** `acom-shared.css` carries the
-  homepage's panel rules, which add 80 px above the plans page's tabs. The merch card's stand-in
-  file leaves them out; the sheet itself is not fixed.
+- **Fixed: the shared sheet no longer changes other pages (C2-40, 2026-12-15).** The homepage's
+  panel rules (`src/page/panel.css`) apply only under its rolling hero (`main:has(.parallax-move-up-fast)`).
+  Live CC Pro plans with our sheet: tabs padding 0, as Milo's (was 128); live homepage unchanged.
+  The category router test pages author the hero's style, as live. Check: `scorecard/panel-scope.mjs`.
 - **Built files and hotfixes (2026-12-10, proposed by the owner).** Ship the fix, record the exception
   in the contract, lock it, open a ticket for its owner, put the answer back in the contract; ADRs and
   contracts point at each other. `docs/decisions/exceptions-and-hotfixes.md`. Missing today: a rebuild

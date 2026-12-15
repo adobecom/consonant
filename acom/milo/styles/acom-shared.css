@@ -190,27 +190,27 @@ main {
     --acom-panel-r: var(--acom-panel-radius-phone);
   }
 }
-main .section.rounded-corners-top,
-main .section.rounded-corners-bottom {
+main:has(.parallax-move-up-fast) .section.rounded-corners-top,
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom {
   position: relative;
   z-index: 3;
   overflow: clip;
   background-color: var(--acom-panel-background);
 }
-main .section.rounded-corners-top {
+main:has(.parallax-move-up-fast) .section.rounded-corners-top {
   border-start-start-radius: var(--acom-panel-r);
   border-start-end-radius: var(--acom-panel-r);
   margin-block-start: calc(-1 * var(--acom-panel-r));
   padding-block-start: var(--acom-panel-padding);
 }
-main .section.rounded-corners-bottom {
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom {
   border-end-start-radius: var(--acom-panel-r);
   border-end-end-radius: var(--acom-panel-r);
   margin-block-end: calc(-1 * var(--acom-panel-r));
   padding-block-end: var(--acom-panel-padding);
 }
-main .section:has(+ .section.rounded-corners-top)::after,
-main .section.rounded-corners-bottom + .section::before {
+main:has(.parallax-move-up-fast) .section:has(+ .section.rounded-corners-top)::after,
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::before {
   block-size: var(--acom-panel-r);
 }
 @supports (animation-timeline: scroll()) {

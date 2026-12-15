@@ -9,6 +9,11 @@
  * 32 at 768 and up, 16 on phones, as the design (Milo: 32, and 22 at 1024 and on phones).
  * Milo's own rules for these styles load after this sheet, so every rule here starts at main to
  * win; what Milo sets that this file doesn't (z-index, clipping) still applies.
+ *
+ * Only on a page whose hero rolls under the panel (parallax-move-up-fast, the homepage's): other
+ * pages author the same Milo styles for their own reasons (the CC Pro plans page's tabs), and this
+ * sheet loads on every page with one of our blocks. Without the scope it added 80 px above those
+ * tabs (backlog C2-40, 2026-12-15).
  */
 
 main { --acom-panel-r: var(--acom-panel-radius); }
@@ -17,8 +22,8 @@ main { --acom-panel-r: var(--acom-panel-radius); }
   main { --acom-panel-r: var(--acom-panel-radius-phone); }
 }
 
-main .section.rounded-corners-top,
-main .section.rounded-corners-bottom {
+main:has(.parallax-move-up-fast) .section.rounded-corners-top,
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom {
   position: relative;
   z-index: 3;
   overflow: clip;
@@ -26,7 +31,7 @@ main .section.rounded-corners-bottom {
 }
 
 /* The top edge overlaps the section above by its own radius, so the corners sit on the hero. */
-main .section.rounded-corners-top {
+main:has(.parallax-move-up-fast) .section.rounded-corners-top {
   border-start-start-radius: var(--acom-panel-r);
   border-start-end-radius: var(--acom-panel-r);
   margin-block-start: calc(-1 * var(--acom-panel-r));
@@ -37,7 +42,7 @@ main .section.rounded-corners-top {
 }
 
 /* The bottom edge overlaps the section below it the same way. */
-main .section.rounded-corners-bottom {
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom {
   border-end-start-radius: var(--acom-panel-r);
   border-end-end-radius: var(--acom-panel-r);
   margin-block-end: calc(-1 * var(--acom-panel-r));
@@ -46,8 +51,8 @@ main .section.rounded-corners-bottom {
 
 /* The section the panel overlaps grows by the same amount (Milo adds this room as an empty
    block), so the panel covers its background and never its content. */
-main .section:has(+ .section.rounded-corners-top)::after,
-main .section.rounded-corners-bottom + .section::before {
+main:has(.parallax-move-up-fast) .section:has(+ .section.rounded-corners-top)::after,
+main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::before {
   block-size: var(--acom-panel-r);
 }
 

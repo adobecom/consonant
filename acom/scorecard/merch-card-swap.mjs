@@ -32,8 +32,9 @@ const OUT = join(PKG, 'generated/scorecard/merch-card-swap');
 mkdirSync(OUT, { recursive: true });
 
 // The shared sheet without the homepage's page panel (src/page/panel.css: rules on main and Milo's
-// rounded-corners section styles). The plans page authors those Milo styles too, so the panel would
-// restyle its tabs section (80 px of padding: FINDINGS 2026-12-10); the card uses none of it.
+// rounded-corners section styles). The card uses none of it. Since C2-40 (2026-12-15) the panel only
+// draws under the homepage's rolling hero, so it no longer restyles the plans page's tabs (80 px of
+// padding: FINDINGS 2026-12-10); leaving it out now only keeps the card's file smaller.
 export function withoutPagePanel(css) {
   const out = [];
   let i = 0;
