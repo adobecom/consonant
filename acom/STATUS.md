@@ -98,6 +98,10 @@ Spectrum token it points at. On a page, load it after each atom's
   panel rules (`src/page/panel.css`) apply only under its rolling hero (`main:has(.parallax-move-up-fast)`).
   Live CC Pro plans with our sheet: tabs padding 0, as Milo's (was 128); live homepage unchanged.
   The category router test pages author the hero's style, as live. Check: `scorecard/panel-scope.mjs`.
+- **Category router overlays run again (C2-46, 2026-12-15).** Both scripts were broken since C2-6;
+  the design overlay now names its differences (0 open) and is in check:all. New drift
+  d-cr-section-layout (accepted). Against Milo, 2 px left unnamed until Milo is re-read live
+  (`contracts/acom/category-router/WORKLOG.md` 27).
 - **Built files and hotfixes (2026-12-10, proposed by the owner).** Ship the fix, record the exception
   in the contract, lock it, open a ticket for its owner, put the answer back in the contract; ADRs and
   contracts point at each other. `docs/decisions/exceptions-and-hotfixes.md`. Missing today: a rebuild

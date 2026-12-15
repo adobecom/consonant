@@ -629,3 +629,23 @@ block, each with a contract; this block went straight from the product lockup to
   measurable. The claim holds for what ships. FINDINGS 2026-12-05 (late night).
 - Open: the hero's CSS-budget warning now reads its own styles only (2572 / 2385); with the sheet
   the file is 6303 B gzip. Whether the budget should count the carried sheet is the owner's call.
+
+## 27 · 2026-12-15 · the overlay scripts run again (C2-46)
+
+- **Broken since C2-6 (2026-12-07):** `scripts/overlay-category-router.mjs` and
+  `overlay-category-router-milo.mjs` looked for `.acom-cr-heading` and `.acom-cr-intro-body`, gone
+  once the heading became our rich-content. Not in check:all, so nothing caught it. Now
+  `.acom-rc-heading` and `.acom-rc-body`, as `check-category-router-storybook.mjs`.
+- **Against the design** now names its differences (a KNOWN list from the drift) and fails on any
+  it can't name: 1920 26 of 41 within 1 px, 15 known; 1440 36, 5 known; 1024 24, 17 known; 375 6 of
+  6. 0 open. Known: the cards sit 32 higher than drawn (64 at 1024) because Milo's section spacing
+  now sets the heading-to-cards gap (new drift **d-cr-section-layout**, accepted: the owner's What's
+  New call, d-wn-section-layout, keep Milo's section layout); the 1920 title gap
+  (d-cr-copy-gap-1920); the 1024 heading wrap (d-cr-heading-wrap-1024); the 1024 open card's text
+  (d-cr-tablet-active-copy) and the design's older tablet text styles.
+- **Against Milo:** the reason "cards 64 below the intro; Milo 32" is gone (no longer true since
+  C2-6). Left unnamed: every card 2 px higher than Milo's at 1920, 1440 and 1024, and the resting
+  row 2.4 px further left at 1920 and 1440. Milo's numbers are from 2026-12-04
+  (`fixtures/milo-layout.json`), before C2-6: re-read live Milo (`scripts/read-milo-category-router.mjs`,
+  headed) before chasing them.
+- The design overlay is now in check:all ("Category router against the design").

@@ -21,6 +21,16 @@ const SHOTS = `${PKG}test-assets/screenshots/category-router/`;
 mkdirSync(SHOTS, { recursive: true });
 const PORT = 6071;
 
+// Differences decided or recorded on purpose (the contract's drift), so what's left is what nobody
+// decided. [piece, key, when, why]; a KNOWN row still prints, marked, and doesn't fail.
+const KNOWN = [
+  [/^card \d$/, /^y$/, (w) => w >= 768, "Milo's section spacing between the heading's section and the cards (d-cr-section-layout, as d-wn-section-layout)"],
+  [/^card \d$/, /^(h|copy)$/, (w) => w >= 1600, "the design's 2 px title gap at 1920 (d-cr-copy-gap-1920)", 3],
+  [/^(heading|body)$/, /^(h|y)$/, (w) => w >= 768 && w < 1280, "Figma wraps the heading to two lines at 1024 (d-cr-heading-wrap-1024)"],
+  [/^card \d$/, /^(h|copy)$/, (w) => w >= 768 && w < 1280, "1024: the open card's text keeps its resting width and sets the row's height (d-cr-tablet-active-copy); the design's older tablet text styles (WORKLOG 9)"],
+];
+const knownFor = (piece, key, width, off) => KNOWN.find(([p, k, when, , max]) => p.test(piece) && k.test(key) && when(width) && (max == null || Math.abs(off) <= max))?.[3] ?? null;
+
 const kids = (n) => n.children ?? [];
 // Hidden layers are skipped: the 1024 frame keeps a hidden older copy of the carousel.
 const find = (n, test) => (n.hidden ? null : test(n) ? n : kids(n).map((c) => find(c, test)).find(Boolean));
@@ -55,6 +65,7 @@ export function designPieces(width) {
 const server = await start(PORT);
 const browser = await chromium.launch();
 const report = {};
+let unnamed = 0;
 for (const width of [1920, 1440, 1024, 375]) {
   const design = designPieces(width);
   const page = await browser.newPage({ viewport: { width, height: 1400 }, reducedMotion: 'reduce', isMobile: width < 768, hasTouch: width < 768 });
@@ -62,7 +73,7 @@ for (const width of [1920, 1440, 1024, 375]) {
   await page.locator('.acom-cr-card').first().waitFor();
   await useRealPosters(page);
   await page.waitForTimeout(800);
-  await page.evaluate(() => document.querySelector('.acom-cr-heading').scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => document.querySelector('.acom-rc-heading').scrollIntoView({ block: 'start' }));
   if (width >= 768) {
     // Card 2 open, as the design draws it: hovered (no focus ring). It grows from its center, so
     // it stays under the pointer.
@@ -71,11 +82,11 @@ for (const width of [1920, 1440, 1024, 375]) {
   }
   const ours = await page.evaluate(() => {
     const r = (el) => el.getBoundingClientRect();
-    const top = r(document.querySelector('.acom-cr-heading')).top;
+    const top = r(document.querySelector('.acom-rc-heading')).top;
     const box = (el) => { const b = r(el); return { x: b.x, cx: b.x + b.width / 2, y: b.y - top, w: b.width, h: b.height }; };
     return {
-      heading: box(document.querySelector('.acom-cr-heading')),
-      body: box(document.querySelector('.acom-cr-intro-body')),
+      heading: box(document.querySelector('.acom-rc-heading')),
+      body: box(document.querySelector('.acom-rc-body')),
       cards: [...document.querySelectorAll('.acom-cr-card')].map((c) => ({
         ...box(c),
         head: r(c.querySelector('.acom-cr-lockup')).height,
@@ -91,7 +102,7 @@ for (const width of [1920, 1440, 1024, 375]) {
   await page.close();
 
   const rows = [];
-  const cmp = (piece, key, d, o) => rows.push({ piece, key, design: +d.toFixed(1), ours: +o.toFixed(1), off: +(o - d).toFixed(1), ok: Math.abs(o - d) <= 1 });
+  const cmp = (piece, key, d, o) => { const off = +(o - d).toFixed(1); const ok = Math.abs(off) <= 1; rows.push({ piece, key, design: +d.toFixed(1), ours: +o.toFixed(1), off, ok, known: ok ? null : knownFor(piece, key, width, off) }); };
   for (const p of ['heading', 'body']) for (const k of ['cx', 'y', 'h']) cmp(p, k, design[p][k], ours[p][k]);
   // Absolute x at every width: since 2026-12-04 ours keeps the row centered while a middle card
   // is open, as the design draws it (d-cr-row-anchor).
@@ -102,9 +113,13 @@ for (const width of [1920, 1440, 1024, 375]) {
   });
   report[width] = rows;
   const off = rows.filter((r) => !r.ok);
-  console.log(`\n${width}: ${rows.length - off.length} of ${rows.length} within 1px${design.cards ? '' : ' (cards: the phone deck, compared by hand)'}`);
-  for (const r of off) console.log(`  ${r.piece.padEnd(8)} ${r.key.padEnd(6)} design ${String(r.design).padStart(7)}  ours ${String(r.ours).padStart(7)}  (${r.off > 0 ? '+' : ''}${r.off})`);
+  const open = off.filter((r) => !r.known);
+  unnamed += open.length;
+  console.log(`\n${width}: ${rows.length - off.length} of ${rows.length} within 1px; ${off.length - open.length} known; ${open.length} open${design.cards ? '' : ' (cards: the phone deck, compared by hand)'}`);
+  for (const r of off) console.log(`  ${r.known ? 'KNOWN' : 'OPEN '} ${r.piece.padEnd(8)} ${r.key.padEnd(6)} design ${String(r.design).padStart(7)}  ours ${String(r.ours).padStart(7)}  (${r.off > 0 ? '+' : ''}${r.off})${r.known ? `  ${r.known}` : ''}`);
 }
 await browser.close();
 server.close();
 writeFileSync(`${SHOTS}overlay.json`, `${JSON.stringify(report, null, 2)}\n`);
+if (unnamed) { console.log(`\n${unnamed} difference(s) nobody decided.`); process.exit(1); }
+console.log('\nEvery piece matches the design within 1 px or is named KNOWN.');

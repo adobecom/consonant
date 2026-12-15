@@ -26,7 +26,8 @@ const KNOWN = [
   [/^card \d hover x$/, 'hover: the design grows a middle card from its center; Milo pins the row left (d-cr-row-anchor)'],
   [/^card \d( hover)? (media|h|copy)$/, 'phones: the design\'s 279 picture, not Milo\'s 394 (d-cc-phone-media)', (w) => w < 768],
   [/^(heading|body) y$/, 'phones: the panel\'s top padding is the design\'s 80 (s2c/layout/sm); Milo\'s section spacing gives 40', (w) => w < 768],
-  [/^card \d( hover)? y$/, 'the design puts the cards 64 below the intro (category-intro-gap); Milo 32 (its section spacing)', (w) => w >= 768],
+  // Gone 2026-12-15: 'the design puts the cards 64 below the intro; Milo 32'. Since C2-6 (2026-12-07) the
+  // heading is in its own section and Milo's section spacing sets that gap for both (d-cr-section-layout).
   [/^card \d( hover)? (h|copy)$/, 'the design\'s card is 576 tall (copy 110); Milo stretches the copy to 157', (w) => w >= 1280],
   [/^card \d( hover)? (x|w|h|media|copy)$/, '768-1279: the design\'s tablet card (243 wide, picture 325); Milo keeps the desktop card', (w) => w >= 768 && w < 1280],
 ];
@@ -47,8 +48,8 @@ for (const width of [1920, 1440, 1024, 375]) {
     const top = panel.getBoundingClientRect().top + scrollY;
     const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY - top, w: r.width, h: r.height }; };
     return {
-      heading: box(document.querySelector('.acom-cr-heading')),
-      body: box(document.querySelector('.acom-cr-intro-body')),
+      heading: box(document.querySelector('.acom-rc-heading')),
+      body: box(document.querySelector('.acom-rc-body')),
       cards: [...document.querySelectorAll('.acom-cr-card')].map((c) => ({ ...box(c), head: box(c.querySelector('.acom-cr-lockup')).h, media: box(c.querySelector('.acom-cr-media')).h })),
     };
   });

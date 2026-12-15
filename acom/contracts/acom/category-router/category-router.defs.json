@@ -444,6 +444,15 @@
       "status": "closed"
     },
     {
+      "id": "d-cr-section-layout",
+      "what": "Gap from the heading to the cards",
+      "design": "64 below the paragraph (category-intro-gap), 1280 and up; 1024 the same",
+      "milo": "Milo's section spacing between the heading's rich-content section and the carousel's: 32",
+      "ours": "Milo's section spacing, as a drop-in (C2-6, 2026-12-07): cards 32 higher than drawn at 1280 and up, 64 at 1024 (with the design's two-line heading, d-cr-heading-wrap-1024)",
+      "fix": "none in code: the owner's call for What's New applies (d-wn-section-layout: keep Milo's section layout; authors set spacing with section styles)",
+      "status": "accepted"
+    },
+    {
       "id": "d-cr-tablet-active-copy",
       "what": "The open card's text at 1024",
       "design": "widens with the card (349 wide, beside the arrow), 91 tall",
