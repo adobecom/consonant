@@ -24,7 +24,11 @@ function render({ selected }) {
   section.innerHTML = '<style>.pricing-story{padding:40px max(8.333%, (100% - 1600px) / 2)}@media (max-width:599px){.pricing-story{padding-inline:24px}}</style><div class="pricing-story"></div>';
   const bar = buildBar(LIVE.groups, LIVE.placeholders, translate);
   section.querySelector('.pricing-story').append(bar.root);
-  if (selected) for (const input of bar.root.querySelectorAll('input[type=radio]')) if (input.value === selected) input.checked = true;
+  // As the live page after Milo's first render: each group's default checked (a picked pill wins in
+  // its own group), and the trigger counts what is applied ("All Filters (2)").
+  const pick = LIVE.groups.map((g) => (g.options.some((o) => o.value === selected) ? selected : g.defaultValue));
+  LIVE.groups.forEach((g, i) => { const input = bar.root.querySelector(`input[data-deeplink="${g.deeplink}"][value="${pick[i]}"]`); if (input) input.checked = true; });
+  bar.triggerLabel.textContent = `${LIVE.placeholders.allFilters} (${pick.filter(Boolean).length})`;
   return section;
 }
 

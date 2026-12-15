@@ -48,8 +48,12 @@
   flex: none;
   align-items: center;
   gap: var(--s2-spacing-100);
+  box-sizing: border-box;
   block-size: var(--s2-component-height-200);
-  padding-inline: var(--s2-spacing-400);
+  padding-inline: calc(var(--s2-spacing-400) - 1px); /* hardcoded: 1px, the border */
+  /* The design's 1px stroke. Transparent: the fill shows through it, black on a selected pill and
+     gray on the rest, as drawn; with forced colors it is the pill's visible edge. */
+  border: 1px solid transparent; /* hardcoded: 1px, the design's stroke */
   border-radius: 75px; /* hardcoded: the design's pill; Spectrum's full radius is 50%, an ellipse on a wide pill */
   background: var(--s2-gray-75);
   color: var(--s2-gray-1000);
@@ -60,7 +64,7 @@
   white-space: nowrap;
 }
 
-.acom-pricing-bar .acom-filter-pill-trigger { padding-inline: var(--s2-spacing-300); }
+.acom-pricing-bar .acom-filter-pill-trigger { padding-inline: calc(var(--s2-spacing-300) - 1px); /* hardcoded: 1px, the border */ }
 
 .acom-pricing-bar .acom-filter-pill input {
   position: absolute;
@@ -148,7 +152,7 @@
   position: absolute;
   z-index: 1;
   inset-block-start: 0;
-  inline-size: 80px; /* hardcoded: Milo's fade width */
+  inline-size: 68px; /* hardcoded: the design's fade, 24 + the 20 chevron + 24 */
   block-size: var(--s2-component-height-200);
   opacity: 0;
   pointer-events: none;
@@ -185,7 +189,6 @@
 
   .acom-pricing-edge-prev { inset-inline-start: calc(50% - 50vw); } /* hardcoded: the viewport edge */
   .acom-pricing-edge-next { inset-inline-end: calc(50% - 50vw); } /* hardcoded: the viewport edge */
-  .acom-pricing-edge::after { inset-inline-start: var(--s2-spacing-100); }
 }
 
 /* One row from 1280: pills left, search one card wide on the right. If the pills ever outgrow the

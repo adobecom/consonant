@@ -9,7 +9,7 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **December 14 (Claude Code, Opus 5.5), uncommitted.** Next pages are the plans pages, picked for
+- **December 14 (Claude Code, Opus 5.5), pushed (`38abd65a`).** Next pages are the plans pages, picked for
   speed (owner, with the manager's steer: the pages failing Core Web Vitals win buy-in). Field and lab
   checks done; the one failure the lab reproduces and block code can fix is on Pricing (`/pricing.html`,
   in an A/B test), so Pricing is next. Findings are private: `context/private/acom-plans-perf/findings-2026-12-14.md`.
@@ -22,9 +22,16 @@ write, keep the other session's entries, and add your own.
   LCP cost), board speed card `17200:198024` (7), taps (8–9: the bar doesn't change INP; the 206 ms is
   likely the global nav, notes only, owner's call), story (10: `apps/storybook/stories/dotcom/PricingBar.stories.js`,
   4/4 pass; `check-storybook.mjs` now skips aria-hidden controls, as axe does). Storybook is running on 6006.
-  **Pick up:** overlays, then the board chapter. The Plans design file
-  is **read only**; our Figma work goes in "s2a x s2 x forge x milo". **Before pushing:** the repo
-  is public and `pricing.figma.evidence.json` holds a design that may not be released; ask first.
+  **Overlays (after the push, uncommitted; WORKLOG 11):** every piece within 1 px of the design or
+  named; live Milo differs only by the pill gap; the story matches the live page. Fixed: pill stroke
+  (transparent 1px border) and the phone edge fade (68, as drawn). New: `acom/scripts/overlay-pricing.mjs`,
+  `overlay-pricing-milo.mjs`, `check-pricing-storybook.mjs`; Figma frame `17202:198047`. The Milo
+  page's CSS is 12 B over budget (warning; owner to accept or trim). `check-storybook` re-saved every
+  picture in `acom/generated/storybook/`.
+  Motion skipped (owner); board chapter 13 done in the Plans section, header `17204:198057`
+  (WORKLOG 12). **Pick up:** Pricing's stages are done but the handoff; open are the two design
+  calls, the 12 B, and a commit when the owner asks. The Plans design file is **read only**; our Figma work goes in "s2a x s2 x forge x milo".
+  `pricing.figma.evidence.json` stays out of git (ignored).
 
 - **December 10 (Claude Code, Opus 5.5), committed, not pushed.** The merch card is built from one contract
   (plain, Lit, and a stand-in for M@S's file), overlaid against the design, and swapped into the live
@@ -40,8 +47,8 @@ write, keep the other session's entries, and add your own.
   **Watch:** Storybook (6006) stopped with the restart. **Engineers stay anonymous** in this repo and on
   the board (owner, December 10): name the role or the ticket, never the person.
   **Before pushing:** the repo is public. The December 10 work is in three local commits, with internal
-  material taken out. The plans-page speed findings are in `context/private/acom-plans-perf/`. Still the
-  owner's to confirm: that the merch card's speed numbers can be public. Board slides 8 and 9 in the
+  material taken out. The plans-page speed findings are in `context/private/acom-plans-perf/`. The owner
+  confirmed (December 14) that the merch card's speed numbers can be public; pushed with the Pricing work. Board slides 8 and 9 in the
   Plans section (`17089:218441`) are hidden until they are exported again without a name.
   Detail: `acom/STATUS.md`, "Now".
 

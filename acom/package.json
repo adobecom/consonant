@@ -34,6 +34,7 @@
     "check:storybook": "node scripts/check-storybook.mjs",
     "check:category-router-storybook": "node scripts/check-category-router-storybook.mjs",
     "check:whats-new-storybook": "node scripts/check-whats-new-storybook.mjs",
+    "check:pricing-storybook": "node scripts/check-pricing-storybook.mjs",
     "fetch:media": "node scripts/fetch-milo-media.mjs",
     "shoot:slides": "node scripts/shoot-slides.mjs",
     "shoot:milo": "node scripts/shoot-milo.mjs",

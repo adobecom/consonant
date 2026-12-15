@@ -243,6 +243,18 @@
       "status": "accepted"
     },
     {
+      "id": "d-pb-edge-fade",
+      "what": "The edge fade is 68 wide with its chevron 24 in from the outer edge (the design, 375 frame); Milo draws 80, its chevron 8 in on phones.",
+      "why": "Design wins for looks. Found in the overlay, 2026-12-14.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-pill-stroke",
+      "what": "Pills carry the design's 1px stroke as a transparent border (padding 1px less, same box): the fill shows through it, so it draws as drawn, and with forced colors it is each pill's visible edge. Milo has no stroke.",
+      "why": "Design wins for looks; the transparent border also keeps pills outlined in Windows high contrast. Found in the overlay, 2026-12-14.",
+      "status": "accepted"
+    },
+    {
       "id": "d-pb-unselected",
       "what": "Unselected pill fill is Spectrum gray-75 (#f3f3f3); the design and Milo draw 4% black (#f5f5f5 on white).",
       "why": "No transparent-black token in Spectrum 2's web tokens; gray-75 is the closest gray.",

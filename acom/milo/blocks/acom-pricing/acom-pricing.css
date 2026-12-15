@@ -43,8 +43,10 @@ label) {
   flex: none;
   align-items: center;
   gap: var(--s2-spacing-100);
+  box-sizing: border-box;
   block-size: var(--s2-component-height-200);
-  padding-inline: var(--s2-spacing-400);
+  padding-inline: calc(var(--s2-spacing-400) - 1px);
+  border: 1px solid transparent;
   border-radius: 75px;
   background: var(--s2-gray-75);
   color: var(--s2-gray-1000);
@@ -56,7 +58,7 @@ label) {
 }
 
 .acom-pricing-bar .acom-filter-pill-trigger {
-  padding-inline: var(--s2-spacing-300);
+  padding-inline: calc(var(--s2-spacing-300) - 1px);
 }
 
 .acom-pricing-bar .acom-filter-pill input {
@@ -164,7 +166,7 @@ label) {
   position: absolute;
   z-index: 1;
   inset-block-start: 0;
-  inline-size: 80px;
+  inline-size: 68px;
   block-size: var(--s2-component-height-200);
   opacity: 0;
   pointer-events: none;
@@ -229,10 +231,6 @@ label) {
 
   .acom-pricing-edge-next {
     inset-inline-end: calc(50% - 50vw);
-  }
-
-  .acom-pricing-edge::after {
-    inset-inline-start: var(--s2-spacing-100);
   }
 }
 

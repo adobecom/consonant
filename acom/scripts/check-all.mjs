@@ -30,11 +30,13 @@ const CHECKS = [
   ['Products motion', 'node scripts/check-products-motion.mjs', 'browser'],
   ['News against the design', 'node scripts/overlay-news.mjs', 'browser'],
   ['Products against the design', 'node scripts/overlay-products.mjs', 'browser'],
+  ['Pricing bar against the design', 'node scripts/overlay-pricing.mjs', 'browser'],
   ['Milo trim', 'node scripts/check-milo-trim.mjs', 'browser'],
   // Storybook on 6006.
   ['stories in Storybook', 'node scripts/check-storybook.mjs', 'storybook'],
   ['category router story', 'node scripts/check-category-router-storybook.mjs', 'storybook'],
   ["What's New story", 'node scripts/check-whats-new-storybook.mjs', 'storybook'],
+  ['Pricing bar story', 'node scripts/check-pricing-storybook.mjs', 'storybook'],
 ];
 const storybook = !fast && await fetch('http://localhost:6006/iframe.html').then((r) => r.ok, () => false);
 let failed = 0, skipped = 0;

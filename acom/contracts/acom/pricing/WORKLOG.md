@@ -265,3 +265,78 @@ Beacons and Adobe Target blocked throughout.
   on purpose (`aria-hidden`, out of the tab order; our edge arrows) no longer counts as unnamed,
   as in axe. The one refusal left is the Homepage page story: a Storybook cache request failed
   (not Pricing; not looked into).
+
+## 11. Overlays (2026-12-14)
+
+**Asked by:** owner, "overlays next". Stage 3.
+
+**Against the design** (`scripts/overlay-pricing.mjs`, in `check:all`; skips where the design
+evidence isn't, since it stays out of git): our bar built with the design's own words (pills,
+"All Filters (2)"), at the design's frame widths, every piece from the bar's top-left. Boxes
+(pill row, trigger, each pill by its gap, search, icons, the phone's edge fade and chevron) and
+looks (fill, text color, stroke, type, roundness) for the trigger, selected and unselected pills,
+the search and its placeholder.
+
+| Width (frame) | Boxes within 1 px | KNOWN |
+|---|---|---|
+| 375 | 8 of 11 | row 2.6 px short (Figma rounds each pill to a whole pixel); fade and chevron 2 px (the design's fade hangs 2 px past its frame) |
+| 1024 | 7 of 9 | the same rounding; the centered row's trigger follows it |
+| 1280 | 7 of 9 | rounding; search 350, not 261 (`d-pb-1280-columns`, open) |
+| 2560 | 7 of 9 | rounding; search 394 at 1206, not 474 at 1446 (`d-pb-1920-frame`, open) |
+
+Looks, every width: two KNOWN, both already in the defs (`d-pb-unselected` #f3f3f3 for #f5f5f5,
+`d-pb-placeholder`). Everything else as drawn.
+
+**Fixed in the code (the design is the target):**
+- **Pill stroke.** The design strokes every black pill 1px. Ours now has a 1px transparent border
+  (padding 1px less, same box): the fill shows through, so it draws as drawn, and with forced
+  colors (Windows high contrast) every pill keeps a visible edge. `d-pb-pill-stroke`.
+- **Phone edge fade.** 68 wide (24 + the 20 chevron + 24), chevron 24 in from the edge, as the 375
+  frame. Was Milo's 80 with the chevron 8 in on phones. `d-pb-edge-fade`. One rule fewer.
+- Not a bug: the placeholder's line height reads `normal` because Chrome's own stylesheet fixes it
+  on `::placeholder`; the input itself is 14/18 as drawn. The check reads the input.
+
+**Budget after the fixes:** the bar's CSS 1673 / 1684 B gzip (was 1667). What a Milo page loads,
+atoms included: 1696 / 1684, a warning, 12 B over (was 11). A shared-shape rule for pills and
+search was tried and dropped: gzip didn't move (1704).
+
+**Against live Milo** (`scorecard/pricing-swap.mjs --check`, then `scripts/overlay-pricing-milo.mjs`):
+both arms on the live page at 1920, 1440, 1280, 1024 and 375. Bar, search, first card and every
+pill's size, words and state within 1 px. The only difference is the pill gap (4, the design; 8,
+Milo): each pill sits 4 px further left per pill (half that each side when the row is centered at
+1024). KNOWN, `d-pb-pill-gap`.
+
+**Story against the live page** (`scripts/check-pricing-storybook.mjs`, `npm run
+check:pricing-storybook`, in `check:all`): the same at all five widths. The story changed so it
+could be: each group's default is checked (it had only Featured), and the trigger reads "All
+Filters (2)" as Milo writes it. `check:storybook`: 29 of 29.
+
+**Checks:** `check-pricing.mjs` 15 of 15 on the live page; `npm test` 105 pass; `check:fast` 5
+passed; build, no refusals.
+
+**In Figma** (our file, Plans section): "Pricing filter bar against the design, December 14" under
+the rebuild section; per width the design, ours at 50% over it, ours alone.
+
+**Open:** the two design calls (`d-pb-1280-columns`, `d-pb-1920-frame`) and the 12 B over on the
+Milo page (owner: accept, or trim more). Next stage: motion (the drawer opening is the only motion;
+recommend skipping with a reason) or the board chapter.
+
+## 12. Motion skipped; board chapter 13 (2026-12-14)
+
+**Asked by:** owner, "yes, skip motion, board chapter".
+
+**Motion (stage 4): skipped.** The bar has no scroll or hover motion; the only movement was the
+jump on load, which the rebuild removes. The All Filters drawer is Milo's, unchanged. Run it if
+the design adds motion to the bar or the drawer comes into scope.
+
+**Board:** chapter 13 in the Plans section (`17086:199632`), a column from x 7400, y 600, cloned
+from chapter 12's headers, section and decisions card; every section checked by screenshot, no
+overlaps, nothing clipped.
+- 13 header `17204:198057` (link: the Pricing story on the PR preview); 13.1 how it is built
+  `17204:198090`; 13.2 the rebuild, the existing section `17194:197918` moved in (speed card moved
+  out); 13.3 against the design and live Milo `17204:198140` (note card plus the overlay frame
+  `17202:198047`); 13.4 motion, skipped `17204:198178`; 13.5 speed `17204:198219` (the speed card
+  `17200:198024`, its CSS number updated to 1,673, plus a taps card); 13.6 decisions `17204:198266`
+  (1280 and 1920 for the Plans designer, the 12 B for the owner, Safari/Firefox and field data
+  still to prove).
+- Left off the board on purpose: the global nav tap finding (notes only).
