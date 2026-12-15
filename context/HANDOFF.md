@@ -22,7 +22,7 @@ write, keep the other session's entries, and add your own.
   LCP cost), board speed card `17200:198024` (7), taps (8–9: the bar doesn't change INP; the 206 ms is
   likely the global nav, notes only, owner's call), story (10: `apps/storybook/stories/dotcom/PricingBar.stories.js`,
   4/4 pass; `check-storybook.mjs` now skips aria-hidden controls, as axe does). Storybook is running on 6006.
-  **Overlays (after the push, uncommitted; WORKLOG 11):** every piece within 1 px of the design or
+  **Overlays (pushed `d0269183`, December 15; WORKLOG 11):** every piece within 1 px of the design or
   named; live Milo differs only by the pill gap; the story matches the live page. Fixed: pill stroke
   (transparent 1px border) and the phone edge fade (68, as drawn). New: `acom/scripts/overlay-pricing.mjs`,
   `overlay-pricing-milo.mjs`, `check-pricing-storybook.mjs`; Figma frame `17202:198047`. The Milo
@@ -30,7 +30,7 @@ write, keep the other session's entries, and add your own.
   picture in `acom/generated/storybook/`.
   Motion skipped (owner); board chapter 13 done in the Plans section, header `17204:198057`
   (WORKLOG 12). **Pick up:** Pricing's stages are done but the handoff; open are the two design
-  calls, the 12 B, and a commit when the owner asks. The Plans design file is **read only**; our Figma work goes in "s2a x s2 x forge x milo".
+  calls, the 12 B. Pushed as `d0269183`. Next offered: C2-40 (the shared sheet adds 80 px above the plans page's tabs). Left uncommitted on purpose: `context/milo`, `token-pipeline.png`, `analyticsSnapshot.js`, untracked s2 accordion/link contracts (origin unknown), 26 re-saved Storybook pictures for unchanged blocks. The Plans design file is **read only**; our Figma work goes in "s2a x s2 x forge x milo".
   `pricing.figma.evidence.json` stays out of git (ignored).
 
 - **December 10 (Claude Code, Opus 5.5), committed, not pushed.** The merch card is built from one contract
