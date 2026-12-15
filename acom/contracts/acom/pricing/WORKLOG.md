@@ -340,3 +340,23 @@ overlaps, nothing clipped.
   (1280 and 1920 for the Plans designer, the 12 B for the owner, Safari/Firefox and field data
   still to prove).
 - Left off the board on purpose: the global nav tap finding (notes only).
+
+## 13. Trim, and the board's field number (2026-12-15)
+
+**Asked by:** owner, "1 - 3 lets go" (the open items, including the 12 B and the board card).
+
+**Trim** (nothing on screen changes): the edge fade's background and its chevron's inset folded
+into their main rules (they were split out only for a comment); on phones the pill row stretches
+(`align-self`) instead of the whole bar stretching and the search re-centering. The bar's CSS 1668 /
+1684 B gzip (was 1673); what a Milo page loads, atoms included, **1689 / 1684: 5 B over** (was 12),
+still a warning. Tried and refused by the build: smooth scroll and the fade transition only under
+`prefers-reduced-motion: no-preference` (the build wants an explicit `reduce` block where CSS moves);
+undone, the rule stays. Checks after: design overlay clean, story = live page, a11y floors hold,
+`check-pricing.mjs` 15 of 15 on the live page.
+
+**Board:** the speed card (`17200:198024`) no longer quotes a real-visitor number (field numbers stay
+in the private notes); its section resized and 13.6 moved up to keep the board's spacing. The budget
+numbers on 13.1, 13.5 and 13.6 now read 1,668 and 1,689 / 5 B.
+
+**Decided (owner, 2026-12-15):** the 5 B is accepted as a warning for now, as the hero's was. Revisit
+when the bar next changes: any addition must be paid for by a trim first.

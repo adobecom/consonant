@@ -26,12 +26,14 @@ const KNOWN = [
   [/^card \d hover x$/, 'hover: the design grows a middle card from its center; Milo pins the row left (d-cr-row-anchor)'],
   [/^card \d( hover)? (media|h|copy)$/, 'phones: the design\'s 279 picture, not Milo\'s 394 (d-cc-phone-media)', (w) => w < 768],
   [/^(heading|body) y$/, 'phones: the panel\'s top padding is the design\'s 80 (s2c/layout/sm); Milo\'s section spacing gives 40', (w) => w < 768],
+  [/^card \d( hover)? y$/, "Milo pads its row 2 px top and bottom from 768 up (.elastic-carousel padding: 2px 0); ours dropped it (WORKLOG 9): the row's clip keeps the focus ring visible", (w) => w >= 768, 2.5],
+  [/^card \d x$/, "the whole row 2.3 px over, widths and gaps the same: Milo's row slides in on a view timeline that ends only as the row leaves the screen, so where it rests depends on the scroll it was read at (likely; ours is read with motion off)", (w) => w >= 1280, 3],
   // Gone 2026-12-15: 'the design puts the cards 64 below the intro; Milo 32'. Since C2-6 (2026-12-07) the
   // heading is in its own section and Milo's section spacing sets that gap for both (d-cr-section-layout).
   [/^card \d( hover)? (h|copy)$/, 'the design\'s card is 576 tall (copy 110); Milo stretches the copy to 157', (w) => w >= 1280],
   [/^card \d( hover)? (x|w|h|media|copy)$/, '768-1279: the design\'s tablet card (243 wide, picture 325); Milo keeps the desktop card', (w) => w >= 768 && w < 1280],
 ];
-const known = (key, width) => KNOWN.find(([re, , when]) => re.test(key) && (!when || when(width)))?.[1] ?? null;
+const known = (key, width, off = 0) => KNOWN.find(([re, , when, max]) => re.test(key) && (!when || when(width)) && (max == null || Math.abs(off) <= max))?.[1] ?? null;
 
 const server = await start(PORT);
 const browser = await chromium.launch();
@@ -66,7 +68,7 @@ for (const width of [1920, 1440, 1024, 375]) {
   for (const [state, ours] of Object.entries(runs)) {
     const theirs = milo.widths[width][state];
     if (!theirs) continue;
-    const cmp = (piece, k, m, o) => { const key = `${piece}${state === 'hover' ? ' hover' : ''} ${k}`; const off = +(o - m).toFixed(1); rows.push({ key, milo: +m.toFixed(1), ours: +o.toFixed(1), off, ok: Math.abs(off) <= 1, known: Math.abs(off) <= 1 ? null : known(key, width) }); };
+    const cmp = (piece, k, m, o) => { const key = `${piece}${state === 'hover' ? ' hover' : ''} ${k}`; const off = +(o - m).toFixed(1); rows.push({ key, milo: +m.toFixed(1), ours: +o.toFixed(1), off, ok: Math.abs(off) <= 1, known: Math.abs(off) <= 1 ? null : known(key, width, off) }); };
     for (const p of ['heading', 'body']) { cmp(p, 'y', theirs[p].y, ours[p].y); cmp(p, 'h', theirs[p].h, ours[p].h); cmp(p, 'cx', theirs[p].x + theirs[p].w / 2, ours[p].x + ours[p].w / 2); }
     theirs.cards.slice(0, 5).forEach((m, i) => {
       const o = ours.cards[i]; const c = m.card;

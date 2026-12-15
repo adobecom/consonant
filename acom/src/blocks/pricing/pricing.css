@@ -147,7 +147,8 @@
 .acom-search-field:has(input:not(:placeholder-shown)) > .acom-pricing-icon { display: none; }
 .acom-search-field:has(input:not(:placeholder-shown)) .acom-search-field-clear[aria-label]:not([aria-label=""]) { display: inline-flex; }
 
-/* Edge fades and chevrons, shown while there is more row past that edge. */
+/* Edge fades and chevrons, shown while there is more row past that edge. One fade, drawn for the
+   start edge; the end edge (and RTL) is the same button mirrored. */
 .acom-pricing-edge {
   position: absolute;
   z-index: 1;
@@ -156,6 +157,7 @@
   block-size: var(--s2-component-height-200);
   opacity: 0;
   pointer-events: none;
+  background: linear-gradient(to left, transparent, var(--acom-pricing-fade) 70%);
   transition: opacity var(--acom-motion-duration-quick) var(--acom-motion-easing-exit);
 }
 
@@ -164,14 +166,12 @@
 .acom-pricing-edge::after {
   content: '';
   position: absolute;
+  inset-inline-start: var(--s2-spacing-400);
   inset-block: 10px; /* hardcoded: centers the 20px chevron in the 40px row */
   inline-size: 20px; /* hardcoded: Milo's chevron */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3l-5 5 5 5' stroke='%23292929' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat center / 20px; /* hardcoded: Milo's chevron, drawn in gray-800 */
 }
 
-/* One fade, drawn for the start edge; the end edge (and RTL) is the same button mirrored. */
-.acom-pricing-edge { background: linear-gradient(to left, transparent, var(--acom-pricing-fade) 70%); }
-.acom-pricing-edge::after { inset-inline-start: var(--s2-spacing-400); }
 .acom-pricing-edge-prev { inset-inline-start: 0; }
 .acom-pricing-edge-next { inset-inline-end: 0; }
 .acom-pricing-edge-next,
@@ -180,8 +180,7 @@
 
 /* Phones: the pill row bleeds to the viewport edges so the fades sit there; first pill in line with the cards. */
 @media (width < 600px) {
-  .acom-pricing-bar { align-items: stretch; }
-  .acom-pricing-bar .acom-search-field { align-self: center; }
+  .acom-pricing-row { align-self: stretch; }
   .acom-pricing-pills {
     margin-inline: calc(50% - 50vw); /* hardcoded: the container's margin, to reach the viewport edge */
     padding-inline: calc(50vw - 50%); /* hardcoded: puts the first pill back in line with the cards */

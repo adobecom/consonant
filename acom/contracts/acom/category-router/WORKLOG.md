@@ -649,3 +649,12 @@ block, each with a contract; this block went straight from the product lockup to
   (`fixtures/milo-layout.json`), before C2-6: re-read live Milo (`scripts/read-milo-category-router.mjs`,
   headed) before chasing them.
 - The design overlay is now in check:all ("Category router against the design").
+- **Milo re-read live (same day, twice, headed):** layout as on 2026-12-04 (sections 272 + 626.5 at
+  1440 and 1920, 208 + 610.5 at 1024; same type and radius). The two fresh reads differ from each
+  other by 1 to 3 px at rest, and the hover landed on card 1, then card 3, not card 2: Milo's row
+  rests where its scroll-driven slide-in left it, and pins left on hover, moving cards under the
+  pointer. Kept the 2026-12-04 read (card 2 opened at every width).
+- **Both differences now named** in `overlay-category-router-milo.mjs`: cards 2 px lower on Milo
+  (its row's `padding: 2px 0` from 768 up, dropped in ours in entry 9: the clip keeps the focus ring
+  visible) and the resting row 2 to 3 px over at 1280 and up (where Milo's slide-in rests; ours is
+  read with motion off). Every difference from Milo is now named at every width.

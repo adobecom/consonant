@@ -143,6 +143,7 @@
   block-size: var(--s2-component-height-200);
   opacity: 0;
   pointer-events: none;
+  background: linear-gradient(to left, transparent, var(--acom-pricing-fade) 70%);
   transition: opacity var(--acom-motion-duration-quick) var(--acom-motion-easing-exit);
 }
 
@@ -151,13 +152,12 @@
 .acom-pricing-edge::after {
   content: '';
   position: absolute;
+  inset-inline-start: var(--s2-spacing-400);
   inset-block: 10px;
   inline-size: 20px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3l-5 5 5 5' stroke='%23292929' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat center / 20px;
 }
 
-.acom-pricing-edge { background: linear-gradient(to left, transparent, var(--acom-pricing-fade) 70%); }
-.acom-pricing-edge::after { inset-inline-start: var(--s2-spacing-400); }
 .acom-pricing-edge-prev { inset-inline-start: 0; }
 .acom-pricing-edge-next { inset-inline-end: 0; }
 .acom-pricing-edge-next,
@@ -165,8 +165,7 @@
 [dir='rtl'] .acom-pricing-edge-next { scale: none; }
 
 @media (width < 600px) {
-  .acom-pricing-bar { align-items: stretch; }
-  .acom-pricing-bar .acom-search-field { align-self: center; }
+  .acom-pricing-row { align-self: stretch; }
   .acom-pricing-pills {
     margin-inline: calc(50% - 50vw);
     padding-inline: calc(50vw - 50%);
