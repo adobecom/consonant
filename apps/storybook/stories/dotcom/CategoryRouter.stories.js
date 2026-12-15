@@ -107,6 +107,7 @@ const withHeroAbove = (args) => {
 export default {
   title: 'adobe.com/Blocks/Category router',
   parameters: {
+    contract: 'acom.category-router', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage's category router: the section heading (our heading-2 and body-lg type roles) and five cards, each one link. It opens the page panel: the white panel, rounded at the top, that every section below the hero sits in (ours, in the shared sheet; 32px corners, 16px on phones). The icon and category are the shared product-lockup atom; type is the --acom-type-* roles. Hover or keyboard focus widens a card and plays its video (never under reduced motion). The scroll motion uses only transform and opacity; scroll the canvas to see it." } },
   },

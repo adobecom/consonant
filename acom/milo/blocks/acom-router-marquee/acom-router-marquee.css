@@ -1024,7 +1024,7 @@ main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::bef
   transform: scaleX(-1);
 }
 
-.acom-rm-card-progress {
+.acom-rm-card-progress.s2a-progress-bar {
   position: absolute;
   inset: auto 0 0;
 }

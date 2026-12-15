@@ -91,6 +91,7 @@ export const renderProducts = ({ media = 'live', tag = 'main' } = {}) => {
 export default {
   title: 'adobe.com/Blocks/Products',
   parameters: {
+    contract: 'acom.products', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage's last block. A dark hero over a picture: a heading (heading-2), a line (body-lg) and an outline white button, our rich-content's dark hero shape; it rises with Milo's garage-door reveal. Then nine product cards, three across from 768 and one below: each card is one link (an app icon, a title in heading-5 and a line in body-md), frosted glass (surface-glass, surface-glass-blur), with its picture fading in on hover or keyboard focus. Nothing moves under reduced motion." } },
   },

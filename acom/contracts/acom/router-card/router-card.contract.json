@@ -229,7 +229,7 @@
           }
         },
         "timer": {
-          "description": "Spectrum 2's progress bar with adobe.com's marquee-timer treatment, pinned to the card's bottom edge. Decoration (aria-hidden); the pause control carries the meaning. It runs only on the active card. Code: .acom-rm-card-progress.",
+          "description": "Spectrum 2's progress bar with adobe.com's marquee-timer treatment, pinned to the card's bottom edge. Decoration (aria-hidden); the pause control carries the meaning. It runs only on the active card. Code: .acom-rm-card-progress.s2a-progress-bar.",
           "element": "div",
           "literals": {
             "position": "absolute",
@@ -272,11 +272,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:3fa60461b50dcfcd53b221114d27b752cc77b4f692d7e3b5eb0ebb3aa60ef507",
+    "canonicalRevision": "sha256:5b1d4689d4f32ce9c439061a82559c13c3e1ac3017c09abd43bcf98ed8e90719",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:4319f0c494ad6feaddb83f8bacfb570f2c64340cb1caf2cf457c57da63ba365e"
+      "revision": "sha256:1374bd2feb213884c35dded66e5b36fcc09afebce6315c1a06d79b35ec7feff6"
     }
   }
 }

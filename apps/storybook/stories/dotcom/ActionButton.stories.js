@@ -25,6 +25,7 @@ const mount = (html, options, override) => {
 export default {
   title: 'adobe.com/Atoms/Action button',
   parameters: {
+    contract: 'acom.action-button', // the contract this story shows (scripts/check-stories.mjs)
     docs: { description: { component: "Spectrum 2's action button, generated for Milo from its contract, with adobe.com's overrides on top. Each override picks Spectrum's own size and color, then changes only what adobe.com does differently, with tokens. The browser check (acom/scripts/check-atoms-browser.mjs) compares each override with Milo's block CSS." } },
   },
 };

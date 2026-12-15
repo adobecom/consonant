@@ -90,9 +90,10 @@
   outline-offset: var(--s2-focus-indicator-thickness);
 }
 
-/* The shared lockup atom sets the layout; the card sets its padding, gap, icon size and type. One
-   class, as the card contract names it: the block's sheet loads after the atom's, so it wins. */
-.acom-cr-lockup {
+/* The shared lockup atom sets the layout; the card sets its padding, gap, icon size and type. Two
+   classes: the shared sheet can load after this one, and the atom's gap then won (Storybook,
+   2026-12-15: 12 instead of 16). */
+.acom-cr-lockup.acom-product-lockup {
   gap: var(--s2-spacing-300);
   padding: var(--s2-spacing-400);
 }
@@ -208,7 +209,7 @@
   .acom-cr-card,
   .acom-cr-copy { inline-size: var(--acom-category-card-width-tablet); }
 
-  .acom-cr-lockup,
+  .acom-cr-lockup.acom-product-lockup,
   .acom-cr-copy { padding: var(--s2-spacing-300); }
 
   .acom-cr-arrow {

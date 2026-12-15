@@ -360,3 +360,17 @@ numbers on 13.1, 13.5 and 13.6 now read 1,668 and 1,689 / 5 B.
 
 **Decided (owner, 2026-12-15):** the 5 B is accepted as a warning for now, as the hero's was. Revisit
 when the bar next changes: any addition must be paid for by a trim first.
+
+## 14. Design calls sent, and stories for the pieces (2026-12-15)
+
+**Design calls:** a message for the Plans designer with both questions and our recommendations
+(keep three columns at 1280; keep 394 at 1920), for the owner to send. Both stay pending.
+
+**Stories:** the filter pill (`adobe.com/Atoms/Filter pill`: options, the All Filters trigger,
+selected and disabled) and the search field (`adobe.com/Atoms/Search field`: empty, typed) now have
+stories of their own, drawn by `buildBar` itself. Both are styled only inside `.acom-pricing-bar`
+today, so each story's stage is one. New page story `adobe.com/Pages/CC Pro plans`: the bar over
+our merch cards at 1440, 1280, 1024 and 375. The bar's story exports its render for it
+(`renderPricingBar`). New rule and check: every built piece has a story of its own
+(`scripts/check-stories.mjs`, in check:fast); the 15 older pieces seen only inside a block's story
+are its WAITING list (C2-48). `check:storybook` 42 of 42; the bar's story still matches the live page.

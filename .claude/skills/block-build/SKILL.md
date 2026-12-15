@@ -31,8 +31,12 @@ Read the profile and `rebuild-block/rules.md` first.
 5. **Test page** on the real loader, both arms (ours and the reference), same content, with the
    live section metadata authored too (a section background on the live page covered our heading
    once because the test page lacked it).
-6. **Story** from the live fragment, upgraded in place as on the live page; real media when the
-   local copy exists, the live URL otherwise.
+6. **Stories, one per built piece**: the block from the live fragment, upgraded in place as on the
+   live page; and each new atom and molecule on its own, with its states (selected, disabled,
+   typed, open), drawn by the block's own code, not a copy of its markup. Real media when the local
+   copy exists, the live URL otherwise. If the block sits on a page with other rebuilt blocks, add
+   it to that page's story. Each story names its contract (profile: *Story*); the profile's story
+   check refuses a built piece without one.
 7. **The block in the design tool** (profile: *Board*). Rebuild it there too: people who don't work
    in code need a version they can open, reuse and change. The block's own card or part becomes a
    component cloned from the design's own frames (they keep their bound tokens), with the base
@@ -49,7 +53,9 @@ Read the profile and `rebuild-block/rules.md` first.
   the shape (e.g. `async decorate`) and the wrappers too.
 - At budget means at budget: the next addition is refused until something else goes.
 - The shared sheet may load after the block's own CSS (a page without the block that carries it,
-  where the guard adds it late): an atom's rule of equal specificity then wins over the block's.
-  Scope the block's settings on an atom with two classes.
+  where the guard adds it late; Storybook, once another story loaded it): an atom's rule of equal
+  specificity then wins over the block's. Scope the block's settings on an atom with two classes.
+  On 2026-12-15 the router card's timer lost its position and the lockup drew 0px; the profile's
+  sheet-order check now loads the shared sheet last on purpose.
 - A design text style can render different sizes per width (breakpoint modes); REST reports only
   the base. Read rendered sizes with the design tool's plugin before calling it a design question.

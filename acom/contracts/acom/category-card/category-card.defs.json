@@ -236,7 +236,7 @@
       },
       "parts": {
         "lockup": {
-          "selector": ".acom-cr-lockup",
+          "selector": ".acom-cr-lockup.acom-product-lockup",
           "element": "span",
           "description": "adobe.com's product lockup atom: icon, category and chevron. The card sets its padding, gap, icon size and type; the chevron hides while the card is open (the arrow takes over).",
           "component": {

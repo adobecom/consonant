@@ -16,6 +16,7 @@ const CHECKS = [
   ['composition', 'node scripts/composition.mjs'],
   ['rules have checks', 'node scripts/check-coverage.mjs'],
   ['open decisions', 'node scripts/decisions.mjs'],
+  ['every built piece has a story', 'node scripts/check-stories.mjs'],
   // Browser: tokens, atoms, type, accessibility floors, motion, trim.
   ['tokens', 'node scripts/check-tokens-browser.mjs', 'browser'],
   ['atoms', 'node scripts/check-atoms-browser.mjs', 'browser'],
@@ -35,6 +36,7 @@ const CHECKS = [
   ['Milo trim', 'node scripts/check-milo-trim.mjs', 'browser'],
   // Storybook on 6006.
   ['stories in Storybook', 'node scripts/check-storybook.mjs', 'storybook'],
+  ['stories hold when the shared sheet loads last', 'node scripts/check-sheet-order.mjs', 'storybook'],
   ['category router story', 'node scripts/check-category-router-storybook.mjs', 'storybook'],
   ["What's New story", 'node scripts/check-whats-new-storybook.mjs', 'storybook'],
   ['Pricing bar story', 'node scripts/check-pricing-storybook.mjs', 'storybook'],

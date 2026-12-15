@@ -43,6 +43,7 @@ export const renderNews = ({ tag = 'main' } = {}) => {
 export default {
   title: 'adobe.com/Blocks/News',
   parameters: {
+    contract: 'acom.news', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage's Adobe News: an icon and an eyebrow, then two to six stories in a row (one column on phones), each a title (heading-5), up to three lines of body (body-md) and a quiet 'Read story' link with a chevron. Each link's name is the author's text after the bar. From 768 up the stories rise in a stagger as the row scrolls in (Milo's page styles); nothing moves under reduced motion." } },
   },

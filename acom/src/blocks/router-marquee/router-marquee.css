@@ -247,8 +247,10 @@
 
 .acom-rm-viewport:dir(rtl) .acom-rm-card-reset svg { transform: scaleX(-1); }
 
-/* The timer: Spectrum 2's progress bar, pinned to the card's bottom edge. */
-.acom-rm-card-progress {
+/* The timer: Spectrum 2's progress bar, pinned to the card's bottom edge. Two classes, so it
+   wins over the atom's own position: relative whichever sheet loads last (the shared sheet can
+   load after this one; Storybook 2026-12-15, the bar took the card's row and the lockup drew 0px). */
+.acom-rm-card-progress.s2a-progress-bar {
   position: absolute;
   inset: auto 0 0;
 }

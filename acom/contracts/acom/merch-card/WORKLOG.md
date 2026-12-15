@@ -315,3 +315,14 @@ Fixed on the way (the checks before the run showed each):
 
 After the fixes: design overlay as before (every piece within 1 px or KNOWN), floor on both outputs,
 8 unit tests. Not covered: INP, other variants, quantity, modals, analytics (C2-41 for INP).
+
+## 12. Stories (2026-12-15)
+
+Asked by: owner ("why haven't we built the pieces into Storybook?"). The card was built and swapped
+live without a story. Now `adobe.com/Blocks/Merch card` (`apps/storybook/stories/dotcom/MerchCard.stories.js`):
+four cards at 1440, 1024 and 375, and one with "See what's included" open. Drawn by the generated
+card's own `buildCard` from the saved Photo tab, prices from `harness/merch-card/prices.json` as the
+test page fills them, icons from the local copies (adobe.com refuses them to the automated browser).
+Also on the new page story `adobe.com/Pages/CC Pro plans`, under the Pricing bar. `check:storybook`
+holds (42 of 42). Its parts (price group, feature section, button, product lockup) still have no
+story of their own: C2-48.

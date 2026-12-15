@@ -658,3 +658,11 @@ block, each with a contract; this block went straight from the product lockup to
   (its row's `padding: 2px 0` from 768 up, dropped in ours in entry 9: the clip keeps the focus ring
   visible) and the resting row 2 to 3 px over at 1280 and up (where Milo's slide-in rests; ours is
   read with motion off). Every difference from Milo is now named at every width.
+
+## 28 · 2026-12-15 · the lockup gap when the shared sheet loads last
+
+Found by comparing every element's styles in a fresh story load and inside the full Storybook (router
+marquee WORKLOG 38): the card's lockup gap went from 16 to 12 when the shared sheet loaded after this
+block's sheet (the atom's `gap` won, same weight). Fix: `.acom-cr-lockup.acom-product-lockup`, two
+classes. Milo page CSS 2,512 / 3,087 B, block 2,263 / 3,087; contracts derive. The new
+`scripts/check-sheet-order.mjs` holds for every story.

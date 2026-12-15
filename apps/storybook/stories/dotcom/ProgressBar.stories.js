@@ -17,6 +17,7 @@ const mount = (html) => {
 export default {
   title: 'adobe.com/Atoms/Progress bar',
   parameters: {
+    contract: 'acom.progress-bar', // the contract this story shows (scripts/check-stories.mjs)
     docs: { description: { component: "Spectrum 2's progress bar, generated for Milo from its contract. The value reaches the fill through one custom property, --progress-bar-value, set beside aria-valuenow, so the atom needs no JavaScript of its own." } },
   },
 };

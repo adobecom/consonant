@@ -17,7 +17,7 @@ const translate = (key) => Promise.resolve(LIVE.translated[key]);
  * window width (media queries), so each story sets the viewport; the container is the page's
  * width less its side margins (1200 at 1440, 1067 at 1280, 853 at 1024, 327 at 375).
  */
-function render({ selected }) {
+export function renderPricingBar({ selected = 'featured' } = {}) {
   // The section (full width) and, inside it, the collection's container: 5/6 of the page, 24px
   // sides on phones. hardcoded: adobe.com's layout around the bar, not the bar's own.
   const section = document.createElement('div');
@@ -34,12 +34,14 @@ function render({ selected }) {
 
 export default {
   title: 'adobe.com/Blocks/Pricing filter bar',
-  render,
+  render: renderPricingBar,
+  excludeStories: ['renderPricingBar'],
   argTypes: {
     selected: { control: { type: 'select' }, options: ['featured', 'all', 'photography', 'individuals', 'business'], description: 'A pill to select, as a link with a filter hash would.' },
   },
   args: { selected: 'featured' },
   parameters: {
+    contract: 'acom.pricing', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "Pricing's filter bar: category pills, customer-type pills, the All Filters trigger and search. Its layout is decided by the stylesheet alone (one row from 1280, stacked below), so it never moves after the first paint: Milo's bar shifts the page 0.176 at 1440 (lab, 60 loads; contracts/acom/pricing/WORKLOG.md 6). Built from acom.filter-pill and acom.search-field." } },
   },

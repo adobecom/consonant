@@ -88,6 +88,7 @@ export const renderRouterMarquee = ({ light, rtl, stack = true, media = 'none', 
 export default {
   title: 'adobe.com/Blocks/Router marquee',
   parameters: {
+    contract: 'acom.router-marquee', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage hero. Buttons, the pause control and the card timer are Spectrum 2 atoms; the layout and motion are adobe.com's, held in --acom- tokens. Autoplay stops on hover, on keyboard focus, and for visitors who ask for reduced motion." } },
   },

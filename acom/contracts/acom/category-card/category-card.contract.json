@@ -222,7 +222,7 @@
       ],
       "parts": {
         "lockup": {
-          "description": "adobe.com's product lockup atom: icon, category and chevron. The card sets its padding, gap, icon size and type; the chevron hides while the card is open (the arrow takes over). Code: .acom-cr-lockup.",
+          "description": "adobe.com's product lockup atom: icon, category and chevron. The card sets its padding, gap, icon size and type; the chevron hides while the card is open (the arrow takes over). Code: .acom-cr-lockup.acom-product-lockup.",
           "element": "span",
           "tokens": {
             "gap": "{swc.spacing.300}",
@@ -492,11 +492,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:196a72d72ca4e6a41181341b6cf84bcceccc7a7bd6f050937ff7e446f4e241ac",
+    "canonicalRevision": "sha256:7be7fd447213623ba53cc741a1d1ed0cda3e914078db180bf3e366209ebfe2ea",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:8274b0d05d859cc0d682bb97328f208283793aecfc3de96afe6b4335984d4dff"
+      "revision": "sha256:2e7c89f8bd93f1308b2028a23362b4a17ba19a8d7e1cc74df689a7d471cb7e77"
     }
   }
 }

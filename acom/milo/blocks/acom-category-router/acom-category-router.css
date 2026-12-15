@@ -103,7 +103,7 @@
   outline-offset: var(--s2-focus-indicator-thickness);
 }
 
-.acom-cr-lockup {
+.acom-cr-lockup.acom-product-lockup {
   gap: var(--s2-spacing-300);
   padding: var(--s2-spacing-400);
 }
@@ -225,7 +225,7 @@
     inline-size: var(--acom-category-card-width-tablet);
   }
 
-  .acom-cr-lockup,
+  .acom-cr-lockup.acom-product-lockup,
   .acom-cr-copy {
     padding: var(--s2-spacing-300);
   }

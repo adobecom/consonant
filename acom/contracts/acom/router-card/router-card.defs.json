@@ -196,7 +196,7 @@
           }
         },
         "timer": {
-          "selector": ".acom-rm-card-progress",
+          "selector": ".acom-rm-card-progress.s2a-progress-bar",
           "element": "div",
           "description": "Spectrum 2's progress bar with adobe.com's marquee-timer treatment, pinned to the card's bottom edge. Decoration (aria-hidden); the pause control carries the meaning. It runs only on the active card.",
           "component": {

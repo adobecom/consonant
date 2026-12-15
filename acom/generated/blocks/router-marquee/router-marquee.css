@@ -223,7 +223,7 @@
 
 .acom-rm-viewport:dir(rtl) .acom-rm-card-reset svg { transform: scaleX(-1); }
 
-.acom-rm-card-progress {
+.acom-rm-card-progress.s2a-progress-bar {
   position: absolute;
   inset: auto 0 0;
 }

@@ -72,6 +72,7 @@ export const renderSocialProof = ({ media = 'none', tag = 'main' } = {}) => {
 export default {
   title: 'adobe.com/Blocks/Social Proof',
   parameters: {
+    contract: 'acom.social-proof', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage's customer testimonials: a looping carousel of photo slides, each with a quote (title-2), the person's name and title, and a white button. Previous and next (the shared action button, carousel-arrow treatment) and the dots show from 768 up; phones swipe. The left and right arrow keys move it, a polite live region says which slide shows, and slides that aren't showing are out of the tab order. A move is one 500ms glide on translate; nothing glides under reduced motion." } },
   },

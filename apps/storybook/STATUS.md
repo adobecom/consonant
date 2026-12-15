@@ -1,5 +1,9 @@
 # Storybook (apps/storybook): status
 
+- 2026-12-15: new adobe.com stories: Blocks/Merch card, Atoms/Filter pill, Atoms/Search field,
+  Pages/CC Pro plans (the Pricing bar over our cards). Each adobe.com story file now names its
+  contract (`parameters.contract`); `acom/scripts/check-stories.mjs` refuses a built piece without
+  a story; 15 older pieces wait (C2-48). `check:storybook` 42 of 42.
 - 2026-12-08: the category router story renders the heading as our rich-content in its own
   section, with Milo's page styles (as What's New's), matching the test page 46 of 46.
   `check:storybook` measured a 0px stylesheet as the block and refused What's New and Social Proof

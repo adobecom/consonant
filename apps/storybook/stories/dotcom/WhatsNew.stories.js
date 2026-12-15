@@ -108,6 +108,7 @@ export const renderWhatsNew = ({ media = 'none', tag = 'main' } = {}) => {
 export default {
   title: "adobe.com/Blocks/What's New",
   parameters: {
+    contract: 'acom.whats-new', // the contract this story shows (scripts/check-stories.mjs)
     layout: 'fullscreen',
     docs: { description: { component: "The homepage's What's New: an eyebrow, the section heading and paragraph (our eyebrow, heading-2 and body-lg type roles), a featured card with an autoplaying video and its pause control (the shared action button), and three cards. Each card is one link, named by its text. The scroll motion (the featured card settling from the window's width, pictures scaling down, the three cards rising left first) uses only transform; scroll the canvas to see it. Nothing moves, and the video waits, under reduced motion." } },
   },

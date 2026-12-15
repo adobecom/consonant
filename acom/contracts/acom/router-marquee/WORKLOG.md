@@ -845,3 +845,24 @@ timing differs. Record: docs/decisions/milo-props-as-data-attributes.md.
   with Milo's helpers (analytics events and labels, MEP tag, Korea free-trial, federated icons,
   localized labels). See `docs/future-notes/spectrum2-poc-pushback-and-answers.md`.
 
+
+## 38. The card lockup disappeared in Storybook (2026-12-15)
+
+Asked by: owner (screenshot: router cards with only a chevron, on every refresh).
+
+**Cause:** the shared sheet (`acom-shared.css`) loaded after this block's sheet in the full
+Storybook (another story had loaded it first). The progress bar atom's `position: relative` then won
+over `.acom-rm-card-progress { position: absolute }` (same weight), so the timer sat in the card's
+row, took its width, and the lockup drew 0 px: no icon, no label. Fresh single-story loads (what
+`check:storybook` does) always had the order right, so nothing caught it. The same thing can happen
+on adobe.com when the guard adds the shared sheet late.
+
+**Fix:** `.acom-rm-card-progress.s2a-progress-bar`, two classes, so it wins in any order. Checked in
+Chrome 159 and the test Chromium, 845 and 1690 px: every card 18 px icon, label back. Cost: Milo
+page CSS 2,572 to 2,579 B (already over 2,385, the open hero question; the block's own CSS 2,256 /
+2,385 holds).
+
+**New check:** `scripts/check-sheet-order.mjs` (in check:all, needs Storybook): every adobe.com story,
+styles read, the shared sheet appended last, styles read again; any change refuses. With the old rule
+put back it refuses the homepage and router marquee stories; with the fix, 42 of 42 hold. It also
+found the category card's lockup gap (16 to 12): category-router WORKLOG 28.

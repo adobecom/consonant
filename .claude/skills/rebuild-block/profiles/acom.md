@@ -38,8 +38,12 @@ The worked example. The router marquee (hero) and the category router were rebui
 - **Test pages:** `acom/harness/milo/<page>.html` (ours) and `<page>-milo.html` (Milo's block), same
   content, Milo's real loader; author the live section metadata (backgrounds, spacing) too.
 - **Serve:** `cd acom && npm run serve:milo`. Scorecard pages: `PAGES` / `CR_PAGES` in `scorecard/lib.mjs`.
-- **Story:** `apps/storybook/stories/dotcom/<Name>.stories.js`, title `adobe.com/Blocks/<Name>`,
-  Storybook on 6006. Content is the live fragment (`fixtures/live-fragment.plain.html`).
+- **Story:** `apps/storybook/stories/dotcom/<Name>.stories.js`, title `adobe.com/Blocks/<Name>`
+  (atoms and molecules: `adobe.com/Atoms/<Name>`; pages: `adobe.com/Pages/<Name>`, file
+  `<Name>.page.stories.js`), Storybook on 6006. Content is the live fragment
+  (`fixtures/live-fragment.plain.html`). Every built atom, molecule and block gets a story of its
+  own, with `parameters.contract: 'acom.<slug>'` in its default export; `scripts/check-stories.mjs`
+  (in `check:fast`) refuses one without. Pieces built before the rule are its WAITING list (C2-48).
 
 ## Scripts per stage
 From the third block on (2026-12-06), evidence scripts take `--slug` and read
