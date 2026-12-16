@@ -301,3 +301,22 @@ reduced motion (Spectrum's atom as shipped; not the block's motion).
 - **Changed from the design frames:** the phone frame's 2px padding dropped (d-sp-figma-phone-padding);
   desktop and tablet buttons take the phone button's bound white (the design left them unbound).
 - **Not done:** the motion in Figma (optional; What's New's and the category router's exist).
+
+## 8. The dots are their own atom now, brought over from S2A (2026-12-16)
+
+Asked by: owner (audit: every built piece gets a contract that is checked for drift; C2-50, option 1).
+The dots were drawn by this block's CSS. Now `acom.dot-pagination` is adobe.com's own atom, the way
+the product lockup is: shape from S2A's DotPagination spec (copied to
+`contracts/acom/dot-pagination/from-s2a/`; S2A has no contract for it and stays untouched), values
+from the final design, each an `--acom-dot-pagination-*` token pointing at Spectrum 2 (size and gap
+spacing-100, current transparent-static-white-1000, others -800 at 64%; the design draws 60%,
+Spectrum has no such step: d-dp-dim). Kept as a list, not S2A's buttons, as Milo (d-dp-not-buttons,
+open). `own-atom.mjs` now picks a generator per atom; `derive-contracts` reads an own atom's
+contract from its built CSS when S2A has only a spec. This block keeps only the placement (over the
+slide's bottom, hidden on phones), scoped with two classes.
+
+Checks: motion matches Milo; a11y floor holds; design overlay within 1px or named; Storybook 42 of
+42; sheet order 42 of 42 (it caught the story missing the atom's CSS: the dots drew unstyled while
+check-storybook passed, so that check misses unstyled parts: C2-52). Planted a dot radius change:
+`derive-contracts --check` refused (exit 1). Milo JS 3,441 to 3,566 B gzip (budget 4,758), CSS
+1,964 to 1,861 (budget 2,180).

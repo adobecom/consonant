@@ -1,0 +1,135 @@
+{
+  "id": "acom.search-field",
+  "name": "Search field",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A fully round, 40 px search input: subtle fill and border, placeholder 'Search', a search icon at the end that gives way to a clear button once there is text. Spectrum 2's search field, as its design data describes it; Spectrum ships no web code for it. Composed of acom.action-button. Derived from contracts/acom/search-field/search-field.defs.json; every value is read from src/blocks/pricing/pricing.css.",
+  "archetype": "none",
+  "semantics": {
+    "element": "div",
+    "role": "search"
+  },
+  "props": [
+    {
+      "name": "placeholder",
+      "type": "text",
+      "description": "From M@S placeholders ('Search'); also the input's accessible name.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "placeholder"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "text",
+      "description": "The search term; mirrored to the URL hash by Milo's code (?search=).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "value"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The field: 40 px tall, fully round, subtle fill and gray border, black border once focused or filled. Its width and order belong to the Pricing bar (`except`). Code: .acom-search-field.",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "align": "center"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.100}",
+        "block-size": "{swc.component.height.200}",
+        "background": "{swc.gray.50}"
+      },
+      "literals": {
+        "box-sizing": "border-box",
+        "padding-inline": "calc(var(--s2-spacing-300) - 1px)",
+        "border": "1px solid var(--s2-gray-300)",
+        "border-radius": "75px"
+      },
+      "parts": {
+        "input": {
+          "description": "The search input, body-sm; its placeholder is its accessible name. Code: .acom-search-field-input.",
+          "element": "input",
+          "tokens": {
+            "color": "{swc.gray.1000}",
+            "font-family": "{acom.type.body.sm.family}",
+            "font-size": "{acom.type.body.sm.size}",
+            "line-height": "{acom.type.body.sm.line}"
+          },
+          "literals": {
+            "flex": "1",
+            "min-inline-size": "0",
+            "border": "0",
+            "outline": "0",
+            "background": "transparent"
+          }
+        },
+        "icon": {
+          "description": "The search icon at the end; hidden once there is text. Code: .acom-search-field .acom-pricing-icon.",
+          "element": "svg",
+          "tokens": {
+            "color": "{swc.gray.800}"
+          }
+        },
+        "clear": {
+          "description": "Clears the term. Shown once there is text and the button has a name. Code: .acom-search-field-clear.",
+          "element": "button",
+          "layout": {
+            "align": "center",
+            "justify": "center"
+          },
+          "tokens": {
+            "inline-size": "{swc.spacing.400}",
+            "block-size": "{swc.spacing.400}",
+            "color": "{swc.gray.1000}"
+          },
+          "literals": {
+            "display": "none",
+            "flex": "none",
+            "margin-inline-end": "calc(-1 * var(--s2-spacing-75))",
+            "background": "none"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Tab to the input; the clear button follows it once shown; Escape is left to the browser.",
+    "notes": "Name = the placeholder text, as Milo (aria-label). The clear button is hidden until its translated name arrives, so it is never nameless. The placeholder at content/subtle must pass 4.5:1 on the subtle fill (check at build)."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/pricing/pricing.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:e4d4bec5dd4cdab83af6162aa792a838b146d4b6b93fb1ff573aa20bde2ebc66",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:77932d03bbada9ac36faf8b3f82a7d377b6f5633a54c729f8abee7b7caf0cfb0"
+    }
+  }
+}

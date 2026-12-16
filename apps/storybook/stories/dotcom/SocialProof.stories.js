@@ -11,6 +11,7 @@ import '../../../../acom/generated/atoms/button/button.overrides.css';
 import '../../../../acom/generated/atoms/action-button/action-button.tokens.css';
 import '../../../../acom/generated/atoms/action-button/action-button.css';
 import '../../../../acom/generated/atoms/action-button/action-button.overrides.css';
+import '../../../../acom/generated/atoms/dot-pagination/dot-pagination.css';
 import '../../../../acom/milo/tokens.css';
 import '../../../../acom/generated/blocks/social-proof/social-proof.tokens.css';
 import '../../../../acom/generated/blocks/social-proof/social-proof.css';

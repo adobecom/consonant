@@ -42,12 +42,28 @@
     {
       "name": "placeholder",
       "type": "text",
-      "description": "From M@S placeholders ('Search'); also the input's accessible name."
+      "description": "From M@S placeholders ('Search'); also the input's accessible name.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "placeholder"
+        }
+      }
     },
     {
       "name": "value",
       "type": "text",
-      "description": "The search term; mirrored to the URL hash by Milo's code (?search=)."
+      "description": "The search term; mirrored to the URL hash by Milo's code (?search=).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "value"
+        }
+      }
     }
   ],
   "anatomy": {
@@ -55,18 +71,30 @@
       "selector": ".acom-search-field",
       "element": "div",
       "role": "search",
+      "description": "The field: 40 px tall, fully round, subtle fill and gray border, black border once focused or filled. Its width and order belong to the Pricing bar (`except`).",
+      "states": {
+        "focus-within": ":is(:focus-within, :has(input:not(:placeholder-shown)))"
+      },
+      "except": [
+        "order",
+        "inline-size",
+        "max-inline-size"
+      ],
       "parts": {
         "input": {
           "selector": ".acom-search-field-input",
-          "element": "input"
+          "element": "input",
+          "description": "The search input, body-sm; its placeholder is its accessible name."
         },
         "icon": {
-          "selector": ".acom-search-field-icon",
-          "element": "svg"
+          "selector": ".acom-search-field .acom-pricing-icon",
+          "element": "svg",
+          "description": "The search icon at the end; hidden once there is text."
         },
         "clear": {
           "selector": ".acom-search-field-clear",
-          "element": "button"
+          "element": "button",
+          "description": "Clears the term. Shown once there is text and the button has a name."
         }
       }
     }
@@ -82,15 +110,15 @@
     "js": "src/blocks/pricing/pricing.js",
     "builder": "buildSearch()"
   },
-  "planned": {
-    "by": "teardown 2026-12-14",
-    "stage": "built and in Figma 2026-12-14"
-  },
   "design": {
     "ours": {
       "component": "17194:197917",
       "file": "s2a x s2 x forge x milo (BbK14RqKK7Cz1NoXl8AVnj)",
       "version": "0.1.0"
     }
+  },
+  "semantics": {
+    "element": "div",
+    "role": "search"
   }
 }

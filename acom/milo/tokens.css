@@ -190,9 +190,10 @@
   --acom-carousel-copy-gap-phone: var(--s2-spacing-300);
   --acom-carousel-cta-gap: var(--s2-spacing-400);
   --acom-carousel-dots-inset: var(--s2-spacing-400);
-  --acom-carousel-dot-size: var(--s2-spacing-100);
-  --acom-carousel-dot: var(--s2-transparent-static-white-1000);
-  --acom-carousel-dot-dim: var(--s2-transparent-static-white-800);
+  --acom-dot-pagination-size: var(--s2-spacing-100);
+  --acom-dot-pagination-gap: var(--s2-spacing-100);
+  --acom-dot-pagination-color-current: var(--s2-transparent-static-white-1000);
+  --acom-dot-pagination-color: var(--s2-transparent-static-white-800);
   --acom-carousel-content: var(--s2-transparent-static-white-1000);
   --acom-carousel-scrim: var(--s2-transparent-static-black-1000);
   --acom-news-margin: 124px;

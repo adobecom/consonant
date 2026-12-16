@@ -358,3 +358,7 @@ the disclosure's toggle event (capture phase: it doesn't bubble); cards whose to
 Checked on plain, Lit and the story at 1440 (four a row: all four), 1024 (two a row) and 375 (one a
 row: only that card), by click and by Enter: same as live. a11y floor holds on both outputs; overlay
 within 1 px or KNOWN; 105 tests; Storybook 42 of 42. Milo JS 3,759 to 3,911 B gzip (budget 100,495).
+
+## 15. Contracts derived for its parts (2026-12-16)
+
+Asked by: owner (audit: is every built piece measured for drift?). The price group and feature section were marked "planned", so derive-contracts skipped them. Their defs now name the selectors the CSS uses, with props bound to code and semantics; both derive and validate against the golden schema. Proof: a planted change to the pill fill made `derive-contracts --check` refuse (exit 1); restored. Backlog C2-50.

@@ -173,6 +173,12 @@
         "[data-size=\"l\"]",
         "[data-static-color=\"white\"]"
       ],
+      "dot-pagination": [
+        "acom-dot-pagination",
+        "acom-dot-pagination-dot",
+        "[data-state=\"active\"]",
+        "acom-dot-pagination-sr"
+      ],
       "overrides": [
         "[data-treatment=\"cta\"]",
         "[data-treatment=\"cta-solid\"]",

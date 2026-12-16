@@ -297,7 +297,11 @@ for (const slug of readdirSync(ACOM).sort()) {
     const s2Path = join(PKG, 'contracts/s2', base, `${base}.contract.json`);
     if (!existsSync(s2Path)) { refused.push(`${defs.id}: extends ${defs.extends}, which has no contract`); }
     else c = deriveExtends(defs, json(s2Path), refused, keptInDefs);
-  } else if (defs.kind === 'own') c = deriveOwn(defs, dir, refused);
+  } else if (defs.kind === 'own') {
+    // An own atom whose S2A source is a spec, not a contract (dot pagination): read its contract from
+    // the atom's built CSS by its anatomy's selectors, as a molecule's is. Otherwise copy S2A's.
+    c = defs.anatomy && defs.code?.css ? deriveMolecule(defs, refused, codeOnly) : deriveOwn(defs, dir, refused);
+  }
   else refused.push(`${defs.id}: neither extends an S2 contract nor kind "own"`);
 
   // x- keys are our extensions (decision 2026-11-04, packages/spec-dictionary/STATUS.md): kept in the

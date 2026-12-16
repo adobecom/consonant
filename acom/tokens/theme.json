@@ -1142,21 +1142,28 @@
       "part": "dot-pagination"
     },
     {
-      "name": "carousel-dot-size",
+      "name": "dot-pagination-size",
       "ref": "spacing-100",
-      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): 8 across, 8 apart, as Milo.",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440): each dot 8 across, as Milo and S2A's DotPagination (s2a/spacing/xs).",
       "tier": "component",
       "part": "dot-pagination"
     },
     {
-      "name": "carousel-dot",
+      "name": "dot-pagination-gap",
+      "ref": "spacing-100",
+      "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440): the dots sit 8 apart, as Milo and S2A's DotPagination (s2a/spacing/xs).",
+      "tier": "component",
+      "part": "dot-pagination"
+    },
+    {
+      "name": "dot-pagination-color-current",
       "ref": "transparent-static-white-1000",
       "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the current slide's dot is white (variable White), as Milo (gray-25, white in both modes).",
       "tier": "component",
       "part": "dot-pagination"
     },
     {
-      "name": "carousel-dot-dim",
+      "name": "dot-pagination-color",
       "ref": "transparent-static-white-800",
       "reason": "Design: Home — Final, Section - Social Proof (8473:17259 at 1440, 8473:18378 at 1024, 8473:16774 at 375, 8473:17794 at 1920; social-proof.figma.evidence.json): the other dots are white at 60% (variable X Light). Spectrum has no 60%; its 64% is Milo's own value (--s2a-color-transparent-white-64).",
       "tier": "component",

@@ -155,6 +155,11 @@
   --acom-type-title-2-line: 56px;
   --acom-type-title-2-weight: var(--s2-black-font-weight);
   --acom-type-title-2-tracking: -1.68px;
+  --acom-carousel-dots-inset: var(--s2-spacing-400);
+  --acom-dot-pagination-size: var(--s2-spacing-100);
+  --acom-dot-pagination-gap: var(--s2-spacing-100);
+  --acom-dot-pagination-color-current: var(--s2-transparent-static-white-1000);
+  --acom-dot-pagination-color: var(--s2-transparent-static-white-800);
   --acom-motion-duration-move: var(--s2-animation-duration-1000);
   --acom-motion-primitive-easing-standard: cubic-bezier(0.45, 0.05, 0.25, 0.95);
   --acom-motion-easing-standard: var(--acom-motion-primitive-easing-standard);
@@ -711,6 +716,31 @@ main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::bef
 }
 .s2a-progress-bar[data-size="s"][data-treatment="marquee-timer"]:dir(rtl) .fill {
   transform: translateX(calc(100% - var(--progress-bar-value, 0%)));
+}
+.acom-dot-pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--acom-dot-pagination-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.acom-dot-pagination-dot {
+  inline-size: var(--acom-dot-pagination-size);
+  block-size: var(--acom-dot-pagination-size);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--acom-dot-pagination-color);
+}
+.acom-dot-pagination-dot[data-state="active"] {
+  background: var(--acom-dot-pagination-color-current);
+}
+.acom-dot-pagination-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (768px <= width < 1280px) {
   :root {

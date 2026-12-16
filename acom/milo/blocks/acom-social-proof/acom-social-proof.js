@@ -59,6 +59,29 @@ function decorateActionButton(scope, options = {}) {
 return decorateActionButton;
 })();
 
+const buildDotPagination = (() => {
+function buildDotPagination(count, { current = 0 } = {}) {
+  const list = document.createElement('ul');
+  list.className = 'acom-dot-pagination';
+  for (let i = 0; i < count; i += 1) {
+    const dot = document.createElement('li');
+    dot.className = 'acom-dot-pagination-dot';
+    const sr = document.createElement('span');
+    sr.className = 'acom-dot-pagination-sr';
+    sr.textContent = `Slide ${i + 1} of ${count}`;
+    dot.append(sr);
+    list.append(dot);
+  }
+  const setCurrent = (index) => [...list.children].forEach((d, i) => {
+    d.dataset.state = i === index ? 'active' : 'inactive';
+    d.toggleAttribute('aria-current', i === index);
+  });
+  setCurrent(current);
+  return { list, setCurrent };
+}
+return buildDotPagination;
+})();
+
 const ARROW = '<svg aria-hidden="true" width="11" height="9" viewBox="0 0 11 9"><path fill="currentColor" d="M0 4.44c0-.4.32-.71.71-.71h7.75L5.94 1.21a.71.71 0 0 1 1-1l3.73 3.73c.28.27.28.72 0 1L6.95 8.67a.71.71 0 0 1-1-1l2.51-2.52H.71A.71.71 0 0 1 0 4.44Z"/></svg>';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, html = '') => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
@@ -160,8 +183,7 @@ function init(block) {
     b.dataset.treatment = 'carousel-arrow';
     return b;
   });
-  const dots = el('ul', 'acom-dot-pagination');
-  dots.append(...slides.map((s, i) => el('li', 'acom-dot-pagination-dot', `<span class="acom-sp-sr">Slide ${i + 1} of ${n}</span>`)));
+  const { list: dots, setCurrent: setCurrentDot } = buildDotPagination(n);
   block.append(live, arrows[0], track, arrows[1], dots);
 
   let current = 0;
@@ -170,10 +192,7 @@ function init(block) {
   const show = () => {
     const sign = rtl() ? -1 : 1;
     [...track.children].forEach((s, i) => { s.inert = i !== 1; s.style.setProperty('--acom-sp-side', (i - 1) * sign); });
-    [...dots.children].forEach((d, i) => {
-      d.dataset.state = i === current ? 'active' : 'inactive';
-      d.toggleAttribute('aria-current', i === current);
-    });
+    setCurrentDot(current);
   };
   const move = (step) => {
     if (busy) return;

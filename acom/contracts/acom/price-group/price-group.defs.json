@@ -38,8 +38,7 @@
   },
   "code": {
     "css": "src/blocks/merch-card/merch-card.css",
-    "js": "src/blocks/merch-card/merch-card.js",
-    "pending": true
+    "js": "src/blocks/merch-card/merch-card.js"
   },
   "a11y": {
     "focusVisible": false,
@@ -47,8 +46,54 @@
     "keyboard": "Not focusable: text only.",
     "notes": "The strikethrough price is announced with words, not only struck through (WCAG 1.4.1): a visually hidden 'Regular price' before it. The 64% black text passes 4.5:1 on white (check at build). The price updates when commerce fills it; it is not a live region, since it fills before anyone reads it."
   },
-  "planned": {
-    "by": "teardown 2026-12-10",
-    "stage": "build"
+  "props": [
+    {
+      "name": "price",
+      "type": "text",
+      "description": "The plan's price, written by M@S's commerce code (inline-price).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "inline-price"
+        }
+      }
+    },
+    {
+      "name": "promo",
+      "type": "boolean",
+      "description": "A promo price: the regular price shows struck through before it.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": ".price-strikethrough present"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-price-group",
+      "element": "div",
+      "description": "The price: Display family, black weight, Spectrum's font-size-300, heading-5 tracking. Holds room for the price and its plan line before commerce fills them, so nothing below moves.",
+      "parts": {
+        "strikethrough": {
+          "selector": ".acom-price-group .price-strikethrough",
+          "element": "span",
+          "description": "The regular price on a promo, struck through: body-sm, subdued."
+        },
+        "legal": {
+          "selector": ".acom-price-group .price-plan-type",
+          "element": "span",
+          "description": "The plan type ('Annual, billed monthly') on its own line: body-sm, subdued."
+        }
+      }
+    }
+  },
+  "semantics": {
+    "element": "div"
   }
 }

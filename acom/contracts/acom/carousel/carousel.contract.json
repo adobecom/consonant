@@ -143,22 +143,15 @@
           }
         },
         "dots": {
-          "description": "One dot per slide, 24 above the slide's bottom. Code: .acom-dot-pagination.",
+          "description": "One dot per slide, 24 above the slide's bottom. Code: .acom-social-proof .acom-dot-pagination.",
           "element": "ul",
-          "layout": {
-            "justify": "center"
-          },
           "tokens": {
-            "inset-block-end": "{acom.carousel.dots.inset}",
-            "gap": "{acom.carousel.dot.size}"
+            "inset-block-end": "{acom.carousel.dots.inset}"
           },
           "literals": {
             "position": "absolute",
             "display": "none",
             "inset-inline": "0",
-            "margin": "0",
-            "padding": "0",
-            "list-style": "none",
             "pointer-events": "none"
           },
           "component": {
@@ -190,11 +183,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:a17936de3124388a6e8a3c2df44a34aeab66a2b71b4e27a8844777b05733ee0e",
+    "canonicalRevision": "sha256:631deec84886aa144e17589cea2d0672b3d1123eb3acb1c14ebe69ec1c3bcd92",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:a293c5119d0458e9b9f5981e80bc90506303b6f9917fd318355ed15487dda62a"
+      "revision": "sha256:b2f5951879f9ba4eec8766d9b5c8b7eb76c3cca371d6f3e7e10672a2c24fd0a3"
     }
   }
 }

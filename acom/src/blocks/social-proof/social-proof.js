@@ -20,6 +20,7 @@
  */
 import decorateButton from '../../../generated/atoms/button/button.js';
 import decorateActionButton from '../../../generated/atoms/action-button/action-button.js';
+import buildDotPagination from '../../../generated/atoms/dot-pagination/dot-pagination.js';
 
 const ARROW = '<svg aria-hidden="true" width="11" height="9" viewBox="0 0 11 9"><path fill="currentColor" d="M0 4.44c0-.4.32-.71.71-.71h7.75L5.94 1.21a.71.71 0 0 1 1-1l3.73 3.73c.28.27.28.72 0 1L6.95 8.67a.71.71 0 0 1-1-1l2.51-2.52H.71A.71.71 0 0 1 0 4.44Z"/></svg>';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,8 +131,7 @@ export default function init(block) {
     b.dataset.treatment = 'carousel-arrow';
     return b;
   });
-  const dots = el('ul', 'acom-dot-pagination');
-  dots.append(...slides.map((s, i) => el('li', 'acom-dot-pagination-dot', `<span class="acom-sp-sr">Slide ${i + 1} of ${n}</span>`)));
+  const { list: dots, setCurrent: setCurrentDot } = buildDotPagination(n);
   // Milo's order: previous, the slides, next, so Tab meets them as they sit.
   block.append(live, arrows[0], track, arrows[1], dots);
 
@@ -143,10 +143,7 @@ export default function init(block) {
     // spreads each slide from (-1 left, 0 the one showing, 1 right; mirrored right to left).
     const sign = rtl() ? -1 : 1;
     [...track.children].forEach((s, i) => { s.inert = i !== 1; s.style.setProperty('--acom-sp-side', (i - 1) * sign); });
-    [...dots.children].forEach((d, i) => {
-      d.dataset.state = i === current ? 'active' : 'inactive';
-      d.toggleAttribute('aria-current', i === current);
-    });
+    setCurrentDot(current);
   };
   const move = (step) => {
     if (busy) return;

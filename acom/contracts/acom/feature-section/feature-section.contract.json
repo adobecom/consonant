@@ -1,0 +1,191 @@
+{
+  "id": "acom.feature-section",
+  "name": "Feature section",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One group in 'See what's included': an icon and a title, then a list of items. Repeats, usually three to a card; from the second on, a line above it. Composed of s2.divider. Derived from contracts/acom/feature-section/feature-section.defs.json; every value is read from src/blocks/merch-card/merch-card.css.",
+  "archetype": "none",
+  "semantics": {
+    "element": "section"
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The group's name (Apps, Creative AI, Extras).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "title"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "A Spectrum 2 workflow icon, decorative.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "type": "text",
+      "description": "The features, one list item each.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "position",
+      "type": {
+        "enum": [
+          "first",
+          "rest"
+        ]
+      },
+      "description": "From the second section on, a divider above it.",
+      "default": "first",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "position",
+          "values": {
+            "first": "the first section",
+            "rest": "the second on"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "One group: icon and title, then the list. Body-sm. Code: .acom-feature-section.",
+      "element": "section",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "font-family": "{acom.type.body.sm.family}",
+        "font-size": "{acom.type.body.sm.size}",
+        "line-height": "{acom.type.body.sm.line}",
+        "font-weight": "{acom.type.body.sm.weight}",
+        "gap": "{swc.spacing.200}"
+      },
+      "tokensByProp": [
+        {
+          "prop": "position",
+          "map": {
+            "rest": {
+              "padding-block-start": "{swc.spacing.400}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "position",
+          "map": {
+            "rest": {
+              "border-block-start": "var(--s2-divider-thickness-small) solid var(--s2-gray-200)"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "title": {
+          "description": "The icon and the title on one line. Code: .acom-feature-section-title.",
+          "element": "h4",
+          "layout": {
+            "display": "flex",
+            "align": "center"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.75}"
+          },
+          "literals": {
+            "margin": "0",
+            "font": "inherit"
+          },
+          "parts": {
+            "icon": {
+              "description": "The workflow icon; decorative. Code: .acom-feature-section-icon.",
+              "element": "svg",
+              "literals": {
+                "flex-shrink": "0"
+              }
+            }
+          }
+        },
+        "items": {
+          "description": "The features, indented under the title, subdued. Code: .acom-feature-section-items.",
+          "element": "ul",
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.200}",
+            "padding-inline-start": "{swc.spacing.400}",
+            "color": "{swc.neutral.subdued.content.color.default}"
+          },
+          "literals": {
+            "margin": "0",
+            "list-style": "none"
+          }
+        },
+        "link": {
+          "description": "A link in a feature ('generative credits'): S2 Link, secondary, the text's color. Code: .acom-feature-section .acom-merch-card-link.",
+          "element": "a",
+          "literals": {
+            "color": "inherit"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "Not focusable: inside the accordion's region.",
+    "notes": "The title is a heading inside the region (level under the card's h3) and the items a real list (ul/li). The icon is decorative. The line above is decorative (the S2 Divider's separator role is dropped, since the heading already separates)."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/merch-card/merch-card.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:3676ba6002081eeb4f57e8ec722cd1b859a07fc053b6ba350d574e9da18ac4d6",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:422b45c68858d32ab9fdad98e78f528dbf2f032a24851e54f7801c7669bc5100"
+    }
+  }
+}

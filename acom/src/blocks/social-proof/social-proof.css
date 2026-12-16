@@ -146,27 +146,16 @@
 
 .acom-sp-prev svg { scale: -1 1; } /* hardcoded: one arrow, mirrored */
 
-.acom-dot-pagination {
+/* The dot pagination atom (acom.dot-pagination) draws the dots; the carousel places the row:
+   over the slide's bottom, hidden on phones. Two classes, so the atom's sheet loading later can't
+   win. */
+.acom-social-proof .acom-dot-pagination {
   position: absolute;
   display: none; /* phones swipe, as Milo: no dots, no arrows */
   inset-block-end: var(--acom-carousel-dots-inset);
   inset-inline: 0;
-  justify-content: center;
-  gap: var(--acom-carousel-dot-size);
-  margin: 0;
-  padding: 0;
-  list-style: none;
   pointer-events: none;
 }
-
-.acom-dot-pagination-dot {
-  inline-size: var(--acom-carousel-dot-size);
-  block-size: var(--acom-carousel-dot-size);
-  border-radius: var(--s2-corner-radius-full);
-  background: var(--acom-carousel-dot-dim);
-}
-
-.acom-dot-pagination-dot[data-state="active"] { background: var(--acom-carousel-dot); }
 
 :dir(rtl) .acom-sp-arrow svg { scale: -1 1; } /* hardcoded: mirrored for right-to-left */
 :dir(rtl) .acom-sp-prev svg { scale: 1 1; } /* hardcoded: mirrored for right-to-left */
@@ -196,7 +185,7 @@
   .acom-sp-slide > .section-background > .mobile-only { display: none; }
   .acom-sp-slide > .section-background > .tablet-only { display: block; }
   .acom-social-proof .acom-sp-arrow { display: inline-flex; }
-  .acom-dot-pagination { display: flex; }
+  .acom-social-proof .acom-dot-pagination { display: flex; }
 }
 
 /* Only the showing slide's copy is seen; the neighbors show their photos (Milo hides theirs too). */

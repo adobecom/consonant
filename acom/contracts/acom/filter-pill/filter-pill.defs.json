@@ -49,12 +49,26 @@
   "props": [
     {
       "name": "kind",
-      "type": "enum",
-      "values": [
-        "option",
-        "trigger"
-      ],
-      "description": "An option picks a filter; the trigger opens all filters."
+      "type": {
+        "enum": [
+          "option",
+          "trigger"
+        ]
+      },
+      "description": "An option picks a filter; the trigger opens all filters.",
+      "default": "option",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "kind",
+          "values": {
+            "option": "label.acom-filter-pill",
+            "trigger": "button.acom-filter-pill-trigger"
+          }
+        }
+      }
     },
     {
       "name": "label",
@@ -64,31 +78,39 @@
         "figma": {
           "kind": "TEXT",
           "property": "Label"
+        },
+        "code": {
+          "prop": "label"
         }
       }
     },
     {
       "name": "selected",
       "type": "boolean",
-      "description": "Option kind: its input is checked. Knockout when true."
+      "description": "Option kind: its input is checked. Knockout when true.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "input:checked"
+        }
+      }
     }
   ],
   "anatomy": {
     "root": {
-      "selector": ".acom-filter-pill",
+      "selector": ".acom-pricing-bar .acom-filter-pill",
       "element": "label (option) or button (trigger)",
+      "description": "The pill: 40 px tall, fully round, 4% black; label type. Its label (.acom-filter-pill-label) and the trigger's sliders icon (the bar's .acom-pricing-icon) take the pill's type and color and have no rules of their own. Styled inside the Pricing bar, the only place it is used.",
+      "states": {
+        "focus-visible": ":has(input:focus-visible)"
+      },
       "parts": {
         "input": {
-          "selector": ".acom-filter-pill input",
-          "element": "input"
-        },
-        "icon": {
-          "selector": ".acom-filter-pill-icon",
-          "element": "svg"
-        },
-        "label": {
-          "selector": ".acom-filter-pill-label",
-          "element": "span"
+          "selector": ".acom-pricing-bar .acom-filter-pill input",
+          "element": "input",
+          "description": "The radio (or checkbox) the option wraps: visually hidden, still focusable; the pill shows its state."
         }
       }
     }
@@ -104,8 +126,20 @@
     "js": "src/blocks/pricing/pricing.js",
     "builder": "buildPill()"
   },
-  "planned": {
-    "by": "teardown 2026-12-14",
-    "stage": "built and in Figma 2026-12-14"
+  "conditions": {
+    "kind": {
+      "trigger": {
+        "root": ".acom-pricing-bar .acom-filter-pill-trigger"
+      }
+    },
+    "selected": {
+      "true": {
+        "root": ".acom-pricing-bar .acom-filter-pill:has(input:checked)"
+      }
+    }
+  },
+  "semantics": {
+    "element": "label",
+    "role": "radio"
   }
 }

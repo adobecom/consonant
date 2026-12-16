@@ -374,3 +374,7 @@ our merch cards at 1440, 1280, 1024 and 375. The bar's story exports its render 
 (`renderPricingBar`). New rule and check: every built piece has a story of its own
 (`scripts/check-stories.mjs`, in check:fast); the 15 older pieces seen only inside a block's story
 are its WAITING list (C2-48). `check:storybook` 42 of 42; the bar's story still matches the live page.
+
+## 15. Contracts derived for its parts (2026-12-16)
+
+Asked by: owner (audit: is every built piece measured for drift?). The filter pill and search field were marked "planned", so derive-contracts skipped them. Their defs now name the selectors the CSS uses, with props bound to code and semantics; both derive and validate against the golden schema. Proof: a planted change to the pill fill made `derive-contracts --check` refuse (exit 1); restored. Backlog C2-50.
