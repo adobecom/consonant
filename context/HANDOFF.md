@@ -9,6 +9,17 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 16 (Claude Code, Opus 5.5), pushed (`7c89199e`), branch `acom/router-marquee`, PR #232.**
+  Merch card: opening one card opens its whole row, as Milo does (subgrid + row toggle). Plans page
+  stories match the live pages; sections not rebuilt yet are marked (C2-49). Contracts for the five
+  "planned" pieces; dot pagination brought over from S2A as our own atom. check:all runs every block's
+  overlay but the router marquee's (C2-56). C2-52 done: `npm run check:prove` plants a fault per check
+  (17 cases, all refused); it found the What's New overlay could never fail (fixed: exit 1, pinned
+  sizes). Touched: `acom/STATUS.md`, `apps/storybook/STATUS.md`, `BACKLOG.md`. Next: C2-57 (pin the
+  other overlays' named differences), then C2-56. Owner calls open: C2-53 (page contract shape), C2-54
+  (token review), router marquee Milo CSS 2,579 / 2,385, the Plans designer message, d-dp-not-buttons,
+  Firefox for `--engines` (`! npx playwright install firefox`). Uncommitted on purpose: re-saved
+  Storybook PNGs, date-only overlay JSONs, `browsers.report.json`, the s2 accordion/link contracts.
 - **December 14 (Claude Code, Opus 5.5), pushed (`38abd65a`).** Next pages are the plans pages, picked for
   speed (owner, with the manager's steer: the pages failing Core Web Vitals win buy-in). Field and lab
   checks done; the one failure the lab reproduces and block code can fix is on Pricing (`/pricing.html`,
