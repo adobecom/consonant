@@ -17,17 +17,22 @@
   .acom-merch-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* The shell: a gray panel around the white top card, with the accordion under it. */
+/* The shell: a gray panel around the white top card, with the accordion under it. Two rows shared
+   across the row of cards (subgrid): the top cards share a height, so prices line up (d-mc-row-align),
+   and opening one card's "See what's included" only grows the second row; the other cards' prices,
+   buttons and toggles stay put (owner, 2026-12-15). */
 .acom-merch-card-item {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
   padding: var(--s2-spacing-75);
   border-radius: var(--s2-corner-radius-800);
   background: var(--s2-gray-50);
 }
 .acom-merch-card-top {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--s2-spacing-400);
   padding: var(--s2-spacing-400);
@@ -178,5 +183,4 @@
 .acom-feature-section-items p { margin: 0; }
 
 /* The Lit output (lit/merch-card.lit.js) wraps each card in its <merch-card> element. */
-.acom-merch-card > merch-card { display: flex; flex-direction: column; }
-.acom-merch-card > merch-card > .acom-merch-card-item { flex: 1; }
+.acom-merch-card > merch-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; }

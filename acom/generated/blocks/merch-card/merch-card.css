@@ -13,15 +13,17 @@
 }
 
 .acom-merch-card-item {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
   padding: var(--s2-spacing-75);
   border-radius: var(--s2-corner-radius-800);
   background: var(--s2-gray-50);
 }
 .acom-merch-card-top {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--s2-spacing-400);
   padding: var(--s2-spacing-400);
@@ -163,5 +165,4 @@
 }
 .acom-feature-section-items p { margin: 0; }
 
-.acom-merch-card > merch-card { display: flex; flex-direction: column; }
-.acom-merch-card > merch-card > .acom-merch-card-item { flex: 1; }
+.acom-merch-card > merch-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; }

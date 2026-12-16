@@ -1,5 +1,7 @@
 # Storybook (apps/storybook): status
 
+- 2026-12-15 (later): `Pages/CC Pro plans` replaced by `Pages/Plans pages` (CC Pro plans and Pricing as
+  live, dashed boxes for sections not rebuilt; C2-49). New `acom/scripts/check-sheet-order.mjs`.
 - 2026-12-15: new adobe.com stories: Blocks/Merch card, Atoms/Filter pill, Atoms/Search field,
   Pages/CC Pro plans (the Pricing bar over our cards). Each adobe.com story file now names its
   contract (`parameters.contract`); `acom/scripts/check-stories.mjs` refuses a built piece without

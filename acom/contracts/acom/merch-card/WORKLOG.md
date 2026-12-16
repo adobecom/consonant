@@ -326,3 +326,21 @@ test page fills them, icons from the local copies (adobe.com refuses them to the
 Also on the new page story `adobe.com/Pages/CC Pro plans`, under the Pricing bar. `check:storybook`
 holds (42 of 42). Its parts (price group, feature section, button, product lockup) still have no
 story of their own: C2-48.
+
+## 13. Opening one card moved the others (2026-12-15)
+
+Asked by: owner (screenshot: one card open, the other three with their prices and buttons pushed
+to the bottom). Cause: the cards stretched to the row's height and each top card grew (flex: 1), so
+the price group (margin-block-start: auto) slid down with it. Live M@S doesn't show it because at
+desktop every card's features are open; ours are closed behind the toggle, as decided (d-mc-features).
+
+Fix: each card is two rows shared across the row of cards (`grid-template-rows: subgrid`): the top
+cards share a height, so prices still line up (d-mc-row-align), and opening one card only grows the
+second row. Measured at 1440: price y 244 and toggle y 458 on all four cards, closed and with card 3
+open; same at 1024 and 375. The other cards' gray panels grow with the row, as live. Design overlay:
+every piece within 1 px or KNOWN; a11y floor holds on both outputs at 1440 and 390; Lit output built.
+Milo CSS 1,290 to 1,309 B gzip (no budget set).
+
+Also: the CC Pro plans page story had the Pricing page's filter bar on it; that bar is on
+/pricing.html. Now `adobe.com/Pages/Plans pages`: CC Pro plans and Pricing, section by section as live,
+with dashed boxes for the sections not rebuilt yet (C2-49).
