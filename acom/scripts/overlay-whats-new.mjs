@@ -10,7 +10,10 @@
 // and by the gap above it, never by its height.
 // Also writes our block, cropped to the design section's size, to
 // test-assets/screenshots/whats-new/ours-<width>.png for the Figma overlay (gitignored).
-//   node scripts/overlay-whats-new.mjs
+//   node scripts/overlay-whats-new.mjs          refuses (exit 1) a difference no rule names, or a named
+//                                               one that changed size (more than 1px from its pin)
+//   node scripts/overlay-whats-new.mjs --pin    re-record the named differences' sizes, after a
+//                                               change made on purpose (src/blocks/whats-new/fixtures/overlay-pins.json)
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +24,12 @@ const evidence = JSON.parse(readFileSync(`${PKG}contracts/acom/whats-new/whats-n
 const SHOTS = `${PKG}test-assets/screenshots/whats-new/`;
 mkdirSync(SHOTS, { recursive: true });
 const PORT = 6075;
+// A named difference is pinned to the size it had when it was named: a rule that excuses a gap
+// must not excuse any gap (prove-checks.mjs moved every card 6px and this passed, 2026-12-16).
+const PINS_FILE = `${PKG}src/blocks/whats-new/fixtures/overlay-pins.json`;
+const PIN = process.argv.includes('--pin');
+const pins = PIN ? {} : JSON.parse(readFileSync(PINS_FILE, 'utf8'));
+let failed = 0;
 
 // Differences decided on purpose, with where each is recorded.
 const KNOWN = [
@@ -124,11 +133,24 @@ for (const width of [1920, 1440, 1024, 375]) {
     }
   });
   report[width] = rows;
+  for (const r of rows.filter((x) => !x.ok && x.known)) {
+    if (PIN) { (pins[width] ??= {})[r.key] = r.off; continue; }
+    const pinned = pins[width]?.[r.key];
+    if (pinned === undefined || Math.abs(r.off - pinned) > 1) { r.known = null; r.unpinned = pinned ?? 'none'; }
+  }
   const off = rows.filter((r) => !r.ok);
+  failed += off.filter((r) => !r.known).length;
   console.log(`\n${width}: ${rows.length - off.length} of ${rows.length} within 1px of the design; ${off.filter((r) => r.known).length} more differ on purpose`);
   for (const w of new Set(off.filter((x) => x.known).map((x) => x.known))) console.log(`  on purpose: ${w}`);
-  for (const r of off.filter((x) => !x.known)) console.log(`  ${r.key.padEnd(24)} design ${String(r.design).padStart(7)}  ours ${String(r.ours).padStart(7)}  (${r.off > 0 ? '+' : ''}${r.off})`);
+  for (const r of off.filter((x) => !x.known)) console.log(`  ${r.key.padEnd(24)} design ${String(r.design).padStart(7)}  ours ${String(r.ours).padStart(7)}  (${r.off > 0 ? '+' : ''}${r.off})${r.unpinned !== undefined ? `  named, but pinned at ${r.unpinned}` : ''}`);
 }
 await browser.close();
 server.close();
 writeFileSync(`${SHOTS}overlay.json`, `${JSON.stringify(report, null, 2)}\n`);
+if (PIN) {
+  writeFileSync(PINS_FILE, `${JSON.stringify(pins, null, 2)}\n`);
+  console.log(`\nPinned ${Object.values(pins).reduce((n, w) => n + Object.keys(w).length, 0)} named differences to their sizes (${PINS_FILE.slice(PKG.length)}).`);
+} else {
+  console.log(failed ? `\n${failed} difference(s) no rule names, or named ones that changed size.` : '\nEvery difference is within 1px, or named and the size it was pinned at.');
+  process.exitCode = failed ? 1 : 0;
+}

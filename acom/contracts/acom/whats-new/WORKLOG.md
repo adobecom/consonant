@@ -397,3 +397,13 @@ its section, no overlaps; exported images read by eye.
 - The overlays in 9.3 still show the one-block version; the 9.1 card says so. Redo them once
   design picks the section spacing styles (C2-12, question 4).
 - Section spacing decided 2026-12-07 (owner, "a"): Milo's sections stay; design picks the styles.
+
+## 14. The overlay could not fail (C2-52, 2026-12-16)
+
+Found by `prove-checks.mjs`: every card moved 6px and `overlay-whats-new.mjs` still passed. Two
+causes. It set no exit code, so `check:all` read every run as a pass. And its named differences
+excused any size: "card N gap above" was KNOWN at every width, whatever the gap. Now it exits 1 on
+a difference no rule names, and each named difference is pinned to the size it had when named
+(`src/blocks/whats-new/fixtures/overlay-pins.json`, 90 pins); one that drifts more than 1px from its
+pin is refused. After a change made on purpose, `--pin` re-records them. Proven: the 6px move is
+now refused.

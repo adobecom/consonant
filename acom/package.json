@@ -43,6 +43,7 @@
     "check:composition": "node scripts/composition.mjs",
     "check:coverage": "node scripts/check-coverage.mjs",
     "check:all": "node scripts/check-all.mjs",
+    "check:prove": "node scripts/prove-checks.mjs",
     "check:fast": "node scripts/check-all.mjs --fast",
     "scorecard": "node scorecard/run.mjs"
   }
