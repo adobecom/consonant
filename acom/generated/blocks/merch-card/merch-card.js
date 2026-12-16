@@ -125,9 +125,21 @@ export default function init(block) {
     block.classList.add('acom-merch-card');
     const items = cards.map(buildCard);
     block.replaceChildren(...items);
+    rowToggle(block);
     items.forEach(afterCommerce);
     return block;
   });
+}
+
+export function rowToggle(block) {
+  const top = (d) => Math.round(d.parentElement.getBoundingClientRect().top);
+  block.addEventListener('toggle', ({ target }) => {
+    if (!target.matches?.('.acom-merch-card-included')) return;
+    const row = top(target);
+    block.querySelectorAll('.acom-merch-card-included').forEach((d) => {
+      if (d !== target && d.open !== target.open && top(d) === row) d.open = target.open;
+    });
+  }, true);
 }
 
 export function afterCommerce(item) {

@@ -6,7 +6,7 @@
 import '../../../../acom/milo/tokens.css';
 import '../../../../acom/milo/styles/acom-shared.css';
 import '../../../../acom/milo/blocks/acom-merch-card/acom-merch-card.css';
-import { cardsOf, readCard, buildCard } from '../../../../acom/generated/blocks/merch-card/merch-card.js';
+import { cardsOf, readCard, buildCard, rowToggle } from '../../../../acom/generated/blocks/merch-card/merch-card.js';
 import FRAGMENT from '../../../../acom/contracts/acom/merch-card/fixtures/plans-collection.fragment.json';
 import PRICES from '../../../../acom/harness/merch-card/prices.json';
 
@@ -32,6 +32,7 @@ export function renderMerchCards({ count = 4, open = false } = {}) {
   block.className = 'merch-card acom-merch-card';
   const cards = cardsOf(FRAGMENT).map(readCard).filter((c) => c.variant === 'pro').slice(0, count);
   block.append(...cards.map(buildCard));
+  rowToggle(block);
   fillPrices(block);
   localIcons(block);
   if (open) block.querySelectorAll('details').forEach((d) => { d.open = true; });

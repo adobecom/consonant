@@ -344,3 +344,17 @@ Milo CSS 1,290 to 1,309 B gzip (no budget set).
 Also: the CC Pro plans page story had the Pricing page's filter bar on it; that bar is on
 /pricing.html. Now `adobe.com/Pages/Plans pages`: CC Pro plans and Pricing, section by section as live,
 with dashed boxes for the sections not rebuilt yet (C2-49).
+
+## 14. "See what's included" opens the whole row, as Milo's (2026-12-16)
+
+Asked by: owner, after trying live at tablet width: opening one card there opens every card on its
+row; ours opened one and only stretched the others' panels, empty. Read live (M@S merch-card.js,
+adobe.com/mas/libs): the toggle finds the cards of the same variant whose offsetTop matches its
+card's and sets them all. Measured live at 1024 (two cards a row): click card 1, cards 1 and 2 open,
+row 2 stays shut; click card 2, the row closes.
+
+Ours: `rowToggle(block)` in merch-card.js, used by both outputs and the story. The block listens for
+the disclosure's toggle event (capture phase: it doesn't bubble); cards whose tops line up follow.
+Checked on plain, Lit and the story at 1440 (four a row: all four), 1024 (two a row) and 375 (one a
+row: only that card), by click and by Enter: same as live. a11y floor holds on both outputs; overlay
+within 1 px or KNOWN; 105 tests; Storybook 42 of 42. Milo JS 3,759 to 3,911 B gzip (budget 100,495).

@@ -18,6 +18,7 @@
  *     still finds them (d-mc-lit-api).
  *   - "See what's included" is closed at every width, as designed (d-mc-features); it is a native
  *     disclosure (details/summary), so the keyboard and the expanded state come from the browser.
+ *     Opening or closing one does the same to every card on its row, as M@S's card does (rowToggle).
  *   - The add-on is a real checkbox inside its label (the design draws an icon).
  */
 import decorateButton from '../../../generated/atoms/button/button.js';
@@ -154,9 +155,27 @@ export default function init(block) {
     block.classList.add('acom-merch-card');
     const items = cards.map(buildCard);
     block.replaceChildren(...items);
+    rowToggle(block);
     items.forEach(afterCommerce);
     return block;
   });
+}
+
+/**
+ * "See what's included" opens and closes a whole row, as M@S's card does on adobe.com: the cards
+ * whose tops line up with the one toggled follow it (M@S matches offsetTop; at 1024, two cards a
+ * row, opening one opens both and the row below stays shut). One card a row (phones): only that one.
+ * The toggle event doesn't bubble, so the block listens in the capture phase.
+ */
+export function rowToggle(block) {
+  const top = (d) => Math.round(d.parentElement.getBoundingClientRect().top);
+  block.addEventListener('toggle', ({ target }) => {
+    if (!target.matches?.('.acom-merch-card-included')) return;
+    const row = top(target);
+    block.querySelectorAll('.acom-merch-card-included').forEach((d) => {
+      if (d !== target && d.open !== target.open && top(d) === row) d.open = target.open;
+    });
+  }, true);
 }
 
 /**

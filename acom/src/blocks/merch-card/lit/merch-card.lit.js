@@ -13,7 +13,7 @@ import { LitElement, html, nothing } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import decorateButton from '../../../../generated/atoms/button/button.js';
 import decorateProductLockup from '../../../../generated/atoms/product-lockup/product-lockup.js';
-import { readCard, cardsOf, afterCommerce } from '../merch-card.js';
+import { readCard, cardsOf, afterCommerce, rowToggle } from '../merch-card.js';
 
 const LOCK = html`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path fill="currentColor" d="M11.25 11.5c0-.69-.56-1.25-1.25-1.25s-1.25.56-1.25 1.25c0 .4.2.74.5.97v.78c0 .41.34.75.75.75s.75-.34.75-.75v-.78c.3-.23.5-.57.5-.97Z"/><path fill="currentColor" d="M15 7.03V6.5c0-2.76-2.24-5-5-5s-5 2.24-5 5v.53c-1.12.12-2 1.07-2 2.22v6.5c0 1.24 1.01 2.25 2.25 2.25h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.15-.88-2.1-2-2.22ZM10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3Zm5.5 12.75c0 .41-.34.75-.75.75h-9.5a.75.75 0 0 1-.75-.75v-6.5c0-.41.34-.75.75-.75h9.5c.41 0 .75.34.75.75v6.5Z"/></svg>`;
 const CHEVRON = html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M3.75 7.24a.75.75 0 0 1 1.06-.02l5.19 4.99 5.2-5a.75.75 0 0 1 1.04 1.08l-5.72 5.5a.75.75 0 0 1-1.04 0L3.77 8.3a.75.75 0 0 1-.02-1.06Z"/></svg>`;
@@ -78,5 +78,6 @@ export default async function init(block) {
   if (!cards.length) return block;
   block.classList.add('acom-merch-card');
   block.replaceChildren(...cards.map((fields) => Object.assign(document.createElement('merch-card'), { variant: fields.variant, fields })));
+  rowToggle(block);
   return block;
 }

@@ -1,6 +1,6 @@
 # acom: status
 
-**Plans pages in Storybook, honest (2026-12-15).** The page story had put the Pricing page's filter bar on CC Pro plans. Now `adobe.com/Pages/Plans pages`: CC Pro plans and Pricing, section by section as live, dashed boxes for what isn't rebuilt (heading, tabs and the Plans for switch, See all plans, Why choose, FAQ; Pricing's cards and drawer): C2-49. Merch card: opening one card no longer moves the others (two shared rows, subgrid; merch-card WORKLOG 13).
+**Plans pages in Storybook, honest (2026-12-15).** The page story had put the Pricing page's filter bar on CC Pro plans. Now `adobe.com/Pages/Plans pages`: CC Pro plans and Pricing, section by section as live, dashed boxes for what isn't rebuilt (heading, tabs and the Plans for switch, See all plans, Why choose, FAQ; Pricing's cards and drawer): C2-49. Merch card: opening one card no longer moves the others (two shared rows, subgrid; merch-card WORKLOG 13). Since Dec 16 the toggle opens and closes the whole row, as Milo's (WORKLOG 14).
 
 **Router card lockups vanished in Storybook (2026-12-15).** The shared sheet loaded after the router marquee's, the progress bar atom's `position: relative` won, and the lockup drew 0px. Fixed with two-class rules there and in the category card (its lockup gap); new `scripts/check-sheet-order.mjs` (check:all, Storybook) loads the shared sheet last on purpose and refuses any change; it catches the old rule. Router marquee Milo CSS 2,572 to 2,579 B (already over; the hero question is still open). Router marquee WORKLOG 38, category router 28.
 
