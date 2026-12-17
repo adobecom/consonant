@@ -32,7 +32,7 @@ A rushed launch works the same way: ship, record the exception, answer it after.
 |---|---|
 | Record a difference with a question, a decider and a recommendation | Works: `drift` and `decision` in every `*.defs.json`; `acom/scripts/decisions.mjs` writes the list for each decider |
 | Contract and ADR point at each other | Not built. ADRs are written here by hand; no field links them |
-| Catch a hand edit to a built file before a build overwrites it | **Not built. Today a rebuild replaces the edit without a warning** (backlog C2-44) |
+| Catch a hand edit to a built file before a build overwrites it | Works since 2026-12-17: the build fingerprints what it writes into `acom/milo/` and stops on a hand edit, showing the diff (`acom/scripts/milo-guard.mjs`). `ACOM_OVERWRITE_HAND_EDITS=1` overwrites once the edit is recorded |
 | Open the ticket and write the answer back | Not built (backlog C2-43) |
 
 On 2026-12-10 the contracts hold 118 recorded differences. 47 need a person to decide and 35 of

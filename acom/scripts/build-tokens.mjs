@@ -7,6 +7,7 @@
 //
 // Out: out/tokens.css (load after Spectrum's tokens.css) and out/tokens.report.json.
 // Exit 1 when anything is refused.
+import { guard, record } from './milo-guard.mjs';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, relative } from 'node:path';
@@ -217,9 +218,11 @@ export function build() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { css, report } = build();
+  guard(['milo/tokens.css'], { script: 'build-tokens' });
   mkdirSync(join(PKG, 'milo'), { recursive: true });
   mkdirSync(join(PKG, 'generated/reports'), { recursive: true });
   writeFileSync(join(PKG, 'milo/tokens.css'), css);
+  record(['milo/tokens.css']);
   writeFileSync(join(PKG, 'generated/reports/tokens.report.json'), JSON.stringify(report, null, 2) + '\n');
   const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
   console.log(`milo/tokens.css: ${report.counts.themeLines} theme tokens, ${report.counts.motionRecipes} motion recipes, ${kb(report.size.ours.bytes)} (${kb(report.size.ours.gzip)} gzip)`);

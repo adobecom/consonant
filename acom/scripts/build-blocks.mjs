@@ -11,6 +11,7 @@
 //   - a piece in the contract the code never names
 //   - JavaScript or CSS heavier than the contract's budget (Milo's own block)
 // Run build-tokens.mjs and build-atoms.mjs first. Exit 1 when anything is refused.
+import { guard, record } from './milo-guard.mjs';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -291,6 +292,7 @@ export function sharedSheet(parts) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let bad = 0;
+  guard(['milo/blocks', 'milo/styles'], { script: 'build-blocks' });
   const results = build();
   for (const r of results) {
     if (r.refused.length) { bad++; r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`)); continue; }
@@ -354,5 +356,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sharedGz = gz(shared.css);
   writeFileSync(join(PKG, 'generated/blocks/shared.report.json'), `${JSON.stringify({ 'css-gzip-bytes': sharedGz, blocks: built.map((r) => r.slug) }, null, 2)}\n`);
   console.log(`SHARED milo/styles/acom-shared.css  ${sharedGz} B gzip, for ${built.length} block(s)`);
+  record(['milo/blocks', 'milo/styles']);
   process.exit(bad ? 1 : 0);
 }
