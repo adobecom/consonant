@@ -231,10 +231,6 @@
   --acom-rich-content-hero-top: 160px;
   --acom-rich-content-hero-top-tablet: 124px;
   --acom-rich-content-hero-top-phone: var(--s2-spacing-900);
-  --acom-type-tab-family: var(--acom-display-font-family);
-  --acom-type-tab-weight: var(--s2-black-font-weight);
-  --acom-type-tab-size: 24px;
-  --acom-type-tab-line: var(--s2-line-height-font-size-400);
   --acom-tabs-unselected-opacity: var(--s2-opacity-800);
   --acom-tabs-indicator-color: var(--s2-accent-content-color-default);
   --acom-tabs-radio-background: var(--s2-background-layer-1-color);
@@ -263,8 +259,6 @@
     --acom-type-heading-5-size: var(--s2-font-size-400);
     --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
     --acom-panel-padding: var(--s2-spacing-900);
-    --acom-type-tab-size: var(--s2-font-size-400);
-    --acom-type-tab-line: 20px;
   }
 }
 @media (width < 768px) {
@@ -280,8 +274,6 @@
     --acom-type-heading-5-size: var(--s2-font-size-300);
     --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
     --acom-panel-padding: var(--s2-spacing-900);
-    --acom-type-tab-size: var(--s2-font-size-300);
-    --acom-type-tab-line: 20px;
   }
 }
 :root {

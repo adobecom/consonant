@@ -132,3 +132,30 @@ acom.tabs (block, planned)
   64/72/62) and radio pill; the selected radio is S2's thick ring, Milo's a dot; the phone picker is a
   native select (field 24 in from each side, as Milo's). The overlay stage measures it.
 - **Figma rebuild (block-build step 7):** not done yet; with the board chapter.
+
+## 5. Overlay: CC Pro plans against the design and Milo (2026-12-17)
+
+`scripts/overlay-tabs.mjs` (in check:all; 2 check:prove cases, a moved row and a moved pin): both arms
+opened with `?filter=design` (the design draws Design selected), at 1920, 1440, 1024 and 375, against
+`tabs.figma.evidence.json` (CPro Plans - Breakpoints: the 2560 frame for 1920, 1280 for 1440) and
+Milo's tabs. Each tab's words (center, width, size, line, tone), the gap to the set below, and the set:
+the radio pill (center, size, corners, where its label, circles and option words start) or the phone
+picker (left, size, corners, label).
+
+**184 match, 34 known, 0 fail.**
+
+- **Fixed:**
+  - The tab words were 1-3px wide: the design's tab type is heading-5, -0.48 tracking included.
+    The four `type-tab-*` tokens were heading-5's sizes again; removed, and the tabs read
+    `type-heading-5-*`. Now the same words as Milo's within 1px.
+  - The phone picker was 48 tall: now the design's 40 (component-height-200), 12 in on each side.
+- **Known (pinned in `fixtures/overlay-pins.json`):**
+  - Figma's text boxes are whole pixels around the words, 1-2px wider than rendered words (ours and
+    Milo's alike): the tab widths and centers, and the radio circles and words after the first.
+  - The radio pill is about 10 wider: the page says "Businesses", the design "Business"; the
+    author's copy wins.
+  - Phones vs Milo: the design centers the tabs, Milo starts them at the left; the design's field
+    is 40 tall, Milo's 36.
+- **Not measured:** the radio circle's look (ours S2's thick ring; Milo a filled dot; the design
+  S2's 20px radio icon), hover and focus. Below the panels: the merch cards are not on the test
+  page, because our merch card doesn't run inside a Milo page yet (backlog C2-63).

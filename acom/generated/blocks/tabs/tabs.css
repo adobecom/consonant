@@ -12,10 +12,11 @@
   border-block-end: var(--s2-tab-selection-indicator-thickness) solid transparent;
   background: none;
   cursor: pointer;
-  font-family: var(--acom-type-tab-family);
-  font-size: var(--acom-type-tab-size);
-  line-height: var(--acom-type-tab-line);
-  font-weight: var(--acom-type-tab-weight);
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  line-height: var(--acom-type-heading-5-line);
+  font-weight: var(--acom-type-heading-5-weight);
+  letter-spacing: var(--acom-type-heading-5-tracking);
   color: var(--acom-tabs-text-color);
 }
 .acom-tabs .s2a-tabs [role="tab"][aria-selected="true"] { border-block-end-color: var(--acom-tabs-indicator-color); }
@@ -68,8 +69,8 @@
     gap: var(--s2-spacing-100);
     inline-size: 100%;
     margin-inline: var(--s2-spacing-400);
-    min-block-size: var(--s2-component-height-100);
-    padding: var(--s2-spacing-100) var(--s2-spacing-200);
+    block-size: var(--s2-component-height-200);
+    padding-inline: var(--s2-spacing-200);
     border-radius: var(--s2-corner-radius-medium-default);
     background: var(--acom-tabs-radio-background);
   }

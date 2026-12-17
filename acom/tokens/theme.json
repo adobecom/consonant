@@ -1413,46 +1413,6 @@
       "part": "rich-content"
     },
     {
-      "name": "type-tab-family",
-      "ref": "acom:display-font-family",
-      "reason": "Text tabs (Text-Tab): Adobe Clean Display (Plans — A.com, ↳ December 2026 Updates 19129:63349); live Milo draws the same (heading-5).",
-      "tier": "semantic"
-    },
-    {
-      "name": "type-tab-weight",
-      "ref": "black-font-weight",
-      "reason": "Text tabs: weight 900 (Plans — A.com, ↳ December 2026 Updates 19129:63349).",
-      "tier": "semantic"
-    },
-    {
-      "name": "type-tab-size",
-      "value": "24px",
-      "reason": "Text tabs at 1280 and up: 24/24 (Plans — A.com, ↳ December 2026 Updates 19129:63349, Text-Tab in CPro Plans - Breakpoints). Spectrum's scale has no 24 (font-size-500 is 22, -600 25).",
-      "tier": "semantic",
-      "tablet": {
-        "ref": "font-size-400",
-        "reason": "Text tabs at 768 to 1279: 20/20 in the December design; live Milo draws 18/20 (d-tabs-tablet-size, asked of design)."
-      },
-      "phone": {
-        "ref": "font-size-300",
-        "reason": "Text tabs below 768: 18/20 (Plans — A.com, ↳ December 2026 Updates 19129:63349); live the same."
-      }
-    },
-    {
-      "name": "type-tab-line",
-      "reason": "Text tabs at 1280 and up: solid, 24 (Plans — A.com, ↳ December 2026 Updates 19129:63349). Spectrum's line-height-font-size-400 is 24.",
-      "tier": "semantic",
-      "tablet": {
-        "value": "20px",
-        "reason": "Text tabs at 768 to 1279: 20 (December design)."
-      },
-      "phone": {
-        "value": "20px",
-        "reason": "Text tabs below 768: 20 (Plans — A.com, ↳ December 2026 Updates 19129:63349); live the same."
-      },
-      "ref": "line-height-font-size-400"
-    },
-    {
       "name": "tabs-unselected-opacity",
       "ref": "opacity-800",
       "reason": "Text tabs and radio labels not selected: black at 64% (Plans — A.com, ↳ December 2026 Updates 19129:63349; live the same). The January spec's 48% is older (d-tabs-unselected).",

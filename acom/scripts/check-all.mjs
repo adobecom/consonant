@@ -43,6 +43,7 @@ const CHECKS = [
   ['Merch card (Lit) against the design', 'node scripts/overlay-merch-card.mjs --arm=lit', 'browser'],
   ['rich-content against the design', 'node scripts/overlay-rich-content.mjs', 'browser'],
   ['Product-page headings against the design', 'node scripts/overlay-pdp-headings.mjs', 'browser'],
+  ['Tabs (CC Pro plans) against the design', 'node scripts/overlay-tabs.mjs', 'browser'],
   ['Social Proof against the design', 'node scripts/overlay-social-proof.mjs', 'browser'],
   ["What's New against the design", 'node scripts/overlay-whats-new.mjs', 'browser'],
   ['Milo trim', 'node scripts/check-milo-trim.mjs', 'browser'],

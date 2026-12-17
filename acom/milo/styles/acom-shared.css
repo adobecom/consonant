@@ -165,10 +165,6 @@
   --acom-motion-primitive-easing-standard: cubic-bezier(0.45, 0.05, 0.25, 0.95);
   --acom-motion-easing-standard: var(--acom-motion-primitive-easing-standard);
   --s2-accent-content-color-default: var(--s2-accent-color-900);
-  --acom-type-tab-family: var(--acom-display-font-family);
-  --acom-type-tab-weight: var(--s2-black-font-weight);
-  --acom-type-tab-size: 24px;
-  --acom-type-tab-line: var(--s2-line-height-font-size-400);
   --s2-background-base-color: var(--s2-gray-25);
   --s2-corner-radius-medium-default: 8px;
   --s2-neutral-content-color-default: var(--s2-gray-800);
@@ -810,16 +806,4 @@ main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::bef
 .s2a-action-button[data-size="l"][data-treatment="carousel-arrow"]:active {
   background-color: var(--s2-transparent-static-black-1000);
   color: var(--s2-transparent-static-white-1000);
-}
-@media (768px <= width < 1280px) {
-  :root {
-    --acom-type-tab-size: var(--s2-font-size-400);
-    --acom-type-tab-line: 20px;
-  }
-}
-@media (width < 768px) {
-  :root {
-    --acom-type-tab-size: var(--s2-font-size-300);
-    --acom-type-tab-line: 20px;
-  }
 }

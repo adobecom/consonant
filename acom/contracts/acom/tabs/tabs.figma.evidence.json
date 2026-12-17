@@ -1,0 +1,731 @@
+{
+ "$comment": "CC Pro plans tabs, read by REST from Plans — A.com (brgxjoNmioT7z6zFk1QHbR, read only), page ↳ December 2026 Updates 19129:63349, section CPro Plans - Breakpoints, 2026-12-17. x values are centers relative to the frame center (cx) or offsets inside their box; the 2560 frame stands for 1920 and the 1280 frame for 1440 (everything here is centered). The design draws Design selected; tab text boxes are the full line; the radio set's text boxes are Figma's trimmed boxes, so only x is read from them.",
+ "source": {
+  "fileKey": "brgxjoNmioT7z6zFk1QHbR",
+  "page": "19129:63349"
+ },
+ "widths": {
+  "375": {
+   "frame": {
+    "id": "19129:65295",
+    "name": "CPro — Plans",
+    "width": 375
+   },
+   "group": {
+    "x": 91,
+    "cx": 0,
+    "y": 300,
+    "w": 194,
+    "h": 26
+   },
+   "tabs": [
+    {
+     "x": 91,
+     "cx": -73.5,
+     "y": 300,
+     "w": 47,
+     "h": 24,
+     "stroke": 1
+    },
+    {
+     "x": 162,
+     "cx": 0.5,
+     "y": 300,
+     "w": 53,
+     "h": 26,
+     "stroke": 1
+    },
+    {
+     "x": 239,
+     "cx": 74,
+     "y": 300,
+     "w": 46,
+     "h": 24,
+     "stroke": 1
+    }
+   ],
+   "labels": [
+    {
+     "text": "Photo",
+     "x": 91,
+     "cx": -73.5,
+     "y": 302,
+     "w": 47,
+     "h": 20,
+     "size": 18,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    },
+    {
+     "text": "Design",
+     "x": 162,
+     "cx": 0.5,
+     "y": 302,
+     "w": 53,
+     "h": 20,
+     "size": 18,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "text": "Video",
+     "x": 239,
+     "cx": 74,
+     "y": 302,
+     "w": 46,
+     "h": 20,
+     "size": 18,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    }
+   ],
+   "control": {
+    "kind": "picker",
+    "x": 24,
+    "cx": 0,
+    "y": 350,
+    "w": 327,
+    "h": 40,
+    "gapAbove": 24,
+    "fill": {
+     "rgb": [
+      248,
+      248,
+      248
+     ],
+     "opacity": 1
+    },
+    "radius": 8,
+    "padding": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "texts": [
+     {
+      "text": "Plans for:",
+      "dx": 12,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Individuals",
+      "dx": 77,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 1
+     }
+    ],
+    "circles": []
+   }
+  },
+  "1024": {
+   "frame": {
+    "id": "19129:64801",
+    "name": "CPro — Plans",
+    "width": 1024
+   },
+   "group": {
+    "x": 406,
+    "cx": 0,
+    "y": 292,
+    "w": 212,
+    "h": 26
+   },
+   "tabs": [
+    {
+     "x": 406,
+     "cx": -79.5,
+     "y": 292,
+     "w": 53,
+     "h": 24,
+     "stroke": 1
+    },
+    {
+     "x": 483,
+     "cx": 1,
+     "y": 292,
+     "w": 60,
+     "h": 26,
+     "stroke": 1
+    },
+    {
+     "x": 567,
+     "cx": 80.5,
+     "y": 292,
+     "w": 51,
+     "h": 24,
+     "stroke": 1
+    }
+   ],
+   "labels": [
+    {
+     "text": "Photo",
+     "x": 406,
+     "cx": -79.5,
+     "y": 294,
+     "w": 53,
+     "h": 20,
+     "size": 20,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    },
+    {
+     "text": "Design",
+     "x": 483,
+     "cx": 1,
+     "y": 294,
+     "w": 60,
+     "h": 20,
+     "size": 20,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "text": "Video",
+     "x": 567,
+     "cx": 80.5,
+     "y": 294,
+     "w": 51,
+     "h": 20,
+     "size": 20,
+     "line": 20,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    }
+   ],
+   "control": {
+    "kind": "radio",
+    "x": 283,
+    "cx": 0,
+    "y": 342,
+    "w": 458,
+    "h": 44,
+    "gapAbove": 24,
+    "fill": {
+     "rgb": [
+      248,
+      248,
+      248
+     ],
+     "opacity": 1
+    },
+    "radius": 999,
+    "padding": [
+     12,
+     16,
+     12,
+     16
+    ],
+    "texts": [
+     {
+      "text": "Plans for:",
+      "dx": 16,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Individuals",
+      "dx": 117,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 1
+     },
+     {
+      "text": "Students & Teachers",
+      "dx": 226,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Business",
+      "dx": 390,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     }
+    ],
+    "circles": [
+     {
+      "dx": 89,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 198,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 362,
+      "dy": 12,
+      "w": 20
+     }
+    ]
+   }
+  },
+  "1440": {
+   "frame": {
+    "id": "19129:63845",
+    "name": "CPro — Plans",
+    "width": 1280
+   },
+   "group": {
+    "x": 517,
+    "cx": 0,
+    "y": 300,
+    "w": 246,
+    "h": 30
+   },
+   "tabs": [
+    {
+     "x": 517,
+     "cx": -91,
+     "y": 300,
+     "w": 64,
+     "h": 28,
+     "stroke": 1
+    },
+    {
+     "x": 605,
+     "cx": 1,
+     "y": 300,
+     "w": 72,
+     "h": 30,
+     "stroke": 1
+    },
+    {
+     "x": 701,
+     "cx": 92,
+     "y": 300,
+     "w": 62,
+     "h": 28,
+     "stroke": 1
+    }
+   ],
+   "labels": [
+    {
+     "text": "Photo",
+     "x": 517,
+     "cx": -91,
+     "y": 302,
+     "w": 64,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    },
+    {
+     "text": "Design",
+     "x": 605,
+     "cx": 1,
+     "y": 302,
+     "w": 72,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "text": "Video",
+     "x": 701,
+     "cx": 92,
+     "y": 302,
+     "w": 62,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    }
+   ],
+   "control": {
+    "kind": "radio",
+    "x": 411,
+    "cx": 0,
+    "y": 354,
+    "w": 458,
+    "h": 44,
+    "gapAbove": 24,
+    "fill": {
+     "rgb": [
+      248,
+      248,
+      248
+     ],
+     "opacity": 1
+    },
+    "radius": 999,
+    "padding": [
+     12,
+     16,
+     12,
+     16
+    ],
+    "texts": [
+     {
+      "text": "Plans for:",
+      "dx": 16,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Individuals",
+      "dx": 117,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 1
+     },
+     {
+      "text": "Students & Teachers",
+      "dx": 226,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Business",
+      "dx": 390,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     }
+    ],
+    "circles": [
+     {
+      "dx": 89,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 198,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 362,
+      "dy": 12,
+      "w": 20
+     }
+    ]
+   }
+  },
+  "1920": {
+   "frame": {
+    "id": "19129:63352",
+    "name": "CPro — Plans",
+    "width": 2560
+   },
+   "group": {
+    "x": 1157,
+    "cx": 0,
+    "y": 300,
+    "w": 246,
+    "h": 30
+   },
+   "tabs": [
+    {
+     "x": 1157,
+     "cx": -91,
+     "y": 300,
+     "w": 64,
+     "h": 28,
+     "stroke": 1
+    },
+    {
+     "x": 1245,
+     "cx": 1,
+     "y": 300,
+     "w": 72,
+     "h": 30,
+     "stroke": 1
+    },
+    {
+     "x": 1341,
+     "cx": 92,
+     "y": 300,
+     "w": 62,
+     "h": 28,
+     "stroke": 1
+    }
+   ],
+   "labels": [
+    {
+     "text": "Photo",
+     "x": 1157,
+     "cx": -91,
+     "y": 302,
+     "w": 64,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    },
+    {
+     "text": "Design",
+     "x": 1245,
+     "cx": 1,
+     "y": 302,
+     "w": 72,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "text": "Video",
+     "x": 1341,
+     "cx": 92,
+     "y": 302,
+     "w": 62,
+     "h": 24,
+     "size": 24,
+     "line": 24,
+     "weight": 900,
+     "family": "Adobe Clean Display",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0.64
+    }
+   ],
+   "control": {
+    "kind": "radio",
+    "x": 1051,
+    "cx": 0,
+    "y": 354,
+    "w": 458,
+    "h": 44,
+    "gapAbove": 24,
+    "fill": {
+     "rgb": [
+      248,
+      248,
+      248
+     ],
+     "opacity": 1
+    },
+    "radius": 999,
+    "padding": [
+     12,
+     16,
+     12,
+     16
+    ],
+    "texts": [
+     {
+      "text": "Plans for:",
+      "dx": 16,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Individuals",
+      "dx": 117,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 1
+     },
+     {
+      "text": "Students & Teachers",
+      "dx": 226,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Business",
+      "dx": 390,
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0.64
+     }
+    ],
+    "circles": [
+     {
+      "dx": 89,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 198,
+      "dy": 12,
+      "w": 20
+     },
+     {
+      "dx": 362,
+      "dy": 12,
+      "w": 20
+     }
+    ]
+   }
+  }
+ }
+}

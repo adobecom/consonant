@@ -1,0 +1,1536 @@
+{
+  "375": [
+    {
+      "key": "Photo cx (vs design)",
+      "design": -73.5,
+      "ours": -72.6,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo w (vs design)",
+      "design": 47,
+      "ours": 46.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs design)",
+      "design": 0.5,
+      "ours": 0.8,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs design)",
+      "design": 53,
+      "ours": 52.4,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs design)",
+      "design": 74,
+      "ours": 73.4,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video w (vs design)",
+      "design": 46,
+      "ours": 44.8,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker left (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker w (vs design)",
+      "design": 327,
+      "ours": 327,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker h (vs design)",
+      "design": 40,
+      "ours": 40,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker label (vs design)",
+      "design": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker corners (vs design)",
+      "design": 8,
+      "ours": 8,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker label tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo cx (vs Milo)",
+      "Milo": -140.3,
+      "ours": -72.6,
+      "verdict": "KNOWN",
+      "why": "phones: the design centers the tabs (CPro Plans 375); Milo starts them at the left"
+    },
+    {
+      "key": "Photo w (vs Milo)",
+      "Milo": 46.3,
+      "ours": 46.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo size (vs Milo)",
+      "Milo": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs Milo)",
+      "Milo": -67,
+      "ours": 0.8,
+      "verdict": "KNOWN",
+      "why": "phones: the design centers the tabs (CPro Plans 375); Milo starts them at the left"
+    },
+    {
+      "key": "Design w (vs Milo)",
+      "Milo": 52.4,
+      "ours": 52.4,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design size (vs Milo)",
+      "Milo": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs Milo)",
+      "Milo": 5.6,
+      "ours": 73.4,
+      "verdict": "KNOWN",
+      "why": "phones: the design centers the tabs (CPro Plans 375); Milo starts them at the left"
+    },
+    {
+      "key": "Video w (vs Milo)",
+      "Milo": 44.8,
+      "ours": 44.8,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video size (vs Milo)",
+      "Milo": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker left (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker w (vs Milo)",
+      "Milo": 327,
+      "ours": 327,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker h (vs Milo)",
+      "Milo": 36,
+      "ours": 40,
+      "verdict": "KNOWN",
+      "why": "the design's field is 40 tall (Segmentation-Tab-Dropdown); Milo's 36"
+    },
+    {
+      "key": "picker label (vs Milo)",
+      "Milo": 13,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker corners (vs Milo)",
+      "Milo": 8,
+      "ours": 8,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "picker label tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "1024": [
+    {
+      "key": "Photo cx (vs design)",
+      "design": -79.5,
+      "ours": -78.3,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo w (vs design)",
+      "design": 53,
+      "ours": 51.8,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo size (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs design)",
+      "design": 1,
+      "ours": 0.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs design)",
+      "design": 60,
+      "ours": 58.6,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Design size (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs design)",
+      "design": 80.5,
+      "ours": 79.2,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video w (vs design)",
+      "design": 51,
+      "ours": 50,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video size (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs design)",
+      "design": 458,
+      "ours": 468.1,
+      "verdict": "KNOWN",
+      "why": "the page's copy is 'Businesses', the design's 'Business' (about 10 wider); the author's copy wins"
+    },
+    {
+      "key": "radio pill h (vs design)",
+      "design": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs design)",
+      "design": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs design)",
+      "design": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs design)",
+      "design": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs design)",
+      "design": 89,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs design)",
+      "design": 198,
+      "ours": 196.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "circle 3 x (vs design)",
+      "design": 362,
+      "ours": 360,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 1 words x (vs design)",
+      "design": 117,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs design)",
+      "design": 226,
+      "ours": 224.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 3 words x (vs design)",
+      "design": 390,
+      "ours": 388,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "Photo cx (vs Milo)",
+      "Milo": -78.3,
+      "ours": -78.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo w (vs Milo)",
+      "Milo": 51.8,
+      "ours": 51.8,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo size (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs Milo)",
+      "Milo": 0.9,
+      "ours": 0.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs Milo)",
+      "Milo": 58.6,
+      "ours": 58.6,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design size (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs Milo)",
+      "Milo": 79.2,
+      "ours": 79.2,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video w (vs Milo)",
+      "Milo": 50,
+      "ours": 50,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video size (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs Milo)",
+      "Milo": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs Milo)",
+      "Milo": 468.1,
+      "ours": 468.1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill h (vs Milo)",
+      "Milo": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs Milo)",
+      "Milo": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs Milo)",
+      "Milo": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs Milo)",
+      "Milo": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs Milo)",
+      "Milo": 88,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs Milo)",
+      "Milo": 196.3,
+      "ours": 196.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 3 x (vs Milo)",
+      "Milo": 360,
+      "ours": 360,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 1 words x (vs Milo)",
+      "Milo": 116,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs Milo)",
+      "Milo": 224.3,
+      "ours": 224.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 3 words x (vs Milo)",
+      "Milo": 388,
+      "ours": 388,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "1440": [
+    {
+      "key": "Photo cx (vs design)",
+      "design": -91,
+      "ours": -89.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo w (vs design)",
+      "design": 64,
+      "ours": 62.6,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs design)",
+      "design": 1,
+      "ours": 1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs design)",
+      "design": 72,
+      "ours": 70.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Design size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs design)",
+      "design": 92,
+      "ours": 90.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video w (vs design)",
+      "design": 62,
+      "ours": 60.5,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs design)",
+      "design": 458,
+      "ours": 468.1,
+      "verdict": "KNOWN",
+      "why": "the page's copy is 'Businesses', the design's 'Business' (about 10 wider); the author's copy wins"
+    },
+    {
+      "key": "radio pill h (vs design)",
+      "design": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs design)",
+      "design": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs design)",
+      "design": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs design)",
+      "design": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs design)",
+      "design": 89,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs design)",
+      "design": 198,
+      "ours": 196.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "circle 3 x (vs design)",
+      "design": 362,
+      "ours": 360,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 1 words x (vs design)",
+      "design": 117,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs design)",
+      "design": 226,
+      "ours": 224.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 3 words x (vs design)",
+      "design": 390,
+      "ours": 388,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "Photo cx (vs Milo)",
+      "Milo": -89.7,
+      "ours": -89.7,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo w (vs Milo)",
+      "Milo": 62.6,
+      "ours": 62.6,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs Milo)",
+      "Milo": 1,
+      "ours": 1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs Milo)",
+      "Milo": 70.9,
+      "ours": 70.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs Milo)",
+      "Milo": 90.7,
+      "ours": 90.7,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video w (vs Milo)",
+      "Milo": 60.5,
+      "ours": 60.5,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs Milo)",
+      "Milo": 468.1,
+      "ours": 468.1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill h (vs Milo)",
+      "Milo": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs Milo)",
+      "Milo": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs Milo)",
+      "Milo": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs Milo)",
+      "Milo": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs Milo)",
+      "Milo": 88,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs Milo)",
+      "Milo": 196.3,
+      "ours": 196.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 3 x (vs Milo)",
+      "Milo": 360,
+      "ours": 360,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 1 words x (vs Milo)",
+      "Milo": 116,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs Milo)",
+      "Milo": 224.3,
+      "ours": 224.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 3 words x (vs Milo)",
+      "Milo": 388,
+      "ours": 388,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "1920": [
+    {
+      "key": "Photo cx (vs design)",
+      "design": -91,
+      "ours": -89.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo w (vs design)",
+      "design": 64,
+      "ours": 62.6,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Photo size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs design)",
+      "design": 1,
+      "ours": 1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs design)",
+      "design": 72,
+      "ours": 70.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Design size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs design)",
+      "design": 92,
+      "ours": 90.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video w (vs design)",
+      "design": 62,
+      "ours": 60.5,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower, ours and Milo's alike (the same words as Milo's within 1px)"
+    },
+    {
+      "key": "Video size (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs design)",
+      "design": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs design)",
+      "design": 458,
+      "ours": 468.1,
+      "verdict": "KNOWN",
+      "why": "the page's copy is 'Businesses', the design's 'Business' (about 10 wider); the author's copy wins"
+    },
+    {
+      "key": "radio pill h (vs design)",
+      "design": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs design)",
+      "design": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs design)",
+      "design": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs design)",
+      "design": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs design)",
+      "design": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs design)",
+      "design": 89,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs design)",
+      "design": 198,
+      "ours": 196.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "circle 3 x (vs design)",
+      "design": 362,
+      "ours": 360,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 1 words x (vs design)",
+      "design": 117,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs design)",
+      "design": 226,
+      "ours": 224.3,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "option 3 words x (vs design)",
+      "design": 390,
+      "ours": 388,
+      "verdict": "KNOWN",
+      "why": "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words"
+    },
+    {
+      "key": "Photo cx (vs Milo)",
+      "Milo": -89.7,
+      "ours": -89.7,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo w (vs Milo)",
+      "Milo": 62.6,
+      "ours": 62.6,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Photo tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design cx (vs Milo)",
+      "Milo": 1,
+      "ours": 1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design w (vs Milo)",
+      "Milo": 70.9,
+      "ours": 70.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Design tone (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video cx (vs Milo)",
+      "Milo": 90.7,
+      "ours": 90.7,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video w (vs Milo)",
+      "Milo": 60.5,
+      "ours": 60.5,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video size (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video line (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Video tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap below the tabs (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill cx (vs Milo)",
+      "Milo": 0,
+      "ours": 0,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill w (vs Milo)",
+      "Milo": 468.1,
+      "ours": 468.1,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill h (vs Milo)",
+      "Milo": 44,
+      "ours": 44,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label (vs Milo)",
+      "Milo": 16,
+      "ours": 16,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill circleY (vs Milo)",
+      "Milo": 12,
+      "ours": 12,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill corners (vs Milo)",
+      "Milo": "pill",
+      "ours": "pill",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "radio pill label tone (vs Milo)",
+      "Milo": 92,
+      "ours": 92,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 1 x (vs Milo)",
+      "Milo": 88,
+      "ours": 88,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 2 x (vs Milo)",
+      "Milo": 196.3,
+      "ours": 196.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "circle 3 x (vs Milo)",
+      "Milo": 360,
+      "ours": 360,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 1 words x (vs Milo)",
+      "Milo": 116,
+      "ours": 116,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 2 words x (vs Milo)",
+      "Milo": 224.3,
+      "ours": 224.3,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "option 3 words x (vs Milo)",
+      "Milo": 388,
+      "ours": 388,
+      "verdict": "ok",
+      "why": null
+    }
+  ]
+}
