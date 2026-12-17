@@ -1,6 +1,6 @@
 # acom: status
 
-**Every check proven able to fail (2026-12-16).** `npm run check:prove` plants one known fault per check (17 cases) and expects a refusal; it restores the planted file and whatever the check wrote. It found the What's New overlay could never fail (no exit code; named differences of any size); now it exits 1 and pins each named difference's size (`--pin`). Other overlays' named differences aren't pinned yet (C2-57). Takes about 8 minutes; needs Storybook for 5 cases; never alongside check:all.
+**Every check proven able to fail (2026-12-16).** `npm run check:prove` plants one known fault per check (32 cases since C2-57) and expects a refusal; it restores the planted file and whatever the check wrote. It found the What's New overlay could never fail (no exit code; named differences of any size); now it exits 1 and pins each named difference's size (`--pin`). Since C2-57 every overlay pins its named differences (`scripts/overlay-pins.mjs`, `--pin`), and check:prove has 32 cases (pins, motion, Milo trim added). The four overlays against live Milo only print (C2-58). Takes about 8 minutes; needs Storybook for 5 cases; never alongside check:all.
 
 **check:all covers every block's design overlay but the router marquee's (2026-12-16).** Added the merch card floor and overlays (plain and Lit), rich-content, Social Proof and What's New. `--live` adds check-pricing on live /pricing.html (headed; one at a time); `--engines` adds WebKit and Firefox (Firefox needs `npx playwright install firefox`). C2-51 done; router marquee overlay is C2-56.
 

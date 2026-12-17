@@ -29,7 +29,7 @@ Read the profile and `rebuild-block/rules.md` first.
 ## Pitfalls seen
 - An overlay that only prints can't fail a run: it must exit 1 on an unnamed difference. And a KNOWN
   rule that matches a key at any size excuses any size: pin each named difference to its measured
-  size (What's New: `--pin`). Prove it with `npm run check:prove` (acom): it plants a 6px move and
+  size: use `scripts/overlay-pins.mjs` (acom), and `--pin` after a change made on purpose. Prove it with `npm run check:prove` (acom): it plants a 6px move and
   expects a refusal.
 - Placeholder media change card heights; overlay with the real pictures.
 - A test page missing the live section metadata (backgrounds, spacing) hides real bugs.

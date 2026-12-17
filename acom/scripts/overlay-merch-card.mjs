@@ -15,6 +15,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('merch-card');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const ev = JSON.parse(readFileSync(join(PKG, 'contracts/acom/merch-card/merch-card.figma.evidence.json'), 'utf8'));
@@ -121,7 +123,7 @@ for (const width of Object.keys(CONTAINER).map(Number)) {
     if (fields.includes('h')) diff.h = o[3] - d[3];
     if (fields.includes('g') && prevD && prevO) diff.g = (o[1] - (prevO[1] + prevO[3])) - (d[1] - (prevD[1] + prevD[3]));
     const off = Object.entries(diff).filter(([, v]) => Math.abs(v) > 1);
-    const known = off.map(([k]) => KNOWN.find((x) => x.piece === name && (!x.field || x.field === k) && (!x.at || x.at.includes(width)))).filter(Boolean);
+    const known = off.map(([k, v]) => pin.keep(width, `${name} ${k}`, v, KNOWN.find((x) => x.piece === name && (!x.field || x.field === k) && (!x.at || x.at.includes(width))))).filter(Boolean);
     const status = !off.length ? 'match' : known.length === off.length ? 'KNOWN' : 'OFF';
     if (status === 'OFF') unnamed++;
     rows.push({ name, design: d, ours: o, diff, status, why: [...new Set(known.map((k) => k.why))] });
@@ -143,4 +145,5 @@ server.close();
 mkdirSync(join(PKG, 'generated/overlays'), { recursive: true });
 writeFileSync(join(PKG, 'generated/overlays/merch-card.json'), `${JSON.stringify(out, null, 1)}\n`);
 console.log(unnamed ? `\n${unnamed} difference(s) nobody has named.` : '\nEvery piece matches the design within 1 px or is named KNOWN.');
+pin.done();
 process.exit(unnamed ? 1 : 0);

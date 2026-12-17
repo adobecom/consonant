@@ -14,6 +14,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { start } from './serve-milo.mjs';
 import { useRealPosters } from './category-router-posters.mjs';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('category-router');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const evidence = JSON.parse(readFileSync(`${PKG}contracts/acom/category-router/category-router.figma.evidence.json`, 'utf8')).widths;
@@ -102,7 +104,7 @@ for (const width of [1920, 1440, 1024, 375]) {
   await page.close();
 
   const rows = [];
-  const cmp = (piece, key, d, o) => { const off = +(o - d).toFixed(1); const ok = Math.abs(off) <= 1; rows.push({ piece, key, design: +d.toFixed(1), ours: +o.toFixed(1), off, ok, known: ok ? null : knownFor(piece, key, width, off) }); };
+  const cmp = (piece, key, d, o) => { const off = +(o - d).toFixed(1); const ok = Math.abs(off) <= 1; rows.push({ piece, key, design: +d.toFixed(1), ours: +o.toFixed(1), off, ok, known: ok ? null : pin.keep(width, `${piece} ${key}`, off, knownFor(piece, key, width, off)) }); };
   for (const p of ['heading', 'body']) for (const k of ['cx', 'y', 'h']) cmp(p, k, design[p][k], ours[p][k]);
   // Absolute x at every width: since 2026-12-04 ours keeps the row centered while a middle card
   // is open, as the design draws it (d-cr-row-anchor).
@@ -121,5 +123,6 @@ for (const width of [1920, 1440, 1024, 375]) {
 await browser.close();
 server.close();
 writeFileSync(`${SHOTS}overlay.json`, `${JSON.stringify(report, null, 2)}\n`);
+pin.done();
 if (unnamed) { console.log(`\n${unnamed} difference(s) nobody decided.`); process.exit(1); }
 console.log('\nEvery piece matches the design within 1 px or is named KNOWN.');

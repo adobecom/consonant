@@ -146,15 +146,18 @@ async function checkCode(port) {
     const fill = document.querySelector('.acom-rm-card[aria-selected="true"] .fill');
     const track = fill.closest('.track') ?? fill.parentElement;
     out.timer = read(fill, 'acom-rm-timer', 'start');
-    out.timer.from = 1 + out.timer.value / track.getBoundingClientRect().width;
-    const end = read(fill, 'acom-rm-timer', 'end'); out.timer.to = 1 + end.value / track.getBoundingClientRect().width;
+    // A missing animation stays null: the comparison reports it ("no animation found"), never a crash.
+    if (out.timer) {
+      out.timer.from = 1 + out.timer.value / track.getBoundingClientRect().width;
+      const end = read(fill, 'acom-rm-timer', 'end'); out.timer.to = 1 + end.value / track.getBoundingClientRect().width;
+    }
     const leaving = document.querySelector('.acom-rm-slide.is-active');
     window.marquee.show(1);
     await new Promise((r) => requestAnimationFrame(r));
     out['slide-out'] = read(leaving, 'acom-rm-slide-out', 'end');
-    out['slide-out'].width = leaving.getBoundingClientRect().width || innerWidth;
+    if (out['slide-out']) out['slide-out'].width = leaving.getBoundingClientRect().width || innerWidth;
     const now = document.querySelector('.acom-rm-slide.is-active');
-    for (const [id, sel] of [['copy-eyebrow', '.acom-rm-eyebrow'], ['copy-title', '.acom-rm-title'], ['copy-body', '.acom-rm-body'], ['copy-ctas', '.acom-rm-ctas']]) out[id] = read(now.querySelector(sel), 'acom-rm-stagger', 'start');
+    for (const [id, sel] of [['copy-eyebrow', '.acom-rm-eyebrow'], ['copy-title', '.acom-rm-title'], ['copy-body', '.acom-rm-body'], ['copy-ctas', '.acom-rm-ctas']]) out[id] = now ? read(now.querySelector(sel), 'acom-rm-stagger', 'start') : null;
     return out;
   });
   await browser.close();

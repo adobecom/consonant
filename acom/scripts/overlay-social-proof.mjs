@@ -17,6 +17,8 @@ import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { start } from './serve-milo.mjs';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('social-proof');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const evidence = JSON.parse(readFileSync(`${PKG}contracts/acom/social-proof/social-proof.figma.evidence.json`, 'utf8')).widths;
@@ -118,7 +120,7 @@ for (const width of WIDTHS) {
   for (const [against, ref, list] of [['design', design, KNOWN_DESIGN], ['milo', arms.milo, KNOWN_MILO]]) {
     const o = arms.ours;
     const rows = [];
-    const cmp = (key, d, v) => { if (d == null || v == null) return; const off = +(v - d).toFixed(1); rows.push({ key, [against]: +d.toFixed(1), ours: +v.toFixed(1), off, ok: Math.abs(off) <= 1, known: Math.abs(off) <= 1 ? null : known(list, key, width) }); };
+    const cmp = (key, d, v) => { if (d == null || v == null) return; const off = +(v - d).toFixed(1); rows.push({ key, [against]: +d.toFixed(1), ours: +v.toFixed(1), off, ok: Math.abs(off) <= 1, known: Math.abs(off) <= 1 ? null : pin.keep(width, `${against} ${key}`, off, known(list, key, width)) }); };
     // The slide in the page: x from the page edge, size.
     cmp('slide x', ref.slide.x, o.slide.x);
     cmp('slide w', ref.slide.w, o.slide.w);
@@ -161,4 +163,5 @@ await browser.close();
 server.close();
 writeFileSync(`${SHOTS}overlay.json`, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`\n${unnamed ? `${unnamed} difference(s) nobody named` : 'Every difference is within 1px or named.'}`);
+pin.done();
 process.exitCode = unnamed ? 1 : 0;

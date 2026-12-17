@@ -11,6 +11,8 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { start } from './serve-milo.mjs';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('rich-content');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const PORT = 6076;
@@ -96,14 +98,14 @@ for (const slug of SLUGS) for (const width of WIDTHS) {
       const dv = d[part]?.[k], ov = ours[part]?.[k];
       if (dv == null || ov == null) { rows.push({ key: `${part} ${k}`, design: dv ?? 'missing', ours: ov ?? 'missing', verdict: 'FAIL' }); continue; }
       const ok = Math.abs(dv - ov) <= 1;
-      const why = ok ? null : known(`${part} ${k}`, width, slug, dv, ov);
+      const why = ok ? null : pin.keep(`${slug} ${width}`, `${part} ${k}`, ov - dv, known(`${part} ${k}`, width, slug, dv, ov));
       rows.push({ key: `${part} ${k}`, design: +dv.toFixed(1), ours: +ov.toFixed(1), milo: milo[part]?.[k] != null ? +milo[part][k].toFixed(1) : null, verdict: ok ? 'ok' : why ? 'KNOWN' : 'FAIL', why });
     }
   }
   // Same section styles as Milo's: the space above and below must match Milo's.
   for (const k of ['above', 'below']) {
     const ok = Math.abs(ours[k] - milo[k]) <= 1;
-    const why = ok ? null : known(`section ${k}`, width, slug);
+    const why = ok ? null : pin.keep(`${slug} ${width}`, `section ${k}`, ours[k] - milo[k], known(`section ${k}`, width, slug));
     rows.push({ key: `section ${k} (vs Milo)`, ours: +ours[k].toFixed(1), milo: +milo[k].toFixed(1), verdict: ok ? 'ok' : why ? 'KNOWN' : 'FAIL', why });
   }
   for (const r of rows) r.verdict === 'ok' ? passes++ : r.verdict === 'KNOWN' ? knowns++ : fails++;
@@ -115,4 +117,5 @@ for (const slug of SLUGS) for (const width of WIDTHS) {
 await browser.close(); server.close();
 writeFileSync(`${PKG}generated/blocks/rich-content/rich-content.overlay.json`, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`\n${passes} match, ${knowns} known, ${fails} fail`);
+pin.done();
 process.exitCode = fails ? 1 : 0;

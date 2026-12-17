@@ -15,8 +15,8 @@ write, keep the other session's entries, and add your own.
   "planned" pieces; dot pagination brought over from S2A as our own atom. check:all runs every block's
   overlay but the router marquee's (C2-56). C2-52 done: `npm run check:prove` plants a fault per check
   (17 cases, all refused); it found the What's New overlay could never fail (fixed: exit 1, pinned
-  sizes). Touched: `acom/STATUS.md`, `apps/storybook/STATUS.md`, `BACKLOG.md`. Next: C2-57 (pin the
-  other overlays' named differences), then C2-56. Owner calls open: C2-53 (page contract shape), C2-54
+  sizes). Touched: `acom/STATUS.md`, `apps/storybook/STATUS.md`, `BACKLOG.md`. C2-57 done after: every
+  overlay pins its named differences; check:prove has 32 cases. Next: C2-56 (router marquee overlay). Owner calls open: C2-53 (page contract shape), C2-54
   (token review), router marquee Milo CSS 2,579 / 2,385, the Plans designer message, d-dp-not-buttons,
   Firefox for `--engines` (`! npx playwright install firefox`). Uncommitted on purpose: re-saved
   Storybook PNGs, date-only overlay JSONs, `browsers.report.json`, the s2 accordion/link contracts.

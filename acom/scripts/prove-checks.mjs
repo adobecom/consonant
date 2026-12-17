@@ -22,10 +22,29 @@ const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split('
 
 // One planted change: a file (from the repo root), and what to do to it. `append` adds text to the
 // end; `replace` swaps one exact string (refused if the string is missing, so a stale case can't
-// pass by changing nothing); `create` writes a new file, removed afterwards.
+// pass by changing nothing); `create` writes a new file, removed afterwards; `edit` runs a function
+// over the text.
 const css = (rule) => ({ append: `\n/* prove-checks: planted */\n${rule}\n` });
 const nudge = (sel) => css(`${sel} { margin-block-start: 6px !important; }`);
 const milo = (slug) => `acom/milo/blocks/acom-${slug}/acom-${slug}.css`;
+const built = (slug) => `acom/generated/blocks/${slug}/${slug}.css`;
+// Motion off, on every element of ours: each motion check must notice its block stopped moving.
+const still = css('[class*="acom-"], [class*="acom-"] * { animation: none !important; transition: none !important; }');
+// One named difference moved 6px off its pin: the overlay must refuse it (overlay-pins.mjs).
+const pinsOf = (slug) => `acom/src/blocks/${slug}/fixtures/overlay-pins.json`;
+const shiftPin = { edit: (text) => {
+  const p = JSON.parse(text);
+  const w = Object.keys(p).find((k) => Object.values(p[k]).some((v) => typeof v === 'number'));
+  const k = Object.keys(p[w]).find((key) => typeof p[w][key] === 'number');
+  p[w][k] += 6;
+  return `${JSON.stringify(p, null, 2)}\n`;
+} };
+const PINNED = [['category-router', 'overlay-category-router.mjs'], ['news', 'overlay-news.mjs'], ['products', 'overlay-products.mjs'],
+  ['pricing', 'overlay-pricing.mjs'], ['merch-card', 'overlay-merch-card.mjs'], ['rich-content', 'overlay-rich-content.mjs'],
+  ['social-proof', 'overlay-social-proof.mjs'], ['whats-new', 'overlay-whats-new.mjs']];
+const MOTION = [['motion', 'check-motion.mjs', 'router-marquee'], ['category-router-motion', 'check-category-router-motion.mjs', 'category-router'],
+  ['whats-new-motion', 'check-whats-new-motion.mjs', 'whats-new'], ['social-proof-motion', 'check-social-proof-motion.mjs', 'social-proof'],
+  ['news-motion', 'check-news-motion.mjs', 'news'], ['products-motion', 'check-products-motion.mjs', 'products']];
 
 const CASES = [
   { id: 'derive', check: 'node scripts/derive-contracts.mjs --check', why: 'a contract that no longer matches its CSS',
@@ -52,6 +71,12 @@ const CASES = [
     plant: [[milo('social-proof'), nudge('.acom-sp-name')]] },
   { id: 'overlay-whats-new', check: 'node scripts/overlay-whats-new.mjs', why: 'cards moved 6px',
     plant: [[milo('whats-new'), nudge('.acom-wn-card')]] },
+  ...PINNED.map(([slug, script]) => ({ id: `pin-${slug}`, check: `node scripts/${script}`, why: 'a named difference 6px off its pin',
+    plant: [[pinsOf(slug), shiftPin]] })),
+  ...MOTION.map(([id, script, slug]) => ({ id, check: `node scripts/${script}`, why: 'the block stopped moving',
+    plant: [[milo(slug), still], [built(slug), still]] })),
+  { id: 'milo-trim', check: 'node scripts/check-milo-trim.mjs', why: 'a rule in the shipped (trimmed) sheet that the block\'s source lacks',
+    plant: [[milo('router-marquee'), css('.acom-rm-viewport { outline: 3px solid red; }')]] },
   { id: 'storybook', check: 'node scripts/check-storybook.mjs', why: 'Social Proof arrows with no name, in the story', storybook: true,
     plant: [['acom/generated/blocks/social-proof/social-proof.js', { replace: ["'Previous slide'", "''"] }]] },
   { id: 'sheet-order', check: 'node scripts/check-sheet-order.mjs', why: "a one-class rule on an atom (the router card lockup bug of 2026-12-15)", storybook: true,
@@ -84,6 +109,7 @@ function plant(cases) {
     if (change.create) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, change.create); return; }
     if (was === null) throw new Error(`${file} does not exist`);
     if (change.append) { writeFileSync(path, was + change.append); return; }
+    if (change.edit) { writeFileSync(path, change.edit(was)); return; }
     const [from, to] = change.replace;
     if (!was.includes(from)) throw new Error(`${file} no longer contains ${JSON.stringify(from)}: update this case`);
     writeFileSync(path, was.replace(from, to));

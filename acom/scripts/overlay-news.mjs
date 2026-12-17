@@ -11,6 +11,8 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { start } from './serve-milo.mjs';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('news');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const ev = JSON.parse(readFileSync(`${PKG}contracts/acom/news/news.figma.evidence.json`, 'utf8'));
@@ -79,7 +81,7 @@ try {
       if (Math.abs(diff) <= 1) return rows.push({ piece: `${piece}${i}.${axis}`, ok: true });
       const known = KNOWN[`${piece}.${axis}`]
         ?? (width === 375 && piece === 'eyebrow' && axis !== 'x' ? 'the design sets the phone eyebrow in label (14/18), ours in eyebrow (16/20) as every other width: d-news-phone-eyebrow' : undefined);
-      rows.push({ piece: `${piece}${i}.${axis}`, ok: false, ours: a[k], design: b[k], known: known ?? null });
+      rows.push({ piece: `${piece}${i}.${axis}`, ok: false, ours: a[k], design: b[k], known: pin.keep(width, `${piece}${i}.${axis}`, diff, known) });
     });
     cmp('icon', ours.icon, d.icon);
     cmp('eyebrow', ours.eyebrow, d.eyebrow);
@@ -98,4 +100,5 @@ try {
 } finally { await browser.close(); srv.close?.(); }
 mkdirSync(`${PKG}generated/overlays`, { recursive: true });
 writeFileSync(`${PKG}generated/overlays/news.json`, `${JSON.stringify(report, null, 2)}\n`);
+pin.done();
 process.exit(Object.values(report.widths).some((w) => w.open.length) ? 1 : 0);

@@ -15,6 +15,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('pricing');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const EVIDENCE = join(PKG, 'contracts/acom/pricing/pricing.figma.evidence.json');
@@ -185,7 +187,7 @@ for (const [key, width] of Object.entries(FRAMES)) {
       // The stroke as ours draws it: a transparent border of the design's width, which shows the fill
       // under it (so it reads as a stroke the fill's color) and is the pill's edge with forced colors.
       if (k === 'border' && look[name].clearBorder === v.split(' ')[0] && look[name].bg === v.split(' ')[1]) continue;
-      const why = LOOK_KNOWN[`${name} ${k}`];
+      const why = pin.keep(width, `look ${name} ${k}`, String(got), LOOK_KNOWN[`${name} ${k}`]);
       if (!why) unnamed++;
       looks.push({ name, field: k, design: v, ours: got, status: why ? 'KNOWN' : 'OFF', why });
     }
@@ -210,7 +212,7 @@ for (const [key, width] of Object.entries(FRAMES)) {
     }
     const off = Object.entries(diff).filter(([, v]) => Math.abs(v) > 1);
     const match = (p) => (p instanceof RegExp ? p.test(name) : p === name);
-    const known = off.map(([k]) => KNOWN.find((x) => match(x.piece) && x.field === k && x.at.includes(width))).filter(Boolean);
+    const known = off.map(([k, v]) => pin.keep(width, `${name} ${k}`, v, KNOWN.find((x) => match(x.piece) && x.field === k && x.at.includes(width)))).filter(Boolean);
     const status = !off.length ? 'match' : known.length === off.length ? 'KNOWN' : 'OFF';
     if (status === 'OFF') unnamed++;
     rows.push({ name, design: db.map((v) => Math.round(v * 10) / 10), ours: o, diff, status, why: [...new Set(known.map((k) => k.why))] });
@@ -228,4 +230,5 @@ server.close();
 mkdirSync(join(PKG, 'generated/overlays'), { recursive: true });
 writeFileSync(join(PKG, 'generated/overlays/pricing.json'), `${JSON.stringify(out, null, 1)}\n`);
 console.log(unnamed ? `\n${unnamed} difference(s) nobody has named.` : '\nEvery piece matches the design within 1 px or is named KNOWN.');
+pin.done();
 process.exit(unnamed ? 1 : 0);

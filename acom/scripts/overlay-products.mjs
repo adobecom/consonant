@@ -13,6 +13,8 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { start } from './serve-milo.mjs';
+import { pins } from './overlay-pins.mjs';
+const pin = pins('products');
 
 const PKG = fileURLToPath(new URL('../', import.meta.url));
 const ev = JSON.parse(readFileSync(`${PKG}contracts/acom/products/products.figma.evidence.json`, 'utf8'));
@@ -89,7 +91,7 @@ try {
         ?? KNOWN[`${piece}.${axis}`]
         ?? (width === 375 && axis === 'w' && [367, 335].includes(b[k]) ? 'one phone card is 367 wide in the design, the others 359 (a slip)' : undefined)
         ?? (piece === 'icon' && b[k] === 24 ? "the All products arrow: the design draws it at 24, Milo and ours at the app icons' 32 (d-pc-arrow-icon, design)" : undefined);
-      rows.push({ piece: `${piece}${i}.${axis}`, ok: false, ours: a[k], design: b[k], known: known ?? null });
+      rows.push({ piece: `${piece}${i}.${axis}`, ok: false, ours: a[k], design: b[k], known: pin.keep(width, `${piece}${i}.${axis}`, diff, known) });
     });
     cmp('hero', ours.hero, d.hero);
     cmp('heading', ours.heading, d.heading, '', ['y', 'h']);
@@ -105,4 +107,5 @@ try {
 } finally { await browser.close(); srv.close?.(); }
 mkdirSync(`${PKG}generated/overlays`, { recursive: true });
 writeFileSync(`${PKG}generated/overlays/products.json`, `${JSON.stringify(report, null, 2)}\n`);
+pin.done();
 process.exit(Object.values(report.widths).some((w) => w.open.length) ? 1 : 0);
