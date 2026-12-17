@@ -1,0 +1,100 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "checkbox",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "isselected-on",
+      "name": "isSelected on",
+      "args": {
+        "isSelected": true
+      }
+    },
+    {
+      "id": "isselected-off",
+      "name": "isSelected off",
+      "args": {
+        "isSelected": false
+      }
+    },
+    {
+      "id": "size-s",
+      "name": "size: s",
+      "args": {
+        "size": "s"
+      }
+    },
+    {
+      "id": "size-m",
+      "name": "size: m",
+      "args": {
+        "size": "m"
+      }
+    },
+    {
+      "id": "size-l",
+      "name": "size: l",
+      "args": {
+        "size": "l"
+      }
+    },
+    {
+      "id": "size-xl",
+      "name": "size: xl",
+      "args": {
+        "size": "xl"
+      }
+    },
+    {
+      "id": "isemphasized-on",
+      "name": "isEmphasized on",
+      "args": {
+        "isEmphasized": true
+      }
+    },
+    {
+      "id": "isemphasized-off",
+      "name": "isEmphasized off",
+      "args": {
+        "isEmphasized": false
+      }
+    },
+    {
+      "id": "isdisabled-on",
+      "name": "isDisabled on",
+      "args": {
+        "isDisabled": true
+      }
+    },
+    {
+      "id": "isdisabled-off",
+      "name": "isDisabled off",
+      "args": {
+        "isDisabled": false
+      }
+    }
+  ],
+  "existing": [],
+  "deferred": [
+    "isselected-on",
+    "isselected-off",
+    "size-s",
+    "size-m",
+    "size-l",
+    "size-xl",
+    "isemphasized-on",
+    "isemphasized-off",
+    "isdisabled-on",
+    "isdisabled-off"
+  ],
+  "extra": [],
+  "matrix": null
+}

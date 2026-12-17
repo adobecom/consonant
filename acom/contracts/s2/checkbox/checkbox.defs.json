@@ -42,7 +42,8 @@
       "code": {
         "prop": "label"
       },
-      "notes": "S2: without a label the checkbox is standalone. The merch card always gives one; it is the accessible name."
+      "notes": "S2: without a label the checkbox is standalone. The merch card always gives one; it is the accessible name.",
+      "figma": "NONE"
     },
     {
       "name": "isSelected",
@@ -51,7 +52,8 @@
       "default": false,
       "code": {
         "prop": "checked"
-      }
+      },
+      "figma": "NONE"
     },
     {
       "name": "isIndeterminate",
@@ -61,7 +63,8 @@
       "code": {
         "prop": "indeterminate"
       },
-      "notes": "overrides selection (S2). Not used by the merch card."
+      "notes": "overrides selection (S2). Not used by the merch card.",
+      "figma": "NONE"
     },
     {
       "name": "size",
@@ -77,7 +80,8 @@
       "code": {
         "prop": "size"
       },
-      "notes": "box 14 / 16 / 18 / 20 px (--swc-checkbox-control-size-*)."
+      "notes": "box 14 / 16 / 18 / 20 px (--swc-checkbox-control-size-*).",
+      "figma": "NONE"
     },
     {
       "name": "isEmphasized",
@@ -87,7 +91,8 @@
       "code": {
         "prop": "emphasized"
       },
-      "notes": "S2: emphasized for forms and cards, where the choice must be noticed."
+      "notes": "S2: emphasized for forms and cards, where the choice must be noticed.",
+      "figma": "NONE"
     },
     {
       "name": "isDisabled",
@@ -96,7 +101,8 @@
       "default": false,
       "code": {
         "prop": "disabled"
-      }
+      },
+      "figma": "NONE"
     },
     {
       "name": "isError",
@@ -105,22 +111,32 @@
       "default": false,
       "code": {
         "prop": "invalid"
-      }
+      },
+      "figma": "NONE"
     }
   ],
   "states": [
     {
       "name": "hover",
-      "trigger": "interaction"
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :hover"
+      }
     },
     {
       "name": "down",
-      "trigger": "interaction"
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :active"
+      }
     },
     {
       "name": "keyboard-focus",
-      "trigger": "interaction",
-      "note": "S2: the hover look plus a blue focus ring"
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :focus-visible"
+      },
+      "notes": "S2: the hover look plus a blue focus ring"
     }
   ],
   "anatomy": {

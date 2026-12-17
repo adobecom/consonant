@@ -1,0 +1,110 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "Checkbox",
+  "setName": "Checkbox — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": "label",
+    "bindings": {
+      "gap": [
+        "swc/text-to-control/100"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".box",
+        "source": null,
+        "element": "input",
+        "bindings": {
+          "inline-size": [
+            "swc/checkbox/control/size/medium"
+          ],
+          "block-size": [
+            "swc/checkbox/control/size/medium"
+          ],
+          "border-width": [
+            "swc/border/width/200"
+          ],
+          "border-radius": [
+            "swc/corner/radius/small/size/medium"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".label",
+        "source": null,
+        "element": "span",
+        "bindings": {},
+        "slot": null,
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE"
+    },
+    {
+      "name": "down",
+      "figma": "NONE"
+    },
+    {
+      "name": "keyboard-focus",
+      "figma": "NONE"
+    }
+  ],
+  "layers": [
+    {
+      "name": ".s2a-checkbox",
+      "selector": ".s2a-checkbox",
+      "bindings": {
+        "gap": [
+          "swc/text-to-control/100"
+        ]
+      }
+    },
+    {
+      "name": ".s2a-checkbox input",
+      "selector": ".s2a-checkbox input",
+      "bindings": {
+        "inline-size": [
+          "swc/checkbox/control/size/medium"
+        ],
+        "block-size": [
+          "swc/checkbox/control/size/medium"
+        ],
+        "border-width": [
+          "swc/border/width/200"
+        ],
+        "border-radius": [
+          "swc/corner/radius/small/size/medium"
+        ]
+      }
+    },
+    {
+      "name": ".s2a-checkbox .label",
+      "selector": ".s2a-checkbox .label",
+      "bindings": {}
+    }
+  ],
+  "textStyles": []
+}
