@@ -1,0 +1,100 @@
+# tabs: work log
+
+Backlog C2-22 (the other redesign pages). Tabs is on 5 of the 10 live redesign pages (Acrobat,
+Photoshop, Premiere, CC Pro plans, Business Pro plans; `docs/redesign-pages-inventory.md`) and
+holds the merch cards on the plans and product pages.
+
+## 1. Evidence: the live block and how it is authored (2026-12-17)
+
+**Authoring** (the live `<page>.plain.html`, 2026-12-17). One table per tab set:
+- row 1: the tab labels as an `ol` (radio sets add a label `p` before it: "Plans for:", "Choose
+  your plan:"); rows: `active tab` (1-based), `id`, `pretext` (the set's accessible name).
+- Each tab's content is a later section, tagged in its section-metadata `tab <id>, <n>`; it can
+  also carry `deeplink <name>` (a URL parameter `?<id>=<name>` opens that tab), `anchor`, and the
+  section's own style and background.
+- Sets nest: CC Pro plans has `filter` (Photo / Design / Video), and each of its three panels holds a
+  radio set (`segment-photo` …, "Plans for: Individuals / Students & Teachers / Businesses"), whose
+  panels hold the merch cards. Acrobat and Business Pro plans: `compare-plans` (Individuals /
+  Business / Students & Teachers) over radio sets of billing terms ("Annual, billed monthly",
+  "Annual, prepaid", "Monthly"; one label is a placeholder, `{{annual-paid-monthly-cap-geo-ip}}`).
+- Three looks, by class: `quiet` (CC Pro plans, Acrobat, Business Pro plans), `radio` (the same
+  pages), and dark (`dark`, `no-border`, live adds `pill`; Photoshop, Premiere; Firefly authors
+  `dark` without `no-border`). Every set has `center staggered-intro-merch-cards spacing-none-bottom`.
+
+**Milo's block** (`libs/c2/blocks/tabs/`, 598 lines JS, 528 CSS): builds a `tablist` of buttons
+(`tab` / `tabpanel`, arrow keys, roving focus) or a `radiogroup` of real radio inputs; below 768 a
+radio set becomes a dropdown (a `combobox` with a `listbox`); a sliding indicator; panels enter with
+an animation (skipped with reduced motion); deeplinks read and then removed from the URL; tabs linked
+across sections (`assignLinkedTabs`, `getRedirectionUrl`).
+
+**Measured live** (headed Chrome, 375 / 768 / 1024 / 1440 / 1920; CC Pro plans and Photoshop):
+
+| Look | Control | Text | Selected | Not selected | Box |
+|---|---|---|---|---|---|
+| quiet | tablist of buttons | Adobe Clean Display 900: 18/20 below 1280, 24/24 from 1280 | black, 2px underline rgb(75,117,255) | black at 64% | list 192×28 (phone) → 242×32; padding 2 0 4 |
+| radio | radiogroup of radio inputs (20px circles, 2px black ring, filled when checked), label "Plans for:" | 14/18 bold | — | — | list 468×44 from 768; below 768 a dropdown 327×36 |
+| dark pill | tablist of buttons, sliding white indicator | Adobe Clean 14/18 bold | black on a white pill | white at 64% | track 415×40, #131313, radius 50; tabs 32 tall, padding 0 24 |
+
+- At 375 the dark pill track is 415 wide in a 327 column: it overflows the column on phones.
+
+**The design** (Plans — A.com, read only, REST):
+- "↳ Tabs (New)" spec 1822:41486 (January 2026): the pill on light (track 40 tall, black at 4%,
+  radius 24; active pill black with white text, 14/17-18 bold, padding 20-24; others black at 64%)
+  and the text tabs (Display 900 18/20, active underline #3b63fb 2px, others black at 48%). No radio.
+- "↳ December 2026 Updates" 19129:63349 (newer, with engineering): text tabs are a component
+  ("Text-Tab", "Text-Tab-Group"): 24/24 desktop, 20/20 tablet, 18/20 phone, not selected at 64%,
+  underline #3b63fb. The radio set is "Segmentation Radio", a 458×44 pill at #f8f8f8 (radius 999)
+  holding "Plans for:" (14/18 bold, 64%) and the options (14/18 bold; selected black, others 64%).
+
+**Spectrum 2** (`source/s2`, design data only, no web component for any of them): `tabs`,
+`radio-group` / `radio-button`, `segmented-control`, and `picker` (which has our contract,
+`contracts/s2/picker`).
+
+## 2. Breakdown (2026-12-17)
+
+- **One block name, three controls.** quiet = S2 Tabs; radio = S2 Radio group, and S2 Picker on
+  phones; the dark pill = S2 Segmented control. Proposed teardown: `acom.tabs` (the block: reads
+  the table, finds the panels by section-metadata, shows one, deeplinks) composed of atoms written
+  from S2's design data as the checkbox was (tabs, radio group, segmented control) plus our picker.
+- **Behavior Milo has that must be kept** (the reference wins on behavior): roles and keyboard per
+  control, deeplinks, nested sets, panels shown and hidden without layout jumps, the phone dropdown,
+  reduced motion, linked tabs.
+- **What the design draws differently from live** (design wins on looks; asks for Will):
+  - text tabs not selected: 64% live and in the December design, 48% in the January spec (take 64%);
+  - the text tabs at tablet: the December design draws 20/20, live 18/20;
+  - the radio pill: design 458 wide, live 468; the design's pill background (#f8f8f8), live none
+    measured on the radiogroup itself (to check on the wrapper);
+  - the dark pill on phones overflows its column live; the design's pill is drawn on light only.
+- **Not read yet:** the phone dropdown in the design; Milo's panel animation timing; Premiere and
+  Firefly's dark sets; the Business Pro plans design (10140:46338).
+
+**Owner calls before teardown:**
+1. Tear tabs into the three S2 controls (recommended) or build Milo's one block as is.
+2. Which page first: CC Pro plans (quiet + radio + phone picker; our merch cards already sit there,
+   and it completes C2-49's page story) is recommended; the dark pill second.
+
+**Owner, 2026-12-17:** tear tabs into the S2 controls (tabs, radio group, segmented control, our
+picker); CC Pro plans first (quiet + radio + the phone picker).
+
+## 3. Teardown (2026-12-17)
+
+```
+acom.tabs (block, planned)
+  text tabs (one per quiet set): s2.tabs            new contract, from S2 design data
+  radio set (one per radio set): s2.radio-group     new contract, from S2 design data
+  radio set on phones:           s2.picker          ours already (merch card)
+  set name:                      internal (the authored pretext, the set's accessible name)
+  panels:                        internal (the page's own sections, by 'tab <id>, <n>')
+```
+
+- **New S2 contracts:** `contracts/s2/tabs` and `contracts/s2/radio-group`, written as the checkbox
+  was (S2 ships design data, no web code). S2 already matches the design in two places: 24 between
+  compact tabs (live: 242 = 63 + 71 + 60 + 2 × 24) and the 2px indicator.
+- **Not in the tree yet:** the dark pill (S2 segmented control) for the product pages; until it is
+  built, sets with `dark` or `no-border` go back to Milo's tabs (must-keep mk-tabs-fallback).
+- **Authoring:** unchanged; Milo's tables and section metadata as they are.
+- **Budget:** Milo's tabs, 6,405 B JS + 3,083 B CSS gzip (all three looks).
+- **Checks:** the 6 a11y floor items and 4 must-keeps are listed as by hand (dated) until the build
+  gives them browser checks. composition, coverage, derive and tests pass.
+- **Drift, asks:** d-tabs-type, d-tabs-tablet-size, d-tabs-indicator, d-tabs-unselected,
+  d-tabs-radio-pill (Will); d-tabs-phone-picker (owner).

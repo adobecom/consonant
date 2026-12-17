@@ -1,0 +1,76 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "Radio group",
+  "slug": "radio-group",
+  "status": "curated-draft",
+  "archetype": "radio-group",
+  "tier": "atom",
+  "description": "Radio group, from Spectrum 2's design data (radio-group and radio-button). Adobe ships no web code for it yet (@adobe/spectrum-wc 2.0.0-beta.6 has no radio), so this contract is the only code path: S2's spec and tokens are the evidence, and Milo gets native radio inputs in a fieldset, styled to them, as the checkbox is.",
+  "curated": {
+    "by": "written from @adobe/spectrum-design-data components/radio-group.json and radio-button.json and the S2 radio tokens, 2026-12-17 (tabs teardown, backlog C2-22)",
+    "date": "2026-12-17"
+  },
+  "x-authored": {
+    "selector": "ol",
+    "build": "fieldset > legend + label > input[type=radio]",
+    "sample": "<p>Plans for:</p><ol><li>Individuals</li><li>Students &amp; Teachers</li><li>Businesses</li></ol>"
+  },
+  "anchors": {
+    "spec": { "source": "@adobe/spectrum-design-data", "file": "components/radio-group.json", "specVersion": "1.0.0-draft" },
+    "figma": { "fileKey": "", "kind": "none", "note": "read the S2 / Web library's Radio group set (xHBWBBIe2eo5vwoCeNrC4Q) at build" },
+    "code": { "importPath": "", "export": "", "cssClass": "s2a-radio-group", "pending": true }
+  },
+  "props": [
+    { "name": "label", "lever": true, "type": "string", "default": "", "code": { "prop": "label" }, "notes": "the group's name ('Plans for:'); adobe.com shows it beside the options (S2 labelPosition side).", "figma": "NONE" },
+    { "name": "labelPosition", "lever": true, "type": "string", "enum": ["top", "side"], "default": "top", "code": { "prop": "labelPosition" }, "figma": "NONE" },
+    { "name": "orientation", "lever": true, "type": "string", "enum": ["horizontal", "vertical"], "default": "vertical", "code": { "prop": "orientation" }, "notes": "adobe.com: horizontal.", "figma": "NONE" },
+    { "name": "size", "lever": true, "type": "string", "enum": ["s", "m", "l", "xl"], "default": "m", "code": { "prop": "size" }, "notes": "circle 14 at m (--swc-radio-button-control-size-medium); adobe.com draws 20 live.", "figma": "NONE" },
+    { "name": "isEmphasized", "lever": true, "type": "boolean", "default": false, "code": { "prop": "emphasized" }, "figma": "NONE" },
+    { "name": "isDisabled", "lever": false, "type": "boolean", "default": false, "code": { "prop": "disabled" }, "figma": "NONE" },
+    { "name": "isRequired", "lever": false, "type": "boolean", "default": false, "code": { "prop": "required" }, "figma": "NONE" },
+    { "name": "isError", "lever": false, "type": "boolean", "default": false, "code": { "prop": "invalid" }, "figma": "NONE" }
+  ],
+  "states": [
+    { "name": "hover", "figma": "NONE", "code": { "mechanism": "CSS :hover" } },
+    { "name": "selected", "figma": "NONE", "code": { "mechanism": "CSS :checked" }, "notes": "S2: the ring thickens to the selection indicator (--swc-radio-button-selection-indicator, 4)" },
+    { "name": "keyboard-focus", "figma": "NONE", "code": { "mechanism": "CSS :focus-visible" } }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".s2a-radio-group",
+      "element": "fieldset",
+      "layout": { "display": "flex", "direction": "row", "align": "center" },
+      "parts": {
+        "label": { "selector": ".s2a-radio-group legend", "element": "legend", "notes": "the group's name" },
+        "option": {
+          "selector": ".s2a-radio-group label",
+          "element": "label",
+          "tokens": { "gap": "{swc.text-to-control.100}" }
+        },
+        "control": {
+          "selector": ".s2a-radio-group input",
+          "element": "input",
+          "tokens": {
+            "inline-size": "{swc.radio-button.control.size.medium}",
+            "block-size": "{swc.radio-button.control.size.medium}",
+            "border-width": "{swc.border.width.200}"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "radiogroup",
+    "wcag": ["1.3.1", "2.1.1", "4.1.2", "2.4.7"],
+    "keyboard": [
+      { "key": "Arrow keys", "action": "Move to and select the previous or next option" },
+      { "key": "Tab", "action": "Into and out of the group (one stop)" }
+    ],
+    "notes": [
+      "Native radios in a fieldset with a legend: the browser supplies role, name, state, arrow keys and the single tab stop."
+    ]
+  },
+  "decisions": [
+    { "id": "rg-no-web-code", "question": "S2 web components ship no radio. What is the evidence?", "chose": "S2's design data and tokens; native radios in Milo", "status": "decided", "decision": "S2's design data and tokens; native radios in Milo" }
+  ]
+}
