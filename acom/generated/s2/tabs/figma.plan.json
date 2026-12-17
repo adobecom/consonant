@@ -1,0 +1,92 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "Tabs",
+  "setName": "Tabs — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": "div",
+    "bindings": {
+      "gap": [
+        "swc/spacing/400"
+      ]
+    },
+    "slot": null,
+    "children": [
+      {
+        "name": ".item",
+        "source": null,
+        "element": "button",
+        "bindings": {},
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".indicator",
+        "source": null,
+        "element": "button",
+        "bindings": {
+          "border-block-end-width": [
+            "swc/tab-selection-indicator-thickness"
+          ]
+        },
+        "slot": null,
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE"
+    },
+    {
+      "name": "selected",
+      "figma": "NONE"
+    },
+    {
+      "name": "keyboard-focus",
+      "figma": "NONE"
+    }
+  ],
+  "layers": [
+    {
+      "name": ".s2a-tabs",
+      "selector": ".s2a-tabs",
+      "bindings": {
+        "gap": [
+          "swc/spacing/400"
+        ]
+      }
+    },
+    {
+      "name": ".s2a-tabs [role=tab]",
+      "selector": ".s2a-tabs [role=tab]",
+      "bindings": {}
+    },
+    {
+      "name": ".s2a-tabs [role=tab][aria-selected=true]",
+      "selector": ".s2a-tabs [role=tab][aria-selected=true]",
+      "bindings": {
+        "border-block-end-width": [
+          "swc/tab-selection-indicator-thickness"
+        ]
+      }
+    }
+  ],
+  "textStyles": []
+}

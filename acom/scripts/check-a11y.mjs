@@ -345,6 +345,99 @@ const BLOCKS = {
     }
   },
 
+  // ─── Tabs (Milo's tabs: quiet and radio sets; the dark pill is handed back) ──────────────
+  'tabs': async () => {
+    for (const [where, viewport] of Object.entries({ ...WIDTHS, reflow: { width: 320, height: 640 } })) {
+      const { page, ctx, requests } = await open('tabs.html', viewport);
+      await page.waitForSelector('.acom-tabs .acom-tabs-panel', { state: 'attached' });
+      await settle(page, 800);
+      if (where === 'reflow') {
+        const sideways = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        expect('a11y-tabs-reflow', where, !sideways, 'something scrolls sideways at 320');
+        await ctx.close();
+        continue;
+      }
+      const sets = await page.evaluate(() => [...document.querySelectorAll('.acom-tabs')].map((b) => {
+        const shown = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
+        const own = b.querySelector(':scope > .acom-tabs-control');
+        const list = own.querySelector('[role=tablist]'), group = own.querySelector('[role=radiogroup]'), select = own.querySelector('.s2a-picker select');
+        const tabs = [...own.querySelectorAll('[role=tab]')];
+        const panels = [...b.querySelector('.acom-tabs-panels').children];
+        const named = (e) => (e?.getAttribute('aria-label') || document.getElementById(e?.getAttribute('aria-labelledby') ?? '')?.textContent || '').trim();
+        return {
+          id: b.id, onScreen: !b.closest('[hidden]'), list: !!list, group: !!group,
+          listName: named(list), groupName: named(group), pickerName: select?.closest('label')?.textContent.replace(select.textContent, '').trim() ?? '',
+          groupShown: shown(group), pickerShown: shown(select),
+          radios: group ? [...group.querySelectorAll('input')].map((i) => `${i.type}:${i.name}`) : [],
+          tabs: tabs.map((t) => ({ id: t.id, controls: t.getAttribute('aria-controls'), stop: t.tabIndex })),
+          panels: panels.map((p) => ({ id: p.id, role: p.getAttribute('role'), by: p.getAttribute('aria-labelledby'), hidden: p.hidden, display: getComputedStyle(p).display })),
+          selected: [...panels].filter((p) => !p.hidden).map((p) => p.id),
+        };
+      }));
+      for (const s of sets) {
+        const at = `${where} ${s.id}`;
+        if (s.list) {
+          const ok = s.tabs.length === s.panels.length && s.tabs.every((t, i) => t.controls === s.panels[i].id && s.panels[i].role === 'tabpanel' && s.panels[i].by === t.id);
+          expect('a11y-tabs-roles', at, ok, `tabs ${JSON.stringify(s.tabs)} panels ${JSON.stringify(s.panels)}`);
+          expect('a11y-tabs-name', at, s.listName.length > 0, 'the tablist has no name');
+          expect('a11y-tabs-keys', at, s.tabs.filter((t) => t.stop === 0).length === 1, `tab stops ${s.tabs.map((t) => t.stop)}`);
+        }
+        if (s.group) {
+          const phone = where === 'phone';
+          const one = !s.onScreen || (phone ? !s.groupShown && s.pickerShown : s.groupShown && !s.pickerShown);
+          expect('a11y-tabs-radio', at, s.radios.length > 1 && s.radios.every((r) => r === s.radios[0] && r.startsWith('radio:')) && one, `radios ${s.radios}; group shown ${s.groupShown}, picker shown ${s.pickerShown}`);
+          expect('a11y-tabs-name', at, s.groupName.length > 0 && s.pickerName === s.groupName, `group "${s.groupName}", picker "${s.pickerName}"`);
+        }
+        expect('a11y-tabs-hidden', at, s.selected.length === 1 && s.panels.every((p) => p.hidden === (p.display === 'none')), `shown ${s.selected}; ${JSON.stringify(s.panels.map((p) => [p.hidden, p.display]))}`);
+      }
+      const severe = await axe(page, '.acom-tabs');
+      expect('a11y-tabs-axe', where, severe.length === 0, severe.join('; '));
+      expect('mk-tabs-fallback', where, !requests.some((u) => /acom-fallback/.test(u)), "a page of quiet and radio sets asked for Milo's tabs");
+      if (where === 'desktop') {
+        // Keys: Tab reaches the selected tab, arrows move focus, Enter selects; a radio set moves with arrows.
+        const reached = await tabTo(page, '#tab-filter-1');
+        await page.keyboard.press('ArrowRight');
+        const moved = await page.evaluate(() => document.activeElement.id);
+        await page.keyboard.press('Enter');
+        const picked = await page.evaluate(() => document.querySelector('#tabs-filter [aria-selected=true]').id);
+        const into = await tabTo(page, '#tab-segment-design-1', 3);
+        await page.keyboard.press('ArrowRight');
+        const radio = await page.evaluate(() => [document.activeElement.id, document.querySelector('#tabs-segment-design input:checked').id, document.querySelector('#tab-panel-segment-design-2').hidden]);
+        expect('a11y-tabs-keys', where, reached && moved === 'tab-filter-2' && picked === 'tab-filter-2' && into && radio[0] === 'tab-segment-design-2' && radio[1] === radio[0] && radio[2] === false, `reached ${reached}, ArrowRight -> ${moved}, Enter -> ${picked}, into the panel ${into}, radio ${radio}`);
+        // Nested: switching the outer set leaves the inner sets as they were; no jump above the set.
+        const nested = await page.evaluate(() => {
+          const y = () => Math.round(document.querySelector('#tabs-filter').getBoundingClientRect().top + scrollY);
+          const before = y();
+          document.querySelector('#tab-filter-3').click();
+          document.querySelector('#tab-filter-2').click();
+          return { before, after: y(), design: document.querySelector('#tabs-segment-design input:checked').id, inside: !!document.querySelector('#tab-panel-filter-2 #tabs-segment-design #tab-panel-segment-design-2 .acom-test-panel') };
+        });
+        expect('mk-tabs-nested', where, nested.design === 'tab-segment-design-2' && nested.inside, JSON.stringify(nested));
+        expect('mk-tabs-no-jump', where, nested.before === nested.after, `the set moved from ${nested.before} to ${nested.after}`);
+      }
+      await ctx.close();
+      // A deeplink opens its tab.
+      const d = await open('tabs.html?filter=video', viewport);
+      await d.page.waitForSelector('.acom-tabs .acom-tabs-panel', { state: 'attached' });
+      const deep = await d.page.evaluate(() => document.querySelector('#tabs-filter [aria-selected=true]')?.id);
+      expect('mk-tabs-deeplink', where, deep === 'tab-filter-3', `?filter=video opened ${deep}`);
+      await d.ctx.close();
+      // Reduced motion: nothing in the block animates.
+      const r = await open('tabs.html', viewport, { reduced: true });
+      await r.page.waitForSelector('.acom-tabs .acom-tabs-panel', { state: 'attached' });
+      await r.page.evaluate(() => document.querySelector('#tab-filter-2').click());
+      const moving = await r.page.evaluate(() => [...document.querySelectorAll('.acom-tabs, .acom-tabs *')].filter((e) => e.getAnimations().length).map((e) => e.className));
+      expect('a11y-tabs-motion', where, moving.length === 0, `animating under reduce: ${moving.slice(0, 3)}`);
+      await r.ctx.close();
+      // A dark set is Milo's tabs, untouched.
+      const k = await open('tabs-dark.html', viewport);
+      await k.page.waitForSelector('.tabs[data-block-status="loaded"], .tabs[data-failed]', { state: 'attached' });
+      const milo = await k.page.evaluate(() => { const b = document.querySelector('.tabs'); return { milo: !!b.querySelector('.tab-list-container [role=tab]'), ours: !!b.querySelector('.acom-tabs-control') }; });
+      expect('mk-tabs-fallback', where, milo.milo && !milo.ours && k.requests.some((u) => /tabs\.js\?acom-fallback/.test(u)), `${JSON.stringify(milo)}; asked for Milo's tabs ${k.requests.some((u) => /acom-fallback/.test(u))}`);
+      await k.ctx.close();
+    }
+  },
+
   // ─── News (news's place) ──────────────────────────────────────────────────────────────────
   'news': async () => {
     const raw = await (await fetch(`${base}/news.html`)).text();

@@ -1,0 +1,101 @@
+/* adobe.com's tabs on Spectrum 2 (contracts/acom/tabs/tabs.defs.json): S2 Tabs for quiet sets, S2
+   Radio group for radio sets with S2 Picker below 768. Sets handed back to Milo keep Milo's styles:
+   every rule here reaches only what this block builds. */
+
+/* Above the section's background layer (Milo draws it absolutely positioned), as Milo's tabs.css. */
+.acom-tabs { position: relative; z-index: 1; }
+.acom-tabs .acom-tabs-control { display: flex; }
+.acom-tabs.center .acom-tabs-control { justify-content: center; }
+
+/* S2 Tabs (s2.tabs), compact, label only, in the design's type (d-tabs-type). */
+.acom-tabs .s2a-tabs { display: flex; gap: var(--s2-spacing-400); } /* S2 tabs: 24 between compact tabs (tab-item-to-tab-item-compact-horizontal-medium), which the token subset does not carry; spacing-400 is the same 24 */
+.acom-tabs .s2a-tabs [role="tab"] {
+  appearance: none;
+  margin: 0;
+  padding: var(--s2-spacing-50) 0;
+  border: 0;
+  border-block-end: var(--s2-tab-selection-indicator-thickness) solid transparent;
+  background: none;
+  cursor: pointer;
+  font-family: var(--acom-type-tab-family);
+  font-size: var(--acom-type-tab-size);
+  line-height: var(--acom-type-tab-line);
+  font-weight: var(--acom-type-tab-weight);
+  color: var(--acom-tabs-text-color);
+}
+.acom-tabs .s2a-tabs [role="tab"][aria-selected="true"] { border-block-end-color: var(--acom-tabs-indicator-color); }
+/* Not selected: the words at 64%, not the tab, so the focus ring keeps its full color. */
+.acom-tabs .s2a-tabs [role="tab"]:not([aria-selected="true"]) .s2a-tabs-label { opacity: var(--acom-tabs-unselected-opacity); }
+.acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label { opacity: 1; }
+
+/* S2 Radio group (s2.radio-group), horizontal, its label beside, in the design's pill (d-tabs-radio-pill). */
+.acom-tabs .s2a-radio-group {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding: var(--s2-spacing-200) var(--s2-spacing-300);
+  border-radius: 75px; /* hardcoded: the design's pill (radius 999); Spectrum's full radius is 50%, an ellipse on a wide pill */
+  background: var(--acom-tabs-radio-background);
+}
+.acom-tabs .s2a-radio-group-options { display: flex; gap: var(--s2-spacing-300); }
+.acom-tabs :is(.s2a-radio-group-label, .s2a-radio-label, .s2a-picker) {
+  margin: 0;
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  color: var(--acom-tabs-text-color);
+}
+.acom-tabs .s2a-radio-group-label,
+.acom-tabs .s2a-radio input:not(:checked) + .s2a-radio-label { opacity: var(--acom-tabs-unselected-opacity); }
+.acom-tabs .s2a-radio { display: flex; align-items: center; gap: var(--s2-spacing-100); cursor: pointer; }
+.acom-tabs .s2a-radio input {
+  appearance: none;
+  flex-shrink: 0;
+  inline-size: var(--s2-radio-button-control-size-large);
+  block-size: var(--s2-radio-button-control-size-large);
+  /* The 16 px circle in a 20 px control area, as S2's 20 px radio icon draws it in the design. */
+  margin: var(--s2-spacing-50);
+  border: var(--s2-border-width-200) solid var(--s2-neutral-content-color-default);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--s2-background-base-color);
+  cursor: pointer;
+}
+/* Selected: S2's ring thickens to the selection indicator. */
+.acom-tabs .s2a-radio input:checked { border-width: var(--s2-radio-button-selection-indicator); }
+
+/* S2 Picker (s2.picker), below 768 only, in place of the radio group. */
+.acom-tabs .s2a-picker { display: none; }
+@media (width < 768px) {
+  .acom-tabs .s2a-radio-group { display: none; }
+  /* One field: the set's label inside, then the choice; 24 in from each side, as Milo's dropdown
+     (live 327 wide at 375), on the radio pill's background. */
+  .acom-tabs .s2a-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--s2-spacing-100);
+    inline-size: 100%;
+    margin-inline: var(--s2-spacing-400);
+    min-block-size: var(--s2-component-height-100);
+    padding: var(--s2-spacing-100) var(--s2-spacing-200);
+    border-radius: var(--s2-corner-radius-medium-default);
+    background: var(--acom-tabs-radio-background);
+  }
+  .acom-tabs .s2a-picker-label { flex-shrink: 0; opacity: var(--acom-tabs-unselected-opacity); }
+  .acom-tabs .s2a-picker select {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.acom-tabs :is([role="tab"], .s2a-radio input):focus-visible,
+.acom-tabs .s2a-picker:has(select:focus-visible) {
+  outline: 2px solid var(--acom-focus-ring); /* hardcoded: 2px, the ring every acom control draws */
+  outline-offset: 2px; /* hardcoded: as above */
+}

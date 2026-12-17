@@ -1,0 +1,117 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "Radio group",
+  "setName": "Radio group — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": "div",
+    "bindings": {},
+    "slot": null,
+    "children": [
+      {
+        "name": ".label",
+        "source": null,
+        "element": "p",
+        "bindings": {},
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".option",
+        "source": null,
+        "element": "label",
+        "bindings": {
+          "gap": [
+            "swc/text-to-control/100"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".control",
+        "source": null,
+        "element": "input",
+        "bindings": {
+          "inline-size": [
+            "swc/radio-button/control/size/large"
+          ],
+          "block-size": [
+            "swc/radio-button/control/size/large"
+          ],
+          "border-width": [
+            "swc/border/width/200"
+          ]
+        },
+        "slot": null,
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE"
+    },
+    {
+      "name": "selected",
+      "figma": "NONE"
+    },
+    {
+      "name": "keyboard-focus",
+      "figma": "NONE"
+    }
+  ],
+  "layers": [
+    {
+      "name": ".s2a-radio-group",
+      "selector": ".s2a-radio-group",
+      "bindings": {}
+    },
+    {
+      "name": ".s2a-radio-group-label",
+      "selector": ".s2a-radio-group-label",
+      "bindings": {}
+    },
+    {
+      "name": ".s2a-radio",
+      "selector": ".s2a-radio",
+      "bindings": {
+        "gap": [
+          "swc/text-to-control/100"
+        ]
+      }
+    },
+    {
+      "name": ".s2a-radio input",
+      "selector": ".s2a-radio input",
+      "bindings": {
+        "inline-size": [
+          "swc/radio-button/control/size/large"
+        ],
+        "block-size": [
+          "swc/radio-button/control/size/large"
+        ],
+        "border-width": [
+          "swc/border/width/200"
+        ]
+      }
+    }
+  ],
+  "textStyles": []
+}

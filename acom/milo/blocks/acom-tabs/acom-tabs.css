@@ -1,0 +1,149 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-tabs's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+:root {
+  --acom-tabs-unselected-opacity: var(--s2-opacity-800);
+  --acom-tabs-indicator-color: var(--s2-accent-content-color-default);
+  --acom-tabs-radio-background: var(--s2-background-layer-1-color);
+  --acom-tabs-text-color: var(--s2-gray-1000);
+}
+.acom-tabs {
+  position: relative;
+  z-index: 1;
+}
+
+.acom-tabs .acom-tabs-control {
+  display: flex;
+}
+
+.acom-tabs.center .acom-tabs-control {
+  justify-content: center;
+}
+
+.acom-tabs .s2a-tabs {
+  display: flex;
+  gap: var(--s2-spacing-400);
+}
+
+.acom-tabs .s2a-tabs [role="tab"] {
+  appearance: none;
+  margin: 0;
+  padding: var(--s2-spacing-50) 0;
+  border: 0;
+  border-block-end: var(--s2-tab-selection-indicator-thickness) solid transparent;
+  background: none;
+  cursor: pointer;
+  font-family: var(--acom-type-tab-family);
+  font-size: var(--acom-type-tab-size);
+  line-height: var(--acom-type-tab-line);
+  font-weight: var(--acom-type-tab-weight);
+  color: var(--acom-tabs-text-color);
+}
+
+.acom-tabs .s2a-tabs [role="tab"][aria-selected="true"] {
+  border-block-end-color: var(--acom-tabs-indicator-color);
+}
+
+.acom-tabs .s2a-tabs [role="tab"]:not([aria-selected="true"]) .s2a-tabs-label {
+  opacity: var(--acom-tabs-unselected-opacity);
+}
+
+.acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label {
+  opacity: 1;
+}
+
+.acom-tabs .s2a-radio-group {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding: var(--s2-spacing-200) var(--s2-spacing-300);
+  border-radius: 75px;
+  background: var(--acom-tabs-radio-background);
+}
+
+.acom-tabs .s2a-radio-group-options {
+  display: flex;
+  gap: var(--s2-spacing-300);
+}
+
+.acom-tabs :is(.s2a-radio-group-label,
+.s2a-radio-label,
+.s2a-picker) {
+  margin: 0;
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  color: var(--acom-tabs-text-color);
+}
+
+.acom-tabs .s2a-radio-group-label,
+.acom-tabs .s2a-radio input:not(:checked) + .s2a-radio-label {
+  opacity: var(--acom-tabs-unselected-opacity);
+}
+
+.acom-tabs .s2a-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  cursor: pointer;
+}
+
+.acom-tabs .s2a-radio input {
+  appearance: none;
+  flex-shrink: 0;
+  inline-size: var(--s2-radio-button-control-size-large);
+  block-size: var(--s2-radio-button-control-size-large);
+  margin: var(--s2-spacing-50);
+  border: var(--s2-border-width-200) solid var(--s2-neutral-content-color-default);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--s2-background-base-color);
+  cursor: pointer;
+}
+
+.acom-tabs .s2a-radio input:checked {
+  border-width: var(--s2-radio-button-selection-indicator);
+}
+
+.acom-tabs .s2a-picker {
+  display: none;
+}
+
+@media (width < 768px) {
+  .acom-tabs .s2a-radio-group {
+    display: none;
+  }
+
+  .acom-tabs .s2a-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--s2-spacing-100);
+    inline-size: 100%;
+    margin-inline: var(--s2-spacing-400);
+    min-block-size: var(--s2-component-height-100);
+    padding: var(--s2-spacing-100) var(--s2-spacing-200);
+    border-radius: var(--s2-corner-radius-medium-default);
+    background: var(--acom-tabs-radio-background);
+  }
+
+  .acom-tabs .s2a-picker-label {
+    flex-shrink: 0;
+    opacity: var(--acom-tabs-unselected-opacity);
+  }
+
+  .acom-tabs .s2a-picker select {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.acom-tabs :is([role="tab"],
+.s2a-radio input):focus-visible,
+.acom-tabs .s2a-picker:has(select:focus-visible) {
+  outline: 2px solid var(--acom-focus-ring);
+  outline-offset: 2px;
+}

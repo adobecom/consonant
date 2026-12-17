@@ -1,0 +1,36 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "tabs",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "density-compact",
+      "name": "density: compact",
+      "args": {
+        "density": "compact"
+      }
+    },
+    {
+      "id": "density-regular",
+      "name": "density: regular",
+      "args": {
+        "density": "regular"
+      }
+    }
+  ],
+  "existing": [],
+  "deferred": [
+    "density-compact",
+    "density-regular"
+  ],
+  "extra": [],
+  "matrix": null
+}

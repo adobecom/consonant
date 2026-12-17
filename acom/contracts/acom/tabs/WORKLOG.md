@@ -98,3 +98,37 @@ acom.tabs (block, planned)
   gives them browser checks. composition, coverage, derive and tests pass.
 - **Drift, asks:** d-tabs-type, d-tabs-tablet-size, d-tabs-indicator, d-tabs-unselected,
   d-tabs-radio-pill (Will); d-tabs-phone-picker (owner).
+
+**Owner, 2026-12-17:** tree signed off ("yes, commit and push, then build tabs").
+
+## 4. Build (2026-12-17)
+
+- **Code:** `src/blocks/tabs/tabs.{js,css}`, swapped in for Milo's tabs (`serve-milo.mjs` SWAPS). Quiet
+  sets are S2 Tabs (buttons, roving focus, Enter or Space selects, as Milo); radio sets are S2 Radio
+  group (native radios in a `radiogroup` named by its "Plans for:" label) with S2 Picker (a native
+  select, named by the same label) below 768. Dark and no-border sets go back to Milo's tabs.
+- **Kept from Milo:** the table, the ids `tab-<id>-<n>` / `tab-panel-<id>-<n>`, panels moved in from
+  sections tagged `tab <id>, <n>`, deeplinks, remember, `milo:tab:changed`, `daa-*` and
+  `data-nested-lh` (from Milo's own helper), lazy pictures released on `milo:deferred`,
+  `position: relative; z-index: 1` over the section's background layer.
+- **Not yet:** linked tabs (`link`), tab backgrounds, the merch cards' staggered entrance (motion
+  stage). None is authored on the plans pages.
+- **Tokens:** `type-tab-{family,size,line,weight}` (semantic: 24/24 desktop, 20/20 tablet, 18/20
+  phone), `tabs-text-color`, `tabs-unselected-opacity` (64%), `tabs-indicator-color` (S2 accent
+  content, blue-900 = the design's #3b63fb), `tabs-radio-background` (S2 layer 1, #f8f8f8).
+- **Budget:** for Milo, JS 3,164 / 6,405 B gzip, CSS 989 / 3,083 B gzip.
+- **Test pages:** `harness/milo/tabs.html` and `tabs-milo.html` (CC Pro plans' sets, merch cards
+  as a paragraph per panel), `tabs-dark.html` (Photoshop's dark set, the hand-back).
+- **Checks:** check-a11y tabs, 12 of 12 (roles, keys, names, radio/picker, hidden panels, reduced
+  motion, axe, reflow at 320, deeplink, nested, no jump, fallback); 2 check:prove cases; unit tests
+  `scripts/tabs.test.mjs`; story `adobe.com/Blocks/Tabs` (CC Pro plans, Phone), check-storybook 73/73.
+- **Found on the way:**
+  - Milo's page styles have a `.label` class (14 bold): our label spans took it. Renamed
+    `s2a-tabs-label` / `s2a-radio-label`.
+  - The section's background layer covered the tabs: a click on a hovered tab landed on it.
+  - S2's compact tab gap token (`tab-item-to-tab-item-compact-horizontal-medium`) is not in the token
+    subset Milo gets, and the build didn't refuse it; `spacing-400` (the same 24) for now. Backlog C2-62.
+- **First look against Milo** (1440, 375): the same tab sizes (65/74/63 wide, 24 apart; design
+  64/72/62) and radio pill; the selected radio is S2's thick ring, Milo's a dot; the phone picker is a
+  native select (field 24 in from each side, as Milo's). The overlay stage measures it.
+- **Figma rebuild (block-build step 7):** not done yet; with the board chapter.

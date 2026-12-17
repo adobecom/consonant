@@ -15,12 +15,10 @@
   --s2-accent-background-color-hover: light-dark(var(--s2-accent-color-1000), var(--s2-static-blue-1000));
   --s2-accent-background-color-down: var(--acom-static-blue-1100);
   --s2-accent-background-color-key-focus: var(--acom-static-blue-1100);
-  --s2-accent-content-color-default: var(--s2-accent-color-900);
   --s2-checkbox-control-size-medium: 16px;
   --s2-divider-thickness-small: 1px;
   --s2-focus-ring-gap: 2px;
   --s2-spacing-25: 1px;
-  --s2-spacing-50: 2px;
 }
 .s2a-button[data-variant="accent"] {
   background-color: var(--s2-accent-background-color-default);
