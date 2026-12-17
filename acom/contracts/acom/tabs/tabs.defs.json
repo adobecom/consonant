@@ -1,5 +1,5 @@
 {
-  "$comment": "Block contract (defs) for adobe.com's tabs, a drop-in for Milo's: our code runs where Milo would load tabs. One authored block, two controls so far: the text tabs (S2 Tabs) and the radio set (S2 Radio group, an S2 Picker on phones). The dark pill (S2 Segmented control, the product pages) is the second build and hands back to Milo's tabs until then. Teardown and build 2026-12-17.",
+  "$comment": "Block contract (defs) for adobe.com's tabs, a drop-in for Milo's: our code runs where Milo would load tabs. One authored block, two controls: the text tabs (S2 Tabs) and the radio set (S2 Radio group, an S2 Picker on phones). The dark pill (S2 Segmented control, the product pages) is the second build and hands back to Milo's tabs until then. Teardown and build 2026-12-17.",
   "id": "acom.tabs",
   "tier": "block",
   "slug": "tabs",
@@ -13,7 +13,7 @@
   "drop-in": {
     "replaces": "tabs",
     "authored-as": "Milo's tables and section metadata, unchanged",
-    "ours": "quiet and radio sets (the plans pages first: CC Pro plans, then Acrobat and Business Pro plans). Sets with dark or no-border are handed back to Milo's tabs until the segmented control is built."
+    "ours": "quiet, radio and dark sets: the plans pages (CC Pro plans first, then Acrobat and Business Pro plans) and the product pages' dark set (Photoshop, Premiere, Firefly), which follows the design's text tabs on black, not live's pill (d-tabs-dark). A set with none of these classes is handed back to Milo's tabs."
   },
   "composition": [
     {
@@ -130,7 +130,7 @@
     },
     {
       "id": "mk-tabs-fallback",
-      "rule": "Sets we don't build (dark, no-border) are Milo's tabs, untouched.",
+      "rule": "A set with no look class (not quiet, radio or dark) is Milo's tabs, untouched; a page of ours asks for none of Milo's tabs.",
       "check": "browser: scripts/check-a11y.mjs"
     }
   ],
@@ -206,6 +206,31 @@
         "recommend": "yes: same choice, one control, the browser's own list on phones",
         "status": "pending"
       }
+    },
+    {
+      "id": "d-tabs-dark",
+      "where": "milo",
+      "what": "The product pages' dark set (Photoshop, Premiere, Firefly) is our text tabs on black: white words, the others at 64%, the blue underline, heading-4 (36/32, -1 tracking) from 768 and heading-5 on phones, as the design draws it (pdp-tabs.figma.evidence.json). Live draws a dark pill (a white highlight sliding on a black track).",
+      "fix": "",
+      "decision": {
+        "ask": "Follow the design's text tabs on black, or keep live's dark pill?",
+        "decider": "owner",
+        "recommend": "follow the design",
+        "status": "decided",
+        "decided": "2026-12-17: follow the design (owner)"
+      }
+    },
+    {
+      "id": "d-tabs-dark-phone",
+      "where": "design",
+      "what": "Phones: the design's tab row is 354 wide in a 327 column, started at the column's left edge and running 3px off screen; ours centers it, so all three tabs stay on screen (10 from each edge). The space under the heading is the heading section's (rich-content spacing-xs-bottom), as on Milo: 24 at 1024 and on phones, where the design draws 32 and 16. The design's phone billing pill (Choose: Annual, billed monthly / Annual, prepaid / Monthly) is left out: live has no such content.",
+      "fix": "",
+      "decision": {
+        "ask": "On phones: is a centered row that fits on screen right, and should the heading-to-tabs space follow the design (32 at tablet, 16 on phones)? Is the billing pill coming to live?",
+        "decider": "design (Will)",
+        "recommend": "center the row; take the spacing as a page-spacing change, not the tabs block's",
+        "status": "pending"
+      }
     }
   ],
   "motion": {
@@ -224,6 +249,6 @@
         "measured-from": "context/milo/libs/c2/blocks/tabs/tabs.css, gzip -9, 2026-12-17"
       }
     },
-    "notes": "Milo's budget covers all three looks; ours covers two at first, and the hand-back to Milo's tabs for dark sets costs one more round trip on the product pages until the segmented control is built."
+    "notes": "Milo's budget covers all three looks; ours builds them as two controls (the dark set is the text tabs on black), so the product pages need no hand-back."
   }
 }

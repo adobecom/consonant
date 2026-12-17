@@ -29,6 +29,22 @@
 .acom-tabs .s2a-tabs [role="tab"]:not([aria-selected="true"]) .s2a-tabs-label { opacity: var(--acom-tabs-unselected-opacity); }
 .acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label { opacity: 1; }
 
+/* On a dark section (dark: Photoshop, Premiere, Firefly), the same tabs in white, heading-4 from 768
+   up and heading-5 on phones, as the product pages' design draws them, not live's pill (d-tabs-dark). */
+/* Milo's page styles paint every .dark element its dark background (#131313), live's pill track; the
+   design draws the tabs straight on the section's black. */
+.acom-tabs.dark { background-color: transparent; }
+.acom-tabs.dark .s2a-tabs [role="tab"] { color: var(--acom-tabs-dark-text-color); }
+@media (width >= 768px) {
+  .acom-tabs.dark .s2a-tabs [role="tab"] {
+    font-family: var(--acom-type-heading-4-family);
+    font-size: var(--acom-type-heading-4-size);
+    line-height: var(--acom-type-heading-4-line);
+    font-weight: var(--acom-type-heading-4-weight);
+    letter-spacing: var(--acom-type-heading-4-tracking);
+  }
+}
+
 /* S2 Radio group (s2.radio-group), horizontal, its label beside, in the design's pill (d-tabs-radio-pill). */
 .acom-tabs .s2a-radio-group {
   display: flex;

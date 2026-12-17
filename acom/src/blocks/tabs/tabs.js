@@ -1,12 +1,13 @@
 /*
  * adobe.com's tabs on Spectrum 2, a drop-in for Milo's tabs (contracts/acom/tabs/tabs.defs.json).
  *
- * Milo's one block is three controls by class. This builds two of them:
- *   - quiet: S2 Tabs (contracts/s2/tabs), a tablist of buttons;
+ * Milo's one block is three controls by class. This builds them as two S2 controls:
+ *   - quiet, and dark (the product pages' set, which live draws as a pill and the design as text
+ *     tabs on black, d-tabs-dark): S2 Tabs (contracts/s2/tabs), a tablist of buttons;
  *   - radio: S2 Radio group (contracts/s2/radio-group), native radios; below 768 the same choice as
  *     S2 Picker (contracts/s2/picker), a native select. One of the two shows at a time (CSS).
- * Every other set (Milo's pill: dark, no-border, or neither class) goes back to Milo's own tabs
- * (?acom-fallback, as rich-content) until the segmented control is built (mk-tabs-fallback).
+ * A set with none of these classes goes back to Milo's own tabs (?acom-fallback, as rich-content;
+ * mk-tabs-fallback).
  *
  * Kept from Milo, the reference for behavior: the authored table; the ids tab-<id>-<n> and
  * tab-panel-<id>-<n> that deeplinks and analytics read; panels found by section metadata
@@ -22,10 +23,10 @@ const dir = import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');
 /** Milo's key for a label or value: lower case, spaces to dashes, letters and digits only. Pure. */
 export const keyName = (s) => s.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}_-]/gu, '');
 
-/** Ours: quiet or radio, and not dark or no-border. Pure. */
+/** Ours: quiet, radio, or dark (the product pages' text tabs on black). Pure. */
 export function isOurs(block) {
   const c = block.classList;
-  return (c.contains('quiet') || c.contains('radio')) && !c.contains('dark') && !c.contains('no-border');
+  return c.contains('quiet') || c.contains('radio') || c.contains('dark');
 }
 
 /** The table -> { items, label, config }. Pure: reads, changes nothing. */

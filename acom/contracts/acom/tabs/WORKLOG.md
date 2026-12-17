@@ -185,3 +185,31 @@ selected pill, 14/18 bold.
 tabs (`s2.tabs`) with dark colors and heading-4 type from 1024 up; S2's segmented control drops out
 of the tree. acom has no heading-4 tokens yet (read them from the design's text style, as
 heading-5 was). Owner call before building: follow the design or keep live's pill.
+
+## 7. Build and overlay: the product pages' dark set (2026-12-17)
+
+**Owner, 2026-12-17:** follow the design (d-tabs-dark, decided).
+
+- `isOurs` takes `dark` too: quiet, radio or dark sets are ours; a set with none of these classes
+  goes back to Milo's tabs (test page `tabs-fallback.html`, a made-up shape: Photoshop's set with
+  its look classes taken off).
+- The dark set is the same S2 Tabs: white words (`tabs-dark-text-color`, S2's static white:
+  `gray-25` turned near-black in Storybook, where the color scheme is dark), the others at 64%, the
+  blue underline; heading-4 from 768 (new semantic tokens `type-heading-4-*`: 36/32 via
+  font-size-900 and line-height-font-size-700, -1 tracking), heading-5 on phones.
+- Milo's page styles paint every `.dark` element #131313 (live's pill track): ours clears it; the
+  design draws the tabs on the section's black. The overlay now reads the ground under the tabs.
+- Test pages: `tabs-dark.html` (ours) and `tabs-dark-milo.html`, with live's "Choose a plan."
+  heading section before the set. Stories: Photoshop plans (dark), and on a phone.
+- check-a11y: the dark page is ours (roles, name, one stop, axe on black, no hand-back);
+  mk-tabs-fallback moved to `tabs-fallback.html`. check:prove: `overlay-tabs-dark` (the #131313
+  band planted back), `a11y-tabs-fallback` re-aimed at the new rule.
+- Budget: JS 3,002 / 6,405, CSS 1,056 / 3,083 B gzip.
+
+**Overlay** (`overlay-tabs.mjs`, CC Pro plans and the dark set): **245 match, 57 known, 0 fail.**
+Dark set: type, tones, underline color, the 24 between tabs, the ground and the place under the
+heading at 1440 and 1920 match. Known: Figma's whole-pixel text boxes (widths 1-2px); phones, the
+354 row in a 327 column, which the design starts at the column's edge and runs 3px off screen
+while ours centers it on screen; the space under the heading at 1024 (24, design 32) and on phones
+(24, design 16), which is the heading section's spacing, the same on Milo (d-tabs-dark-phone, Will).
+Left out: the design's phone billing pill (live has no such content).

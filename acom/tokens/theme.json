@@ -548,6 +548,36 @@
       "tier": "semantic"
     },
     {
+      "name": "type-heading-4-family",
+      "ref": "acom:display-font-family",
+      "reason": "Family of the design's text style s2a/typography/heading-4 on the product pages' plan tabs (Product — A.com, ↳ Photoshop; read into contracts/acom/tabs/pdp-tabs.figma.evidence.json): Adobe Clean Display.",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-heading-4-size",
+      "reason": "Size of the design's text style s2a/typography/heading-4 on the product pages' plan tabs (Product — A.com, ↳ Photoshop; read into contracts/acom/tabs/pdp-tabs.figma.evidence.json): 36px at 1024, 1440 and 1920. Phones there use heading-5; heading-4's phone size is not read yet.",
+      "tier": "semantic",
+      "ref": "font-size-900"
+    },
+    {
+      "name": "type-heading-4-line",
+      "reason": "Line height of the design's text style s2a/typography/heading-4 on the product pages' plan tabs (Product — A.com, ↳ Photoshop; read into contracts/acom/tabs/pdp-tabs.figma.evidence.json): 32px, tighter than the size, at 1024, 1440 and 1920.",
+      "tier": "semantic",
+      "ref": "line-height-font-size-700"
+    },
+    {
+      "name": "type-heading-4-weight",
+      "ref": "black-font-weight",
+      "reason": "Weight of the design's text style s2a/typography/heading-4 on the product pages' plan tabs (Product — A.com, ↳ Photoshop; read into contracts/acom/tabs/pdp-tabs.figma.evidence.json): Black (900).",
+      "tier": "semantic"
+    },
+    {
+      "name": "type-heading-4-tracking",
+      "value": "-1px",
+      "reason": "Letter spacing of the design's text style s2a/typography/heading-4 on the product pages' plan tabs (Product — A.com, ↳ Photoshop; read into contracts/acom/tabs/pdp-tabs.figma.evidence.json): -1px. Spectrum's headings set none.",
+      "tier": "semantic"
+    },
+    {
       "name": "marquee-title-size",
       "value": "80px",
       "reason": "Hero title at 1280 and up (context/milo/libs/c2/blocks/router-marquee/router-marquee.css:526). Spectrum's scale tops out at 73px; the typography atom decides the final scale.",
@@ -1437,6 +1467,13 @@
       "name": "tabs-text-color",
       "ref": "gray-1000",
       "reason": "Text tabs and the radio set's words: black (Plans — A.com, ↳ December 2026 Updates 19129:63349, #000; the not-selected ones at 64%).",
+      "tier": "component",
+      "part": "tabs"
+    },
+    {
+      "name": "tabs-dark-text-color",
+      "ref": "static-white-text-color",
+      "reason": "Text tabs on a dark section: white words, the others at the same 64% (pdp-tabs.figma.evidence.json, the design's Text-Tab on black). S2's static white: gray-25 turns near-black wherever the color scheme is dark.",
       "tier": "component",
       "part": "tabs"
     }

@@ -429,8 +429,23 @@ const BLOCKS = {
       const moving = await r.page.evaluate(() => [...document.querySelectorAll('.acom-tabs, .acom-tabs *')].filter((e) => e.getAnimations().length).map((e) => e.className));
       expect('a11y-tabs-motion', where, moving.length === 0, `animating under reduce: ${moving.slice(0, 3)}`);
       await r.ctx.close();
-      // A dark set is Milo's tabs, untouched.
-      const k = await open('tabs-dark.html', viewport);
+      // A dark set (the product pages') is ours: S2 Tabs on black, named, one stop, no axe finding.
+      const dk = await open('tabs-dark.html', viewport);
+      await dk.page.waitForSelector('.acom-tabs .acom-tabs-panel', { state: 'attached' });
+      const dark = await dk.page.evaluate(() => {
+        const b = document.querySelector('.tabs');
+        const tabs = [...b.querySelectorAll('[role=tab]')];
+        return { ours: !!b.querySelector('.acom-tabs-control [role=tablist]'), milo: !!b.querySelector('.tab-list-container'), name: b.querySelector('[role=tablist]')?.getAttribute('aria-label') ?? '', stops: tabs.filter((t) => t.tabIndex === 0).length, paired: tabs.every((t) => document.getElementById(t.getAttribute('aria-controls'))?.getAttribute('aria-labelledby') === t.id) };
+      });
+      expect('a11y-tabs-roles', `${where} dark`, dark.ours && !dark.milo && dark.paired, JSON.stringify(dark));
+      expect('a11y-tabs-name', `${where} dark`, dark.name.length > 0, 'the dark tablist has no name');
+      expect('a11y-tabs-keys', `${where} dark`, dark.stops === 1, `tab stops ${dark.stops}`);
+      const darkSevere = await axe(dk.page, '.acom-tabs');
+      expect('a11y-tabs-axe', `${where} dark`, darkSevere.length === 0, darkSevere.join('; '));
+      expect('mk-tabs-fallback', `${where} dark`, !dk.requests.some((u) => /acom-fallback/.test(u)), "a page of a dark set asked for Milo's tabs");
+      await dk.ctx.close();
+      // A set with no look class is Milo's tabs, untouched.
+      const k = await open('tabs-fallback.html', viewport);
       await k.page.waitForSelector('.tabs[data-block-status="loaded"], .tabs[data-failed]', { state: 'attached' });
       const milo = await k.page.evaluate(() => { const b = document.querySelector('.tabs'); return { milo: !!b.querySelector('.tab-list-container [role=tab]'), ours: !!b.querySelector('.acom-tabs-control') }; });
       expect('mk-tabs-fallback', where, milo.milo && !milo.ours && k.requests.some((u) => /tabs\.js\?acom-fallback/.test(u)), `${JSON.stringify(milo)}; asked for Milo's tabs ${k.requests.some((u) => /acom-fallback/.test(u))}`);

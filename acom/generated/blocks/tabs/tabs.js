@@ -6,7 +6,7 @@ export const keyName = (s) => s.trim().toLowerCase().replace(/\s+/g, '-').replac
 
 export function isOurs(block) {
   const c = block.classList;
-  return (c.contains('quiet') || c.contains('radio')) && !c.contains('dark') && !c.contains('no-border');
+  return c.contains('quiet') || c.contains('radio') || c.contains('dark');
 }
 
 export function readTable(block) {

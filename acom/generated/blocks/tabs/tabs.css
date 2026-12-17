@@ -24,6 +24,18 @@
 .acom-tabs .s2a-tabs [role="tab"]:not([aria-selected="true"]) .s2a-tabs-label { opacity: var(--acom-tabs-unselected-opacity); }
 .acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label { opacity: 1; }
 
+.acom-tabs.dark { background-color: transparent; }
+.acom-tabs.dark .s2a-tabs [role="tab"] { color: var(--acom-tabs-dark-text-color); }
+@media (width >= 768px) {
+  .acom-tabs.dark .s2a-tabs [role="tab"] {
+    font-family: var(--acom-type-heading-4-family);
+    font-size: var(--acom-type-heading-4-size);
+    line-height: var(--acom-type-heading-4-line);
+    font-weight: var(--acom-type-heading-4-weight);
+    letter-spacing: var(--acom-type-heading-4-tracking);
+  }
+}
+
 .acom-tabs .s2a-radio-group {
   display: flex;
   align-items: center;

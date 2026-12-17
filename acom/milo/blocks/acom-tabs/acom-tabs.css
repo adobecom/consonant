@@ -4,6 +4,7 @@
   --acom-tabs-indicator-color: var(--s2-accent-content-color-default);
   --acom-tabs-radio-background: var(--s2-background-layer-1-color);
   --acom-tabs-text-color: var(--s2-gray-1000);
+  --acom-tabs-dark-text-color: var(--s2-static-white-text-color);
 }
 .acom-tabs {
   position: relative;
@@ -49,6 +50,24 @@
 
 .acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label {
   opacity: 1;
+}
+
+.acom-tabs.dark {
+  background-color: transparent;
+}
+
+.acom-tabs.dark .s2a-tabs [role="tab"] {
+  color: var(--acom-tabs-dark-text-color);
+}
+
+@media (width >= 768px) {
+  .acom-tabs.dark .s2a-tabs [role="tab"] {
+    font-family: var(--acom-type-heading-4-family);
+    font-size: var(--acom-type-heading-4-size);
+    line-height: var(--acom-type-heading-4-line);
+    font-weight: var(--acom-type-heading-4-weight);
+    letter-spacing: var(--acom-type-heading-4-tracking);
+  }
 }
 
 .acom-tabs .s2a-radio-group {

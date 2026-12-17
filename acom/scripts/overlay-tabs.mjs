@@ -27,6 +27,10 @@ const KNOWN = [
   [/^radio pill w vs design$/, "the page's copy is 'Businesses', the design's 'Business' (about 10 wider); the author's copy wins", () => true],
   [/^(circle [23] x|option [23] words x) vs design$/, "follow the option words before them: Figma's text boxes are whole-pixel boxes 1-2px wider than the words", () => true],
   [/^(Photo|Design|Video) cx vs Milo$/, "phones: the design centers the tabs (CPro Plans 375); Milo starts them at the left", (w) => w < 768],
+  [/^dark .+ w vs design$/, "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower", () => true],
+  [/^dark .+ cx vs design$/, "follow the widths before them (whole-pixel text boxes)", (w) => w >= 768],
+  [/^dark .+ cx vs design$/, "phones: the row is 354 in a 327 column; the design starts it at the column's edge and runs 3px off screen, ours centers it on screen (d-tabs-dark-phone, ask)", (w) => w < 768],
+  [/^dark tabs below the heading vs design$/, "the heading section's spacing (rich-content spacing-xs-bottom), as Milo's: 24 at 1024 and on phones, the design 32 and 16 (d-tabs-dark-phone, ask)", (w) => w < 1280],
   [/^picker h vs Milo$/, "the design's field is 40 tall (Segmentation-Tab-Dropdown); Milo's 36", (w) => w < 768],
 ];
 const known = (key, width) => KNOWN.find(([re, , when]) => re.test(key) && when(width))?.[1] ?? null;
@@ -151,6 +155,70 @@ for (const width of WIDTHS) {
   report[width] = rows;
   const bad = rows.filter((r) => r.verdict !== 'ok');
   console.log(`${width}: ${rows.length - bad.length}/${rows.length} match`);
+  for (const r of bad) console.log(`   ${r.verdict.padEnd(5)} ${r.key}: ${r.design != null ? `design ${r.design}` : `Milo ${r.Milo}`}, ours ${r.ours}${r.why ? ` (${r.why})` : ''}`);
+}
+// The product pages' dark set (Photoshop's "Choose a plan."): our text tabs on black against the design
+// (pdp-tabs.figma.evidence.json). Milo draws live's pill there, so against Milo only the set's place
+// under the heading is held.
+const DARK = JSON.parse(readFileSync(`${PKG}contracts/acom/tabs/pdp-tabs.figma.evidence.json`, 'utf8'));
+async function measureDark(page, width) {
+  const phone = width < 768;
+  const p = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
+  await p.goto(`http://localhost:${PORT}/${page}`);
+  await p.locator('.tabs[data-block-status="loaded"]').waitFor({ state: 'attached' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => {
+    const textBox = (el) => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect(); };
+    const h = document.querySelector('#choose-a-plan').getBoundingClientRect();
+    const set = document.querySelector('.tabs');
+    const list = set.querySelector('.acom-tabs-control [role=tablist], .tab-list-container, [role=tablist]').getBoundingClientRect();
+    const tabs = [...set.querySelectorAll('.acom-tabs-control [role=tab]')].map((t) => {
+      const w = t.querySelector('.s2a-tabs-label'); const b = t.getBoundingClientRect(); const tb = textBox(w);
+      const cs = getComputedStyle(t); const [r, g, bl, ca = 1] = cs.color.match(/[\d.]+/g).map(Number);
+      return { cx: tb.x + tb.width / 2 - innerWidth / 2, w: tb.width, left: b.left, right: b.right, top: b.top, size: parseFloat(cs.fontSize), line: parseFloat(cs.lineHeight), rgb: [r, g, bl], alpha: ca * Number(getComputedStyle(w).opacity), indicator: t.getAttribute('aria-selected') === 'true' ? cs.borderBottomColor : null };
+    });
+    // What shows behind the tabs: the first painted background under the gap between the first two
+    // (Milo paints a section's color on a layer of its own, not on an ancestor).
+    const gx = tabs.length > 1 ? (tabs[0].right + tabs[1].left) / 2 : list.left - 4;
+    const gy = (tabs[0]?.top ?? list.top) + 10;
+    const under = document.elementsFromPoint(gx, gy).find((e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)');
+    const ground = under ? getComputedStyle(under).backgroundColor : 'none';
+    return { below: (tabs[0]?.top ?? list.top) - h.bottom, ground, tabs };
+  });
+  for (const t of r.tabs) t.tone = tone(t.rgb, t.alpha);
+  if (page === 'tabs-dark.html') await p.screenshot({ path: `${PKG}test-assets/screenshots/tabs-pdp-${width}.png`, clip: { x: 0, y: 0, width, height: 600 } });
+  await p.close();
+  return r;
+}
+for (const width of WIDTHS) {
+  const dw = DARK.widths[width];
+  const ours = await measureDark('tabs-dark.html', width);
+  const milo = await measureDark('tabs-dark-milo.html', width);
+  const rows = [];
+  const row = (key, against, dv, ov, tol) => {
+    if (dv == null || ov == null) { rows.push({ key: `${key} (vs ${against})`, [against]: dv ?? 'missing', ours: ov ?? 'missing', verdict: 'FAIL' }); return; }
+    const same = typeof dv === 'string' ? dv === ov : Math.abs(dv - ov) <= tol;
+    const why = same ? null : pin.keep(`dark ${width}`, `${key} vs ${against}`, typeof dv === 'number' ? ov - dv : String(ov), known(`dark ${key} vs ${against}`, width));
+    rows.push({ key: `${key} (vs ${against})`, [against]: typeof dv === 'number' ? +dv.toFixed(1) : dv, ours: typeof ov === 'number' ? +ov.toFixed(1) : ov, verdict: same ? 'ok' : why ? 'KNOWN' : 'FAIL', why });
+  };
+  dw.tabs.forEach((t, i) => {
+    const o = ours.tabs[i]; const name = t.text;
+    row(`${name} cx`, 'design', t.words.cx, o?.cx, 1);
+    row(`${name} w`, 'design', t.words.w, o?.w, 1);
+    row(`${name} size`, 'design', t.size, o?.size, 0.5);
+    row(`${name} line`, 'design', t.line, o?.line, 0.5);
+    row(`${name} tone`, 'design', tone(t.rgb, t.opacity), o?.tone, 8);
+    if (t.indicator) row(`${name} underline`, 'design', `rgb(${t.indicator.rgb.join(', ')})`, o?.indicator, 0);
+    if (i) { const p = dw.tabs[i - 1]; row(`gap before ${name}`, 'design', (t.cx - t.w / 2) - (p.cx + p.w / 2), o && ours.tabs[i - 1] ? o.left - ours.tabs[i - 1].right : null, 1); }
+  });
+  row('ground behind the tabs', 'design', `rgb(${dw.frame.background.rgb.join(', ')})`, ours.ground, 0);
+  row('tabs below the heading', 'design', dw.group.gapBelowHeading, ours.below, 1);
+  row('tabs below the heading', 'Milo', milo.below, ours.below, 1);
+  for (const r of rows) r.verdict === 'ok' ? passes++ : r.verdict === 'KNOWN' ? knowns++ : fails++;
+  report[`dark ${width}`] = rows;
+  const bad = rows.filter((r) => r.verdict !== 'ok');
+  console.log(`dark ${width}: ${rows.length - bad.length}/${rows.length} match`);
   for (const r of bad) console.log(`   ${r.verdict.padEnd(5)} ${r.key}: ${r.design != null ? `design ${r.design}` : `Milo ${r.Milo}`}, ours ${r.ours}${r.why ? ` (${r.why})` : ''}`);
 }
 await browser.close(); server.close();

@@ -9,12 +9,12 @@ const { keyName, isOurs, readTable, readSectionTab, tabTarget } = await import('
 const block = (cls, html) => Object.assign(document.createElement('div'), { className: cls, innerHTML: html });
 const row = (k, v) => `<div><div>${k}</div><div>${v}</div></div>`;
 
-test('quiet and radio sets are ours; the dark pill goes back to Milo (mk-tabs-fallback)', () => {
+test('quiet, radio and dark sets are ours; a set with none goes back to Milo (mk-tabs-fallback)', () => {
   assert.ok(isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom quiet', '')));
   assert.ok(isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom spacing-2xs-static-top radio', '')));
-  assert.ok(!isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom no-border dark', '')), 'Photoshop');
-  assert.ok(!isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom dark', '')), 'Firefly');
-  assert.ok(!isOurs(block('tabs center', '')), "neither class: Milo's pill");
+  assert.ok(isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom no-border dark', '')), 'Photoshop');
+  assert.ok(isOurs(block('tabs center staggered-intro-merch-cards spacing-none-bottom dark', '')), 'Firefly');
+  assert.ok(!isOurs(block('tabs center', '')), "no look class: Milo's tabs");
 });
 
 test('the table: labels, the radio set\'s label, and the config rows', () => {

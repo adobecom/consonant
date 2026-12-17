@@ -1532,5 +1532,601 @@
       "verdict": "ok",
       "why": null
     }
+  ],
+  "dark 1920": [
+    {
+      "key": "Individuals cx (vs design)",
+      "design": -245.5,
+      "ours": -244,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Individuals w (vs design)",
+      "design": 165,
+      "ours": 162.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Individuals size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals tone (vs design)",
+      "design": 255,
+      "ours": 255,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals underline (vs design)",
+      "design": "rgb(59, 99, 251)",
+      "ours": "rgb(59, 99, 251)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers cx (vs design)",
+      "design": 15,
+      "ours": 14.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers w (vs design)",
+      "design": 308,
+      "ours": 306.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Students & Teachers size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Students & Teachers (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business cx (vs design)",
+      "design": 260.5,
+      "ours": 258.9,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Business w (vs design)",
+      "design": 135,
+      "ours": 133.1,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Business size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Business (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "ground behind the tabs (vs design)",
+      "design": "rgb(0, 0, 0)",
+      "ours": "rgb(0, 0, 0)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs Milo)",
+      "Milo": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "dark 1440": [
+    {
+      "key": "Individuals cx (vs design)",
+      "design": -245.5,
+      "ours": -244,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Individuals w (vs design)",
+      "design": 165,
+      "ours": 162.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Individuals size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals tone (vs design)",
+      "design": 255,
+      "ours": 255,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals underline (vs design)",
+      "design": "rgb(59, 99, 251)",
+      "ours": "rgb(59, 99, 251)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers cx (vs design)",
+      "design": 15,
+      "ours": 14.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers w (vs design)",
+      "design": 308,
+      "ours": 306.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Students & Teachers size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Students & Teachers (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business cx (vs design)",
+      "design": 260.5,
+      "ours": 258.9,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Business w (vs design)",
+      "design": 135,
+      "ours": 133.1,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Business size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Business (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "ground behind the tabs (vs design)",
+      "design": "rgb(0, 0, 0)",
+      "ours": "rgb(0, 0, 0)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs Milo)",
+      "Milo": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "dark 1024": [
+    {
+      "key": "Individuals cx (vs design)",
+      "design": -245.5,
+      "ours": -244,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Individuals w (vs design)",
+      "design": 165,
+      "ours": 162.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Individuals size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals tone (vs design)",
+      "design": 255,
+      "ours": 255,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals underline (vs design)",
+      "design": "rgb(59, 99, 251)",
+      "ours": "rgb(59, 99, 251)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers cx (vs design)",
+      "design": 15,
+      "ours": 14.9,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers w (vs design)",
+      "design": 308,
+      "ours": 306.9,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Students & Teachers size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Students & Teachers (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business cx (vs design)",
+      "design": 260.5,
+      "ours": 258.9,
+      "verdict": "KNOWN",
+      "why": "follow the widths before them (whole-pixel text boxes)"
+    },
+    {
+      "key": "Business w (vs design)",
+      "design": 135,
+      "ours": 133.1,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Business size (vs design)",
+      "design": 36,
+      "ours": 36,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business line (vs design)",
+      "design": 32,
+      "ours": 32,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Business (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "ground behind the tabs (vs design)",
+      "design": "rgb(0, 0, 0)",
+      "ours": "rgb(0, 0, 0)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs design)",
+      "design": 32,
+      "ours": 24,
+      "verdict": "KNOWN",
+      "why": "the heading section's spacing (rich-content spacing-xs-bottom), as Milo's: 24 at 1024 and on phones, the design 32 and 16 (d-tabs-dark-phone, ask)"
+    },
+    {
+      "key": "tabs below the heading (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    }
+  ],
+  "dark 375": [
+    {
+      "key": "Individuals cx (vs design)",
+      "design": -122,
+      "ours": -134.3,
+      "verdict": "KNOWN",
+      "why": "phones: the row is 354 in a 327 column; the design starts it at the column's edge and runs 3px off screen, ours centers it on screen (d-tabs-dark-phone, ask)"
+    },
+    {
+      "key": "Individuals w (vs design)",
+      "design": 83,
+      "ours": 81.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Individuals size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals tone (vs design)",
+      "design": 255,
+      "ours": 255,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Individuals underline (vs design)",
+      "design": "rgb(59, 99, 251)",
+      "ours": "rgb(59, 99, 251)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers cx (vs design)",
+      "design": 21,
+      "ours": 7.5,
+      "verdict": "KNOWN",
+      "why": "phones: the row is 354 in a 327 column; the design starts it at the column's edge and runs 3px off screen, ours centers it on screen (d-tabs-dark-phone, ask)"
+    },
+    {
+      "key": "Students & Teachers w (vs design)",
+      "design": 155,
+      "ours": 153.8,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Students & Teachers size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Students & Teachers tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Students & Teachers (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business cx (vs design)",
+      "design": 156.5,
+      "ours": 141.8,
+      "verdict": "KNOWN",
+      "why": "phones: the row is 354 in a 327 column; the design starts it at the column's edge and runs 3px off screen, ours centers it on screen (d-tabs-dark-phone, ask)"
+    },
+    {
+      "key": "Business w (vs design)",
+      "design": 68,
+      "ours": 66.7,
+      "verdict": "KNOWN",
+      "why": "Figma sizes a text box to whole pixels around the words; the words render 1-2px narrower"
+    },
+    {
+      "key": "Business size (vs design)",
+      "design": 18,
+      "ours": 18,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business line (vs design)",
+      "design": 20,
+      "ours": 20,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "Business tone (vs design)",
+      "design": 163,
+      "ours": 163,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "gap before Business (vs design)",
+      "design": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "ground behind the tabs (vs design)",
+      "design": "rgb(0, 0, 0)",
+      "ours": "rgb(0, 0, 0)",
+      "verdict": "ok",
+      "why": null
+    },
+    {
+      "key": "tabs below the heading (vs design)",
+      "design": 16,
+      "ours": 24,
+      "verdict": "KNOWN",
+      "why": "the heading section's spacing (rich-content spacing-xs-bottom), as Milo's: 24 at 1024 and on phones, the design 32 and 16 (d-tabs-dark-phone, ask)"
+    },
+    {
+      "key": "tabs below the heading (vs Milo)",
+      "Milo": 24,
+      "ours": 24,
+      "verdict": "ok",
+      "why": null
+    }
   ]
 }
