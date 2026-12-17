@@ -54,3 +54,42 @@ test('a hero with a solid button is ours too; other heroes go back to Milo', () 
   assert.ok(!isHero(block('rich-content center dark hero jump-link', '<h2>T</h2><p><em><a href="/x">Go</a></em></p>')), 'jump links');
   assert.ok(!isHero(block('rich-content center dark hero', '<p><picture><img src="/a.jpg"></picture></p><h2>T</h2><p><em><a href="/x">Go</a></em></p>')), 'media');
 });
+
+// The product pages (C2-22, 2026-12-17): the section heading written per screen size. The empty
+// tablet row is filled from the row above before blocks load (Milo's inheritViewportContent), so
+// the tests write it filled.
+const perSize = (cls, cell, tablet = '(center)') => Object.assign(document.createElement('div'), {
+  className: cls,
+  innerHTML: `<div><div>mobile-viewport</div></div><div><div>${cell}</div></div><div><div>tablet-viewport${tablet}</div></div><div><div>${cell}</div></div>`,
+});
+const PDF_SPACES = '<p>PDF Spaces</p><h2>Take your productivity to the next level with PDF Spaces.</h2><p>Bring all your project files…</p>';
+
+test('the product pages\' heading, written per screen size, is ours (dark, narrow)', () => {
+  assert.ok(isHeading(perSize('rich-content dark container narrow spacing-xs-bottom', PDF_SPACES)));
+  assert.ok(isHeading(perSize('rich-content container parallax-line-height narrow', PDF_SPACES)));
+  assert.ok(isHeading(block('rich-content center dark spacing-xs-bottom', '<p>Features and releases</p><h2>Explore what\'s new in Adobe Firefly.</h2>')));
+});
+
+test('per screen size, any row or class ours doesn\'t build goes back to Milo', () => {
+  assert.ok(!isHeading(perSize('rich-content dark container narrow', PDF_SPACES, '(center, jump-link)')), 'a class in brackets');
+  assert.ok(!isHeading(perSize('rich-content container narrow', '<p>Core</p><h2>T</h2><p><a href="/x">Learn more</a></p>')), 'a link');
+  assert.ok(!isHeading(perSize('rich-content container indent', PDF_SPACES)), 'a class on the block');
+  const extra = perSize('rich-content container', PDF_SPACES);
+  extra.append(Object.assign(document.createElement('div'), { innerHTML: '<div><h2>Another</h2></div>' }));
+  assert.ok(!isHeading(extra), 'two rows for one size');
+});
+
+test('per screen size, Milo\'s reader splits the rows and ours builds each size\'s heading', async () => {
+  const { milo } = await import('../src/blocks/rich-content/rich-content.js');
+  // Phone first: the mobile rows apply, without center.
+  globalThis.window = dom.window;
+  dom.window.matchMedia = (q) => ({ matches: q === '(width < 768px)', addEventListener() {} });
+  milo.decorate = () => import('../../context/milo/libs/utils/decorate.js');
+  const b = perSize('rich-content dark container narrow', PDF_SPACES);
+  await init(b);
+  assert.equal(b.children.length, 1, 'one heading, the size\'s rows swapped in');
+  assert.equal(b.querySelector('.acom-rc > h2.acom-rc-heading')?.textContent, 'Take your productivity to the next level with PDF Spaces.');
+  assert.equal(b.querySelector('.acom-rc-eyebrow')?.textContent, 'PDF Spaces');
+  assert.ok(!b.classList.contains('center'), 'left on phones');
+  assert.ok(![...b.querySelectorAll('div')].some((d) => /viewport/.test(d.textContent)), 'the label rows are gone');
+});

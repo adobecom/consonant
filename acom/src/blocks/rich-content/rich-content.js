@@ -18,21 +18,45 @@
 import decorateButton from '../../../generated/atoms/button/button.js';
 
 // Classes ours knows. Anything else on the block is a Milo variant we haven't built.
-const OURS = /^(rich-content|acom-rich-content|center|container|wide|body-(lg|md)|parallax-line-height|spacing-[a-z0-9-]+)$/;
+// dark: a heading in a dark section, drawn white. narrow: the product pages' measure.
+const OURS = /^(rich-content|acom-rich-content|center|container|wide|narrow|dark|body-(lg|md)|parallax-line-height|spacing-[a-z0-9-]+)$/;
 const HERO = /^(dark|hero|button-lg)$/;
 const TEXT = /^(P|H1|H2|H3)$/;
 const classes = (block) => [...block.classList];
 
-/** The block is a section heading ours builds. Pure. */
+// Milo's rows per screen size (the viewport protocol, utils/decorate.js decorateViewportContent):
+// a row whose one cell reads 'mobile-viewport', 'tablet-viewport(center)' … starts that size's
+// rows, and the classes in brackets apply at that size. The pattern is Milo's VIEWPORT_DELIMITER
+// (utils/utils.js); ours reads it only to decide whether it builds the block. Milo's reader does
+// the work (decided 2026-12-17, d-rc-viewport-reader).
+const VIEWPORT_ROW = /^(mobile|tablet|desktop)(-viewport)?\s*(\(.*\))?$/s;
+const viewportOf = (row) => (row.children.length === 1 ? VIEWPORT_ROW.exec(row.textContent.trim().toLowerCase()) : null);
+const variantsOf = (match) => (match[3] ?? '').slice(1, -1).split(',').map((c) => c.trim()).filter(Boolean);
+
+/** One row, one cell, text only: an optional eyebrow, one h1-h3, paragraphs. Pure. */
+function isHeadingRow(row) {
+  if (row.children.length !== 1) return false;
+  const parts = [...row.firstElementChild.children];
+  const headings = parts.filter((p) => /^H[1-3]$/.test(p.tagName));
+  return parts.length > 0 && parts.every((p) => TEXT.test(p.tagName)) && headings.length === 1
+    && !row.querySelector('a, picture, img, video, blockquote, mas-field') && !row.textContent.includes('|');
+}
+
+/** The block is a section heading ours builds: one heading row, or one per screen size. Pure. */
 export function isHeading(block) {
   if (!classes(block).every((c) => OURS.test(c))) return false;
   const rows = [...block.children];
-  if (rows.length !== 1 || rows[0].children.length !== 1) return false;
-  const parts = [...rows[0].firstElementChild.children];
-  const headings = parts.filter((p) => /^H[1-3]$/.test(p.tagName));
-  return parts.length > 0 && parts.every((p) => TEXT.test(p.tagName)) && headings.length === 1
-    && !rows[0].querySelector('a, picture, img, video, blockquote, mas-field') && !rows[0].textContent.includes('|');
+  const marks = rows.filter(viewportOf);
+  if (!marks.length) return rows.length === 1 && isHeadingRow(rows[0]);
+  // Per screen size: each size one heading row (an empty row copies the one above before blocks
+  // load, Milo's inheritViewportContent), and only classes ours knows in the brackets.
+  const content = rows.filter((r) => !viewportOf(r));
+  return viewportOf(rows[0]) !== null && content.length === marks.length && content.every(isHeadingRow)
+    && marks.every((r) => variantsOf(viewportOf(r)).every((c) => OURS.test(c)));
 }
+
+/** The block is written per screen size. Pure. */
+export const hasViewportRows = (block) => [...block.children].some(viewportOf);
 
 /** The paragraph is one button: p > em > a or p > strong > a, nothing else. Pure. */
 const isButton = (p) => p.children.length === 1 && /^(EM|STRONG)$/.test(p.firstElementChild.tagName)
@@ -89,18 +113,38 @@ function buildHero(block) {
   return block;
 }
 
+// Milo's reader, beside Milo's own rich-content: ours is served at its path (a drop-in), so Milo's
+// utils are three folders up. A story or a test sets its own (`milo.decorate`).
+export const milo = {
+  decorate: () => import(/* @vite-ignore */ `${import.meta.url.replace(/[^/?#]*([?#].*)?$/, '')}../../../utils/decorate.js`),
+};
+
+/** The heading in its one row: eyebrow, heading, paragraphs, marked with ours. */
+function buildHeading(target) {
+  const cell = target.firstElementChild.firstElementChild;
+  const { eyebrow, heading, body } = readHeading(cell);
+  cell.className = 'acom-rc';
+  eyebrow?.classList.add('acom-rc-eyebrow');
+  heading.classList.add('acom-rc-heading');
+  for (const p of body) p.classList.add('acom-rc-body');
+  target.replaceChildren(cell);
+  return target;
+}
+
+/** Per screen size: Milo's reader splits the rows per size, gives each size's rows to ours to
+ * build, and swaps them and their classes in as the screen changes. */
+async function buildPerSize(block) {
+  const { decorateViewportContent } = await milo.decorate();
+  decorateViewportContent(block, (container) => buildHeading(container));
+  return block;
+}
+
 export default function init(block) {
   // Another of our blocks already built this table (the social proof carousel builds its slides'):
   // leave it alone.
   if (block.dataset.acomBuilt) return block;
   if (isHero(block)) return buildHero(block);
   if (!isHeading(block)) return handBack(block);
-  const cell = block.firstElementChild.firstElementChild;
-  const { eyebrow, heading, body } = readHeading(cell);
-  cell.className = 'acom-rc';
-  eyebrow?.classList.add('acom-rc-eyebrow');
-  heading.classList.add('acom-rc-heading');
-  for (const p of body) p.classList.add('acom-rc-body');
-  block.replaceChildren(cell);
-  return block;
+  if (hasViewportRows(block)) return buildPerSize(block);
+  return buildHeading(block);
 }

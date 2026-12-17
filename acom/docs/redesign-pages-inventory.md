@@ -11,11 +11,12 @@ block with its classes, is in `generated/reports/pages.inventory.json`.
   2 offer pages, 2 plans pages and /pricing.html. Chip counts about 12. The two hubs and Creator
   plans were not found at any address tried; their addresses are needed.
 - **137 blocks** are on those 10 pages, of **23 kinds**, plus 130 merch cards.
-- **Today ours draws a small part of it outside the homepage.** Only rich-content swaps in
-  wherever Milo's is authored. The other eight blocks are built for the homepage's shapes and
-  are placed by name.
-- **rich-content is on all 10 pages (38 uses, 26 authored shapes).** Ours takes at most 12 of the 38 by
-  their classes. The rest go back to Milo's: `dark` sections, `narrow`, `indent`, jump links,
+- **Today ours draws a small part of it outside the homepage.** All nine of our blocks swap in
+  under Milo's own names (`scripts/serve-milo.mjs` SWAPS), but only rich-content hands a shape it
+  doesn't build back to Milo's. The other eight are built for the homepage's shapes: on another
+  page they would draw a different shape wrongly, or leave it undecorated (Products).
+- **rich-content is on all 10 pages (38 uses, 26 authored shapes).** On 2026-12-17 ours took at most 12 of the 38 by
+  their classes; the product pages' headings were added the same day (C2-22). The rest go back to Milo's: `dark` sections, `narrow`, `indent`, jump links,
   the grid widths, Firefly's prompt.
 - **The new work, by reach:** tabs (5 pages), then base-card, brand-concierge and floating-cta
   (4 each), then explore-card, side-by-side, split-hero, split-aside-grid, hover-list and quote
@@ -43,13 +44,13 @@ Block counts leave out section-metadata (85 uses) and the homepage's one visuall
 
 ## Every block, by how many pages use it
 
-"Ours" says what we have today. A drop-in replaces Milo's block wherever it is authored. A block
-built for the homepage is placed on our test pages under its own name (`acom-*`): to reach another
-page, its shapes there have to be built or handed back to Milo, as rich-content does.
+"Ours" says what we have today. Every block of ours replaces Milo's under Milo's name; only
+rich-content hands a shape it doesn't build back to Milo's. To reach another page safely, the
+other blocks need the same hand-back, or their shapes there built.
 
 | Block | Pages | Uses | Shapes | On | Ours |
 |---|---|---|---|---|---|
-| rich-content | 10 | 38 | 26 | all ten | Drop-in. Takes the section heading and the dark hero; any other shape goes to Milo's (at most 12 of 38 by class) |
+| rich-content | 10 | 38 | 26 | all ten | Takes the section heading (one row, or per screen size, light or dark, from 2026-12-17) and the dark hero; any other shape goes to Milo's |
 | tabs | 5 | 8 | 3 | Acrobat, Photoshop, Premiere, CC Pro plans, BizPro plans | New |
 | base-card | 4 | 13 | 3 | Home, Acrobat, CC Pro offer, Acrobat Studio | Homepage shapes only (What's New) |
 | brand-concierge | 4 | 4 | 2 | Home, Photoshop, CC Pro offer, Acrobat Studio | New (the AI assistant entry) |
@@ -79,11 +80,12 @@ that page's filter bar.
 
 ## What it means for the rest of the pages
 
-1. **rich-content first.** It is already a drop-in and is on every page, so each shape built
-   there reaches pages with no re-authoring. The biggest gaps: `dark` (12 uses) and `narrow` (7).
+1. **rich-content first.** It hands back what it doesn't build and is on every page, so each shape
+   built there reaches pages with no re-authoring. Started 2026-12-17: the product pages' section
+   headings (per screen size, `dark`, `narrow`) are ours.
 2. **tabs next.** Five pages, three shapes, and it holds the merch cards on the plans and product
    pages (`staggered-intro-merch-cards`).
-3. **Make the homepage blocks drop-ins, or hand back.** base-card and explore-card are on 3–4 more
+3. **Give the homepage blocks a hand-back.** base-card and explore-card are on 3–4 more
    pages in shapes ours doesn't draw. Built as rich-content is, an unbuilt shape goes back to
    Milo's and nothing breaks.
 4. **The product pages share a set:** split-hero, split-aside-grid, hover-list, side-by-side,

@@ -44,6 +44,26 @@
   text-wrap: pretty;
 }
 
+.rich-content.dark .acom-rc { color: var(--acom-rich-content-hero-content); }
+
+.rich-content.narrow:not(.body-lg) .acom-rc-body {
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+}
+.rich-content.dark .acom-rc-body { color: inherit; }
+
+@media (width >= 768px) {
+  .rich-content.narrow .acom-rc-heading { max-inline-size: 680px; }
+  .rich-content.narrow .acom-rc-body { max-inline-size: 415px; }
+}
+
+@media (width >= 1440px) {
+  .rich-content.narrow .acom-rc-heading { max-inline-size: 800px; }
+  .rich-content.narrow .acom-rc-body { max-inline-size: 515px; }
+}
+
 .section:has(> .acom-rc-hero) {
   box-sizing: border-box;
   block-size: var(--acom-rich-content-hero-height-phone);

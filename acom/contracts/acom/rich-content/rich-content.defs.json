@@ -14,7 +14,7 @@
   "drop-in": {
     "replaces": "rich-content",
     "authored-as": "Milo's tables, unchanged",
-    "ours": "Two shapes. The section heading: one row, one cell, optional eyebrow p, then an h1 or h2, then one or more p, nothing else. The dark hero (from 2026-12-08, Products): 'rich-content center dark hero', one row, one cell, an h1-h3, text p's, then one button p (em > a outline, strong > a solid).",
+    "ours": "Two shapes. The section heading: one row, one cell, optional eyebrow p, then an h1 or h2, then one or more p, nothing else; or the same written per screen size (Milo's mobile-/tablet-/desktop-viewport rows, read by Milo's own reader, from 2026-12-17, the product pages), in a dark section (dark) or at the product pages' measure (narrow). The dark hero (from 2026-12-08, Products): 'rich-content center dark hero', one row, one cell, an h1-h3, text p's, then one button p (em > a outline, strong > a solid).",
     "fallback": "any other shape (a quote, media, jump links, a mas field, a hero that isn't dark or has more than one button): our code loads Milo's own rich-content.js and .css for that block and hands it over."
   },
   "composition": [
@@ -260,6 +260,33 @@
         "recommend": "go",
         "status": "pending",
         "why": "Keep one line, as rendered: at 48px it fits in 774 of the 776 box, so the design's wrap is likely Figma's."
+      }
+    },
+    {
+      "id": "d-rc-viewport-reader",
+      "where": "milo",
+      "what": "The product pages write their section headings per screen size (mobile-viewport / tablet-viewport(center) rows, Milo's viewport protocol shared by 17 C2 blocks). Ours calls Milo's own decorateViewportContent (utils/decorate.js) and builds the heading inside each size's rows; it keeps a copy of Milo's row pattern only to decide whether it builds the block.",
+      "fix": "",
+      "decision": {
+        "ask": "Read the viewport rows with Milo's reader or our own?",
+        "decider": "Matt",
+        "recommend": "go",
+        "status": "decided",
+        "why": "Milo's reader: one shared rule set for every block, no copy to keep in step. Ours depends on Milo's utils/decorate.js, three folders above the block, where the drop-in sits.",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "d-rc-narrow-measure",
+      "where": "design",
+      "what": "narrow: ours takes Milo's measure (heading 680, 800 from 1440; paragraph 415, 515 from 1440). The Photoshop design (Product — A.com 7069:31820, lg) draws the heading 722-744 wide.",
+      "fix": "",
+      "decision": {
+        "ask": "Which measure for the product pages' headings: Milo's 680 or the design's ~740?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Measure first: the overlay against the design and Milo's rendered boxes (next stage) shows whether the design's box is a wrap width or a text box."
       }
     }
   ]

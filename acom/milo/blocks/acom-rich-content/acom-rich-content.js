@@ -29,20 +29,34 @@ function decorateButton(scope, options = {}) {
 return decorateButton;
 })();
 
-const OURS = /^(rich-content|acom-rich-content|center|container|wide|body-(lg|md)|parallax-line-height|spacing-[a-z0-9-]+)$/;
+const OURS = /^(rich-content|acom-rich-content|center|container|wide|narrow|dark|body-(lg|md)|parallax-line-height|spacing-[a-z0-9-]+)$/;
 const HERO = /^(dark|hero|button-lg)$/;
 const TEXT = /^(P|H1|H2|H3)$/;
 const classes = (block) => [...block.classList];
 
+const VIEWPORT_ROW = /^(mobile|tablet|desktop)(-viewport)?\s*(\(.*\))?$/s;
+const viewportOf = (row) => (row.children.length === 1 ? VIEWPORT_ROW.exec(row.textContent.trim().toLowerCase()) : null);
+const variantsOf = (match) => (match[3] ?? '').slice(1, -1).split(',').map((c) => c.trim()).filter(Boolean);
+
+function isHeadingRow(row) {
+  if (row.children.length !== 1) return false;
+  const parts = [...row.firstElementChild.children];
+  const headings = parts.filter((p) => /^H[1-3]$/.test(p.tagName));
+  return parts.length > 0 && parts.every((p) => TEXT.test(p.tagName)) && headings.length === 1
+    && !row.querySelector('a, picture, img, video, blockquote, mas-field') && !row.textContent.includes('|');
+}
+
 function isHeading(block) {
   if (!classes(block).every((c) => OURS.test(c))) return false;
   const rows = [...block.children];
-  if (rows.length !== 1 || rows[0].children.length !== 1) return false;
-  const parts = [...rows[0].firstElementChild.children];
-  const headings = parts.filter((p) => /^H[1-3]$/.test(p.tagName));
-  return parts.length > 0 && parts.every((p) => TEXT.test(p.tagName)) && headings.length === 1
-    && !rows[0].querySelector('a, picture, img, video, blockquote, mas-field') && !rows[0].textContent.includes('|');
+  const marks = rows.filter(viewportOf);
+  if (!marks.length) return rows.length === 1 && isHeadingRow(rows[0]);
+  const content = rows.filter((r) => !viewportOf(r));
+  return viewportOf(rows[0]) !== null && content.length === marks.length && content.every(isHeadingRow)
+    && marks.every((r) => variantsOf(viewportOf(r)).every((c) => OURS.test(c)));
 }
+
+const hasViewportRows = (block) => [...block.children].some(viewportOf);
 
 const isButton = (p) => p.children.length === 1 && /^(EM|STRONG)$/.test(p.firstElementChild.tagName)
   && p.firstElementChild.children.length === 1 && p.firstElementChild.firstElementChild.tagName === 'A'
@@ -94,18 +108,33 @@ function buildHero(block) {
   return block;
 }
 
-function init(block) {
-  if (block.dataset.acomBuilt) return block;
-  if (isHero(block)) return buildHero(block);
-  if (!isHeading(block)) return handBack(block);
-  const cell = block.firstElementChild.firstElementChild;
+const milo = {
+  decorate: () => import(/* @vite-ignore */ `${import.meta.url.replace(/[^/?#]*([?#].*)?$/, '')}../../../utils/decorate.js`),
+};
+
+function buildHeading(target) {
+  const cell = target.firstElementChild.firstElementChild;
   const { eyebrow, heading, body } = readHeading(cell);
   cell.className = 'acom-rc';
   eyebrow?.classList.add('acom-rc-eyebrow');
   heading.classList.add('acom-rc-heading');
   for (const p of body) p.classList.add('acom-rc-body');
-  block.replaceChildren(cell);
+  target.replaceChildren(cell);
+  return target;
+}
+
+async function buildPerSize(block) {
+  const { decorateViewportContent } = await milo.decorate();
+  decorateViewportContent(block, (container) => buildHeading(container));
   return block;
+}
+
+function init(block) {
+  if (block.dataset.acomBuilt) return block;
+  if (isHero(block)) return buildHero(block);
+  if (!isHeading(block)) return handBack(block);
+  if (hasViewportRows(block)) return buildPerSize(block);
+  return buildHeading(block);
 }
 
 const acomShared=()=>getComputedStyle(document.body).getPropertyValue('--acom-shared')||(window.acomShared??=new Promise(r=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('../../styles/acom-shared.css',import.meta.url),onload:r,onerror:r}))));
