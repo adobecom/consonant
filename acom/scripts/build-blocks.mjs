@@ -259,7 +259,7 @@ export function splitShared(parts, home = 'home') {
  * one (a custom property defined twice with different values is refused: that is a repeat).
  */
 export function sharedSheet(parts) {
-  const refused = [], rules = [], seen = new Set(), root = new Map();
+  const refused = [], rules = [], seen = new Set(), root = new Map(), groups = new Map();
   for (const css of parts) {
     // Within one block's part, a later :root value overrides an earlier one (our theme over Spectrum's
     // value), as the cascade would: only the winning value is kept.
@@ -267,6 +267,17 @@ export function sharedSheet(parts) {
     for (const r of topRules(css)) {
       if (/^:root\s*\{/.test(r)) {
         for (const m of r.slice(r.indexOf('{') + 1, -1).matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);?/g)) mine.set(m[1], m[2].trim());
+      } else if (/^@(supports|media)\b/.test(r)) {
+        // A conditional group stays where it is (order decides which rule wins), without the rules
+        // an earlier group on the same condition already holds. Two blocks' parts can hold the same
+        // @supports with different rules in it (the motion keyframes, and a recipe only one block
+        // uses); kept whole, the keyframes went in twice (C2-55).
+        const prelude = r.slice(0, r.indexOf('{')).trim().replace(/\s+/g, ' ');
+        const had = groups.get(prelude) ?? new Set();
+        groups.set(prelude, had);
+        const inner = topRules(r.slice(r.indexOf('{') + 1, -1)).filter((x) => !had.has(x));
+        inner.forEach((x) => had.add(x));
+        if (inner.length) rules.push({ prelude, inner });
       } else if (!seen.has(r)) { seen.add(r); rules.push(r); }
     }
     for (const [name, value] of mine) {
@@ -274,7 +285,7 @@ export function sharedSheet(parts) {
       root.set(name, value);
     }
   }
-  const css = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. The first block on the page carries it in its own CSS; any other block loads this file once if it isn't there. */\n:root {\n${[...root].map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n${rules.join('\n')}\n`;
+  const css = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. adobe.com's shared Spectrum 2 layer: primitives, semantics and the shared parts every acom block uses, once. The first block on the page carries it in its own CSS; any other block loads this file once if it isn't there. */\n:root {\n${[...root].map(([n, v]) => `  ${n}: ${v};`).join('\n')}\n}\n${rules.map((r) => (typeof r === 'string' ? r : `${r.prelude} {\n${r.inner.map((x) => `  ${x}`).join('\n\n')}\n}`)).join('\n')}\n`;
   return { css, refused };
 }
 

@@ -5,6 +5,8 @@ const CHEVRON = '<svg aria-hidden="true" viewBox="0 0 3 6" overflow="visible"><p
 const TEXT = 'h1,h2,h3,h4,h5,h6,p';
 const div = (className) => Object.assign(document.createElement('div'), { className });
 
+const STAGGER = [1.5, 3.25, 5.5, 7.75, 10, 12.25];
+
 function init(block) {
   const [head, ...rows] = block.querySelectorAll(':scope > div');
   if (!rows.length) return block;
@@ -13,10 +15,11 @@ function init(block) {
   if (src) headline.innerHTML = `<img class="acom-news-icon" src="${src}" alt="" width="24" height="24" loading="lazy">`;
   const eyebrow = [...head.querySelectorAll(TEXT)].find((e) => !e.querySelector('img') && e.textContent.trim());
   if (eyebrow) headline.append(Object.assign(eyebrow, { className: 'acom-news-eyebrow' }));
-  const row = div(`acom-news-items parallax-stagger-ltr ${['two', 'three', 'four', , 'six'][rows.length - 2] ?? 'three'}-up`);
+  const row = div('acom-news-items acom-stagger');
   row.style.setProperty('--acom-news-count', rows.length);
   for (const r of rows) {
     const item = div('acom-news-item');
+    item.style.setProperty('--acom-stagger-index', STAGGER[rows.indexOf(r)] ?? 0);
     const parts = [...r.querySelectorAll(TEXT)];
     const link = r.querySelector('a');
     const title = parts.find((p) => p.tagName[0] === 'H') ?? parts[0];

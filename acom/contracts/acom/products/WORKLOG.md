@@ -336,3 +336,10 @@ adobe.com homepage, phone and desktop (60 loads each, lab conditions).
 - **Motion recording** in 12.4 (16995:198251): ours beside Milo's, scrolled at the same pace,
   desktop and phone, with a "Play me" pill. New `scripts/record-motion-pair.mjs` (any block with a
   `<slug>.html` / `<slug>-milo.html` pair; needs ffmpeg).
+
+## 11. The stagger stays Milo's, for now (C2-55, 2026-12-17)
+
+News moved onto our `stagger` recipe; Products could not the same way. Each product card is its own
+block in Milo's `three-up … parallax stagger ltr` section, so the stagger belongs to the section, not
+to our block. Moving it means the block changing its section, or authored section metadata changing.
+Logged as C2-60.

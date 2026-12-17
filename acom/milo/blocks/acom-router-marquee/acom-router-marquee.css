@@ -316,6 +316,29 @@ main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::bef
     --acom-type-heading-5-line: var(--s2-line-height-font-size-200);
   }
 }
+@supports (animation-timeline: view()) {
+  .acom-stagger {
+    --acom-stagger-drift: 48px;
+    --acom-stagger-index: 0;
+    view-timeline: --acom-stagger-timeline block;
+    view-timeline-inset: 40% 10%;
+  }
+
+  .acom-stagger > * {
+    animation-name: acom-stagger;
+    animation-timing-function: var(--acom-motion-easing-expressive);
+    animation-fill-mode: both;
+    animation-timeline: --acom-stagger-timeline;
+    animation-range: entry 0% entry 100%;
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acom-stagger,
+  .acom-stagger > * {
+    animation: none !important;
+  }
+}
 .s2a-button [hidden],
 .s2a-button[hidden] {
   display: none !important;
@@ -1004,6 +1027,7 @@ main:has(.parallax-move-up-fast) .section.rounded-corners-bottom + .section::bef
 
 .acom-rm-card {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-shrink: 0;
   align-items: center;

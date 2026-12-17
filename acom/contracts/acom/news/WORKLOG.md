@@ -182,3 +182,18 @@ conditions). Not "faster". Board 11.5 updated.
 - **Board:** 11.3 (16983:197859) has the pictures per width (design, ours at 50% over the design,
   ours, Milo's, ours at 50% over Milo's); 11.4 (16983:197886) has the recording, ours beside
   Milo's, desktop and phone.
+
+## 11. The stagger on our motion tokens (C2-55, 2026-12-17)
+
+The row's rise on scroll moved from Milo's page styles (`parallax-stagger-ltr` with an n-up class) to
+our `stagger` recipe (`tokens/motion.json`, `.acom-stagger`). Each item sets `--acom-stagger-index` to
+Milo's column index (1.5, 3.25, 5.5, 7.75, 10, 12.25; styles.css:1343-1362), 48 px a step; no stagger
+on phones, as Milo. Proven unchanged: check-news-motion 239 of 239 steps hold; the overlay still has no
+unnamed difference.
+
+**Cost (lab):** the recipe sits in the shared sheet, 4,917 to 5,034 B gzip (+117); News JS +20 B, within
+budget. Milo's page styles did this for free; the owner kept it to have the motion on our tokens.
+
+**Found on the way:** the shared sheet's builder kept an `@supports` group whole when two blocks' parts
+held the same condition with different rules, so the motion keyframes went in twice. It now drops
+inner rules an earlier group on the same condition already holds, and keeps each group in place.

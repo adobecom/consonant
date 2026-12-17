@@ -1,7 +1,7 @@
 /*
  * News: adobe.com on Spectrum 2 (drop-in for Milo's news). Values from the final design (Home —
  * Final, Section - News), type in the --acom-type-* roles, sizes in --acom-news-*. The stagger on
- * scroll is Milo's page styles (parallax-stagger-ltr), unchanged. Layout is Will's call (C2-13):
+ * scroll is our stagger recipe (tokens/motion.json), set per column as Milo's parallax-stagger-ltr. Layout is Will's call (C2-13):
  * design values until he signs.
  */
 
@@ -121,6 +121,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s2-spacing-600);
   }
+
+  /* One column: no stagger, as Milo's (it staggers at 768 and up only). */
+  .acom-news .acom-news-items > * { animation-name: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,14 +25,15 @@ function live() {
   return block;
 }
 
-test('the live table: an icon, the eyebrow, three items in a three-up row', () => {
+test('the live table: an icon, the eyebrow, three items in a row that staggers', () => {
   const b = init(live());
   assert.equal(b.querySelector('.acom-news-icon').getAttribute('src'), '/federal/assets/svgs/b-app-experiencecloud.svg');
   assert.equal(b.querySelector('.acom-news-icon').getAttribute('alt'), '');
   assert.equal(b.querySelector('.acom-news-eyebrow').tagName, 'H2');
   assert.equal(b.querySelector('.acom-news-eyebrow').textContent, 'Adobe News');
   const row = b.querySelector('.acom-news-items');
-  assert.ok(row.classList.contains('three-up') && row.classList.contains('parallax-stagger-ltr'));
+  // Our stagger recipe (tokens/motion.json), not Milo's page styles (C2-55).
+  assert.ok(row.classList.contains('acom-stagger') && !row.classList.contains('parallax-stagger-ltr'));
   assert.equal(row.children.length, 3);
 });
 
@@ -45,13 +46,14 @@ test('each item keeps its heading, body and link, in that order, and the link it
   assert.ok(a.querySelector('.acom-news-link-text') && a.querySelector('svg[aria-hidden="true"]'));
 });
 
-test('the count class follows the number of items (two, four, six); others fall back to three', () => {
+test("each item's stagger index is its column's, as Milo's parallax-stagger-ltr (1.5, 3.25, 5.5, ...)", () => {
   const make = (n) => {
     const b = document.createElement('div');
     b.innerHTML = `<div><div><h2>News</h2></div></div>${'<div><div><h3>T</h3><p>B</p><p><a href="/x">Read</a></p></div></div>'.repeat(n)}`;
-    return init(b).querySelector('.acom-news-items').className.split(' ').at(-1);
+    return [...init(b).querySelectorAll('.acom-news-item')].map((it) => it.style.getPropertyValue('--acom-stagger-index'));
   };
-  assert.deepEqual([2, 3, 4, 5, 6].map(make), ['two-up', 'three-up', 'four-up', 'three-up', 'six-up']);
+  assert.deepEqual(make(2), ['1.5', '3.25']);
+  assert.deepEqual(make(6), ['1.5', '3.25', '5.5', '7.75', '10', '12.25']);
 });
 
 test('an item without a link or body still builds; a table with no items is left alone', () => {

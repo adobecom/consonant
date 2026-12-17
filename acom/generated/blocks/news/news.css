@@ -105,6 +105,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s2-spacing-600);
   }
+
+  .acom-news .acom-news-items > * { animation-name: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
