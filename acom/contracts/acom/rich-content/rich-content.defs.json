@@ -135,7 +135,7 @@
     "component": "acom/SectionHeading",
     "file": "BbK14RqKK7Cz1NoXl8AVnj",
     "node": "16895:14235",
-    "section": "acom — S2 wrappers (16612:198389)",
+    "section": "acom \u2014 S2 wrappers (16612:198389)",
     "version": "0.1.0",
     "variants": "Breakpoint=desktop|tablet|mobile, pinned to the S2A Responsive modes lg, md, sm",
     "properties": "Show Eyebrow (boolean); Eyebrow, Heading, Body (text)",
@@ -279,7 +279,7 @@
     {
       "id": "d-rc-narrow-measure",
       "where": "design",
-      "what": "narrow: ours takes Milo's measure (heading 680, 800 from 1440; paragraph 415, 515 from 1440). The Photoshop design (Product — A.com 7069:31820, lg) draws the heading 722-744 wide.",
+      "what": "narrow: ours takes Milo's measure (heading 680, 800 from 1440; paragraph 415, 515 from 1440). The Photoshop design (Product \u2014 A.com 7069:31820, lg) draws the heading 722-744 wide.",
       "fix": "",
       "decision": {
         "ask": "Which measure for the product pages' headings: Milo's 680 or the design's ~740?",
@@ -287,6 +287,32 @@
         "recommend": "go",
         "status": "pending",
         "why": "Measure first: the overlay against the design and Milo's rendered boxes (next stage) shows whether the design's box is a wrap width or a text box."
+      }
+    },
+    {
+      "id": "d-rc-dark-eyebrow",
+      "where": "design",
+      "what": "Dark sections, the product pages (Photoshop): the design draws the eyebrow white at 48% and the paragraph at 64% on phones, and both fully white on desktop. The 'Features and releases' eyebrow is drawn at 64% at every width. Ours and Milo: eyebrow at 48%, paragraph white, at every width.",
+      "fix": "",
+      "decision": {
+        "ask": "One shading for the eyebrow and paragraph in dark sections at every width? Which?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Keep Milo's (eyebrow 48%, paragraph white): it is live and matches the design's phones; the design changes between widths, likely by accident."
+      }
+    },
+    {
+      "id": "d-rc-light-tones",
+      "where": "design",
+      "what": "Light sections, the product pages (Photoshop): the design draws the eyebrow #505050 (desktop) or black at 64% (phones), and the paragraph #131313 (1440) or black (375, 1920). Ours: eyebrow black at 64%, paragraph gray-900 (#131313), as the homepage's headings; Milo draws the paragraph black.",
+      "fix": "",
+      "decision": {
+        "ask": "One eyebrow and one paragraph color for every section heading?",
+        "decider": "Will",
+        "recommend": "go",
+        "status": "pending",
+        "why": "Keep the homepage's (black at 64%, gray-900): one set of tones for every heading, and 1440 is the copy source of truth."
       }
     }
   ]

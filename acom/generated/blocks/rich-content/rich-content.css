@@ -53,6 +53,7 @@
   line-height: var(--acom-type-body-md-line);
 }
 .rich-content.dark .acom-rc-body { color: inherit; }
+.rich-content.dark .acom-rc-eyebrow { opacity: var(--acom-rich-content-eyebrow-opacity-dark); }
 
 @media (width >= 768px) {
   .rich-content.narrow .acom-rc-heading { max-inline-size: 680px; }

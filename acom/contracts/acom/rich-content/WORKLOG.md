@@ -156,3 +156,27 @@ Owner call: read the viewport rows with Milo's own reader (d-rc-viewport-reader,
 - **Open:** the eyebrow in dark sections (Milo dims it; the design draws white at lg, 48% at sm);
   overlays against the design at 4 widths; Premiere and Acrobat's headings (same shape, not run);
   a story (needs `milo.decorate` pointed at Milo's file).
+
+## 8. Overlay: the product pages' headings (2026-12-17, backlog C2-22)
+
+`scripts/overlay-pdp-headings.mjs` (in check:all; 2 check:prove cases): Photoshop's four headings
+on `harness/milo/pdp-headings.html` against the design (`pdp-headings.figma.evidence.json`, read
+from Product — A.com by REST) at 375, 1440 and 1920, and against Milo's own rich-content at all
+four widths (the design's 1024 is drawn scaled, so 1024 is held against Milo only). Positions from
+each heading's first line; tone is the text's color and opacity as one gray, within 8.
+
+**351 match, 16 known, 0 fail.** Every position, size and line height matches the design and Milo.
+
+- **Fixed:** the eyebrow in a dark section is white at 48% (new token
+  `--acom-rich-content-eyebrow-opacity-dark` = S2 opacity-700), as Milo and the design's phones.
+- **Known, all tone, all asks for Will:**
+  - d-rc-dark-eyebrow: the design shades dark-section text three ways (eyebrow 48% on phones,
+    white on desktop; "Features and releases" 64% everywhere; the paragraph 64% on phones only).
+    Ours keeps Milo's: eyebrow 48%, paragraph white.
+  - d-rc-light-tones: the design's light eyebrow is #505050 on desktop and black at 64% on phones;
+    its paragraph #131313 at 1440, black at 375 and 1920. Ours keeps the homepage's (black at 64%,
+    gray-900); Milo draws the paragraph black.
+  - d-rc-phone-gap (already open): the design's phone paragraph sits 4 under the heading, ours and
+    Milo's 8.
+- Homepage headings unchanged (overlay-rich-content 134 match, 22 known, 0 fail); a11y, trim,
+  derive, tests pass. Milo CSS for rich-content 1,051 B gzip (Milo's 4,628).

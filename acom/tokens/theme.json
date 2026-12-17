@@ -1016,6 +1016,13 @@
       "part": "rich-content"
     },
     {
+      "name": "rich-content-eyebrow-opacity-dark",
+      "ref": "opacity-700",
+      "reason": "Eyebrow in a dark section: white at 48%, as Milo and the product pages' design on phones (Photoshop 'Firefly creative AI', #ffffff7a). The design's desktop draws it white (d-rc-dark-eyebrow, ask).",
+      "tier": "component",
+      "part": "rich-content"
+    },
+    {
       "name": "rich-content-body-width",
       "value": "680px",
       "reason": "Milo's paragraph limit (rich-content.css), for now: owner 2026-12-07 (d-rc-body-width). The design draws 791 and 736 (C2-9).",
