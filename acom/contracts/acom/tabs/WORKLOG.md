@@ -159,3 +159,29 @@ picker (left, size, corners, label).
 - **Not measured:** the radio circle's look (ours S2's thick ring; Milo a filled dot; the design
   S2's 20px radio icon), hover and focus. Below the panels: the merch cards are not on the test
   page, because our merch card doesn't run inside a Milo page yet (backlog C2-63).
+
+## 6. Evidence: the product pages' dark set (2026-12-17)
+
+**The design** (Product — A.com, read only, REST; `pdp-tabs.figma.evidence.json`): Photoshop's
+"Choose a plan." set is **not a pill**. It is the same Text-Tab component as CC Pro plans, white on
+the black section, with the blue underline (#3b63fb, 2px) under the selected tab and the others at 64%.
+Premiere (16840:151307) and Firefly (19376:589774) draw the same "SM - Design Tab - Dark" frame.
+
+| Width | Type | Tabs (Individuals / Students & Teachers / Business) | Gap between | Under the heading |
+|---|---|---|---|---|
+| 1024, 1440, 1920 | heading-4: 36/32, -1 tracking, Display Black | 165 / 308 / 135 wide, row 656 | 24 | 32 |
+| 375 | heading-5: 18/20, -0.48 | 83 / 155 / 68, row 354 | 24 | 16 |
+
+- Phones add a dark "Segmentation Radio" under the tabs: "Choose:" and Annual, billed monthly /
+  Annual, prepaid / Monthly; #131313, radius 999, padding 12 16, gap 16, 14/18 bold, white and
+  white at 64%. Live Photoshop has no billing switch; it would need authored content.
+- Both phone pieces are wider than the 327 column: the tab row 354, the billing pill 491 (live's
+  dark pill also overflows: 415).
+
+**Live** (§1): a dark pill, S2 segmented control in shape: track 415×40 #131313 radius 50, white
+selected pill, 14/18 bold.
+
+**What this changes:** following the design, the dark set needs no new S2 atom. It is our text
+tabs (`s2.tabs`) with dark colors and heading-4 type from 1024 up; S2's segmented control drops out
+of the tree. acom has no heading-4 tokens yet (read them from the design's text style, as
+heading-5 was). Owner call before building: follow the design or keep live's pill.
