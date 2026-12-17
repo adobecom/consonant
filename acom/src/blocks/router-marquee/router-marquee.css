@@ -190,6 +190,9 @@
 
 .acom-rm-card {
   position: relative;
+  /* The design's 220 is the whole card, padding included (d-router-card-size); Milo counts its max
+     inside the padding and comes out 244. Seen at 1920, where the row has room (overlay, C2-56). */
+  box-sizing: border-box;
   display: flex;
   flex-shrink: 0;
   align-items: center;

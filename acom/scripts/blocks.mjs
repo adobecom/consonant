@@ -27,6 +27,18 @@ export const BLOCKS = {
     },
     milo: { bar: '.product-pricing-filter-bar', cards: 'merch-card' },
   },
+  'router-marquee': {
+    name: 'Router marquee (the homepage hero)',
+    fragment: `${FRAGMENTS}marquee/marquee.plain.html`,
+    // The hero's content (section) and the hero frame around it with the nav (panel), per width.
+    figma: {
+      375: { section: '8473:16515', panel: '8473:16496' },
+      1024: { section: '8473:18041', panel: '8473:18040' },
+      1440: { section: '8473:16973', panel: '8473:16972' },
+      1920: { section: '9944:4079', panel: '9944:4078' },
+    },
+    milo: { cards: '.router-marquee .card' },
+  },
   'category-router': {
     name: 'Category router',
     fragment: `${FRAGMENTS}everything-you-need/everything-you-need.plain.html`,

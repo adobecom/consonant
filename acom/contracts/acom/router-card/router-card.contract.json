@@ -139,6 +139,7 @@
       },
       "literals": {
         "position": "relative",
+        "box-sizing": "border-box",
         "overflow": "hidden",
         "box-shadow": "inset 0 0 0 var(--s2-border-width-100) var(--acom-router-card-edge)",
         "backdrop-filter": "blur(var(--acom-router-card-blur))",
@@ -272,11 +273,11 @@
   },
   "provenance": {
     "version": 1,
-    "canonicalRevision": "sha256:5b1d4689d4f32ce9c439061a82559c13c3e1ac3017c09abd43bcf98ed8e90719",
+    "canonicalRevision": "sha256:37ba5ccc00eeab0800f891aea6a00ac4e98121b3af08c7ce805e81131f0f4243",
     "source": {
       "kind": "code",
       "adapter": "acom-derive-molecule@1",
-      "revision": "sha256:1374bd2feb213884c35dded66e5b36fcc09afebce6315c1a06d79b35ec7feff6"
+      "revision": "sha256:0f146c1fe2dcc53edbdf609c646be9f728e3ab4a9fe0e9bb526824a6d9f51a30"
     }
   }
 }

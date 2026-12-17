@@ -2,7 +2,7 @@
 
 Generated from `router-marquee.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**13 waiting, 6 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**14 waiting, 6 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
 
 ## For Chip
 
@@ -66,6 +66,14 @@ Generated from `router-marquee.defs.json` by `scripts/decisions.mjs`. Change the
 - **Measured:** Side: redesign 64px at 1024 to 1920, Milo 8.333% (120px at 1440). Top: redesign 160px, Milo 144 desktop and 88 below.
 - **Answer:** ☐ go ☐ no-go
 - `d-padding`
+
+### Inside the hero copy (title to body, eyebrow to title, body width) and under the phone card row: the design's numbers or Milo's?
+
+- **What differs:** Spacing inside the hero's copy and under the card row. The design: eyebrow to title 16 at 768 and up (8 on phones), title to body 8, body 500 wide at 1280 and up and 450 at 1024, 40 under the card row on phones. Ours, as Milo: title to body 16 at 1280 and up, eyebrow to title 8 below 1280, body 484 at every width, 80 under the row at every width.
+- **Measured:** scripts/overlay-router-marquee.mjs, 2026-12-17 (C2-56)
+- **Recommendation:** go. The design is explicit at each width. The same call as d-padding, so decide them together.
+- **Answer:** ☐ go ☐ no-go
+- `d-hero-copy-spacing`
 
 ### Below 1280, where does the pause control sit: above the cards (redesign) or first in the controls column (Milo)?
 

@@ -39,7 +39,7 @@ const shiftPin = { edit: (text) => {
   p[w][k] += 6;
   return `${JSON.stringify(p, null, 2)}\n`;
 } };
-const PINNED = [['category-router', 'overlay-category-router.mjs'], ['news', 'overlay-news.mjs'], ['products', 'overlay-products.mjs'],
+const PINNED = [['router-marquee', 'overlay-router-marquee.mjs'], ['category-router', 'overlay-category-router.mjs'], ['news', 'overlay-news.mjs'], ['products', 'overlay-products.mjs'],
   ['pricing', 'overlay-pricing.mjs'], ['merch-card', 'overlay-merch-card.mjs'], ['rich-content', 'overlay-rich-content.mjs'],
   ['social-proof', 'overlay-social-proof.mjs'], ['whats-new', 'overlay-whats-new.mjs']];
 const MOTION = [['motion', 'check-motion.mjs', 'router-marquee'], ['category-router-motion', 'check-category-router-motion.mjs', 'category-router'],
@@ -55,6 +55,8 @@ const CASES = [
     plant: [['apps/storybook/stories/dotcom/ProveChecks.stories.js', { create: "export default { title: 'adobe.com/Atoms/Prove checks', parameters: { contract: 'acom.does-not-exist' } };\nexport const Planted = { render: () => document.createElement('div') };\n" }]] },
   { id: 'a11y', check: 'node scripts/check-a11y.mjs --slug=social-proof', why: 'Social Proof arrows with no name',
     plant: [['acom/milo/blocks/acom-social-proof/acom-social-proof.js', { replace: ["'Previous slide'", "''"] }]] },
+  { id: 'overlay-router-marquee', check: 'node scripts/overlay-router-marquee.mjs', why: 'buttons moved 6px',
+    plant: [[milo('router-marquee'), nudge('.acom-rm-ctas')]] },
   { id: 'overlay-category-router', check: 'node scripts/overlay-category-router.mjs', why: 'cards moved 6px',
     plant: [[milo('category-router'), nudge('.acom-cr-card')]] },
   { id: 'overlay-news', check: 'node scripts/overlay-news.mjs', why: 'eyebrows moved 6px',

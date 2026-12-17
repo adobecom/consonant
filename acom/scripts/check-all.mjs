@@ -34,6 +34,7 @@ const CHECKS = [
   ['Social Proof motion', 'node scripts/check-social-proof-motion.mjs', 'browser'],
   ['News motion', 'node scripts/check-news-motion.mjs', 'browser'],
   ['Products motion', 'node scripts/check-products-motion.mjs', 'browser'],
+  ['Router marquee against the design', 'node scripts/overlay-router-marquee.mjs', 'browser'],
   ['Category router against the design', 'node scripts/overlay-category-router.mjs', 'browser'],
   ['News against the design', 'node scripts/overlay-news.mjs', 'browser'],
   ['Products against the design', 'node scripts/overlay-products.mjs', 'browser'],

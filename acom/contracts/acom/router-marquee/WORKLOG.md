@@ -866,3 +866,26 @@ page CSS 2,572 to 2,579 B (already over 2,385, the open hero question; the block
 styles read, the shared sheet appended last, styles read again; any change refuses. With the old rule
 put back it refuses the homepage and router marquee stories; with the fix, 42 of 42 hold. It also
 found the category card's lockup gap (16 to 12): category-router WORKLOG 28.
+
+## 39. Against the design, by script (C2-56, 2026-12-17)
+
+**New:** `scripts/overlay-router-marquee.mjs` (in check:all). Design evidence read for the first time
+by script: `router-marquee` added to `scripts/blocks.mjs` (hero frames 8473:16515 / 18041 / 16973,
+9944:4079), `router-marquee.figma.evidence.json` written. Ours is the Milo test page (ours.html),
+motion off, the window as tall as the design's hero. Anchors: copy from the eyebrow, card row from the
+hero's bottom, pause control from the row; the padding is three rows of its own.
+
+**Fixed (ours):** at 1920 the router card was 244 wide, not 220: its max width was counted inside the
+padding, Milo's own fault that d-router-card-size says we'd left. At 1440 the row is too narrow for
+the max to bite, so nothing caught it. `box-sizing: border-box` on the card; CSS unchanged at 2,579 B.
+
+**Named (27, pinned):** side and top padding (d-padding); the 1024 tile (d-tile-tablet-layout); copy
+spacing, body width and the phone row's bottom space as Milo's, newly recorded as
+**d-hero-copy-spacing** (pending Will, recommend the design; decide with d-padding); title and body
+heights (the design draws an older Acrobat slide); the phone deck drawn scrolled to its active third
+card. Matches within 1px: 16 of 23 at 1920 and 1440, 13 of 23 at 1024, 19 of 22 at 375.
+
+**Proven:** check:prove plants buttons moved 6px and a pin moved 6px; both refused.
+
+**Seen, not fixed:** `npm run build` stops at its first step (`build-s2`: the Spectrum checkbox contract
+fails to read); the later steps run fine on their own. Logged as C2-59.

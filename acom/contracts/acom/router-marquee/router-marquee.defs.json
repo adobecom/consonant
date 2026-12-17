@@ -815,6 +815,19 @@
       }
     },
     {
+      "id": "d-hero-copy-spacing",
+      "where": "both",
+      "what": "Spacing inside the hero's copy and under the card row. The design: eyebrow to title 16 at 768 and up (8 on phones), title to body 8, body 500 wide at 1280 and up and 450 at 1024, 40 under the card row on phones. Ours, as Milo: title to body 16 at 1280 and up, eyebrow to title 8 below 1280, body 484 at every width, 80 under the row at every width.",
+      "decision": {
+        "ask": "Inside the hero copy (title to body, eyebrow to title, body width) and under the phone card row: the design's numbers or Milo's?",
+        "decider": "Will",
+        "recommend": "go",
+        "why": "The design is explicit at each width. The same call as d-padding, so decide them together.",
+        "measured": "scripts/overlay-router-marquee.mjs, 2026-12-17 (C2-56)",
+        "status": "pending"
+      }
+    },
+    {
       "id": "d-pause-placement",
       "where": "both",
       "what": "Redesign puts pause above the tiles at 1024 and 375; Milo puts it first in the controls column below 1280. Check whether those agree.",
