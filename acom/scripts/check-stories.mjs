@@ -17,23 +17,9 @@ const CONTRACTS = join(ROOT, 'acom/contracts/acom');
 const STORIES = join(ROOT, 'apps/storybook/stories/dotcom');
 const BUILT = new Set(['atom', 'molecule', 'block']);
 
-// Built before this check, seen only inside a block's story. Backlog C2-48.
+// Built before this check, seen only inside a block's story. Emptied by C2-48; it only shrinks.
 const WAITING = {
-  'acom.button': 'inside the merch card, router marquee, Social Proof and Products stories',
-  'acom.product-lockup': 'inside the merch card, category router and router marquee stories',
-  'acom.dot-pagination': 'inside the Social Proof story',
-  'acom.price-group': 'inside the merch card story',
-  'acom.feature-section': "inside the merch card story (What's included, open)",
-  'acom.carousel': 'inside the Social Proof story',
-  'acom.testimonial-slide': 'inside the Social Proof story',
-  'acom.category-card': 'inside the category router story',
-  'acom.category-card-row': 'inside the category router story',
-  'acom.router-card': 'inside the router marquee story',
-  'acom.router-card-row': 'inside the router marquee story',
-  'acom.whats-new-card': "inside the What's New story",
-  'acom.news-item': 'inside the News story',
-  'acom.product-card': 'inside the Products story',
-  'acom.rich-content': "inside the What's New, Products, Social Proof and category router stories (the heading)",
+  // Emptied by C2-48 (2026-12-17): every built piece has a story of its own (piece.js).
 };
 
 const contracts = new Map();
