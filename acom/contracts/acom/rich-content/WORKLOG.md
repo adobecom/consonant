@@ -180,3 +180,24 @@ each heading's first line; tone is the text's color and opacity as one gray, wit
     Milo's 8.
 - Homepage headings unchanged (overlay-rich-content 134 match, 22 known, 0 fail); a11y, trim,
   derive, tests pass. Milo CSS for rich-content 1,051 B gzip (Milo's 4,628).
+
+## 9. Figma: the product pages' headings (2026-12-18, backlog C2-22)
+
+In "s2a x s2 x forge x milo", page ↳ Homepage rebuild, section "Plans" (17086:199632), chapter
+**15. Product pages: Section headings**, a column right of chapter 14 (x 21000). Headers and note
+cards cloned from chapter 14's.
+
+- **acom/SectionHeading 0.2.0** (16895:14235, minor): Show Body (off for "Choose a plan."),
+  Measure=narrow (Milo's measure: heading 680, paragraph 415, body-md), Align=start on phones (left
+  below 768), and Breakpoint=wide (1440 and up, the xl mode: 800 and 515). Dark stays the frame's
+  Dark mode. Existing variants unchanged (Align=center, Measure=default).
+- **15.2** (section 17377:198830): Photoshop's four headings at 1920, 1440, 1024 and 375, each on
+  its section's ground (white; black on background/knockout; #131313 on background/default in Dark).
+- **15.3** (17377:198958): per heading and width, the design · ours at 50% · ours · live Milo,
+  lined up on the first line (`scripts/shoot-pdp-headings-overlay.mjs`; design crops from the REST
+  export, each heading's place read from the frames by REST, `test-assets/figma/pdp-headings/`).
+  The pictures show two things the overlay doesn't check: the design's paragraphs at 1440 are wider
+  than Milo's 415 (d-rc-narrow-measure), and at 1920 "Explore what's new in Photoshop." runs about
+  8 px wider in the design (letter spacing; to look at).
+- **15.4** note: no motion of its own. **15.5** note: lab within budget; field measured on the
+  homepage only. **15.6**: the four calls for Will.

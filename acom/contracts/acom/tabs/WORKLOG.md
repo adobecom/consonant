@@ -283,3 +283,5 @@ In "s2a x s2 x forge x milo" (BbK14RqKK7Cz1NoXl8AVnj), page ↳ Homepage rebuild
     faults (overlay-tabs-panel-covered, overlay-rc-dark-fill): proven. 253 match, 57 known, 0 fail.
 - Budgets: tabs CSS 1,316 / 3,083, rich-content CSS 889 / 4,628 B gzip. npm test 112, motion 136,
   a11y 12/12.
+- **2026-12-18:** 14.2's Photoshop frames now carry "Choose a plan." above the tabs
+  (acom/SectionHeading 0.2.0, Show Body off; wide at 1440+, desktop at 1024, mobile on phones).
