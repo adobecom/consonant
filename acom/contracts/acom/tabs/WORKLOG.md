@@ -213,3 +213,73 @@ heading at 1440 and 1920 match. Known: Figma's whole-pixel text boxes (widths 1-
 while ours centers it on screen; the space under the heading at 1024 (24, design 32) and on phones
 (24, design 16), which is the heading section's spacing, the same on Milo (d-tabs-dark-phone, Will).
 Left out: the design's phone billing pill (live has no such content).
+
+## 8. Motion (2026-12-17)
+
+**Milo** (`tabs.js` triggerTabEnterAnimation, `tabs.css:492-521`): on sets with
+`staggered-intro-merch-cards`, when a panel opens (and the first panel a frame after load), each
+shown `merch-card` rises 16px and fades in over 0.5s, CSS `ease`, each sibling 0.1s after the one
+before (up to the eighth). Reduced motion: none. The pill's sliding highlight is the only other
+motion; our sets draw no pill.
+
+**Ours:** the same keyframes on the same elements. Tokens: `tabs-card-rise` (spacing-300, 16),
+`motion-duration-move` (500ms), a new `motion-easing-card-entrance` (ease; `tokens/motion.json`),
+`tabs-card-stagger` (100ms). The panel is marked `acom-tabs-entering` while its cards outside hidden
+panels move, and unmarked on the last `animationend` (no timers). The first panel is marked a frame
+after load, as Milo: marked earlier, the page is still hidden; counted by what's on screen, a phone
+found no cards.
+
+**Check** `scripts/check-tabs-motion.mjs` (`npm run check:tabs-motion`, in check:all; check:prove
+`motion-tabs` and `motion-tabs-reduced`): CC Pro plans and Photoshop, 1440 and 375. A tab switch
+with every card's animation frozen at nine moments (0-900ms): each card within 0.5px and 0.02
+opacity of Milo's. The first panel moves at load in both; only transform and opacity animate; the
+mark goes when the cards are done; under reduced motion nothing animates and the cards rest.
+**136 checks hold** (three runs).
+
+- The test pages' panels now hold three stand-in `merch-card` elements each (both arms), the element
+  Milo's rule moves; the real cards come with C2-63. Stories show them too.
+- **Skipped: keyframes in Figma** (block-motion step 4): tabs has no Figma rebuild yet; the
+  keyframes go in with it (next: the Figma side for tabs and the product-page headings).
+
+## 9. Figma: the board chapter and the rebuild (2026-12-17)
+
+In "s2a x s2 x forge x milo" (BbK14RqKK7Cz1NoXl8AVnj), page ↳ Homepage rebuild, section "Plans"
+(17086:199632), chapter **14. Plans and product pages: Tabs**, in a column right of chapter 13
+(x 12400). Headers and note cards cloned from chapter 13's.
+
+- 14 header 17351:198284 (Storybook link); 14.1 note 17351:198291; 14.2 header 17351:198321 and
+  section 17351:198490; 14.3 note 17351:198327; 14.4 note 17351:198357; 14.5 note 17351:198390;
+  14.6 note 17351:198417.
+- **Components** in "acom — S2 wrappers" (16612:198389), each stamped s2a:meta 0.1.0 (contract
+  acom.tabs): `acom/Tabs` 17351:198467 (Size=md heading-5, Size=lg heading-4; three of S2's `_tab`,
+  24 apart), `acom/RadioPill` 17351:198468 (S2's `Radio` ×3 in the subtle pill, 12/16 padding, 16
+  between), `acom/PickerField` 17351:198483 (label, choice, S2's chevron; 327×40). Variables bound;
+  the pill's 999 and the field's 8 radius are the design's literals (no radius variable in the file).
+- **14.2 frames:** CC Pro plans and Photoshop's set at 1920, 1440, 1024, 375, each frame in its
+  responsive mode (xl, lg, md, sm); the Photoshop frames in Dark on background/knockout (#000).
+- **Still to do in Figma:** 14.3's pictures (design · ours at 50% · ours, per width), 14.4's
+  keyframes, and "Choose a plan." above the dark set (acom/SectionHeading has no way to hide its
+  body; that comes with the product-page headings).
+
+## 10. Board pictures and recordings, and a bug they found (2026-12-18)
+
+- **14.3 overlays:** `scripts/shoot-tabs-overlay.mjs` crops the design (REST export, read only),
+  ours and Milo to the same window per width, lined up on the tab row; section 17351:198327 holds,
+  per set and width, the design · ours at 50% over it · ours · live Milo.
+- **14.4 recordings:** `record-motion-pair.mjs` gained `--clicks` (park on the block, click each
+  tab 1.5 s apart). Four videos, ours beside Milo's, desktop and phone, in section 17351:198357.
+  Videos reach Figma by the bridge plugin fetching them from a local server on an allowed port
+  (9300, with a CORS header) and `figma.createVideoAsync`.
+- **Found by the recordings, missed by every check:**
+  1. *A panel's section background covered its own cards.* Milo's tabs lift a panel section's
+     content above its background layer (`.section > .content { position: relative; z-index: 1 }`,
+     tabs.css 182-193); ours never carried that rule. Only sections with a background show it (the
+     product pages' black panels). Fixed in tabs.css.
+  2. *The heading sat on a #131313 band.* Milo's page styles fill every `.dark` block; Milo's own
+     rich-content clears it (`&.dark { background-color: unset }`), ours didn't. Fixed in
+     rich-content.css.
+  - The overlay now checks both (the open panel's first card is what paints at its center; the
+    ground behind the heading), waits for the heading block to load, and prove-checks plants both
+    faults (overlay-tabs-panel-covered, overlay-rc-dark-fill): proven. 253 match, 57 known, 0 fail.
+- Budgets: tabs CSS 1,316 / 3,083, rich-content CSS 889 / 4,628 B gzip. npm test 112, motion 136,
+  a11y 12/12.

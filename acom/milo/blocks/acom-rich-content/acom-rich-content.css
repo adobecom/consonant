@@ -63,6 +63,10 @@
   color: var(--acom-rich-content-hero-content);
 }
 
+.rich-content.dark {
+  background-color: transparent;
+}
+
 .rich-content.narrow:not(.body-lg) .acom-rc-body {
   font-family: var(--acom-type-body-md-family);
   font-size: var(--acom-type-body-md-size);

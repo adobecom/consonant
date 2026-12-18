@@ -62,6 +62,11 @@
       "value": "ease",
       "reason": "A card's picture zoom on hover uses the CSS keyword ease, which is (0.25, 0.1, 0.25, 1) (Milo base-card.css: transition: transform 0.75s ease). No Spectrum curve matches. Kept as Milo has it; the design draws no hover (d-wn-hover).",
       "origin": "acom"
+    },
+    {
+      "name": "motion-easing-card-entrance",
+      "value": "ease",
+      "reason": "Merch cards rising into a tab panel as it opens use the CSS keyword ease, which is (0.25, 0.1, 0.25, 1) (Milo tabs.css:505, tab-content-in). The same curve as motion-easing-media-hover, kept apart because it is an entrance, not a hover. Spectrum's curves are not it."
     }
   ],
   "recipes": [

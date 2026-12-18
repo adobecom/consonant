@@ -1476,6 +1476,20 @@
       "reason": "Text tabs on a dark section: white words, the others at the same 64% (pdp-tabs.figma.evidence.json, the design's Text-Tab on black). S2's static white: gray-25 turns near-black wherever the color scheme is dark.",
       "tier": "component",
       "part": "tabs"
+    },
+    {
+      "name": "tabs-card-rise",
+      "ref": "spacing-300",
+      "reason": "How far each merch card rises as its panel opens: 16px (context/milo/libs/c2/blocks/tabs/tabs.css:492-513, tab-content-in). Spectrum's spacing-300 is the same 16.",
+      "tier": "component",
+      "part": "tabs"
+    },
+    {
+      "name": "tabs-card-stagger",
+      "value": "100ms",
+      "reason": "The delay from one card to the next, up to the eighth: 0.1s (context/milo/libs/c2/blocks/tabs/tabs.css:492-513, tab-content-in). Spectrum's durations have no 100ms (the nearest is animation-duration-100, 130ms).",
+      "tier": "component",
+      "part": "tabs"
     }
   ],
   "notApplied": [

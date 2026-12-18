@@ -244,6 +244,8 @@
   --acom-tabs-radio-background: var(--s2-background-layer-1-color);
   --acom-tabs-text-color: var(--s2-gray-1000);
   --acom-tabs-dark-text-color: var(--s2-static-white-text-color);
+  --acom-tabs-card-rise: var(--s2-spacing-300);
+  --acom-tabs-card-stagger: 100ms;
   --s2-neutral-background-color-default: var(--s2-gray-1000);
   --s2-neutral-background-color-down: var(--s2-gray-1000);
   --s2-neutral-background-color-hover: var(--s2-transparent-neutral-800);
@@ -295,6 +297,7 @@
   --acom-motion-easing-expressive: cubic-bezier(0.42, 0, 0, 1);
   --acom-motion-easing-hero-exit: ease-out;
   --acom-motion-easing-media-hover: ease;
+  --acom-motion-easing-card-entrance: ease;
   --acom-motion-primitive-duration-instant: 0ms;
   --acom-motion-duration-instant: var(--acom-motion-primitive-duration-instant);
   --acom-motion-primitive-duration-fade: 160ms;

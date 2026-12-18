@@ -136,8 +136,24 @@ export default function init(block) {
     block.querySelectorAll('img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'));
   }, { once: true, capture: true });
 
+  const enter = (panel) => {
+    if (!block.classList.contains('staggered-intro-merch-cards') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = [...panel.querySelectorAll('.section merch-card')].filter((c) => !c.closest('[hidden]'));
+    if (!cards.length) return;
+    panel.classList.add('acom-tabs-entering');
+    let left = cards.length;
+    const done = (e) => {
+      if (!cards.includes(e.target)) return;
+      left -= 1;
+      if (left) return;
+      panel.classList.remove('acom-tabs-entering');
+      panel.removeEventListener('animationend', done);
+    };
+    panel.addEventListener('animationend', done);
+  };
+
   let current = -1;
-  const select = (at, { announce = true } = {}) => {
+  const select = (at, { announce = true, motion = true } = {}) => {
     if (at < 0 || at >= names.length || at === current) return;
     current = at;
     controls.forEach((c, i) => {
@@ -146,6 +162,7 @@ export default function init(block) {
     });
     if (picker) picker.selectedIndex = at;
     panels.forEach((p, i) => { p.hidden = i !== at; });
+    if (motion) enter(panels[at]);
     if (config.remember === 'on') sessionStorage.setItem(storageName(id), names[at]);
     if (announce) window.dispatchEvent(new Event('milo:tab:changed'));
   };
@@ -179,7 +196,8 @@ export default function init(block) {
   const active = config['active-tab'] ? names.indexOf(config.id ? config['active-tab'] : keyName(config['active-tab'])) : -1;
   const remembers = remembered ? names.indexOf(remembered) : -1;
   const start = [byDeeplink, byTabParam, remembers, active].find((i) => i >= 0) ?? 0;
-  select(start, { announce: false });
+  select(start, { announce: false, motion: false });
+  requestAnimationFrame(() => enter(panels[current]));
   if (byDeeplink >= 0 && config.remember === 'on') {
     const url = new URL(window.location.href);
     url.searchParams.delete(config.id);

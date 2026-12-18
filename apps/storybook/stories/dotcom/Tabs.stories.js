@@ -5,7 +5,7 @@
 // CC Pro plans' content is the test page's (acom/harness/milo/tabs.html, from the live
 // /creativecloud/pro/plans.plain.html, 2026-12-17): the Photo / Design / Video set, each panel
 // holding its "Plans for:" set and three panels. The merch cards (fetched live from Merch at Scale)
-// are a paragraph naming the panel. The story does what Milo's loader does before our code runs:
+// are a paragraph naming the panel and three stand-in cards, which rise in as a panel opens. The story does what Milo's loader does before our code runs:
 // each top-level div becomes a section with its style classes; the metadata stays for tabs to read.
 import '../../../../acom/milo/tokens.css';
 import '../../../../acom/generated/blocks/tabs/tabs.tokens.css';
@@ -21,6 +21,7 @@ milo.tracking = () => Promise.resolve(null);
 const STYLE = `
   .acom-story-milo .section-metadata, .acom-story-milo .hide-block { display: none; }
   .acom-story-milo .acom-test-panel { min-block-size: 120px; padding: 24px; text-align: center; }
+  .acom-story-milo merch-card.acom-test-card { display: inline-block; inline-size: 160px; block-size: 120px; margin: 8px; padding: 16px; border-radius: 16px; background: #e8e8e8; color: #000; } /* hardcoded: the test pages' stand-in cards */
   .acom-story-milo .section { padding-block: 16px; }
   .acom-story-milo .section.on-black { background: #000; color: #fff; text-align: center; }
   .acom-story-milo .section.on-black .rich-content { background: none; } /* the heading's block is not built here; Milo's .dark would paint it #131313 */ /* hardcoded: the section-metadata background, as Milo's loader paints it */

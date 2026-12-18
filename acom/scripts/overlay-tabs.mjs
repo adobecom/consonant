@@ -166,6 +166,7 @@ async function measureDark(page, width) {
   const p = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
   await p.goto(`http://localhost:${PORT}/${page}`);
   await p.locator('.tabs[data-block-status="loaded"]').waitFor({ state: 'attached' });
+  await p.locator('.rich-content[data-block-status="loaded"]').waitFor({ state: 'attached' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
@@ -184,8 +185,20 @@ async function measureDark(page, width) {
     const gy = (tabs[0]?.top ?? list.top) + 10;
     const under = document.elementsFromPoint(gx, gy).find((e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)');
     const ground = under ? getComputedStyle(under).backgroundColor : 'none';
-    return { below: (tabs[0]?.top ?? list.top) - h.bottom, ground, tabs };
+    // Behind the heading too: Milo's page styles fill every .dark block with #131313.
+    // The heading's own blocks first (a fill there covers the section), then the section's layer.
+    const painted = (e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)';
+    let hUnder = null;
+    for (let e = document.querySelector('#choose-a-plan'); e && !e.classList.contains('section'); e = e.parentElement) if (painted(e)) { hUnder = e; break; }
+    hUnder ??= document.elementsFromPoint(h.left - 8, h.top + h.height / 2).find(painted);
+    const headingGround = hUnder ? getComputedStyle(hUnder).backgroundColor : 'none';
+    return { below: (tabs[0]?.top ?? list.top) - h.bottom, ground, headingGround, tabs };
   });
+  // The open panel's first card is what paints at its center (a section's background layer once
+  // covered the cards in ours).
+  const card = p.locator('[role=tabpanel]:not([hidden]) merch-card').first();
+  await card.scrollIntoViewIfNeeded();
+  r.cardShows = await card.evaluate((c) => { const b = c.getBoundingClientRect(); const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return !!top && c.contains(top); });
   for (const t of r.tabs) t.tone = tone(t.rgb, t.alpha);
   if (page === 'tabs-dark.html') await p.screenshot({ path: `${PKG}test-assets/screenshots/tabs-pdp-${width}.png`, clip: { x: 0, y: 0, width, height: 600 } });
   await p.close();
@@ -198,7 +211,7 @@ for (const width of WIDTHS) {
   const rows = [];
   const row = (key, against, dv, ov, tol) => {
     if (dv == null || ov == null) { rows.push({ key: `${key} (vs ${against})`, [against]: dv ?? 'missing', ours: ov ?? 'missing', verdict: 'FAIL' }); return; }
-    const same = typeof dv === 'string' ? dv === ov : Math.abs(dv - ov) <= tol;
+    const same = typeof dv !== 'number' ? dv === ov : Math.abs(dv - ov) <= tol;
     const why = same ? null : pin.keep(`dark ${width}`, `${key} vs ${against}`, typeof dv === 'number' ? ov - dv : String(ov), known(`dark ${key} vs ${against}`, width));
     rows.push({ key: `${key} (vs ${against})`, [against]: typeof dv === 'number' ? +dv.toFixed(1) : dv, ours: typeof ov === 'number' ? +ov.toFixed(1) : ov, verdict: same ? 'ok' : why ? 'KNOWN' : 'FAIL', why });
   };
@@ -213,6 +226,8 @@ for (const width of WIDTHS) {
     if (i) { const p = dw.tabs[i - 1]; row(`gap before ${name}`, 'design', (t.cx - t.w / 2) - (p.cx + p.w / 2), o && ours.tabs[i - 1] ? o.left - ours.tabs[i - 1].right : null, 1); }
   });
   row('ground behind the tabs', 'design', `rgb(${dw.frame.background.rgb.join(', ')})`, ours.ground, 0);
+  row('ground behind the heading', 'design', `rgb(${dw.frame.background.rgb.join(', ')})`, ours.headingGround, 0);
+  row('the open panel\'s first card shows', 'Milo', milo.cardShows, ours.cardShows, 0);
   row('tabs below the heading', 'design', dw.group.gapBelowHeading, ours.below, 1);
   row('tabs below the heading', 'Milo', milo.below, ours.below, 1);
   for (const r of rows) r.verdict === 'ok' ? passes++ : r.verdict === 'KNOWN' ? knowns++ : fails++;

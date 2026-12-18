@@ -55,6 +55,9 @@
    (Milo's .dark does not reach Spectrum's color switch yet, C2-19). 'narrow': Milo's measure, until
    the overlay against the design (lg draws the heading 722-744 wide) settles it. */
 .rich-content.dark .acom-rc { color: var(--acom-rich-content-hero-content); }
+/* Milo's page styles fill every .dark element with the background color (#131313 in dark);
+   Milo's own rich-content clears it, so the section's ground shows through. */
+.rich-content.dark { background-color: transparent; }
 
 /* Without body-lg, Milo's paragraph is body-md, and so is the product pages' design (16/20). */
 .rich-content.narrow:not(.body-lg) .acom-rc-body {

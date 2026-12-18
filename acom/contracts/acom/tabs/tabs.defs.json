@@ -234,9 +234,14 @@
     }
   ],
   "motion": {
-    "source": "Milo's tabs: a selected panel enters with an animation (triggerTabEnterAnimation, skipped with reduced motion); the pill's indicator slides (moveIndicator). Plans pages add 'staggered-intro-merch-cards' (the cards come in one after another). Timings not read yet.",
-    "ours": "To read at build (block-motion): S2 says the indicator slides and the view changes at once.",
-    "reduced-motion": "Nothing moves (Milo's floor)."
+    "source": "Milo's tabs (context/milo/libs/c2/blocks/tabs/tabs.js triggerTabEnterAnimation, tabs.css:492-521), read 2026-12-17; the panels on live hold Merch at Scale's merch-card elements.",
+    "milo": {
+      "cards": "On sets with staggered-intro-merch-cards: when a panel opens, and for the first panel a frame after load, each shown merch-card rises 16px and fades in (tab-content-in: opacity 0 to 1, translateY 16px to 0) over 0.5s, CSS ease, the nth sibling 0.1s x (n - 1) later, up to the eighth. The mark (tab-entering) goes when the cards' animations end.",
+      "indicator": "Only the dark pill's white highlight slides (transform 0.25s, width 0.35s); our sets draw no pill (d-tabs-dark)."
+    },
+    "ours": "The same rise on the same elements: @keyframes acom-tabs-card-in, var(--acom-tabs-card-rise) (spacing-300, 16), motion-duration-move (500ms), motion-easing-card-entrance (ease), var(--acom-tabs-card-stagger) (100ms) per sibling; the panel is marked acom-tabs-entering while its cards outside hidden panels move, unmarked on the last animationend. Only transform and opacity animate. Frozen at nine moments after a switch, every card is within 0.5px and 0.02 opacity of Milo's (scripts/check-tabs-motion.mjs, stand-in cards on the test pages until our merch card runs in Milo pages, C2-63).",
+    "reduced-motion": "Nothing moves: no panel is marked, and the cards' animation is none under reduce; the cards rest where the motion ends.",
+    "hover": "None beyond the words of an unselected tab going to full opacity (no transition, as Milo's text tabs)."
   },
   "performance": {
     "budget": {
