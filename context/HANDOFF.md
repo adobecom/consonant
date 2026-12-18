@@ -9,6 +9,11 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 18, later (Claude Code, Opus 5.5), pushed `9438cf80`, branch `acom/router-marquee`, PR #232.**
+  C2-63 done: our merch card answers Milo's M@S autoblocks; test page `acom/harness/milo/plans-cards.html` (9 panels,
+  24 cards); `overlay-plans-cards.mjs` 38 match, 0 fail (in check:all); tabs' card motion now takes our cards.
+  Detail in acom/STATUS.md and contracts/acom/merch-card/WORKLOG.md §16. Open: router-marquee CSS over budget
+  (2,579 / 2,385 B gzip, from before); speed with real cards in tabs; other plans pages. Next: owner's call.
 - **December 18 (Claude Code, Opus 5.5), pushed (`6d6b590d`), branch `acom/router-marquee`, PR #232.**
   Product-page headings' Figma side: chapter 15, acom/SectionHeading 0.2.0, overlay pictures; "Choose a plan." added to 14.2.
   Tabs work before it pushed as `96bacfd1`. Next: C2-63 (our merch card inside Milo pages).
