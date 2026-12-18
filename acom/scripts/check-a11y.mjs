@@ -392,6 +392,15 @@ const BLOCKS = {
       }
       const severe = await axe(page, '.acom-tabs');
       expect('a11y-tabs-axe', where, severe.length === 0, severe.join('; '));
+      {
+        // C2-63: the same tabs with our merch cards in the panels (the plans page's Studio links).
+        const pc = await open('plans-cards.html', viewport);
+        // Measured once the cards have risen in: mid-fade, their text is partly transparent.
+        await pc.page.waitForFunction(() => document.querySelectorAll('.acom-merch-card-item').length >= 20 && !document.querySelector('.acom-tabs-entering'), null, { timeout: 30000 });
+        const sev = await axe(pc.page, '.acom-tabs, .acom-merch-card');
+        expect('a11y-tabs-axe', `${where}, with our cards`, sev.length === 0, sev.join('; '));
+        await pc.ctx.close();
+      }
       expect('mk-tabs-fallback', where, !requests.some((u) => /acom-fallback/.test(u)), "a page of quiet and radio sets asked for Milo's tabs");
       if (where === 'desktop') {
         // Keys: Tab reaches the selected tab, arrows move focus, Enter selects; a radio set moves with arrows.

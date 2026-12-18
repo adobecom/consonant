@@ -362,3 +362,38 @@ within 1 px or KNOWN; 105 tests; Storybook 42 of 42. Milo JS 3,759 to 3,911 B gz
 ## 15. Contracts derived for its parts (2026-12-16)
 
 Asked by: owner (audit: is every built piece measured for drift?). The price group and feature section were marked "planned", so derive-contracts skipped them. Their defs now name the selectors the CSS uses, with props bound to code and semantics; both derive and validate against the golden schema. Proof: a planted change to the pill fill made `derive-contracts --check` refuse (exit 1); restored. Backlog C2-50.
+
+## 16. Inside a Milo page: the drop-in for Milo's M@S autoblocks (2026-12-18)
+
+Asked by: owner ("make it so", C2-63). Before this the card ran only on its own test page.
+
+- **What an author writes doesn't change.** The plans page's panels hold an M@S Studio link
+  (`mas.adobe.com/studio.html#content-type=merch-card-collection&…&query=<id>`); Milo turns it into
+  `merch-card-collection-autoblock` (one card: `merch-card-autoblock`). Ours now answers both: the
+  loader hands it the link, ours puts its block where the link's paragraph was, reads the id from
+  the hash (`fragment=` or `query=`) and fetches `/mas/io/fragment` as Milo does (`fragmentUrl`;
+  Milo's public client id and the page's locale). A single card's fragment is a collection of one.
+  Prices: ours starts commerce as Milo's autoblock does (`merch.js initService`), then `afterCommerce`.
+- **Test page** `harness/milo/plans-cards.html`: `tabs.html` with each panel's live Studio link in
+  place of the gray stand-ins (tabs.html keeps those for the motion check). serve-milo answers both
+  autoblocks with ours (`SWAPS`), `/mas/io/fragment` from the seven fragments saved today
+  (`fixtures/cpro-plans/`, 240 KB), and Milo's `merch.js` with `harness/merch-card/commerce-stand-in.js`,
+  which writes the prices commerce.js wrote live (`harness/merch-card/offers.json`, read by the new
+  `scripts/read-milo-plan-prices.mjs`, keyed by offer, template and promotion code: one offer is a
+  promo price in one card and the regular price in another).
+- **Result:** 9 panels, 24 cards, no M@S element on the page, every card priced.
+  `scripts/overlay-plans-cards.mjs` (in check:all) holds the row against the live cards at 1920,
+  1440, 1024 and 375: cards per row, each card's left edge and width within 1 px, equal heights in
+  a row, priced, nothing of M@S left; and the tabs' motion on our cards. 38 match, 0 fail.
+- **Found and fixed on the way:**
+  - The tabs' card motion looked only for `merch-card` elements: our cards appeared at once. It now
+    takes ours too (`tabs.css`, `tabs.js`): Design opened, 0/100/200/300 ms; still under reduced motion.
+  - The a11y check ran axe mid-fade (26 contrast hits on half-transparent text); it now waits for
+    the cards to settle. Axe clean at every width with our cards.
+  - The first price read keyed by offer only: the regular price overwrote CC Pro's promo (US$34.99).
+  - The stand-in wrote "Annual, billed monthly" after prices inside the description too.
+- **Proof:** two check:prove cases, both proven (`plans-cards-row`, `plans-cards-motion`).
+  merch-card tests 11 (3 new), npm test 112, tabs motion 136, tabs overlay 253 match / 57 known /
+  0 fail, card floor on both outputs, design overlay clean. Milo JS 4,485 B gzip (budget 100,495).
+- **Not covered:** a Milo arm of this page (live M@S on localhost), speed with real cards in the
+  tabs (the live swap, §11, measured the card alone), the other plans pages and their variants.

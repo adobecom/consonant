@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><body></body>', { url: 'https://www.adobe.com/' });
 Object.assign(globalThis, { document: dom.window.document, Node: dom.window.Node });
-const { readCard, cardsOf, buildCard } = await import('../src/blocks/merch-card/merch-card.js');
+const { readCard, cardsOf, buildCard, fragmentUrl } = await import('../src/blocks/merch-card/merch-card.js');
 const fragment = JSON.parse(readFileSync(new URL('../contracts/acom/merch-card/fixtures/plans-collection.fragment.json', import.meta.url), 'utf8'));
 const fields = cardsOf(fragment);
 
@@ -85,4 +85,27 @@ test('the shared sheet keeps what the homepage uses; another page\'s block keeps
   assert.match(by['merch-card'].own, /--b: 2px/);
   assert.match(by['merch-card'].own, /\.z/, 'the plans page alone: its own file');
   assert.doesNotMatch(by['merch-card'].shared, /\.z|--b/);
+});
+
+// C2-63: inside a Milo page, ours answers Milo's M@S autoblocks, which hand it the Studio link itself.
+const saved = (id) => JSON.parse(readFileSync(new URL(`../contracts/acom/merch-card/fixtures/cpro-plans/${id}.json`, import.meta.url), 'utf8'));
+
+test('a Studio link (Milo\'s autoblocks) becomes the fragment service address Milo calls', () => {
+  const studio = 'https://mas.adobe.com/studio.html#content-type=merch-card-collection&page=content&path=acom-cc&query=df2bab5b-7b48-4643-b005-e8447e58d9a3';
+  assert.equal(fragmentUrl(studio, 'en-US'), '/mas/io/fragment?id=df2bab5b-7b48-4643-b005-e8447e58d9a3&api_key=wcms-commerce-ims-ro-user-milo&locale=en_US');
+  assert.equal(fragmentUrl('https://mas.adobe.com/studio.html#fragment=abc&sidenav=true', 'fr-FR'), '/mas/io/fragment?id=abc&api_key=wcms-commerce-ims-ro-user-milo&locale=fr_FR');
+  assert.equal(fragmentUrl('https://www.adobe.com/x/plans-collection.fragment.json'), 'https://www.adobe.com/x/plans-collection.fragment.json', 'any other link is fetched as is');
+});
+
+test('a single card\'s fragment (merch-card-autoblock) is a collection of one', () => {
+  const one = cardsOf(saved('5198c7df-5ea3-45a6-8cad-09aa7de9f1fe'));
+  assert.equal(one.length, 1);
+  assert.equal(readCard(one[0]).variant, 'pro');
+});
+
+test('every collection on the CC Pro plans page reads as pro cards', () => {
+  for (const id of ['df2bab5b-7b48-4643-b005-e8447e58d9a3', 'd7e3f455-9623-4312-bd5f-d72030d0ab50', 'ffb7a48f-04f2-4b69-9508-77732d99a694', '904fa5eb-6e3f-474e-a8f2-186ee6eff30c', '3606b713-7cb7-4b49-a033-a6d158437490', 'e9d8eac0-7f16-4e72-ac85-7f87eb6c2c64']) {
+    const cards = cardsOf(saved(id)).map(readCard);
+    assert.ok(cards.length >= 3 && cards.every((c) => c.variant === 'pro' && c.name), id);
+  }
 });

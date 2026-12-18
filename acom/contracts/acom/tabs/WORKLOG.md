@@ -285,3 +285,6 @@ In "s2a x s2 x forge x milo" (BbK14RqKK7Cz1NoXl8AVnj), page ↳ Homepage rebuild
   a11y 12/12.
 - **2026-12-18:** 14.2's Photoshop frames now carry "Choose a plan." above the tabs
   (acom/SectionHeading 0.2.0, Show Body off; wide at 1440+, desktop at 1024, mobile on phones).
+- **2026-12-18 (C2-63):** the card motion now takes our merch card too (`:is(merch-card,
+  .acom-merch-card-item)` in tabs.css, the same in tabs.js); it found only M@S's element before.
+  Checked on `harness/milo/plans-cards.html` by `overlay-plans-cards.mjs` (merch-card WORKLOG §16).

@@ -6,7 +6,8 @@
  *
  * Authors keep writing cards in M@S Studio. The block holds one link to a collection's fragment JSON
  * (M@S's /mas/io/fragment?id=…, or a saved copy); ours fetches it and draws each card in the
- * collection's order. The fields read are M@S's own (fixtures/plans-collection.fragment.json):
+ * collection's order. In a Milo page ours also stands in for Milo's M@S autoblocks (C2-63): the
+ * Studio link an author pastes (merch-card-collection-autoblock, merch-card-autoblock). The fields read are M@S's own (fixtures/plans-collection.fragment.json):
  *   mnemonicIcon, subtitle, cardTitle, description, prices, addon, ctas, showSecureLabel,
  *   whatsIncluded, badge.
  * Prices and checkout stay M@S's (d-mc-commerce): the inline-price spans and the buttons' data
@@ -59,8 +60,10 @@ export function readCard(fields) {
   };
 }
 
-/** A collection fragment -> its cards' fields, in the collection's order. */
+/** A collection fragment -> its cards' fields, in the collection's order. A card's own fragment
+ * (Milo's merch-card-autoblock: the "Students & Teachers" card) is a collection of one. */
 export function cardsOf(fragment) {
+  if (fragment.fields?.variant) return [{ id: fragment.id, ...fragment.fields }];
   const ids = fragment.fields?.cards ?? Object.keys(fragment.references ?? {});
   return ids.map((id) => fragment.references?.[id]?.value).filter((v) => v?.fields?.variant).map((v) => ({ id: v.id, ...v.fields }));
 }
@@ -145,17 +148,59 @@ export function buildCard(card) {
   return item;
 }
 
+// M@S's fragment service, as Milo calls it (blocks/merch/merch.js MAS_FRAGMENT_API and its key: Milo's
+// public client id, not a secret). Same origin on adobe.com; the local test server answers it from
+// saved fragments.
+const MAS_FRAGMENT = '/mas/io/fragment';
+const MAS_CLIENT = 'wcms-commerce-ims-ro-user-milo';
+
+/** The fragment JSON a link names: an M@S Studio link (Milo's autoblocks, the id in its hash as
+ * fragment= or query=) becomes the fragment service's address; any other link is fetched as is. */
+export function fragmentUrl(href, lang = globalThis.document?.documentElement.lang) {
+  const url = new URL(href, globalThis.location?.href);
+  if (url.hostname !== 'mas.adobe.com') return url.href;
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const id = hash.get('fragment') ?? hash.get('query');
+  const locale = (lang || 'en-US').replace('-', '_');
+  return `${MAS_FRAGMENT}?id=${id}&api_key=${MAS_CLIENT}&locale=${locale}`;
+}
+
+// Milo's own modules, from the autoblock's folder (libs/blocks/<autoblock>/): commerce starts as
+// Milo's autoblock starts it (merch.js initService: prices and checkout). A test sets its own.
+const here = () => import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');
+export const milo = {
+  commerce: () => import(/* @vite-ignore */ `${here()}../merch/merch.js`).then((m) => m.initService()),
+};
+
+/** Milo's M@S autoblocks hand ours the link itself, with no stylesheet (styles: false): the cards go
+ * where the link was (its paragraph when it holds only the link, as Milo's), after our sheet loads. */
+function fromAutoblock(link) {
+  const block = document.createElement('div');
+  block.className = 'merch-card';
+  const p = link.parentElement;
+  (p?.tagName === 'P' && p.textContent.trim() === link.textContent.trim() ? p : link).replaceWith(block);
+  block.append(link);
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: import.meta.url.replace(/\.js([?#].*)?$/, '.css') });
+  const loaded = new Promise((done) => { sheet.onload = done; sheet.onerror = done; });
+  document.head.append(sheet);
+  return { block, loaded };
+}
+
 /** Draws the collection the block links to. Returns a promise that settles when the cards are in. */
-export default function init(block) {
+export default function init(el) {
+  const auto = el.tagName === 'A' ? fromAutoblock(el) : null;
+  const block = auto?.block ?? el;
   const link = block.querySelector('a[href]');
   if (!link) return block;
-  return fetch(link.href).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((fragment) => {
+  return fetch(fragmentUrl(link.href)).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(async (fragment) => {
     const cards = fragment ? cardsOf(fragment).map(readCard).filter((c) => c.variant === 'pro') : [];
     if (!cards.length) return block;
+    await auto?.loaded;
     block.classList.add('acom-merch-card');
     const items = cards.map(buildCard);
     block.replaceChildren(...items);
     rowToggle(block);
+    if (auto) await milo.commerce().catch(() => {});
     items.forEach(afterCommerce);
     return block;
   });

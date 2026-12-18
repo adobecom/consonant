@@ -35,6 +35,7 @@ export function readCard(fields) {
 }
 
 export function cardsOf(fragment) {
+  if (fragment.fields?.variant) return [{ id: fragment.id, ...fragment.fields }];
   const ids = fragment.fields?.cards ?? Object.keys(fragment.references ?? {});
   return ids.map((id) => fragment.references?.[id]?.value).filter((v) => v?.fields?.variant).map((v) => ({ id: v.id, ...v.fields }));
 }
@@ -116,16 +117,49 @@ export function buildCard(card) {
   return item;
 }
 
-export default function init(block) {
+const MAS_FRAGMENT = '/mas/io/fragment';
+const MAS_CLIENT = 'wcms-commerce-ims-ro-user-milo';
+
+export function fragmentUrl(href, lang = globalThis.document?.documentElement.lang) {
+  const url = new URL(href, globalThis.location?.href);
+  if (url.hostname !== 'mas.adobe.com') return url.href;
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const id = hash.get('fragment') ?? hash.get('query');
+  const locale = (lang || 'en-US').replace('-', '_');
+  return `${MAS_FRAGMENT}?id=${id}&api_key=${MAS_CLIENT}&locale=${locale}`;
+}
+
+const here = () => import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');
+export const milo = {
+  commerce: () => import(/* @vite-ignore */ `${here()}../merch/merch.js`).then((m) => m.initService()),
+};
+
+function fromAutoblock(link) {
+  const block = document.createElement('div');
+  block.className = 'merch-card';
+  const p = link.parentElement;
+  (p?.tagName === 'P' && p.textContent.trim() === link.textContent.trim() ? p : link).replaceWith(block);
+  block.append(link);
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: import.meta.url.replace(/\.js([?#].*)?$/, '.css') });
+  const loaded = new Promise((done) => { sheet.onload = done; sheet.onerror = done; });
+  document.head.append(sheet);
+  return { block, loaded };
+}
+
+export default function init(el) {
+  const auto = el.tagName === 'A' ? fromAutoblock(el) : null;
+  const block = auto?.block ?? el;
   const link = block.querySelector('a[href]');
   if (!link) return block;
-  return fetch(link.href).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((fragment) => {
+  return fetch(fragmentUrl(link.href)).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(async (fragment) => {
     const cards = fragment ? cardsOf(fragment).map(readCard).filter((c) => c.variant === 'pro') : [];
     if (!cards.length) return block;
+    await auto?.loaded;
     block.classList.add('acom-merch-card');
     const items = cards.map(buildCard);
     block.replaceChildren(...items);
     rowToggle(block);
+    if (auto) await milo.commerce().catch(() => {});
     items.forEach(afterCommerce);
     return block;
   });

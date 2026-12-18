@@ -138,7 +138,7 @@ export default function init(block) {
 
   const enter = (panel) => {
     if (!block.classList.contains('staggered-intro-merch-cards') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cards = [...panel.querySelectorAll('.section merch-card')].filter((c) => !c.closest('[hidden]'));
+    const cards = [...panel.querySelectorAll('.section :is(merch-card, .acom-merch-card-item)')].filter((c) => !c.closest('[hidden]'));
     if (!cards.length) return;
     panel.classList.add('acom-tabs-entering');
     let left = cards.length;
