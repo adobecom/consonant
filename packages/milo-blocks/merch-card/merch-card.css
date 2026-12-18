@@ -1,0 +1,178 @@
+/* MerchCard — generated from merch-card.contract.json.
+ * Re-run: npm run specs:render -- --slug=merch-card --target=milo */
+
+.merch-card [hidden],
+.merch-card[hidden] {
+  display: none !important;
+}
+
+.merch-card {
+  box-sizing: border-box;
+  border: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s2a-spacing-md);
+  border-radius: var(--s2a-border-radius-md);
+  padding-bottom: var(--s2a-spacing-2xs);
+  padding-left: var(--s2a-spacing-2xs);
+  padding-right: var(--s2a-spacing-2xs);
+  padding-top: var(--s2a-spacing-2xs);
+  width: 100%;
+}
+
+.merch-card.default {
+  background-color: var(--s2a-color-surface-subtle);
+}
+
+.merch-card.highlight {
+  background-color: var(--s2a-color-surface-inverse-subtle);
+}
+
+.merch-card .body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  border-radius: var(--s2a-border-radius-sm);
+  background-color: var(--s2a-color-surface-default);
+  gap: var(--s2a-spacing-lg);
+  padding-top: 28px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+  padding-right: 28px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+  padding-bottom: 28px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+  padding-left: 28px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+}
+
+.merch-card .content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  gap: var(--s2a-spacing-md);
+}
+
+.merch-card .header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 10px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+}
+
+.merch-card .header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 10px; /* Primitive: contract value has no approved semantic binding; preserve Figma geometry/paint. */
+}
+
+.merch-card .product-lockup {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.merch-card .plan-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  gap: var(--s2a-spacing-lg);
+}
+
+.merch-card .name-area {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  gap: var(--s2a-spacing-2xs);
+}
+
+.merch-card .plan-name {
+  align-self: stretch;
+  color: var(--s2a-color-content-heading);
+  font-family: var(--s2a-font-family-heading);
+  font-size: var(--s2a-typography-font-size-heading-5);
+  font-weight: var(--s2a-font-weight-heading);
+  letter-spacing: var(--s2a-font-letter-spacing-4xl);
+  line-height: var(--s2a-typography-line-height-heading-5);
+}
+
+.merch-card .description {
+  align-self: stretch;
+  color: var(--s2a-color-content-default);
+  font-family: var(--s2a-font-family-body);
+  font-size: var(--s2a-typography-font-size-body-sm);
+  font-weight: var(--s2a-font-weight-body);
+  letter-spacing: var(--s2a-typography-letter-spacing-body-sm);
+  line-height: var(--s2a-typography-line-height-body-sm);
+}
+
+.merch-card .merch-card-pricing-display {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.merch-card .options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  align-self: stretch;
+  gap: var(--s2a-spacing-xs);
+}
+
+.merch-card .merch-card-select-promo {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.merch-card .cta {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--s2a-spacing-xs);
+}
+
+.merch-card .actions {
+  display: flex;
+  flex-direction: row;
+  align-self: stretch;
+  gap: var(--s2a-spacing-xs);
+}
+
+.merch-card .button {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.merch-card .button-2 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.merch-card .merch-card-trust-badge {
+  display: flex;
+  flex-direction: column;
+}
+
+.merch-card .features {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  padding-bottom: var(--s2a-spacing-3xl);
+  padding-top: var(--s2a-spacing-lg);
+  padding-right: var(--s2a-spacing-lg);
+  padding-left: var(--s2a-spacing-lg);
+}
+
+.merch-card.default .features {
+  gap: var(--s2a-spacing-lg);
+}

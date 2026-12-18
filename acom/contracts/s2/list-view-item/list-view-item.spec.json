@@ -1,0 +1,373 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "List view item",
+  "slug": "list-view-item",
+  "cssClass": "s2a-list-view-item",
+  "figmaNodeId": "10108:5873",
+  "description": "List view item, from the S2 Figma library, in its plain form: a row of text. Adobe ships no web code for it.",
+  "variants": {},
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "\"List item\"",
+      "description": "What the author wrote in the list item.",
+      "lever": true,
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label#69428:2",
+          "verified": true
+        },
+        "code": {
+          "prop": "default",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "dividers",
+      "type": "string",
+      "defaultValue": "\"divided\"",
+      "description": "S2 has no property for this. In Figma, plain is a stroke cleared on each instance; here it is one class.",
+      "enum": [
+        "divided",
+        "plain"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "dividers",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    }
+  ],
+  "tokenBindings": {
+    "root-min-block-size": "--swc-component-height-200",
+    "root-padding-inline": "--swc-list-item-padding-horizontal",
+    "root-padding-block": "--swc-list-item-padding-vertical-regular",
+    "root-border-block-end-width": "--swc-border-width-100",
+    "root-border-block-end-color": "--swc-gray-300",
+    "label-font-family": "--swc-sans-font-family-stack",
+    "label-font-size": "--swc-font-size-100",
+    "label-font-weight": "--swc-regular-font-weight",
+    "label-letter-spacing": "--swc-letter-spacing",
+    "label-line-height": "--swc-line-height-font-size-100",
+    "label-color": "--swc-neutral-subdued-content-color-default",
+    "label-padding-inline-end": "--swc-list-item-gap-medium"
+  },
+  "tier": "atom",
+  "composedOf": [],
+  "a11y": {
+    "role": "listitem",
+    "wcag": [
+      "1.3.1",
+      "1.4.3"
+    ],
+    "keyboard": [],
+    "notes": [
+      "Static rows: the list keeps its native list semantics."
+    ]
+  },
+  "states": [],
+  "anatomy": {
+    "selector": ".s2a-list-view-item",
+    "figma": "/List view contents",
+    "element": "li",
+    "layout": {
+      "display": "flex",
+      "align": "center"
+    },
+    "tokens": {
+      "box-sizing": {
+        "value": "raw:border-box",
+        "raw": true,
+        "tokens": []
+      },
+      "min-block-size": {
+        "value": "{swc.component.height.200}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.component.height.200}",
+            "cssVar": "--swc-component-height-200",
+            "figma": "swc/component/height/200",
+            "shipped": true,
+            "value": "var(--swc-theme--sizeM, 40px)\n    var(--swc-theme--sizeL, 50px)"
+          }
+        ]
+      },
+      "padding-inline": {
+        "value": "{swc.list.item.padding.horizontal}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.list.item.padding.horizontal}",
+            "cssVar": "--swc-list-item-padding-horizontal",
+            "figma": "swc/list/item/padding/horizontal",
+            "shipped": true,
+            "value": "6px"
+          }
+        ]
+      },
+      "padding-block": {
+        "value": "{swc.list.item.padding.vertical.regular}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.list.item.padding.vertical.regular}",
+            "cssVar": "--swc-list-item-padding-vertical-regular",
+            "figma": "swc/list/item/padding/vertical/regular",
+            "shipped": true,
+            "value": "4px"
+          }
+        ]
+      },
+      "border-block-end-width": {
+        "value": "{swc.border.width.100}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.border.width.100}",
+            "cssVar": "--swc-border-width-100",
+            "figma": "swc/border/width/100",
+            "shipped": true,
+            "value": "1px"
+          }
+        ]
+      },
+      "border-block-end-style": {
+        "value": "raw:solid",
+        "raw": true,
+        "tokens": []
+      },
+      "border-block-end-color": {
+        "value": "{swc.gray.300}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.gray.300}",
+            "cssVar": "--swc-gray-300",
+            "figma": "swc/gray/300",
+            "shipped": true,
+            "value": "light-dark(rgb(218, 218, 218), rgb(57, 57, 57))"
+          }
+        ]
+      },
+      "margin": {
+        "value": "raw:0",
+        "raw": true,
+        "tokens": []
+      }
+    },
+    "tokensByProp": [
+      {
+        "prop": "dividers",
+        "map": {
+          "plain": {
+            "border-block-end-style": {
+              "value": "raw:none",
+              "raw": true,
+              "tokens": []
+            }
+          }
+        }
+      }
+    ],
+    "parts": {
+      "label": {
+        "selector": ".s2a-list-view-item .label",
+        "figma": "/List view contents/Content/Visual + Text + Actions/Visual + Text/Text frame/Text",
+        "element": "span",
+        "tokens": {
+          "font-family": {
+            "value": "{swc.sans.font.family.stack}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.sans.font.family.stack}",
+                "cssVar": "--swc-sans-font-family-stack",
+                "figma": "swc/sans/font/family/stack",
+                "shipped": true,
+                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+              }
+            ]
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "font-weight": {
+            "value": "{swc.regular.font.weight}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.regular.font.weight}",
+                "cssVar": "--swc-regular-font-weight",
+                "figma": "swc/regular/font/weight",
+                "shipped": true,
+                "value": "400"
+              }
+            ]
+          },
+          "letter-spacing": {
+            "value": "{swc.letter.spacing}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.letter.spacing}",
+                "cssVar": "--swc-letter-spacing",
+                "figma": "swc/letter/spacing",
+                "shipped": true,
+                "value": "0em"
+              }
+            ]
+          },
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "line-height": {
+            "value": "{swc.line.height.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.line.height.font.size.100}",
+                "cssVar": "--swc-line-height-font-size-100",
+                "figma": "swc/line/height/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+              }
+            ]
+          },
+          "color": {
+            "value": "{swc.neutral-subdued.content.color.default}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.neutral-subdued.content.color.default}",
+                "cssVar": "--swc-neutral-subdued-content-color-default",
+                "figma": "swc/neutral-subdued/content/color/default",
+                "shipped": true,
+                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+              }
+            ]
+          },
+          "padding-inline-end": {
+            "value": "{swc.list.item.gap.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.list.item.gap.medium}",
+                "cssVar": "--swc-list-item-gap-medium",
+                "figma": "swc/list/item/gap/medium",
+                "shipped": true,
+                "value": "8px"
+              }
+            ]
+          },
+          "padding-block": {
+            "value": "raw:4px",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "slot": {
+          "name": "label",
+          "accepts": [
+            "kind:text"
+          ],
+          "acceptsMode": "restrict",
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+        "kind": "component-set",
+        "nodeId": "10108:5873",
+        "nodeName": "List view item",
+        "componentSetKey": "75f7cbc2f4cce63ee78ce50e6dc9409ef120089c",
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": {
+        "hash": "sha256:407e108fece9fbfcc8ffbb4971418ae5c540986d4c46f1ff13ab63d337c7c72d",
+        "extractedAt": "2026-11-04T20:34:51.475Z",
+        "meta": {
+          "version": "",
+          "status": "",
+          "updated": "",
+          "changelog": ""
+        }
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": "",
+        "controller": null,
+        "cssClass": "s2a-list-view-item"
+      },
+      "evidence": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "lv-static-only",
+      "question": "Figma also has Hover, Dragged, Disabled, Checkbox and Highlight selection, a drag handle, a leading visual, actions and a navigation indicator. Feature rows do none of that.",
+      "chose": "built the plain row only, with no hover, because nothing here responds to a pointer",
+      "status": "open"
+    },
+    {
+      "id": "lv-min-height",
+      "question": "The row is 40 tall in Figma with 26 of content and 8 of padding: no variable sets the 40.",
+      "chose": "component height 200, which is 40",
+      "confidence": "medium",
+      "status": "open"
+    },
+    {
+      "id": "lv-text-padding",
+      "question": "The text frame's 4 top and bottom padding is unbound in Figma.",
+      "chose": "literal 4px",
+      "status": "decided",
+      "decision": "literal 4px"
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:0c275cb77e37acfa5eada764af0f856dc49e14fcc2b467f94cd5a2d389bb9846",
+    "codeEvidence": null,
+    "figmaEvidence": "sha256:407e108fece9fbfcc8ffbb4971418ae5c540986d4c46f1ff13ab63d337c7c72d",
+    "generator": "s2a-spec-transform@1"
+  }
+}

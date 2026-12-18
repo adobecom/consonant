@@ -1,0 +1,50 @@
+name: Prune PR previews
+
+# The preview action removes a PR's preview when the PR closes, but 27 were left behind anyway
+# (806 MB of a 1.1 GB site, found 2026-12-08), and GitHub Pages re-uploads the whole site on
+# every deploy. This is the safety net: after every deploy to main and once a week, delete the
+# preview folder of every PR that is no longer open. It rewrites only the index, never checks
+# the site out.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: gh-pages-prune
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          sparse-checkout: .nojekyll
+          fetch-depth: 1
+      - name: Delete previews of closed PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          open=$(gh pr list --state open --limit 500 --json number --jq '.[].number')
+          gone=()
+          for dir in $(git ls-tree -d --name-only HEAD pr-preview/); do
+            n=${dir#pr-preview/pr-}
+            if ! grep -qx "$n" <<< "$open"; then gone+=("$dir"); fi
+          done
+          if [ ${#gone[@]} -eq 0 ]; then echo "Nothing to prune."; exit 0; fi
+          echo "Pruning: ${gone[*]}"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          git read-tree HEAD
+          git rm --cached -r -q "${gone[@]}"
+          commit=$(git commit-tree "$(git write-tree)" -p HEAD -m "Prune ${#gone[@]} preview(s) of closed PRs")
+          git push origin "${commit}:refs/heads/gh-pages"

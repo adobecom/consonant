@@ -1,0 +1,444 @@
+{
+  "$comment": "Block contract (defs) for adobe.com's What's New, rebuilt on Spectrum 2. Judgment lives here; evidence is read (fixtures/milo-layout.json, fixtures/milo-scroll.json, fixtures/live-fragment.plain.html, whats-new.figma.evidence.json, whats-new.figma.type.json). Status draft: built, with motion; overlays next.",
+  "id": "acom.whats-new",
+  "tier": "block",
+  "slug": "whats-new",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-06, not yet reviewed",
+  "milo": {
+    "name": "base-card (x4) + rich-content (heading)",
+    "path": "context/milo/libs/c2/blocks/base-card/",
+    "authored-as": "Three sections of the fragment /homepage/fragments/loggedout/redesign/default/explore-whats-new/: a rich-content heading; one 'base-card full-width featured' (section style 'container, parallax-scale-down-grid'); three 'base-card's (section style 'Three-up, container, wide, parallax stagger ltr').",
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-scale-down-grid, parallax-stagger-ltr, parallax-scale-down) and base-card.css (grow-featured-card-radius). Video and its pause button: context/milo/libs/utils/decorate.js."
+  },
+  "content": {
+    "source": "src/blocks/whats-new/fixtures/live-fragment.plain.html (fetched 2026-12-06)",
+    "ours": "One block, acom-whats-new, holding what Milo spreads over three sections. Rows, in order:",
+    "rows": {
+      "intro": "One cell: p (eyebrow), h2, p (body). Optional; on Milo today the separate rich-content block.",
+      "card": "Two cells. Cell 1: p > a to an .svg ('<svg URL> | <product name>'), h3, p (description), p > a (the card's link). Cell 2: a picture; its alt may carry a video ('<mp4 URL>#_autoplay |'), the shape Milo turns into an autoplaying video. The first card is the featured one.",
+      "viewport": "A one-cell row reading Mobile, Tablet or Desktop says which screens the next row's media is for (Milo's decorateViewportContent shape, unchanged). A card row with an empty first cell adds media for that screen to the card before it."
+    },
+    "also-read": "Shapes Milo's loader may already have made before the block runs: a <video> (data-video-source or <source>), a link to an .mp4, a picture for the icon instead of the .svg link.",
+    "authoring-change": "The heading, the featured card and the three cards move into one block (one section). The live-swap's ours arm makes the same move on the fetched fragment. As the category router's heading (decision 2026-12-04)."
+  },
+  "pieces": [
+    {
+      "part": "acom-wn-card",
+      "what": "Media on top (picture or video, product icon, pause control), then title, description and a link with a chevron; the whole card is the link's target",
+      "source": "acom",
+      "bucket": 3,
+      "built-from": [
+        "acom-wn-media",
+        "acom-wn-icon",
+        "acom-wn-title",
+        "acom-wn-description",
+        "acom-wn-link"
+      ],
+      "no-s2-match": {
+        "date": "2026-12-06",
+        "checked": 1,
+        "looked-for": "a card with full-bleed media on top, copy under it with no surface, and a text link at the end; a wide variant with copy and link side by side",
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc 'swc-card'; contracts/s2/card)",
+        "ruled-out": [
+          {
+            "component": "s2.card",
+            "why": "a filled, bordered surface with its own padding (12/16/20) and a drop-shadow hover; no media-over-copy layout without the surface, no wide variant, no link slot"
+          }
+        ],
+        "recheck": "when Spectrum 2 ships a media card without a surface"
+      },
+      "notes": "Not an atom yet: one block uses it. The social proof and News sections draw similar cards; make it an atom when the second one is built."
+    },
+    {
+      "part": "acom-wn-featured",
+      "what": "The featured card: a base-card block with Milo's featured and full-width classes; wide media, copy and link side by side at 768 and up",
+      "source": "milo"
+    },
+    {
+      "part": "acom-wn-media",
+      "what": "The card's picture or video, 4:3 (featured 2.2:1 at 768 and up), corners 16",
+      "source": "milo"
+    },
+    {
+      "part": "acom-wn-icon",
+      "what": "Product icon, 24px, over the media's top corner",
+      "source": "milo"
+    },
+    {
+      "part": "acom-wn-pause",
+      "what": "Pause and play over the featured video",
+      "atom": "action-button",
+      "source": "acom",
+      "notes": "Spectrum 2's action button with adobe.com's media-control treatment, as the hero's. WCAG 2.2.2 Pause, Stop, Hide."
+    },
+    {
+      "part": "acom-wn-title",
+      "what": "Card title (h3)",
+      "type-role": "heading-5"
+    },
+    {
+      "part": "acom-wn-description",
+      "what": "Card description",
+      "type-role": "body-md"
+    },
+    {
+      "part": "acom-wn-link",
+      "what": "Text link with a chevron; its ::before covers the card, so the card is one target named by the link's text",
+      "type-role": "label",
+      "no-s2-match": {
+        "date": "2026-12-06",
+        "checked": 1,
+        "looked-for": "a standalone text link with a trailing chevron",
+        "where": "Spectrum 2 web components (contracts/s2: no link component; Spectrum 2 styles links as text, swc-link is not in @adobe/spectrum-wc)",
+        "ruled-out": [],
+        "recheck": "when Spectrum 2 ships a link component"
+      },
+      "bucket": 3,
+      "source": "acom"
+    }
+  ],
+  "composition": [
+    {
+      "name": "heading",
+      "treatment": "contract",
+      "id": "acom.rich-content",
+      "note": "Milo's rich-content table, unchanged; ours builds it (C2-8), in its own section"
+    },
+    {
+      "name": "featured card",
+      "treatment": "contract",
+      "id": "acom.whats-new-card",
+      "note": "a base-card (full-width featured) block, in its own section"
+    },
+    {
+      "name": "cards",
+      "treatment": "contract",
+      "id": "acom.whats-new-card",
+      "count": 3,
+      "note": "three base-card blocks in Milo's three-up section; the grid, gaps and stagger are Milo's section styles"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "Grid is Will's call."
+    },
+    "figma": {
+      "file": "fMKQndDRSNu4yTjDYyiQoN",
+      "page": "Home — Final (8450:13352)",
+      "frames": {
+        "375": "8473:16727",
+        "1024": "8473:18328",
+        "1440": "8473:17209",
+        "1920": "8473:17744"
+      }
+    },
+    "per-breakpoint": {
+      "375": {
+        "redesign": "Content 327 (24 sides). Heading to cards 32, cards 40 apart, stacked. Every media 4:3 (featured 327x245), copy padding 24 16 0, link under the copy."
+      },
+      "1024": {
+        "redesign": "Content 848 (88 sides). Gaps 40. Featured media 848x384; copy padding 24 16 0. Cards 277, copy padding 24 16 0. Icon 16 in."
+      },
+      "1440": {
+        "redesign": "Content 1192 (124 sides). As 1920: featured media 1192x540; cards 392."
+      },
+      "1920": {
+        "redesign": "Content 1480 (220 sides). Heading to featured 64, featured to row 64. Featured media 1480x670 (2.2:1); copy padding 24 24 0, title and description left, link right. Row of three 488 wide, gap 8, media 4:3. Icon 24px, 24 in."
+      }
+    },
+    "rule": "max-inline-size 1480 with 124 side padding at 1280 and up gives the design's 1480 at 1920 and 1192 at 1440; 88 at 768 to 1279; 24 below 768.",
+    "open": [
+      "1920: the featured description is 567 wide in the design, 467.66 at 1440 and 466.81 at 1024. Ours: 467 everywhere (both within 1px); 1920 waits on design (d-wn-description-1920)."
+    ]
+  },
+  "motion": {
+    "source": "fixtures/milo-scroll.json (recorded live 2026-12-06, scripts/record-milo-block.mjs --slug=whats-new) and Milo's styles.css",
+    "milo": {
+      "featured": "parallax-scale-down-grid: the featured section starts scaled to the window's width (1440: 1.2) and shrinks to the content width over its entry (view timeline, inset 40% 10%). Its corners grow 0 to 16 (clip-path, grow-featured-card-radius).",
+      "pictures": "parallax-scale-down: every picture starts at 1.1 and scales to 1 over its entry.",
+      "row": "parallax-stagger-ltr, 768 and up: the three cards start 72, 156 and 264px low (index 1.5, 3.25, 5.5 x 48px) and settle by the end of the row's entry (view timeline, inset 40% 10%).",
+      "easing": "cubic-bezier(0.42, 0, 0, 1)",
+      "hover": "768 and up: a three-up card's picture scales to 1.03 over 0.75s (ease) while the card is hovered. The featured card has no hover.",
+      "reduced-motion": "Nothing animates (Milo's site-wide rule); the video still autoplays."
+    },
+    "ours": {
+      "rule": "Only transform and opacity move. The featured card scales from the window's width to its own (scale, on Milo's ranges and curve); pictures and videos scale 1.1 to 1; the row staggers 72/156/264px at 768 and up; the three cards' pictures zoom to 1.03 on hover or keyboard focus.",
+      "reduced-motion": "Nothing moves, no hover zoom, and the video does not autoplay: it shows its poster and the control reads Play.",
+      "not-done": "The featured card's corner grow (clip-path, repainted every frame): ours rests at 16 throughout. See decision d-wn-corner-grow."
+    }
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask; the rebuild keeps every item. Each names the check that proves it; 'manual' names why no script can.",
+    "floor": [
+      {
+        "id": "a11y-wn-card-link",
+        "rule": "Each card is one link, named by its visible text ('Explore Firefly'), as Milo's; the link's ::before makes the whole card its target (WCAG 2.5.3).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-no-url",
+        "rule": "No media URL in accessible text: an alt that carries a video URL becomes empty.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-video",
+        "rule": "The video is muted, has a Pause control (WCAG 2.2.2), and does not autoplay under reduced motion.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-focus-like-hover",
+        "rule": "Hover and keyboard focus get the same picture zoom.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-wn-icon-name",
+        "rule": "The product icon is named by the product (the text after ' | '); the title doesn't always name it.",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-wn-lazy",
+      "rule": "Pictures load lazily, as authored.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-wn-video-waits",
+      "rule": "The video file waits until the card is near the screen; its poster is the authored picture.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-wn-other-size",
+      "rule": "Media for the other screen size never loads (a hidden lazy picture isn't fetched; a hidden video isn't started).",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 3746,
+        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.js (713) + context/milo/libs/c2/blocks/rich-content/rich-content.js (3033) @ 9a2df5410, whole-line comments stripped as ours are, gzip -9, 2026-12-06. Owner chose this measure, 2026-12-07 (d-wn-budget); base-card alone (713) is reported beside it."
+      },
+      "css-gzip-bytes": {
+        "max": 5617,
+        "measured-from": "context/milo/libs/c2/blocks/base-card/base-card.css (989) + context/milo/libs/c2/blocks/rich-content/rich-content.css (4628), gzip -9, 2026-12-06. Owner chose this measure, 2026-12-07 (d-wn-budget); base-card alone (989) is reported beside it."
+      }
+    },
+    "base-card-alone": {
+      "js-gzip-bytes": 713,
+      "css-gzip-bytes": 989,
+      "note": "Milo's card leans on code every Milo page already loads (decorate.js: block text, viewport content, video and its button; styles.css: the parallax). Ours carries its own."
+    },
+    "shared": "Type roles, Spectrum tokens and the action button come from the shared sheet (milo/styles/acom-shared.css)."
+  },
+  "decisions": [
+    {
+      "id": "d-wn-type",
+      "date": "2026-12-06",
+      "by": "design (read)",
+      "what": "Card titles 24 / 20 / 18 and the heading's paragraph 20 / 18 / 16 at desktop / 1024 / phone.",
+      "why": "The design renders these sizes (whats-new.figma.type.json, plugin read); REST reports only the style's base 24 and 20. Milo's steps are the same. Closes WORKLOG entry 2's type question.",
+      "status": "decided"
+    },
+    {
+      "id": "d-wn-section-layout",
+      "what": "As a drop-in (C2-6), Milo's sections lay out What's New: container widths 1600 / 1200 / 853 (design 1480 / 1192 / 848) and Milo's section spacing between the heading, the featured card and the three cards. Against the design at 1440: cards up to 4 px off sideways; heading to featured 32 (design 64); featured to cards about 92 closer.",
+      "decision": {
+        "ask": "Keep Milo's section layout (authors can tune spacing with section-metadata styles), or have our code set the design's widths and gaps on these sections?",
+        "decider": "owner",
+        "recommend": "keep Milo's layout and ask authors/design for the section spacing styles that give the design's gaps; widths are Milo's grid, a platform call",
+        "status": "go",
+        "date": "2026-12-07",
+        "choice": "keep Milo's section layout",
+        "by": "owner (Matt), in chat ('a')",
+        "next": "design/authors pick the section-metadata spacing styles that give the design's gaps (C2-12, question 4 for Will); widths stay Milo's grid"
+      }
+    }
+  ],
+  "code": {
+    "where": "acom/src/blocks/whats-new/whats-new.{js,css}: one base-card block is one card",
+    "built": "acom/generated/blocks/whats-new/ and acom/milo/blocks/acom-whats-new/",
+    "atoms": {
+      "why": "What this block sets on each atom (see router-marquee.defs.json code.atoms).",
+      "action-button": [
+        "[data-size=\"l\"]",
+        "[data-static-color=\"white\"]",
+        "icon"
+      ],
+      "overrides": [
+        "[data-treatment=\"media-control\"]"
+      ]
+    },
+    "not-yet": [
+      "test page, story, overlays, motion check, speed"
+    ],
+    "drop-in": {
+      "replaces": "base-card",
+      "authored-as": "Milo's tables, unchanged",
+      "note": "Milo loads this code where it would load base-card's. On the homepage base-card is used only in What's New (4 blocks, checked live 2026-12-07); other pages not checked yet."
+    }
+  },
+  "names": {
+    "code": "what's new",
+    "milo": "base-card (x4, one featured) + rich-content (heading)",
+    "design": "Section - What's New (1024, 1440, 1920); Section – What's New (375)"
+  },
+  "evidence": {
+    "design": "whats-new.figma.evidence.json (scripts/read-figma-block.mjs --slug=whats-new)",
+    "design-type": "whats-new.figma.type.json (figma-console plugin, rendered type per width) and typography.figma.evidence.json (scripts/read-figma-type.mjs)",
+    "milo": "src/blocks/whats-new/fixtures/milo-layout.json (scripts/read-milo-block.mjs --slug=whats-new)",
+    "milo-motion": "src/blocks/whats-new/fixtures/milo-scroll.json (scripts/record-milo-block.mjs --slug=whats-new)"
+  },
+  "drift": [
+    {
+      "id": "d-wn-width",
+      "what": "Content width",
+      "design": "1480 / 1192 / 848 / 327",
+      "milo": "1600 / 1200 / 853 / 327",
+      "ours": "the design",
+      "status": "fixed 2026-12-06"
+    },
+    {
+      "id": "d-wn-copy-padding",
+      "what": "Card copy padding and icon inset",
+      "design": "24 at 1280 and up, 16 at the sides below; icon 24 in, 16 below 1280",
+      "milo": "16 everywhere; featured card ends in 64 (40) of its own padding",
+      "ours": "the design; the gap to the row is the block's",
+      "status": "fixed 2026-12-06"
+    },
+    {
+      "id": "d-wn-pause",
+      "what": "The pause control",
+      "design": "not drawn",
+      "milo": "a dark square, 4px corners: 48px at 1440 and up, 32 below; 32 in from the media's bottom corner at 1280 and up, 24 from 768, 16 on phones (blocks/video/video.css)",
+      "ours": "the hero's media control (Spectrum 2 action button size l, 40px, adobe.com treatment: round, blurred), at Milo's place",
+      "status": "chosen 2026-12-06: one pause control across the site"
+    },
+    {
+      "id": "d-wn-one-block",
+      "where": "both",
+      "what": "One block for the heading, the featured card and the three cards, not a drop-in for each of Milo's base-cards.",
+      "fix": "One block for the heading, the featured card and the three cards, not a drop-in for each of Milo's base-cards.",
+      "decision": {
+        "ask": "One block for the heading, the featured card and the three cards (authors move them into one section), instead of a drop-in for each of Milo's base-cards?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Same as the category router's heading (owner, 2026-12-04): our type roles and our motion, in one place, measured as one thing. The stagger and the featured scale are section styles on Milo, written once in styles.css; ours belong to the block.",
+        "status": "no-go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat",
+        "reversed": {
+          "date": "2026-12-07",
+          "by": "owner (Matt), in chat",
+          "why": "Authoring must not change: swap the code inside Milo's blocks, keep the tables (C2-6)."
+        }
+      }
+    },
+    {
+      "id": "d-wn-budget",
+      "where": "both",
+      "what": "Budget against Milo's two block files this section loads (base-card + rich-content), not base-card alone.",
+      "fix": "base-card + rich-content, reported beside base-card alone",
+      "decision": {
+        "ask": "Weigh this block against Milo's base-card plus rich-content (the two block files the section loads), not base-card alone?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Accept as a named exception. Against base-card alone (both pages load Milo's video code), ours is ~2.5 KB JS over: the near-screen video loading and the Spectrum 2 pause button. Homepage-wide our three blocks are 2.0 KB lighter than Milo's; the page is 2.5 KB heavier only by the shared sheet (C2-10 removes its token part later). No measurable speed cost in any live swap.",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat ('1a')",
+        "reopened": {
+          "date": "2026-12-07",
+          "why": "Ours now replaces base-card only; rich-content stays Milo's. Base-card alone is 713 B JS, 989 B CSS gzip, and leans on Milo's shared decorate.js for video and its button. The owner picks the new measure."
+        }
+      }
+    },
+    {
+      "id": "d-wn-nodes",
+      "where": "both",
+      "what": "DOM nodes: ours 75, Milo's 69. The link chevrons are 8 of them (an SVG and its path on each of the 4 links); Milo's base-card draws no chevron.",
+      "fix": "keep the chevron as the design's inline SVG; the node check allows those 8 nodes, nothing else",
+      "decision": {
+        "ask": "Keep the design's chevron as an inline SVG (8 nodes over Milo's count) instead of drawing it in CSS?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "It is the design's own icon, so design and code stay the same shape. Milo is mixed (router marquee and carousel use inline SVG, tabs and FAQ a CSS mask). Every speed measure is equal to Milo's or better, so the 8 nodes cost nothing measurable.",
+        "status": "go",
+        "date": "2026-12-07",
+        "by": "owner (Matt), in chat"
+      }
+    },
+    {
+      "id": "d-wn-link-trim",
+      "what": "The link text's box",
+      "design": "trimmed to its capitals (Figma vertical trim): 24 above the capitals; the featured link's capitals on the title's baseline (11 below its top at 1440, 8 at 1024)",
+      "milo": "the full line box: 16 above it; the featured link's line 3 below the title's top",
+      "ours": "the text in its own span with text-box: trim-both cap alphabetic; the featured row aligns on baselines. Browsers without text-box (Firefox today) draw the full line, the text 4 lower.",
+      "status": "fixed 2026-12-07 (overlay)"
+    },
+    {
+      "id": "d-wn-intro-phone",
+      "what": "Phone: heading to paragraph",
+      "design": "4 (8 from eyebrow to heading)",
+      "milo": "8",
+      "ours": "4 below 768",
+      "status": "fixed 2026-12-07 (overlay)"
+    },
+    {
+      "id": "d-wn-description-1920",
+      "where": "design",
+      "what": "The featured description's width at 1920",
+      "fix": "Ours keeps 467 at every width until design says where 567 starts.",
+      "decision": {
+        "ask": "The featured description is 567 wide at 1920 but 467 at 1440 and 1024. Keep one width, 467, at every screen size? (If not: from what width does it widen?)",
+        "decider": "design",
+        "recommend": "go",
+        "why": "The design's two desktop frames disagree and no frame shows where it changes; one width keeps the line length steady.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-wn-corner-grow",
+      "where": "both",
+      "what": "The featured card's corners rest at 16; Milo grows them from 0 as it scrolls in.",
+      "fix": "keep 16 at rest; if design wants the grow, a fixed-corner mask that fades out (opacity) can stand in",
+      "decision": {
+        "ask": "Milo grows the featured card's corners from 0 to 16 as it scrolls in (a clip-path, repainted every frame). Keep them at 16 throughout, as the design draws them at rest?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "Milo animates clip-path, which repaints every frame; our rule is transform and opacity only. The design draws 16 at rest.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-wn-hover",
+      "where": "both",
+      "what": "Keep Milo's 1.03 picture zoom on the three cards' hover and focus.",
+      "fix": "Keep Milo's 1.03 picture zoom on the three cards' hover and focus.",
+      "decision": {
+        "ask": "The design draws no hover. Keep Milo's slight picture zoom (1.03) when a three-up card is hovered or focused?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "The design draws no hover; behavior follows the reference.",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-wn-buttons",
+      "where": "both",
+      "what": "The design's hidden Buttons row under the heading isn't built.",
+      "fix": "The design's hidden Buttons row under the heading isn't built.",
+      "decision": {
+        "ask": "The design's heading has a hidden Buttons row, and the live page authors none. Leave it out?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "Hidden in the design, not authored on the live page.",
+        "status": "pending"
+      }
+    }
+  ]
+}

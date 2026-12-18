@@ -1,0 +1,259 @@
+{
+  "$comment": "Block contract (defs) for adobe.com's tabs, a drop-in for Milo's: our code runs where Milo would load tabs. One authored block, two controls: the text tabs (S2 Tabs) and the radio set (S2 Radio group, an S2 Picker on phones). The dark pill (S2 Segmented control, the product pages) is the second build and hands back to Milo's tabs until then. Teardown and build 2026-12-17.",
+  "id": "acom.tabs",
+  "tier": "block",
+  "slug": "tabs",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-17: teardown signed off by the owner ('yes, commit and push, then build tabs'); built the same day",
+  "milo": {
+    "name": "tabs",
+    "path": "context/milo/libs/c2/blocks/tabs/ (598 lines JS, 528 CSS)",
+    "authored-as": "One table per tab set: row 1 the labels as an ol (a radio set puts its label p first); then rows 'active tab' (1-based), 'id', 'pretext' (the set's name). Each tab's content is a later section whose metadata says 'tab <id>, <n>', optionally 'deeplink <name>'. Sets nest: a panel can hold another set. Looks by class: quiet, radio, dark (+ no-border, live adds pill)."
+  },
+  "drop-in": {
+    "replaces": "tabs",
+    "authored-as": "Milo's tables and section metadata, unchanged",
+    "ours": "quiet, radio and dark sets: the plans pages (CC Pro plans first, then Acrobat and Business Pro plans) and the product pages' dark set (Photoshop, Premiere, Firefly), which follows the design's text tabs on black, not live's pill (d-tabs-dark). A set with none of these classes is handed back to Milo's tabs."
+  },
+  "composition": [
+    {
+      "name": "text tabs",
+      "treatment": "contract",
+      "id": "s2.tabs",
+      "count": "one per quiet set",
+      "note": "compact density, label only; Adobe Clean Display Black, the selected tab underlined in blue (see drift)"
+    },
+    {
+      "name": "radio set",
+      "treatment": "contract",
+      "id": "s2.radio-group",
+      "count": "one per radio set",
+      "note": "horizontal, label beside ('Plans for:'), in a light pill (see drift); 768 and up"
+    },
+    {
+      "name": "radio set on phones",
+      "treatment": "contract",
+      "id": "s2.picker",
+      "count": "one per radio set",
+      "note": "below 768 the same choice as a picker, as Milo's dropdown; one control in the page at a time"
+    },
+    {
+      "name": "set name",
+      "treatment": "internal",
+      "why": "the authored 'pretext': the tablist's accessible name, never shown"
+    },
+    {
+      "name": "panels",
+      "treatment": "internal",
+      "why": "the page's own sections, found by their 'tab <id>, <n>' metadata; shown and hidden, no component of their own (they hold merch cards, headings, other sets)"
+    }
+  ],
+  "s2Fit": {
+    "checked": "2026-12-17",
+    "against": "@adobe/spectrum-design-data tabs, radio-group, radio-button, segmented-control, picker; @adobe/spectrum-wc 2.0.0-beta.6 (none of them shipped as web code but the picker's tokens)",
+    "verdict": "S2 controls, our block around them",
+    "why": [
+      "Milo's one 'tabs' block is three different controls by class: a tab list, a radio group (a picker on phones) and a segmented pill. S2 has each as its own component.",
+      "No S2 component finds panels across page sections, reads deeplinks or nests sets: that is the block's job."
+    ],
+    "kept": "S2's roles and keyboard per control, its tab gap (24) and indicator thickness (2), radio sizes and selection ring; the design's type and colors where it draws them (drift)"
+  },
+  "evidence": {
+    "live": "CC Pro plans and Photoshop, headed Chrome at 375 / 768 / 1024 / 1440 / 1920, 2026-12-17 (WORKLOG §1)",
+    "design": "Plans — A.com (read only): '↳ Tabs (New)' 1822:41486 and '↳ December 2026 Updates' 19129:63349 (Text-Tab, Text-Tab-Group, Segmentation Radio)",
+    "authoring": "the live plain.html of the 5 pages with tabs, 2026-12-17"
+  },
+  "code": {
+    "js": "src/blocks/tabs/tabs.js",
+    "css": "src/blocks/tabs/tabs.css"
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what the live block does today, or what the design and WCAG 2.2 AA ask. Each names the check that proves it.",
+    "floor": [
+      {
+        "id": "a11y-tabs-roles",
+        "rule": "Text tabs are a tablist of tabs, each naming its panel (aria-controls); each panel is a tabpanel named by its tab.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-keys",
+        "rule": "Arrow keys move between tabs and select; one tab stop per set.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-name",
+        "rule": "Every set has a name: the authored pretext, or the radio set's visible label.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-radio",
+        "rule": "A radio set is a radiogroup of real radios (live: native inputs); its phone picker is named by the same label.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-hidden",
+        "rule": "Panels not selected are hidden from everyone (not only visually).",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-motion",
+        "rule": "With reduced motion no panel animates.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-axe",
+        "rule": "No serious or critical axe finding (WCAG 2.2 AA) in the block, phone and desktop.",
+        "check": "browser: scripts/check-a11y.mjs"
+      },
+      {
+        "id": "a11y-tabs-reflow",
+        "rule": "Nothing scrolls sideways at 320 (WCAG 1.4.10); the radio set becomes a picker below 768.",
+        "check": "browser: scripts/check-a11y.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-tabs-deeplink",
+      "rule": "A deeplink (?<id>=<name> from the section's 'deeplink', or ?tab=<id>-<n>) opens its tab, as Milo; it is removed from the address only when the set says 'remember', as Milo.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-tabs-nested",
+      "rule": "Sets nest: each set controls only its own panels.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-tabs-no-jump",
+      "rule": "Switching tabs does not move what is above the set.",
+      "check": "browser: scripts/check-a11y.mjs"
+    },
+    {
+      "id": "mk-tabs-fallback",
+      "rule": "A set with no look class (not quiet, radio or dark) is Milo's tabs, untouched; a page of ours asks for none of Milo's tabs.",
+      "check": "browser: scripts/check-a11y.mjs"
+    }
+  ],
+  "drift": [
+    {
+      "id": "d-tabs-type",
+      "where": "s2",
+      "what": "Text tabs are the heading-5 type role (Adobe Clean Display Black, 24/24 desktop, 20/20 tablet, 18/20 phone, -0.48 tracking; the design's Text-Tab), not S2's tab label type. Milo draws heading-5 too.",
+      "fix": "",
+      "decision": {
+        "ask": "Keep the design's display type on the text tabs?",
+        "decider": "design (Will)",
+        "recommend": "yes: the design draws it and live ships it",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-tablet-size",
+      "where": "live",
+      "what": "The December design draws the text tabs 20/20 at tablet; live is 18/20 below 1280.",
+      "fix": "",
+      "decision": {
+        "ask": "Tablet text tabs: the design's 20/20 or live's 18/20?",
+        "decider": "design (Will)",
+        "recommend": "the design's 20/20 (design wins on looks)",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-indicator",
+      "where": "s2",
+      "what": "The selected text tab's underline is blue (#3b63fb design, rgb(75,117,255) live), not S2's neutral indicator.",
+      "fix": "",
+      "decision": {
+        "ask": "Blue underline, from which token?",
+        "decider": "design (Will)",
+        "recommend": "keep blue; bind it to an S2 blue token at build",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-unselected",
+      "where": "design",
+      "what": "Tabs not selected: black at 64% (live, December design) or 48% (January spec).",
+      "fix": "",
+      "decision": {
+        "ask": "64% (newer design, live) over the January spec's 48%?",
+        "decider": "design (Will)",
+        "recommend": "64%",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-radio-pill",
+      "where": "s2",
+      "what": "The radio set sits in a light pill (#f8f8f8, fully round, 458×44 in the design; live 468 wide), labels 14/18 bold; S2's radio group has no container and regular labels.",
+      "fix": "",
+      "decision": {
+        "ask": "Keep the design's pill and bold labels around S2's radios?",
+        "decider": "design (Will)",
+        "recommend": "yes, as an acom treatment of s2.radio-group",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-phone-picker",
+      "where": "milo",
+      "what": "Below 768 Milo draws its own combobox and listbox; ours is the S2 picker (a native select).",
+      "fix": "",
+      "decision": {
+        "ask": "Use our picker (native select) for the phone radio set?",
+        "decider": "owner",
+        "recommend": "yes: same choice, one control, the browser's own list on phones",
+        "status": "pending"
+      }
+    },
+    {
+      "id": "d-tabs-dark",
+      "where": "milo",
+      "what": "The product pages' dark set (Photoshop, Premiere, Firefly) is our text tabs on black: white words, the others at 64%, the blue underline, heading-4 (36/32, -1 tracking) from 768 and heading-5 on phones, as the design draws it (pdp-tabs.figma.evidence.json). Live draws a dark pill (a white highlight sliding on a black track).",
+      "fix": "",
+      "decision": {
+        "ask": "Follow the design's text tabs on black, or keep live's dark pill?",
+        "decider": "owner",
+        "recommend": "follow the design",
+        "status": "decided",
+        "decided": "2026-12-17: follow the design (owner)"
+      }
+    },
+    {
+      "id": "d-tabs-dark-phone",
+      "where": "design",
+      "what": "Phones: the design's tab row is 354 wide in a 327 column, started at the column's left edge and running 3px off screen; ours centers it, so all three tabs stay on screen (10 from each edge). The space under the heading is the heading section's (rich-content spacing-xs-bottom), as on Milo: 24 at 1024 and on phones, where the design draws 32 and 16. The design's phone billing pill (Choose: Annual, billed monthly / Annual, prepaid / Monthly) is left out: live has no such content.",
+      "fix": "",
+      "decision": {
+        "ask": "On phones: is a centered row that fits on screen right, and should the heading-to-tabs space follow the design (32 at tablet, 16 on phones)? Is the billing pill coming to live?",
+        "decider": "design (Will)",
+        "recommend": "center the row; take the spacing as a page-spacing change, not the tabs block's",
+        "status": "pending"
+      }
+    }
+  ],
+  "motion": {
+    "source": "Milo's tabs (context/milo/libs/c2/blocks/tabs/tabs.js triggerTabEnterAnimation, tabs.css:492-521), read 2026-12-17; the panels on live hold Merch at Scale's merch-card elements.",
+    "milo": {
+      "cards": "On sets with staggered-intro-merch-cards: when a panel opens, and for the first panel a frame after load, each shown merch-card rises 16px and fades in (tab-content-in: opacity 0 to 1, translateY 16px to 0) over 0.5s, CSS ease, the nth sibling 0.1s x (n - 1) later, up to the eighth. The mark (tab-entering) goes when the cards' animations end.",
+      "indicator": "Only the dark pill's white highlight slides (transform 0.25s, width 0.35s); our sets draw no pill (d-tabs-dark)."
+    },
+    "ours": "The same rise on the same elements: @keyframes acom-tabs-card-in, var(--acom-tabs-card-rise) (spacing-300, 16), motion-duration-move (500ms), motion-easing-card-entrance (ease), var(--acom-tabs-card-stagger) (100ms) per sibling; the panel is marked acom-tabs-entering while its cards outside hidden panels move, unmarked on the last animationend. Only transform and opacity animate. Frozen at nine moments after a switch, every card is within 0.5px and 0.02 opacity of Milo's (scripts/check-tabs-motion.mjs, stand-in cards on the test pages until our merch card runs in Milo pages, C2-63).",
+    "reduced-motion": "Nothing moves: no panel is marked, and the cards' animation is none under reduce; the cards rest where the motion ends.",
+    "hover": "None beyond the words of an unselected tab going to full opacity (no transition, as Milo's text tabs)."
+  },
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 6405,
+        "measured-from": "context/milo/libs/c2/blocks/tabs/tabs.js, gzip -9, 2026-12-17"
+      },
+      "css-gzip-bytes": {
+        "max": 3083,
+        "measured-from": "context/milo/libs/c2/blocks/tabs/tabs.css, gzip -9, 2026-12-17"
+      }
+    },
+    "notes": "Milo's budget covers all three looks; ours builds them as two controls (the dark set is the text tabs on black), so the product pages need no hand-back."
+  }
+}

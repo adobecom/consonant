@@ -1,0 +1,165 @@
+{
+  "id": "acom.filter-pill",
+  "name": "Filter pill",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A fully round, 40 px pill that picks one filter. Two kinds: an option (a radio, or a checkbox when its group can be cleared) and the trigger (a button with an icon that opens all filters). Selected options and the trigger are knockout (black, white text); unselected options are 4% black. The design draws it as the component 'Nav Filter / Property 1=Default'. Composed of its own parts. Derived from contracts/acom/filter-pill/filter-pill.defs.json; every value is read from src/blocks/pricing/pricing.css. Raw values in a state stay in the code only (the golden schema has no place for them): root focus-visible: outline, outline-offset.",
+  "archetype": "none",
+  "semantics": {
+    "element": "label",
+    "role": "radio"
+  },
+  "props": [
+    {
+      "name": "kind",
+      "type": {
+        "enum": [
+          "option",
+          "trigger"
+        ]
+      },
+      "description": "An option picks a filter; the trigger opens all filters.",
+      "default": "option",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "kind",
+          "values": {
+            "option": "label.acom-filter-pill",
+            "trigger": "button.acom-filter-pill-trigger"
+          }
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The option's name from M@S data, or 'All Filters (n)'.",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": "Option kind: its input is checked. Knockout when true.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "input:checked"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The pill: 40 px tall, fully round, 4% black; label type. Its label (.acom-filter-pill-label) and the trigger's sliders icon (the bar's .acom-pricing-icon) take the pill's type and color and have no rules of their own. Styled inside the Pricing bar, the only place it is used. Code: .acom-pricing-bar .acom-filter-pill.",
+      "element": "label (option) or button (trigger)",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.100}",
+        "block-size": "{swc.component.height.200}",
+        "background": "{swc.gray.75}",
+        "color": "{swc.gray.1000}",
+        "font-family": "{acom.type.label.family}",
+        "font-size": "{acom.type.label.size}",
+        "line-height": "{acom.type.label.line}",
+        "font-weight": "{acom.type.label.weight}"
+      },
+      "literals": {
+        "position": "relative",
+        "flex": "none",
+        "box-sizing": "border-box",
+        "padding-inline": "calc(var(--s2-spacing-400) - 1px)",
+        "border": "1px solid transparent",
+        "border-radius": "75px",
+        "white-space": "nowrap"
+      },
+      "tokensByProp": [
+        {
+          "prop": "kind",
+          "map": {
+            "trigger": {
+              "background": "{swc.gray.1000}",
+              "color": "{swc.gray.25}"
+            }
+          }
+        },
+        {
+          "prop": "selected",
+          "map": {
+            "true": {
+              "background": "{swc.gray.1000}",
+              "color": "{swc.gray.25}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "kind",
+          "map": {
+            "trigger": {
+              "padding-inline": "calc(var(--s2-spacing-300) - 1px)"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "input": {
+          "description": "The radio (or checkbox) the option wraps: visually hidden, still focusable; the pill shows its state. Code: .acom-pricing-bar .acom-filter-pill input.",
+          "element": "input",
+          "literals": {
+            "position": "absolute",
+            "inline-size": "1px",
+            "block-size": "1px",
+            "opacity": "0",
+            "pointer-events": "none"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Options: Tab into the group, arrows move and select (radios), Space toggles (checkboxes). Trigger: Enter or Space opens the drawer.",
+    "notes": "Category options keep Milo's name '<label> filter' (its 'filter-pill-suffix' placeholder). The trigger says it opens a dialog (aria-haspopup=dialog), no aria-expanded, as Milo. Target size 40 px meets 2.5.8."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/pricing/pricing.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:3ef4734096536a158de31e9be5c891956c5200581bce51020e80af3bb0e15e96",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:77932d03bbada9ac36faf8b3f82a7d377b6f5633a54c729f8abee7b7caf0cfb0"
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.checkbox",
+  "name": "Checkbox",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Checkbox, from Spectrum 2's design data. Adobe ships no web code for it yet (@adobe/spectrum-wc 2.0.0-beta.6 has no checkbox; React Spectrum S2 does), so this contract is the only code path: S2's spec and tokens are the evidence and Milo gets a native input styled to them, as the picker does.",
+  "semantics": {
+    "element": "label",
+    "role": "checkbox"
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "S2: without a label the checkbox is standalone. The merch card always gives one; it is the accessible name.",
+      "default": "\"\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "isSelected",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "checked"
+        }
+      }
+    },
+    {
+      "name": "isIndeterminate",
+      "type": "boolean",
+      "description": "overrides selection (S2). Not used by the merch card.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "indeterminate"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "s",
+          "m",
+          "l",
+          "xl"
+        ]
+      },
+      "description": "box 14 / 16 / 18 / 20 px (--swc-checkbox-control-size-*).",
+      "default": "\"m\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "isEmphasized",
+      "type": "boolean",
+      "description": "S2: emphasized for forms and cards, where the choice must be noticed.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "emphasized"
+        }
+      }
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "disabled"
+        }
+      }
+    },
+    {
+      "name": "isError",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "invalid"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover"
+  ],
+  "anatomy": {
+    "root": {
+      "element": "label",
+      "layout": {
+        "display": "flex",
+        "align": "start"
+      },
+      "tokens": {
+        "gap": "{swc.text-to-control.100}"
+      },
+      "literals": {
+        "inline-size": "fit-content"
+      },
+      "parts": {
+        "box": {
+          "element": "input",
+          "tokens": {
+            "inline-size": "{swc.checkbox.control.size.medium}",
+            "block-size": "{swc.checkbox.control.size.medium}",
+            "border-width": "{swc.border.width.200}",
+            "border-radius": "{swc.corner.radius.small.size.medium}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "inline-size": "{swc.checkbox.control.size.small}",
+                  "block-size": "{swc.checkbox.control.size.small}",
+                  "border-radius": "{swc.corner.radius.small.size.small}"
+                },
+                "l": {
+                  "inline-size": "{swc.checkbox.control.size.large}",
+                  "block-size": "{swc.checkbox.control.size.large}",
+                  "border-radius": "{swc.corner.radius.small.size.large}"
+                },
+                "xl": {
+                  "inline-size": "{swc.checkbox.control.size.extra-large}",
+                  "block-size": "{swc.checkbox.control.size.extra-large}",
+                  "border-radius": "{swc.corner.radius.small.size.extra-large}"
+                }
+              }
+            }
+          ]
+        },
+        "label": {
+          "description": "wraps onto more lines when long (S2)",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "checkbox",
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2",
+      "2.4.7"
+    ],
+    "keyboard": [
+      {
+        "key": "Space",
+        "action": "Toggle"
+      }
+    ],
+    "notes": [
+      "A native input inside its label, so the label is the name and the browser supplies role, state and keyboard.",
+      "The merch card design draws the box as an icon (S2_Icon_CheckBox_20_N); code uses a real checkbox."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": ""
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:df79079bb820184c46cf31f676c7aea3b6b13811d2b23063cc7e64b81c538465",
+    "source": {
+      "kind": "design",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:df79079bb820184c46cf31f676c7aea3b6b13811d2b23063cc7e64b81c538465"
+    }
+  }
+}

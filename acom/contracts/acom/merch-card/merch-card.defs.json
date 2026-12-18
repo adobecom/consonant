@@ -1,0 +1,438 @@
+{
+  "$comment": "Block contract (defs) for the merch card, M@S's pro variant, rebuilt on Spectrum 2. One block is one collection of cards (the authored M@S collection link). Judgment only.",
+  "id": "acom.merch-card",
+  "tier": "block",
+  "name": "Merch card",
+  "status": "built",
+  "curated": "Claude Code, 2026-12-10, not yet reviewed",
+  "description": "One plan: app icon and label, name, description, price, an add-on, two buttons and a 'Secure transaction' line, on a white panel inside a gray frame. Under it, 'See what's included' opens the features list. Content comes from M@S's fragment JSON; prices and checkout links still come from M@S's commerce code. Ships two ways from this contract: plain for Milo (no Lit) and Lit for M@S, keeping <merch-card>'s slot names and attributes.",
+  "outputs": {
+    "milo": "plain HTML, CSS and JS; no framework at runtime",
+    "lit": "a Lit element with <merch-card>'s slot names and attributes, for M@S (decision d-mc-lit-api)"
+  },
+  "composition": [
+    {
+      "name": "top card",
+      "treatment": "internal",
+      "why": "the white panel inside the gray frame: the card's own surface. Spectrum 2 has no nested-surface component; S2 tokens for both fills."
+    },
+    {
+      "name": "mnemonic",
+      "treatment": "contract",
+      "id": "acom.product-lockup",
+      "note": "app icon and its label ('Image editing'); no chevron. Check the lockup's chevron is optional at build."
+    },
+    {
+      "name": "name",
+      "treatment": "internal",
+      "role": "heading-5",
+      "note": "the app's name, an h3"
+    },
+    {
+      "name": "description",
+      "treatment": "internal",
+      "role": "body-sm",
+      "note": "new type role for acom: s2a/typography/body-sm, 14/18"
+    },
+    {
+      "name": "terms links",
+      "treatment": "contract",
+      "id": "s2.link",
+      "count": 2,
+      "note": "'See what's included' and 'See terms'"
+    },
+    {
+      "name": "price group",
+      "treatment": "contract",
+      "id": "acom.price-group",
+      "note": "strikethrough (promo only), price, legal line"
+    },
+    {
+      "name": "add-on",
+      "treatment": "contract",
+      "id": "s2.checkbox",
+      "note": "'Add a free trial of Adobe Stock.' A real checkbox: the design draws an icon. S2 designs Checkbox but ships no code yet, so it is our atom from S2's spec."
+    },
+    {
+      "name": "license picker",
+      "treatment": "contract",
+      "id": "s2.picker",
+      "note": "Business tab only ('1 License', 'Save 7.5% with 3+ licenses')"
+    },
+    {
+      "name": "buttons",
+      "treatment": "contract",
+      "id": "acom.button",
+      "count": 2,
+      "note": "'Free trial' accent fill, 'Buy now' secondary outline: S2 Button in place of the design's retired buttons (decision d-mc-buttons)"
+    },
+    {
+      "name": "lock",
+      "treatment": "icon",
+      "note": "S2 icon Lock, decorative"
+    },
+    {
+      "name": "secure transaction",
+      "treatment": "internal",
+      "role": "body-sm"
+    },
+    {
+      "name": "what's included",
+      "treatment": "contract",
+      "id": "s2.accordion",
+      "note": "closed at every width, as designed (decision d-mc-features)"
+    },
+    {
+      "name": "feature section",
+      "treatment": "contract",
+      "id": "acom.feature-section",
+      "count": "one per group, usually 3",
+      "note": "inside 'what's included'"
+    },
+    {
+      "name": "promo badge",
+      "treatment": "contract",
+      "id": "s2.badge",
+      "note": "only on a promo; the Long Copy spec's 'Promo Badge'"
+    }
+  ],
+  "usedBy": [],
+  "s2Fit": {
+    "checked": "2026-12-10",
+    "against": "s2.card (Spectrum 2 Card, 'swc-card'), and the s2-merch-card draft (contracts/s2/s2-merch-card, 2026-11-04)",
+    "verdict": "ours, built from S2 parts",
+    "why": [
+      "S2 Card is a media card: media first, then title, description, actions. This card has no media and a nested white panel inside a gray frame.",
+      "Spectrum 2 has no merch or pricing card. The s2-merch-card draft composed one from S2's Picker, Button and list on S2 tokens; this contract takes that approach and the December design's anatomy."
+    ],
+    "kept": "S2 gray-50 for the frame (#f8f8f8, the design and live both), S2 Button, Accordion, Icon, Divider, Link and Badge; Checkbox and Picker from S2's specs."
+  },
+  "code": {
+    "where": "acom/src/blocks/merch-card/merch-card.{js,css}; the Lit output of the same card: acom/src/blocks/merch-card/lit/merch-card.lit.js",
+    "built": "acom/generated/blocks/merch-card/ and acom/milo/blocks/acom-merch-card/",
+    "atoms": {
+      "why": "What this block sets on each atom.",
+      "button": [
+        "label",
+        "icon",
+        "[data-variant=\"accent\"]",
+        "[data-variant=\"secondary\"]",
+        "[data-fill-style=\"outline\"]",
+        "[data-size=\"l\"]"
+      ],
+      "product-lockup": [
+        "acom-product-lockup-icon",
+        "acom-product-lockup-label-row",
+        "acom-product-lockup-label",
+        "acom-product-lockup-chevron"
+      ]
+    },
+    "drop-in": {
+      "replaces": "M@S <merch-card variant=\"pro\"> (merch-card.js on Lit)",
+      "authored-as": "M@S Studio, unchanged: the block holds the collection's fragment link",
+      "fallback": "any other variant is left to M@S: ours draws pro only"
+    }
+  },
+  "archetype": "card",
+  "content": {
+    "source": "M@S fragment JSON (/mas/io/fragment), as on the live page; fixture fixtures/plans-collection.fragment.json",
+    "commerce": "prices, legal line and checkout links filled by M@S's commerce.js, unchanged (decision d-mc-commerce)"
+  },
+  "decisions": [
+    {
+      "id": "d-mc-features",
+      "ask": "Features list open (live, desktop) or closed behind an accordion (December design)?",
+      "decider": "owner",
+      "status": "decided",
+      "answer": "closed, as designed",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "d-mc-buttons",
+      "ask": "S2 Button in place of the design's retired buttons?",
+      "decider": "owner",
+      "status": "decided",
+      "answer": "yes",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "d-mc-price",
+      "ask": "The price has no text style in the design (Display 18/21 900). Name a token or keep a literal?",
+      "decider": "owner",
+      "status": "decided",
+      "answer": "flag it to design; use existing tokens meanwhile",
+      "date": "2026-12-10",
+      "flag": "design team: the price needs a text style"
+    },
+    {
+      "id": "d-mc-lit-api",
+      "ask": "What must the Lit output keep for M@S?",
+      "decider": "owner",
+      "status": "decided",
+      "answer": "<merch-card>'s slot names and attributes; confirm with the M@S team where else cards render",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "d-mc-commerce",
+      "ask": "Prices and checkout stay M@S's commerce code?",
+      "decider": "owner",
+      "status": "decided",
+      "answer": "yes, so the speed test compares like for like",
+      "date": "2026-12-10"
+    }
+  ],
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "In order: the terms links, the add-on checkbox, the license picker (Business), the two buttons, then 'See what's included'. Every control is a native element or an S2 part with its own keyboard.",
+    "notes": "The app name is an h3 and names the card; the app icon and lock are decorative. The price is read as text, with the strikethrough price announced as the regular price (not only struck through, WCAG 1.4.1). The add-on is a real checkbox (the design draws an icon). Each button's name is its visible text plus the app ('Buy now, Photoshop') through aria-describedby, not a different label (WCAG 2.5.3). 'See what's included' is an S2 Accordion: a button with aria-expanded and the list in its region. Nothing moves; the accordion opens without animation under reduced motion.",
+    "policy": "Zero regression against M@S's card, plus WCAG 2.2 AA. Each item names its check.",
+    "floor": [
+      {
+        "id": "a11y-mc-name",
+        "rule": "Each card's name is a heading (h3) and the card's buttons are described by it, so 'Buy now' is read with its app (WCAG 2.4.6, 2.5.3).",
+        "check": "browser: scripts/check-merch-card.mjs"
+      },
+      {
+        "id": "a11y-mc-checkbox",
+        "rule": "The add-on is a real checkbox, named by its label, toggled by Space (WCAG 4.1.2, 2.1.1).",
+        "check": "browser: scripts/check-merch-card.mjs"
+      },
+      {
+        "id": "a11y-mc-accordion",
+        "rule": "'See what's included' is a native disclosure: in the tab order, opened by Enter or Space, its state announced (WCAG 4.1.2, 2.1.1).",
+        "check": "browser: scripts/check-merch-card.mjs"
+      },
+      {
+        "id": "a11y-mc-decorative",
+        "rule": "The app icon, the lock and the feature icons are decorative (empty alt or aria-hidden).",
+        "check": "browser: scripts/check-merch-card.mjs"
+      },
+      {
+        "id": "a11y-mc-axe",
+        "rule": "No axe violations at 1440 and 390, accordion open and closed.",
+        "check": "browser: scripts/check-merch-card.mjs"
+      }
+    ]
+  },
+  "slug": "merch-card",
+  "milo": {
+    "name": "M@S merch-card, variant pro (the CC Pro plans page)",
+    "block": "merch-card (adobecom/mas, Lit), loaded by Milo's merch block from /mas/libs/",
+    "path": "https://www.adobe.com/mas/libs/merch-card.js + lit-all.min.js",
+    "authored-as": "An M@S collection fragment (fixtures/plans-collection.fragment.json): four pro cards on the Photo tab.",
+    "page": "plans",
+    "page-why": "The merch card lives on plans pages, not with the homepage blocks: the shared parts only it uses go in its own file, not in the sheet every homepage loads (owner, 2026-12-10)."
+  },
+  "pieces": [
+    {
+      "part": "acom-merch-card",
+      "what": "The collection: a grid, 1 / 2 / 4 columns, 8 apart",
+      "source": "redesign",
+      "bucket": 3,
+      "no-s2-match": {
+        "date": "2026-12-10",
+        "checked": 1,
+        "looked-for": "a priced plan card: app lockup, name, price, add-on, two buttons, what's included",
+        "where": "Spectrum 2 web components (@adobe/spectrum-wc 2.0.0-beta.6) and contracts/s2 (card)",
+        "ruled-out": [
+          {
+            "component": "s2.card",
+            "why": "a media card: picture first, then copy, a shadow on hover; no price, buttons or disclosure"
+          }
+        ],
+        "recheck": "when Spectrum 2 ships a commerce or plan card"
+      }
+    },
+    {
+      "part": "acom-merch-card-item",
+      "what": "One card: the gray shell (M@S's merch-card)",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-merch-card-top",
+      "what": "The white top card (M@S's top-card part)",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-merch-card-copy",
+      "what": "Name and description",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-merch-card-name",
+      "what": "The app name, h3, heading-5",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-merch-card-description",
+      "what": "The description, body-sm",
+      "source": "mas"
+    },
+    {
+      "part": "acom-merch-card-link",
+      "what": "Links in the copy and features (s2.link)",
+      "source": "s2"
+    },
+    {
+      "part": "acom-merch-card-buy",
+      "what": "Price, add-on, buttons",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-price-group",
+      "what": "The price, as commerce.js writes it (acom.price-group)",
+      "source": "acom"
+    },
+    {
+      "part": "s2a-checkbox",
+      "what": "The add-on, a native checkbox in its label (s2.checkbox)",
+      "source": "s2"
+    },
+    {
+      "part": "acom-merch-card-ctas",
+      "what": "The two buttons (acom.button over s2.button), size l, 40 tall",
+      "source": "s2"
+    },
+    {
+      "part": "acom-merch-card-secure",
+      "what": "Lock icon and 'Secure transaction'",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-merch-card-included",
+      "what": "'See what's included' (s2.accordion, one item), closed",
+      "source": "s2"
+    },
+    {
+      "part": "acom-merch-card-included-toggle",
+      "what": "The accordion's header",
+      "source": "s2"
+    },
+    {
+      "part": "acom-merch-card-features",
+      "what": "The accordion's panel",
+      "source": "s2"
+    },
+    {
+      "part": "acom-feature-section",
+      "what": "One feature group (acom.feature-section)",
+      "source": "acom"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Will",
+      "status": "pending",
+      "note": "The grid (1 / 2 / 4 columns) is read from the design's Card Container; Will's call."
+    },
+    "per-breakpoint": {
+      "375": "one column, cards 327 wide",
+      "768": "two columns, 356 wide, 8 apart",
+      "1024": "two columns, 422 wide",
+      "1280": "four columns, 261 wide, 8 apart",
+      "2560": "four columns, 474 wide"
+    },
+    "source": "merch-card.figma.evidence.json (Card Container per width)"
+  },
+  "motion": {
+    "source": "none in the design; M@S's card has none either",
+    "rule": "Nothing moves. The accordion opens without animation.",
+    "reduced": "nothing to reduce"
+  },
+  "must-keep": [
+    {
+      "id": "mk-mc-commerce",
+      "rule": "Every inline-price span and every button's checkout data (data-wcs-osi, data-checkout-workflow, data-analytics-id) is kept as authored, for commerce.js (d-mc-commerce).",
+      "check": "unit: scripts/merch-card.test.mjs"
+    },
+    {
+      "id": "mk-mc-slots",
+      "rule": "M@S's part names stay findable: each part carries data-slot (icons, heading-xs, body-xs, heading-m, addon, footer, whats-included) (d-mc-lit-api).",
+      "check": "unit: scripts/merch-card.test.mjs"
+    },
+    {
+      "id": "mk-mc-lazy",
+      "rule": "App and feature icons load lazily.",
+      "check": "unit: scripts/merch-card.test.mjs"
+    }
+  ],
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 100495,
+        "measured-from": "M@S merch-card.js (87226) + lit-all.min.js (13269), gzip -9, as the live CC Pro plans page loads them, 2026-12-10 (merch-card.milo.evidence.json). What drawing a card costs today; commerce.js is not counted on either side."
+      }
+    },
+    "note": "M@S's card has no stylesheet of its own: its CSS is inside merch-card.js, so ours is weighed JS and CSS together against that one file in the report."
+  },
+  "evidence": {
+    "design": "merch-card.figma.evidence.json (scripts/read-figma-merch-card.mjs)",
+    "milo": "merch-card.milo.evidence.json (scripts/read-milo-merch-card.mjs)",
+    "fragment": "fixtures/plans-collection.fragment.json"
+  },
+  "drift": [
+    {
+      "id": "d-mc-subdued",
+      "where": "design",
+      "what": "Gray text is Spectrum's subdued content color (gray-700, rgb 80) where the design draws 64% black (about rgb 92 on white).",
+      "why": "S2 first: Spectrum's semantic color for secondary text."
+    },
+    {
+      "id": "d-mc-radius",
+      "where": "design",
+      "what": "The top card's 12 px radius is a literal: Spectrum's scale has 10 and 16.",
+      "decision": {
+        "ask": "The top card's corners: take Spectrum's 16 (corner-radius-800, the shell's own) instead of the design's 12, which Spectrum's scale does not have?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "Spectrum's scale has 10 and 16; a 12 means a new acom token for one corner. Inside the shell's 4 px inset, 16 reads close to 12.",
+        "status": "pending",
+        "measured": "design: Top of Card radius 12 (merch-card.figma.evidence.json, 1280)"
+      }
+    },
+    {
+      "id": "d-mc-price-line",
+      "where": "design",
+      "what": "The price's line height is Spectrum's 22 for font-size-300; the design draws 21 (no text style).",
+      "why": "d-mc-price: existing tokens until design names the style."
+    },
+    {
+      "id": "d-mc-design-copy",
+      "where": "design",
+      "what": "The design's description ends in blank lines at 768, 1024, 1280 and 2560, and at 1280 and 2560 adds a 'See what's included | See terms' line and a third price line; the live card has none of these. Card heights differ by that much.",
+      "why": "Content, not layout: overlay-merch-card.mjs names each as KNOWN; at 375, where the copy is the sentence alone, all 16 pieces match."
+    },
+    {
+      "id": "d-mc-row-align",
+      "where": "design",
+      "what": "Cards in a row share a height and their prices line up, as on the live page; the design's rows show no gap because each card has the same copy.",
+      "why": "The live behavior (merch-card.milo.evidence.json: every card in a row at one price y)."
+    },
+    {
+      "id": "d-mc-button-type",
+      "where": "design",
+      "what": "S2 Button size l carries 16 px text and a gray outline; the design's retired buttons drew 14 px and a black outline.",
+      "why": "d-mc-buttons: S2 Button in place of the retired library. Box sizes match (40 tall, equal halves)."
+    },
+    {
+      "id": "d-mc-toggle-colon",
+      "where": "design",
+      "what": "'See what's included' has no colon; the design's has one.",
+      "why": "The words are M@S's own placeholder (whatsIncludedToggleLabel), authored in M@S."
+    },
+    {
+      "id": "d-mc-addon-price",
+      "where": "milo",
+      "what": "The add-on's price is not drawn. Live M@S writes three add-on prices (annual prepaid, monthly, annual billed monthly) and shows the one matching the card's plan beside the words; the design shows the words alone.",
+      "why": "The design is the target for looks; the prices stay in the markup for commerce.js.",
+      "decision": {
+        "ask": "Should the add-on show its price (live shows US$34.99/mo beside 'Add a free trial of Adobe Stock.'), as M@S does, or the words alone, as designed?",
+        "decider": "design",
+        "recommend": "go",
+        "why": "Words alone, as designed; if the price comes back, the card shows only the one matching its plan, as M@S does.",
+        "status": "pending"
+      }
+    }
+  ]
+}

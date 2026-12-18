@@ -1,0 +1,115 @@
+{
+  "id": "acom.dot-pagination",
+  "name": "Dot pagination",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "One 8 px dot per slide, 8 apart, centered near the carousel's bottom edge. The current slide's dot is solid white; the others are white at 60%. Shows where you are; not a control (Milo's dots are list items, not buttons). Composed of its own parts. Derived from contracts/acom/dot-pagination/dot-pagination.defs.json; every value is read from generated/atoms/dot-pagination/dot-pagination.css.",
+  "archetype": "none",
+  "semantics": {
+    "element": "ul"
+  },
+  "props": [
+    {
+      "name": "count",
+      "type": "text",
+      "description": "How many dots: one per slide.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "count"
+        }
+      }
+    },
+    {
+      "name": "current",
+      "type": "text",
+      "description": "Which dot is solid: the slide showing.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "setCurrent(index)"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The row: dots centered, 8 apart. Where it sits is the carousel's. Code: .acom-dot-pagination.",
+      "element": "ul",
+      "layout": {
+        "display": "flex",
+        "justify": "center"
+      },
+      "tokens": {
+        "gap": "{acom.dot.pagination.gap}"
+      },
+      "literals": {
+        "margin": "0",
+        "padding": "0",
+        "list-style": "none"
+      },
+      "parts": {
+        "dot": {
+          "description": "One dot, 8 across, white at 64%; solid white on the current slide. Code: .acom-dot-pagination-dot.",
+          "element": "li",
+          "tokens": {
+            "inline-size": "{acom.dot.pagination.size}",
+            "block-size": "{acom.dot.pagination.size}",
+            "border-radius": "{swc.corner.radius.full}",
+            "background": "{acom.dot.pagination.color}"
+          },
+          "states": {
+            "current": {
+              "background": "{acom.dot.pagination.color.current}"
+            }
+          }
+        },
+        "label": {
+          "description": "'Slide n of m', visually hidden. Code: .acom-dot-pagination-sr.",
+          "element": "span",
+          "literals": {
+            "position": "absolute",
+            "inline-size": "1px",
+            "block-size": "1px",
+            "overflow": "hidden",
+            "clip-path": "inset(50%)",
+            "white-space": "nowrap"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "None: the dots are not controls; the arrows move the slides.",
+    "notes": "Each dot carries visually hidden 'Slide n of m' and the current one aria-current, as Milo's; they repeat what the carousel's live region announces. Open: are the dots worth making buttons (jump to a slide)? Milo's aren't; neither is the design's. Owner or design."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/generated/atoms/dot-pagination/dot-pagination.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:6eef2a76cfe1e4790e9a8cfa485d548d088313c5d0e059224303764181208a38",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:1e0ccbb34b58ae932ff98938d39f8ccbae2b35d8e563dd1e693951a2b97bbfa8"
+    }
+  }
+}

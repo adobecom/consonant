@@ -1,0 +1,95 @@
+{
+  "id": "s2a.action-button",
+  "name": "ActionButton",
+  "slug": "action-button",
+  "tier": "atom",
+  "status": "curated-draft",
+  "description": "A compact button for toolbars and icon-first controls: play and pause, previous and next. Layer one: an optional leading icon and a label.",
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "lever": true
+    },
+    {
+      "name": "staticColor",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "lever": true
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "lever": true
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "pendingActive",
+      "type": "boolean",
+      "lever": true
+    },
+    {
+      "name": "default",
+      "type": "string",
+      "lever": true
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "lever": true
+    }
+  ],
+  "parts": [
+    "root",
+    "root.label",
+    "root.icon"
+  ],
+  "slots": [
+    {
+      "path": "root.icon",
+      "accepts": [
+        "kind:icon"
+      ],
+      "mode": "prefer"
+    }
+  ],
+  "tokens": 84,
+  "a11y": {
+    "role": "button",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "2.5.8",
+      "1.4.11"
+    ]
+  },
+  "anchors": {
+    "code": {
+      "importPath": "@adobe/spectrum-wc/components/action-button",
+      "export": "ActionButton",
+      "controller": null,
+      "cssClass": "swc-ActionButton"
+    },
+    "figma": null
+  },
+  "openDecisions": 1
+}

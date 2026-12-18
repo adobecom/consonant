@@ -1,0 +1,44 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "Divider",
+  "setName": "Divider — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": null,
+    "bindings": {
+      "background-color": [
+        "swc/gray/200"
+      ]
+    },
+    "slot": null,
+    "children": []
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [],
+  "layers": [
+    {
+      "name": ".swc-Divider",
+      "selector": ".swc-Divider",
+      "bindings": {
+        "background-color": [
+          "swc/gray/200"
+        ]
+      }
+    }
+  ],
+  "textStyles": []
+}

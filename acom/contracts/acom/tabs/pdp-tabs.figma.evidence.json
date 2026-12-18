@@ -1,0 +1,557 @@
+{
+ "$comment": "Product pages' plan tabs (\"Choose a plan.\"), read by REST from Product — A.com (6FQTDUAttFbukvtskDAkPS, read only), page ↳ Photoshop 7038:15879, 2026-12-17. Premiere (16840:151307) and Firefly PDP (19376:589774) draw the same 'SM - Design Tab - Dark' frame. The design draws the Text-Tab component white on black with the blue underline, not live's dark pill: heading-4 (36/32, -1 tracking) at 1024 and up, heading-5 (18/20) on phones. Phones add a dark 'Segmentation Radio' of billing terms (Choose: Annual, billed monthly / Annual, prepaid / Monthly) that live doesn't have. cx is the center from the frame's center; y from the section's top.",
+ "source": {
+  "fileKey": "6FQTDUAttFbukvtskDAkPS",
+  "page": "7038:15879",
+  "also": {
+   "premiere": "16840:151307",
+   "firefly": "19376:589774"
+  }
+ },
+ "widths": {
+  "375": {
+   "frame": {
+    "id": "14674:63690",
+    "section": "14674:64580",
+    "background": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    }
+   },
+   "heading": {
+    "text": "Choose a plan.",
+    "cx": 0,
+    "y": 96,
+    "w": 984,
+    "h": 32,
+    "size": 32
+   },
+   "group": {
+    "cx": 13.5,
+    "y": 144,
+    "w": 354,
+    "h": 26,
+    "gap": 24,
+    "gapBelowHeading": 16
+   },
+   "tabs": [
+    {
+     "text": "Individuals",
+     "state": "Active",
+     "cx": -122,
+     "y": 144,
+     "w": 83,
+     "h": 26,
+     "words": {
+      "cx": -122,
+      "y": 146,
+      "w": 83,
+      "h": 20
+     },
+     "style": "s2a/typography/heading-5",
+     "size": 18,
+     "line": 20,
+     "tracking": -0.48,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 1,
+     "indicator": {
+      "rgb": [
+       59,
+       99,
+       251
+      ],
+      "width": 2
+     }
+    },
+    {
+     "text": "Students & Teachers",
+     "state": "Default",
+     "cx": 21,
+     "y": 144,
+     "w": 155,
+     "h": 24,
+     "words": {
+      "cx": 21,
+      "y": 146,
+      "w": 155,
+      "h": 20
+     },
+     "style": "s2a/typography/heading-5",
+     "size": 18,
+     "line": 20,
+     "tracking": -0.48,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    },
+    {
+     "text": "Business",
+     "state": "Default",
+     "cx": 156.5,
+     "y": 144,
+     "w": 68,
+     "h": 24,
+     "words": {
+      "cx": 156.5,
+      "y": 146,
+      "w": 68,
+      "h": 20
+     },
+     "style": "s2a/typography/heading-5",
+     "size": 18,
+     "line": 20,
+     "tracking": -0.48,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    }
+   ],
+   "radio": {
+    "cx": 82,
+    "y": 194,
+    "w": 491,
+    "h": 44,
+    "gapAbove": 24,
+    "fill": {
+     "rgb": [
+      19,
+      19,
+      19
+     ],
+     "opacity": 1
+    },
+    "radius": 999,
+    "padding": [
+     12,
+     16,
+     12,
+     16
+    ],
+    "gap": 16,
+    "texts": [
+     {
+      "text": "Choose:",
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Annual, billed monthly",
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "opacity": 1
+     },
+     {
+      "text": "Annual, prepaid",
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "opacity": 0.64
+     },
+     {
+      "text": "Monthly",
+      "size": 14,
+      "line": 18,
+      "weight": 700,
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "opacity": 0.64
+     }
+    ]
+   }
+  },
+  "1024": {
+   "frame": {
+    "id": "7069:29663",
+    "section": "13129:28428",
+    "background": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    }
+   },
+   "heading": {
+    "text": "Choose a plan.",
+    "cx": 0,
+    "y": 128,
+    "w": 984,
+    "h": 56,
+    "size": 56
+   },
+   "group": {
+    "cx": 0,
+    "y": 216,
+    "w": 656,
+    "h": 38,
+    "gap": 24,
+    "gapBelowHeading": 32
+   },
+   "tabs": [
+    {
+     "text": "Individuals",
+     "state": "Active",
+     "cx": -245.5,
+     "y": 216,
+     "w": 165,
+     "h": 38,
+     "words": {
+      "cx": -245.5,
+      "y": 218,
+      "w": 165,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 1,
+     "indicator": {
+      "rgb": [
+       59,
+       99,
+       251
+      ],
+      "width": 2
+     }
+    },
+    {
+     "text": "Students & Teachers",
+     "state": "Default",
+     "cx": 15,
+     "y": 216,
+     "w": 308,
+     "h": 36,
+     "words": {
+      "cx": 15,
+      "y": 218,
+      "w": 308,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    },
+    {
+     "text": "Business",
+     "state": "Default",
+     "cx": 260.5,
+     "y": 216,
+     "w": 135,
+     "h": 36,
+     "words": {
+      "cx": 260.5,
+      "y": 218,
+      "w": 135,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    }
+   ],
+   "radio": null
+  },
+  "1440": {
+   "frame": {
+    "id": "21175:184205",
+    "section": "21175:185771",
+    "background": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    }
+   },
+   "heading": {
+    "text": "Choose a plan.",
+    "cx": 0,
+    "y": 128,
+    "w": 984,
+    "h": 56,
+    "size": 56
+   },
+   "group": {
+    "cx": 0,
+    "y": 216,
+    "w": 656,
+    "h": 38,
+    "gap": 24,
+    "gapBelowHeading": 32
+   },
+   "tabs": [
+    {
+     "text": "Individuals",
+     "state": "Active",
+     "cx": -245.5,
+     "y": 216,
+     "w": 165,
+     "h": 38,
+     "words": {
+      "cx": -245.5,
+      "y": 218,
+      "w": 165,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 1,
+     "indicator": {
+      "rgb": [
+       59,
+       99,
+       251
+      ],
+      "width": 2
+     }
+    },
+    {
+     "text": "Students & Teachers",
+     "state": "Default",
+     "cx": 15,
+     "y": 216,
+     "w": 308,
+     "h": 36,
+     "words": {
+      "cx": 15,
+      "y": 218,
+      "w": 308,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    },
+    {
+     "text": "Business",
+     "state": "Default",
+     "cx": 260.5,
+     "y": 216,
+     "w": 135,
+     "h": 36,
+     "words": {
+      "cx": 260.5,
+      "y": 218,
+      "w": 135,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    }
+   ],
+   "radio": null
+  },
+  "1920": {
+   "frame": {
+    "id": "7069:32918",
+    "section": "12967:56196",
+    "background": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    }
+   },
+   "heading": {
+    "text": "Choose a plan.",
+    "cx": 0,
+    "y": 128,
+    "w": 984,
+    "h": 56,
+    "size": 56
+   },
+   "group": {
+    "cx": 0,
+    "y": 216,
+    "w": 656,
+    "h": 38,
+    "gap": 24,
+    "gapBelowHeading": 32
+   },
+   "tabs": [
+    {
+     "text": "Individuals",
+     "state": "Active",
+     "cx": -245.5,
+     "y": 216,
+     "w": 165,
+     "h": 38,
+     "words": {
+      "cx": -245.5,
+      "y": 218,
+      "w": 165,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 1,
+     "indicator": {
+      "rgb": [
+       59,
+       99,
+       251
+      ],
+      "width": 2
+     }
+    },
+    {
+     "text": "Students & Teachers",
+     "state": "Default",
+     "cx": 15,
+     "y": 216,
+     "w": 308,
+     "h": 36,
+     "words": {
+      "cx": 15,
+      "y": 218,
+      "w": 308,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    },
+    {
+     "text": "Business",
+     "state": "Default",
+     "cx": 260.5,
+     "y": 216,
+     "w": 135,
+     "h": 36,
+     "words": {
+      "cx": 260.5,
+      "y": 218,
+      "w": 135,
+      "h": 32
+     },
+     "style": "s2a/typography/heading-4",
+     "size": 36,
+     "line": 32,
+     "tracking": -1,
+     "weight": 900,
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 0.64,
+     "indicator": null
+    }
+   ],
+   "radio": null
+  }
+ }
+}

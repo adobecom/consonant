@@ -1,0 +1,1977 @@
+{
+  "$comment": "Live redesign pages and the blocks authored on them (scripts/inventory-pages.mjs). As a visitor sees it: fragments, autoblocks and default personalization included.",
+  "read": "2026-12-17",
+  "pages": [
+    {
+      "name": "Homepage",
+      "kind": "home",
+      "path": "/",
+      "redesign": true,
+      "title": "Adobe: Creative, marketing and document management solutions",
+      "blocks": [
+        {
+          "name": "visually-hidden",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "router-marquee",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "parallax-line-height",
+            "wide"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need"
+        },
+        {
+          "name": "elastic-carousel",
+          "variants": [
+            "parallax-move-up"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need"
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "featured",
+            "full-width"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+        },
+        {
+          "name": "carousel-c2",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "dark"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "dark"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "dark"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+        },
+        {
+          "name": "news",
+          "variants": [
+            "quiet"
+          ],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/news/news"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": "/homepage/fragments/loggedout/redesign/default/news/news"
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "brand-concierge",
+          "variants": [
+            "floating-anchor-hide",
+            "floating-button-only",
+            "floating-delay-200"
+          ],
+          "fragment": "/upp-shared/fragments/tests/2026/q2/ace1165v2/ace1165v2-floating-bc-button"
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "hero"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {},
+      "styles": [
+        "parallax-move-up-fast",
+        "rounded-corners-top spacing-xl-top spacing-xs-bottom has-background",
+        "has-background",
+        "spacing-xs-bottom spacing-3xl-top has-background",
+        "container parallax-scale-down-grid has-background base-card-section",
+        "base-card-section three-up container wide parallax-stagger-ltr spacing-3xl-bottom has-background",
+        "spacing-3xl-bottom has-background",
+        "container rounded-corners-bottom spacing-3xl-bottom has-background",
+        "section-anchor",
+        "spacing-4xl-top parallax-garage-door-reveal has-background"
+      ]
+    },
+    {
+      "name": "Acrobat PDP",
+      "kind": "pdp",
+      "path": "/acrobat.html",
+      "redesign": true,
+      "title": "Adobe Acrobat | Manage all your documents with trusted PDF tools",
+      "blocks": [
+        {
+          "name": "split-hero",
+          "variants": [
+            "parallax-reveal"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "narrow"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-6",
+            "show-link"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-6",
+            "show-link"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-4",
+            "show-link"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-4"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-4",
+            "show-link"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "center",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "narrow",
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "split-aside-grid",
+          "variants": [
+            "container",
+            "dark"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "hover-list",
+          "variants": [
+            "container"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "social-proof",
+          "variants": [
+            "container",
+            "fixed"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "spacing-lg-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "quiet",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "radio",
+            "spacing-2xs-static-top",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "pro": 6
+      },
+      "styles": [
+        "split-hero-reveal",
+        "rounded-corners-top spacing-xl-top spacing-xs-bottom has-background",
+        "parallax-stagger-ltr spacing-3xl-bottom container rounded-corners-bottom has-background masonry-layout bento",
+        "parallax-double-garage-door spacing-4xl-top has-background",
+        "rounded-corners-top spacing-xl-top spacing-xs-bottom has-background",
+        "base-card-section three-up container spacing-3xl-bottom parallax-stagger-ltr has-background",
+        "spacing-3xl-bottom",
+        "has-background",
+        "spacing-none-bottom has-background section-anchor tablist-compare-plans-section"
+      ]
+    },
+    {
+      "name": "Photoshop PDP",
+      "kind": "pdp",
+      "path": "/products/photoshop.html",
+      "redesign": true,
+      "title": "Official Adobe Photoshop | Free Trial and Online Photo & Design App",
+      "blocks": [
+        {
+          "name": "split-hero",
+          "variants": [
+            "parallax-reveal"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "narrow",
+            "parallax-line-height"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "parallax-stagger-ltr",
+            "small-left",
+            "spacing-3xl-bottom",
+            "spacing-xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "equal",
+            "parallax-stagger-ltr",
+            "spacing-3xl-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "first-card-light",
+            "parallax-stagger-ltr",
+            "reverse",
+            "second-card-light",
+            "small-left",
+            "spacing-2xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "narrow",
+            "spacing-xs-bottom",
+            "wide"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "split-aside-grid",
+          "variants": [
+            "container",
+            "dark",
+            "mobile-carousel"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "hover-list",
+          "variants": [
+            "balanced",
+            "container"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "dark",
+            "spacing-xs-bottom",
+            "spacing-xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "featured",
+            "spacing-xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "balanced",
+            "dark",
+            "equal",
+            "parallax-stagger-ltr",
+            "small-left"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "quote",
+          "variants": [
+            "center-footer"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "parallax-line-height",
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "dark",
+            "no-border",
+            "pill",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "modal",
+          "variants": [
+            "link-block",
+            "spectrum-Link",
+            "spectrum-Link--secondary"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "dark",
+            "spacing-2xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "parallax-line-height",
+            "spacing-3xl-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "faq",
+          "variants": [
+            "seo"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "brand-concierge",
+          "variants": [
+            "c2-dark",
+            "floating-anchor-delay-400",
+            "floating-anchor-hide",
+            "inline",
+            "input-first",
+            "pill-cards"
+          ],
+          "fragment": "/cc-shared/fragments/uar/brand-concierge/brand-concierge-dark-default"
+        },
+        {
+          "name": "floating-cta",
+          "variants": [
+            "dark",
+            "floating-banner"
+          ],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "pro": 5
+      },
+      "styles": [
+        "split-hero-reveal",
+        "rounded-corners-top grid-width-6 spacing-xl-top has-background",
+        "container fixed rounded-corners-bottom has-background",
+        "parallax-double-garage-door spacing-4xl-top has-background",
+        "container fixed spacing-xl-top spacing-2xl-bottom rounded-corners-top has-background",
+        "dark container fixed rounded-corners-bottom has-background",
+        "spacing-4xl-top has-background",
+        "spacing-none has-background tablist-compare-plans-section",
+        "has-background",
+        "spacing-md-bottom container dark has-background"
+      ]
+    },
+    {
+      "name": "Premiere PDP",
+      "kind": "pdp",
+      "path": "/products/premiere.html",
+      "redesign": true,
+      "title": "Professional video editing software | Adobe Premiere",
+      "blocks": [
+        {
+          "name": "split-hero",
+          "variants": [
+            "parallax-reveal"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "narrow",
+            "parallax-line-height"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "parallax-stagger-ltr",
+            "small-left",
+            "spacing-3xl-bottom",
+            "spacing-sm-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "equal",
+            "parallax-stagger-ltr",
+            "spacing-3xl-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "first-card-light",
+            "parallax-stagger-ltr",
+            "reverse",
+            "small-left",
+            "spacing-2xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "narrow",
+            "spacing-xs-bottom",
+            "wide"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "split-aside-grid",
+          "variants": [
+            "container",
+            "dark",
+            "mobile-carousel",
+            "spacing-sm-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "hover-list",
+          "variants": [
+            "container"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "dark",
+            "spacing-xs-bottom",
+            "spacing-xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "featured",
+            "spacing-xs-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "dark",
+            "equal",
+            "parallax-stagger-ltr",
+            "small-left"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "quote",
+          "variants": [
+            "center-footer"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "parallax-line-height",
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "dark",
+            "no-border",
+            "pill",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "modal",
+          "variants": [
+            "link-block",
+            "spectrum-Link",
+            "spectrum-Link--secondary"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "floating-cta",
+          "variants": [
+            "dark",
+            "floating-banner"
+          ],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "pro": 3
+      },
+      "styles": [
+        "split-hero-reveal",
+        "rounded-corners-top grid-width-6 spacing-xl-top has-background",
+        "container fixed rounded-corners-bottom has-background",
+        "parallax-double-garage-door spacing-4xl-top has-background",
+        "container fixed spacing-xl-top spacing-2xl-bottom rounded-corners-top has-background",
+        "dark container fixed rounded-corners-bottom has-background",
+        "spacing-4xl-top has-background",
+        "spacing-none has-background tablist-compare-plans-section"
+      ]
+    },
+    {
+      "name": "Firefly PDP",
+      "kind": "pdp",
+      "path": "/products/firefly.html",
+      "redesign": true,
+      "title": "Adobe Firefly - Free Generative AI for Creatives",
+      "blocks": [
+        {
+          "name": "product-marquee-grid",
+          "variants": [
+            "dark",
+            "transparent-bg"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "background-controls",
+            "center",
+            "dark",
+            "firefly-prompt",
+            "spacing-5xl",
+            "unity-enabled"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "unity",
+          "variants": [
+            "dark",
+            "workflow-firefly"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "quick-actions",
+          "variants": [
+            "blur-background",
+            "container",
+            "dark",
+            "spacing-4xl"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "narrow",
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "parallax-stagger-ltr",
+            "spacing-3xl-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "equal",
+            "spacing-3xl-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "side-by-side",
+          "variants": [
+            "parallax-stagger-ltr",
+            "reverse",
+            "second-card-light",
+            "small-left",
+            "spacing-2xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {},
+      "styles": [
+        "firefly parallax-double-garage-door has-background",
+        "rounded-corners-top spacing-xl-top static-links has-background",
+        "container fixed has-background",
+        "parallax-video-garage-door rounded-corners-bottom dark has-background"
+      ]
+    },
+    {
+      "name": "CC Pro offer",
+      "kind": "offer",
+      "path": "/creativecloud/pro.html",
+      "redesign": true,
+      "title": "Creative Cloud Pro | Adobe",
+      "blocks": [
+        {
+          "name": "offer-hero",
+          "variants": [
+            "cards-animating",
+            "scroll-driven-ready"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "container",
+            "hero",
+            "jump-link",
+            "light-asset"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "indent"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-full-width",
+            "scrim"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "indent"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6",
+            "scrim"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "indent"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-full-width"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "roller-carousel",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "faq",
+          "variants": [
+            "seo"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "light",
+            "merch-moment"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "quote",
+          "variants": [
+            "footer"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "brand-concierge",
+          "variants": [
+            "c2-dark",
+            "floating-anchor-delay-400",
+            "floating-anchor-hide",
+            "inline",
+            "input-first",
+            "pill-cards"
+          ],
+          "fragment": "/cc-shared/fragments/uar/brand-concierge/brand-concierge-dark-default"
+        },
+        {
+          "name": "floating-cta",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {},
+      "styles": [
+        "dark rounded-corners-bottom spacing-sm-top static-links has-background",
+        "parallax-double-garage-door has-background",
+        "dark spacing-xl-top spacing-xs-bottom container fixed rounded-corners-top has-background section-anchor",
+        "parallax-stagger-ltr spacing-3xl-bottom container fixed dark has-background masonry-layout bento stack-mobile bento-stack-ready",
+        "dark spacing-xs-bottom container fixed has-background section-anchor",
+        "parallax-stagger-ltr spacing-3xl-bottom container fixed dark has-background masonry-layout bento stack-mobile bento-stack-ready",
+        "dark spacing-xs-bottom container fixed has-background section-anchor",
+        "parallax-stagger-ltr spacing-xl-bottom container fixed rounded-corners-bottom has-background masonry-layout bento stack-mobile bento-stack-ready",
+        "dark has-background",
+        "container dark rounded-corners-top spacing-xl-top has-background",
+        "base-card-section three-up container rounded-corners-bottom spacing-3xl-bottom parallax-stagger-ltr dark has-background",
+        "dark container spacing-xl-bottom rounded-corners-bottom has-background",
+        "spacing-5xl-top parallax-garage-door-reveal dark has-background section-anchor",
+        "container dark spacing-md-bottom has-background",
+        "dark",
+        "dark"
+      ]
+    },
+    {
+      "name": "Acrobat Studio offer",
+      "kind": "offer",
+      "path": "/acrobat/acrobat-studio.html",
+      "redesign": true,
+      "title": "Adobe Acrobat Studio — The AI-powered PDF and design solution",
+      "blocks": [
+        {
+          "name": "offer-hero",
+          "variants": [
+            "cards-animating",
+            "scroll-driven-ready"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "container",
+            "hero",
+            "jump-link"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "grid-full-width"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-full-width",
+            "scrim"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "grid-full-width"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-full-width"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "grid-full-width",
+            "parallax-line-height"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "dark",
+            "grid-full-width",
+            "scrim"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "explore-card",
+          "variants": [
+            "grid-span-6"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "social-proof",
+          "variants": [
+            "container",
+            "fixed"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "parallax-line-height"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "base-card",
+          "variants": [
+            "spacing-xs-bottom"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "container",
+            "dark",
+            "hero"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "brand-concierge",
+          "variants": [
+            "c2-dark",
+            "floating-anchor-delay-400",
+            "floating-anchor-hide",
+            "inline",
+            "input-first",
+            "pill-cards"
+          ],
+          "fragment": "/dc-shared/fragments/acrobat/brand-concierge-dark"
+        },
+        {
+          "name": "floating-cta",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {},
+      "styles": [
+        "rounded-corners-bottom has-background",
+        "parallax-double-garage-door spacing-md-bottom has-background",
+        "parallax-stagger-ltr rounded-corners-top container spacing-xl-top spacing-3xl-bottom has-background masonry-layout section-anchor bento",
+        "parallax-stagger-ltr container spacing-3xl-bottom has-background masonry-layout section-anchor bento",
+        "parallax-stagger-ltr spacing-3xl-bottom container has-background masonry-layout section-anchor bento",
+        "spacing-3xl-bottom has-background",
+        "spacing-xs- has-background",
+        "base-card-section three-up container rounded-corners-bottom spacing-xl-bottom parallax-stagger-ltr has-background",
+        "spacing-4xl-top parallax-garage-door-reveal dark has-background"
+      ]
+    },
+    {
+      "name": "CC Pro hub",
+      "kind": "hub",
+      "path": "/creativecloud.html",
+      "redesign": false,
+      "title": "Adobe Creative Cloud | Professional Creative Software",
+      "blocks": [
+        {
+          "name": "brand-concierge",
+          "variants": [
+            "inline",
+            "light"
+          ],
+          "fragment": "/cc-shared/fragments/tests/2025/q4/ace1152/404"
+        }
+      ],
+      "cards": {},
+      "styles": []
+    },
+    {
+      "name": "Business Pro hub",
+      "kind": "hub",
+      "path": "/acrobat/business.html",
+      "redesign": false,
+      "title": "Adobe Acrobat for Small Business | Document & Content Tools",
+      "blocks": [
+        {
+          "name": "hero-marquee",
+          "variants": [
+            "center",
+            "no-min-height"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "text",
+          "variants": [
+            "8-desktop-max-width",
+            "center",
+            "full-width",
+            "l-button",
+            "l-spacing-bottom",
+            "l-title",
+            "max-width-8-desktop",
+            "no-spacing",
+            "text-block",
+            "xxl-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing",
+            "static-links"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing",
+            "static-links"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "text",
+          "variants": [
+            "8-desktop-max-width",
+            "center",
+            "full-width",
+            "l-button",
+            "l-spacing-bottom",
+            "l-title",
+            "max-width-8-desktop",
+            "no-spacing",
+            "text-block",
+            "xxl-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "modal",
+          "variants": [
+            "blue",
+            "con-button",
+            "link-block"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "media",
+          "variants": [
+            "l-rounded-corners-image",
+            "no-spacing"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "aside",
+          "variants": [
+            "l-button",
+            "no-spacing",
+            "small"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "modal",
+          "variants": [
+            "con-button",
+            "link-block",
+            "outline"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "text",
+          "variants": [
+            "center",
+            "max-width-6-desktop",
+            "no-spacing-top",
+            "text-block"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {},
+      "styles": [
+        "tablist-business-size-section",
+        "xxl-spacing static-links"
+      ]
+    },
+    {
+      "name": "CC Pro plans",
+      "kind": "plans",
+      "path": "/creativecloud/pro/plans.html",
+      "redesign": true,
+      "title": "Adobe Creative Cloud Plans & Pricing | Compare Plans",
+      "blocks": [
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "spacing-md-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "quiet",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "radio",
+            "spacing-2xs-static-top",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "pro": 4
+      },
+      "styles": [
+        "spacing-xl-top spacing-lg-bottom has-background",
+        "spacing-none-top spacing-none-bottom rounded-corners-top has-background section-anchor tablist-filter-section"
+      ]
+    },
+    {
+      "name": "Business Pro plans",
+      "kind": "plans",
+      "path": "/acrobat/plans.html",
+      "redesign": true,
+      "title": "Adobe Acrobat plans and pricing",
+      "blocks": [
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "spacing-md-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "quiet",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "tabs",
+          "variants": [
+            "center",
+            "radio",
+            "spacing-2xs-static-top",
+            "spacing-none-bottom",
+            "staggered-intro-merch-cards"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "pro": 3
+      },
+      "styles": [
+        "spacing-xl-top spacing-lg-bottom has-background",
+        "spacing-none-bottom has-background section-anchor tablist-compare-plans-section"
+      ]
+    },
+    {
+      "name": "Creator plans",
+      "kind": "plans",
+      "path": "/creativecloud/plans.html",
+      "redesign": false,
+      "title": "Adobe Creative Cloud Plans, Pricing, and Membership",
+      "blocks": [],
+      "cards": {},
+      "styles": []
+    },
+    {
+      "name": "Pricing (all plans, in test)",
+      "kind": "plans",
+      "path": "/pricing.html",
+      "redesign": true,
+      "title": "Adobe products: desktop, web, and mobile applications | Adobe",
+      "blocks": [
+        {
+          "name": "rich-content",
+          "variants": [
+            "center",
+            "mobile-heading-lg",
+            "spacing-sm-bottom",
+            "spacing-xl-top"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "modal",
+          "variants": [
+            "link-block",
+            "spectrum-Link",
+            "spectrum-Link--primary"
+          ],
+          "fragment": null
+        },
+        {
+          "name": "section-metadata",
+          "variants": [],
+          "fragment": null
+        }
+      ],
+      "cards": {
+        "product-pricing": 108,
+        "pro": 1
+      },
+      "styles": [
+        "container spacing-sm"
+      ]
+    }
+  ]
+}

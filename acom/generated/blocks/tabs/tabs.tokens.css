@@ -1,0 +1,15 @@
+/* Built by acom/scripts/build-blocks.mjs. Spectrum 2 tokens tabs reaches that its atoms don't define. Do not edit. */
+:root {
+  --s2-background-base-color: var(--s2-gray-25);
+  --s2-border-width-200: 2px;
+  --s2-component-height-200: 40px;
+  --s2-corner-radius-full: 50%;
+  --s2-corner-radius-medium-default: 8px;
+  --s2-gray-25: light-dark(rgb(255, 255, 255), rgb(17, 17, 17));
+  --s2-gray-800: light-dark(rgb(41, 41, 41), rgb(219, 219, 219));
+  --s2-neutral-content-color-default: var(--s2-gray-800);
+  --s2-radio-button-control-size-large: 16px;
+  --s2-radio-button-selection-indicator: 4px;
+  --s2-spacing-50: 2px;
+  --s2-tab-selection-indicator-thickness: 2px;
+}

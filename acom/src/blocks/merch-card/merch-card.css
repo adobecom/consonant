@@ -1,0 +1,186 @@
+/*
+ * Merch card on Spectrum 2 tokens. Values from the design ("Plans — A.com", December 2026 Updates,
+ * Merch Cards, Photoshop-Card; contracts/acom/merch-card/merch-card.figma.evidence.json).
+ * The card's gray text is Spectrum's subdued content color (gray-700); the design draws 64% black.
+ * Close on white, and Spectrum's own: d-mc-subdued.
+ */
+.acom-merch-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2-spacing-100);
+  color: var(--s2-gray-1000);
+}
+@media (width >= 768px) {
+  .acom-merch-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width >= 1280px) {
+  .acom-merch-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* The shell: a gray panel around the white top card, with the accordion under it. Two rows shared
+   across the row of cards (subgrid): the top cards share a height, so prices line up (d-mc-row-align),
+   and opening one card's "See what's included" only grows the second row; the other cards' prices,
+   buttons and toggles stay put (owner, 2026-12-15). */
+.acom-merch-card-item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: var(--s2-spacing-75);
+  border-radius: var(--s2-corner-radius-800);
+  background: var(--s2-gray-50);
+}
+.acom-merch-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  padding: var(--s2-spacing-400);
+  border-radius: 12px; /* hardcoded: the design's 12; Spectrum's scale has 10 (700) and 16 (800). Flagged with design (d-mc-radius). */
+  background: var(--s2-gray-25);
+}
+
+/* Mnemonic: the product lockup atom, icon and label. */
+.acom-merch-card .acom-product-lockup-icon { inline-size: var(--s2-spacing-400); block-size: var(--s2-spacing-400); }
+.acom-merch-card .acom-product-lockup-label {
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.acom-merch-card-copy { display: flex; flex-direction: column; gap: var(--s2-spacing-100); }
+.acom-merch-card-name {
+  margin: 0;
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  line-height: var(--acom-type-heading-5-line);
+  font-weight: var(--acom-type-heading-5-weight);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+/* body-sm: the description, the add-on, the secure line, the accordion and the feature lists. */
+.acom-merch-card-description,
+.acom-merch-card .s2a-checkbox,
+.acom-merch-card-secure,
+.acom-merch-card-included-toggle,
+.acom-feature-section {
+  font-family: var(--acom-type-body-sm-family);
+  font-size: var(--acom-type-body-sm-size);
+  line-height: var(--acom-type-body-sm-line);
+  font-weight: var(--acom-type-body-sm-weight);
+}
+.acom-merch-card-description p { margin: 0; }
+
+/* S2 Link: accent, underlined; the secondary links in the feature list take the text color. */
+.acom-merch-card-link { color: var(--s2-accent-content-color-default); text-decoration: underline; }
+.acom-feature-section .acom-merch-card-link { color: inherit; }
+.acom-merch-card-link:focus-visible,
+.acom-merch-card-included-toggle:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-ring-gap);
+}
+
+.acom-merch-card-buy { display: flex; flex-direction: column; gap: var(--s2-spacing-400); margin-block-start: auto; }
+
+/* Price group: the price as M@S's commerce writes it (Display, black weight, S2 font-size-300;
+   the design names no text style: d-mc-price), the plan type under it in subdued body-sm. */
+.acom-price-group p { margin: 0; }
+.acom-price-group {
+  font-family: var(--acom-display-font-family);
+  font-size: var(--s2-font-size-300);
+  line-height: var(--s2-line-height-font-size-300);
+  font-weight: var(--s2-black-font-weight);
+  /* The design's -0.48: the same tracking as heading-5, the Display role it sits beside (d-mc-price). */
+  letter-spacing: var(--acom-type-heading-5-tracking);
+  /* Room for the price and its plan line before commerce.js writes them, so nothing below moves. */
+  min-block-size: calc(var(--s2-line-height-font-size-300) + var(--acom-type-body-sm-line));
+}
+.acom-price-group .price-strikethrough,
+.acom-price-group .price-plan-type,
+.acom-price-group .price-tax-inclusivity {
+  font-family: var(--acom-type-body-sm-family);
+  font-size: var(--acom-type-body-sm-size);
+  line-height: var(--acom-type-body-sm-line);
+  font-weight: var(--acom-type-body-sm-weight);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+.acom-price-group .price-plan-type { display: block; }
+
+/* S2 Checkbox (s2.checkbox: Spectrum's spec and tokens, a native input). */
+.acom-merch-card .s2a-checkbox { display: flex; flex-wrap: wrap; align-items: start; gap: var(--s2-spacing-100); cursor: pointer; }
+.acom-merch-card .s2a-checkbox input {
+  inline-size: var(--s2-checkbox-control-size-medium);
+  block-size: var(--s2-checkbox-control-size-medium);
+  /* The 16 px box in a 20 px control area, as S2's 20 px checkbox icon draws it in the design. */
+  margin: var(--s2-spacing-50);
+  accent-color: var(--s2-accent-background-color-default);
+  flex-shrink: 0;
+}
+/* The add-on's words are the label role in the design (s2a/typography/label, 14/18 bold). */
+.acom-merch-card .s2a-checkbox .label {
+  flex: 1;
+  padding-block-start: var(--s2-spacing-25);
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+}
+/* The add-on's prices stay for commerce.js but are not drawn: the design shows the words alone (d-mc-addon-price). */
+.acom-merch-card .s2a-checkbox [is="inline-price"] { display: none; }
+
+.acom-merch-card-ctas { display: flex; gap: var(--s2-spacing-100); }
+.acom-merch-card-ctas .s2a-button { flex: 1; }
+
+.acom-merch-card-secure {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  inline-size: fit-content;
+  margin: 0;
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+.acom-merch-card-secure svg { flex-shrink: 0; }
+
+/* S2 Accordion, one item: a native disclosure, closed as designed. */
+.acom-merch-card-included-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2-spacing-200);
+  padding: var(--s2-spacing-400);
+  list-style: none;
+  cursor: pointer;
+}
+.acom-merch-card-included-toggle::-webkit-details-marker { display: none; }
+.acom-merch-card-included[open] .acom-merch-card-included-toggle svg { transform: scaleY(-1); }
+
+.acom-merch-card-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  padding: 0 var(--s2-spacing-400) var(--s2-spacing-400);
+}
+
+/* Feature section: icon and title, then the list; an S2 Divider (small) above every one after the first. */
+.acom-feature-section { display: flex; flex-direction: column; gap: var(--s2-spacing-200); }
+.acom-feature-section + .acom-feature-section {
+  padding-block-start: var(--s2-spacing-400);
+  border-block-start: var(--s2-divider-thickness-small) solid var(--s2-gray-200);
+}
+.acom-feature-section-title { display: flex; align-items: center; gap: var(--s2-spacing-75); margin: 0; font: inherit; }
+.acom-feature-section-icon { flex-shrink: 0; }
+.acom-feature-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-200);
+  margin: 0;
+  padding-inline-start: var(--s2-spacing-400);
+  list-style: none;
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+.acom-feature-section-items p { margin: 0; }
+
+/* The Lit output (lit/merch-card.lit.js) wraps each card in its <merch-card> element. */
+.acom-merch-card > merch-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; }

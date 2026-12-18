@@ -1,0 +1,34 @@
+{
+  "slug": "rich-content",
+  "atoms": [
+    "button"
+  ],
+  "milo": {
+    "name": "acom-rich-content",
+    "js-gzip-bytes": 2462,
+    "css-gzip-bytes": 1064,
+    "css-gzip-bytes-one-file": 2596,
+    "css-gzip-bytes-untrimmed": 6882,
+    "requests": 2,
+    "trimmed": {
+      "selectors": 164,
+      "rules": 89,
+      "properties": 302
+    }
+  },
+  "size": {
+    "js-gzip-bytes": 1840,
+    "css-gzip-bytes": 889
+  },
+  "budget": {
+    "js-gzip-bytes": 3033,
+    "css-gzip-bytes": 4628
+  },
+  "withAtoms": {
+    "js-gzip-bytes": 3074,
+    "css-gzip-bytes": 4312
+  },
+  "unmeasured": [],
+  "own-pieces-without-proof": [],
+  "refused": []
+}

@@ -1,4 +1,10 @@
+@AGENTS.md
+
 # S2A Design System — Claude Code Rules
+
+Orientation, conventions, the session start/end procedure and where each area's
+STATUS file lives are in `AGENTS.md` (imported above, shared with Codex and
+Cursor). What follows is the designer-facing layer on top of it.
 
 This is the S2A design system for Adobe — a monorepo containing components, tokens, Storybook, and MCP servers. Claude Code is the primary tool for both **designers building features** and **engineers authoring components in Figma**.
 
@@ -14,9 +20,11 @@ If you just ran the setup script and are new here, this is all you need:
 
 That creates a branch, opens a draft PR, and gives you a live Storybook preview URL. Then just describe what you want to build in plain language and Claude will handle the rest.
 
-**Live Storybook:**
-- Main: `https://adobecom.github.io/consonant`
-- Your PR preview: `https://adobecom.github.io/consonant/pr-preview/pr-<number>/` (posted automatically as a PR comment once CI runs)
+**Live site** (`https://adobecom.github.io/consonant` is a landing page linking to all three):
+- Storybook: `https://adobecom.github.io/consonant/storybook/`
+- Contract Book (read-only snapshot): `https://adobecom.github.io/consonant/contract-book/`
+- S2A Studio: `https://adobecom.github.io/consonant/authoring/`
+- Your PR preview: `https://adobecom.github.io/consonant/pr-preview/pr-<number>/` (posted automatically as a PR comment once CI runs) — the same landing page, with `storybook/`, `contract-book/` and `authoring/` under it
 
 **MCP servers available (configured by setup script):**
 - `figma-dev-mode-mcp-server` — reads your open Figma file directly
@@ -46,7 +54,8 @@ If you've been building for a while and haven't pushed yet, just type `/push`. Y
 ## Repo structure
 
 ```
-packages/
+acom/             ← adobe.com's design system on Spectrum 2 — all new work (see acom/README.md)
+packages/         ← S2A, in maintenance since 2026-12-02, plus the shared pipeline
   components/     ← component source (JS + CSS + spec.json)
   tokens/         ← token pipeline (Figma → JSON → CSS)
   fonts/          ← Adobe Clean (not committed — Adobe-internal only)

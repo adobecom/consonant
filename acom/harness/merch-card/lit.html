@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merch card on Spectrum 2: Lit (the M@S output)</title>
+  <!-- The same page for both outputs (plain.html, lit.html): the shared sheet, the card's sheet, one
+       collection link (the live CC Pro plans page's Photo tab, saved 2026-12-10). Only the script differs. -->
+  <link rel="stylesheet" href="/milo/styles/acom-shared.css">
+  <link rel="stylesheet" href="/milo/blocks/acom-merch-card/acom-merch-card.css">
+  <style>
+    body { margin: 0; padding: var(--s2-spacing-500) var(--s2-spacing-400); background: var(--s2-gray-25); font-family: var(--acom-type-body-sm-family); }
+    main { max-inline-size: 1068px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="merch-card"><div><div><a href="/contracts/acom/merch-card/fixtures/plans-collection.fragment.json">CPro: Plans: Photo: Individuals</a></div></div></div>
+  </main>
+  <script type="module">
+    import init from '/generated/lit/merch-card.lit.js';
+    import fill from './fill-commerce.js';
+    const block = document.querySelector('.merch-card');
+    performance.mark('cards-start');
+    await (typeof init === 'function' ? init(block) : block);
+    performance.mark('cards-drawn');
+    window.cardsDrawn = performance.now();
+    fill(block);
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.s2-merch-card",
+  "name": "S2 merch card",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "The merch card rebuilt from S2's parts. S2 has no merch card, so this is a composition: Picker, Button and the updated list, on S2's tokens.",
+  "archetype": "card",
+  "semantics": {
+    "element": "div",
+    "role": "group"
+  },
+  "props": [],
+  "anatomy": {
+    "root": {
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "padding": "{swc.spacing.75}",
+        "border-radius": "{swc.corner.radius.800}",
+        "background-color": "{swc.background.layer-1.color}"
+      },
+      "literals": {
+        "box-sizing": "border-box",
+        "inline-size": "100%"
+      },
+      "parts": {
+        "body": {
+          "element": "div",
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          },
+          "tokens": {
+            "gap": "{swc.spacing.400}",
+            "padding": "{swc.spacing.400}",
+            "border-radius": "{swc.corner.radius.700}",
+            "background-color": "{swc.background.layer-2.color}"
+          },
+          "parts": {
+            "content": {
+              "element": "div",
+              "layout": {
+                "display": "flex",
+                "direction": "column"
+              },
+              "tokens": {
+                "gap": "{swc.spacing.300}"
+              },
+              "parts": {
+                "lockup": {
+                  "element": "div",
+                  "layout": {
+                    "display": "flex",
+                    "align": "center"
+                  },
+                  "tokens": {
+                    "font-family": "{swc.sans.font.family.stack}",
+                    "font-size": "{swc.font.size.100}",
+                    "font-weight": "{swc.bold.font.weight}",
+                    "letter-spacing": "{swc.letter.spacing}",
+                    "line-height": "{swc.line.height.font.size.100}",
+                    "color": "{swc.neutral.content.color.default}",
+                    "gap": "{swc.spacing.300}"
+                  },
+                  "literals": {
+                    "margin": "0"
+                  },
+                  "parts": {
+                    "app-icon": {
+                      "element": "img",
+                      "tokens": {
+                        "inline-size": "{swc.spacing.400}",
+                        "block-size": "{swc.spacing.400}"
+                      },
+                      "literals": {
+                        "flex-shrink": "0"
+                      }
+                    }
+                  }
+                },
+                "plan-header": {
+                  "element": "div",
+                  "layout": {
+                    "display": "flex",
+                    "direction": "column"
+                  },
+                  "tokens": {
+                    "gap": "{swc.spacing.400}"
+                  },
+                  "parts": {
+                    "name-area": {
+                      "element": "div",
+                      "layout": {
+                        "display": "flex",
+                        "direction": "column"
+                      },
+                      "tokens": {
+                        "gap": "{swc.spacing.75}"
+                      },
+                      "parts": {
+                        "plan-name": {
+                          "element": "h3",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.500}",
+                            "font-weight": "{swc.extra-bold.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.line.height.font.size.500}",
+                            "color": "{swc.neutral.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0"
+                          }
+                        },
+                        "description": {
+                          "element": "p",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.100}",
+                            "font-weight": "{swc.regular.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.body.line.height}",
+                            "color": "{swc.neutral.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0"
+                          }
+                        }
+                      }
+                    },
+                    "pricing": {
+                      "element": "div",
+                      "layout": {
+                        "display": "flex",
+                        "direction": "column"
+                      },
+                      "tokens": {
+                        "gap": "{swc.spacing.50}"
+                      },
+                      "parts": {
+                        "strikethrough": {
+                          "element": "p",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.100}",
+                            "font-weight": "{swc.regular.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.body.line.height}",
+                            "color": "{swc.neutral-subdued.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0",
+                            "text-decoration": "line-through"
+                          }
+                        },
+                        "price": {
+                          "element": "p",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.500}",
+                            "font-weight": "{swc.extra-bold.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.line.height.font.size.500}",
+                            "color": "{swc.neutral.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0"
+                          }
+                        },
+                        "billing": {
+                          "element": "p",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.100}",
+                            "font-weight": "{swc.regular.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.body.line.height}",
+                            "color": "{swc.neutral-subdued.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0"
+                          }
+                        },
+                        "details": {
+                          "element": "p",
+                          "tokens": {
+                            "font-family": "{swc.sans.font.family.stack}",
+                            "font-size": "{swc.font.size.100}",
+                            "font-weight": "{swc.regular.font.weight}",
+                            "letter-spacing": "{swc.letter.spacing}",
+                            "line-height": "{swc.body.line.height}",
+                            "color": "{swc.neutral-subdued.content.color.default}"
+                          },
+                          "literals": {
+                            "margin": "0"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "options": {
+                  "element": "div",
+                  "slot": {
+                    "name": "options",
+                    "accepts": [
+                      "Picker"
+                    ],
+                    "acceptsMode": "restrict",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            },
+            "cta": {
+              "element": "div",
+              "layout": {
+                "display": "flex",
+                "direction": "column"
+              },
+              "tokens": {
+                "gap": "{swc.spacing.100}"
+              },
+              "parts": {
+                "actions": {
+                  "element": "div",
+                  "layout": {
+                    "display": "flex"
+                  },
+                  "tokens": {
+                    "gap": "{swc.spacing.100}"
+                  },
+                  "slot": {
+                    "name": "actions",
+                    "accepts": [
+                      "Button"
+                    ],
+                    "acceptsMode": "restrict",
+                    "min": 1,
+                    "max": 2
+                  },
+                  "parts": {
+                    "action-start": {
+                      "element": "a",
+                      "literals": {
+                        "flex": "1 1 auto"
+                      }
+                    },
+                    "action-end": {
+                      "element": "a",
+                      "literals": {
+                        "flex": "1 1 auto"
+                      }
+                    }
+                  }
+                },
+                "trust": {
+                  "element": "div",
+                  "layout": {
+                    "display": "flex",
+                    "align": "center"
+                  },
+                  "tokens": {
+                    "font-family": "{swc.sans.font.family.stack}",
+                    "font-size": "{swc.font.size.100}",
+                    "font-weight": "{swc.regular.font.weight}",
+                    "letter-spacing": "{swc.letter.spacing}",
+                    "line-height": "{swc.body.line.height}",
+                    "color": "{swc.neutral-subdued.content.color.default}",
+                    "gap": "{swc.spacing.100}"
+                  },
+                  "literals": {
+                    "margin": "0"
+                  },
+                  "slot": {
+                    "name": "trust",
+                    "accepts": [
+                      "Icon",
+                      "kind:text"
+                    ],
+                    "acceptsMode": "prefer"
+                  },
+                  "parts": {
+                    "trust-icon": {
+                      "element": "span",
+                      "tokens": {
+                        "color": "{swc.neutral.content.color.default}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "features": {
+          "element": "div",
+          "tokens": {
+            "padding-block-start": "{swc.spacing.400}",
+            "padding-inline": "{swc.spacing.400}",
+            "padding-block-end": "{swc.spacing.700}"
+          },
+          "slot": {
+            "name": "features",
+            "accepts": [
+              "List updated"
+            ],
+            "acceptsMode": "restrict",
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "group",
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "keyboard": [],
+    "notes": [
+      "Default-state contrast measured from Figma on 2026-11-04: all text passes in both modes; the tightest is the accent button label, 4.51 on dark."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "componentSetKey": null,
+        "nodeId": "15806:28508"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": ""
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:a02166de2065cc765522e206ac57ec5aaeaa7247368fcf15142d458d8219c8b6",
+    "source": {
+      "kind": "design",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:a02166de2065cc765522e206ac57ec5aaeaa7247368fcf15142d458d8219c8b6"
+    }
+  }
+}

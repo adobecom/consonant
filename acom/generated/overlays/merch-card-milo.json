@@ -1,0 +1,536 @@
+{
+ "card": "Photoshop",
+ "read": "2026-12-18T15:56:53.801Z",
+ "widths": {
+  "375": {
+   "container": 327,
+   "rows": [
+    {
+     "part": "card",
+     "live": [
+      0,
+      0,
+      327,
+      485
+     ],
+     "ours": [
+      0,
+      0,
+      327,
+      450
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a gray shell around a white top card, and features closed behind \"See what's included\" (live opens them at 1920 and 1440: d-mc-features)"
+    },
+    {
+     "part": "icons",
+     "live": [
+      28,
+      28,
+      24,
+      24
+     ],
+     "ours": [
+      28,
+      28,
+      271,
+      24
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: the app icon and its label are one lockup (acom.product-lockup); live draws the label as a separate subtitle beside it"
+    },
+    {
+     "part": "heading-xs",
+     "live": [
+      28,
+      76,
+      271,
+      24
+     ],
+     "ours": [
+      28,
+      76,
+      271,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "heading-5 is 24/24 on desktop and 20/20 below 1280 in the design; live is 24/24 everywhere"
+    },
+    {
+     "part": "body-xs",
+     "live": [
+      28,
+      108,
+      271,
+      36
+     ],
+     "ours": [
+      28,
+      104,
+      271,
+      36
+     ],
+     "status": "KNOWN",
+     "why": "follows the parts above it"
+    },
+    {
+     "part": "heading-m",
+     "live": [
+      28,
+      168,
+      129,
+      39
+     ],
+     "ours": [
+      28,
+      164,
+      271,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "the price group: Display 18 on S2's 22 line (d-mc-price-line); live is 18/21, with the plan type in the same block"
+    },
+    {
+     "part": "addon",
+     "live": [
+      41,
+      248,
+      245,
+      18
+     ],
+     "ours": [
+      28,
+      228,
+      271,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a plain checkbox row, bold label (live: a gray panel with padding)"
+    },
+    {
+     "part": "footer",
+     "live": "hidden",
+     "ours": [
+      28,
+      272,
+      271,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "S2 Button, size l, two equal halves (d-mc-buttons); live sizes each button to its text"
+    },
+    {
+     "part": "whats-included",
+     "live": "hidden",
+     "ours": [
+      4,
+      378,
+      319,
+      68
+     ],
+     "status": "KNOWN",
+     "why": "closed behind the accordion, as designed (d-mc-features)"
+    }
+   ]
+  },
+  "1024": {
+   "container": 853,
+   "rows": [
+    {
+     "part": "card",
+     "live": [
+      0,
+      0,
+      423,
+      485
+     ],
+     "ours": [
+      0,
+      0,
+      423,
+      450
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a gray shell around a white top card, and features closed behind \"See what's included\" (live opens them at 1920 and 1440: d-mc-features)"
+    },
+    {
+     "part": "icons",
+     "live": [
+      28,
+      28,
+      24,
+      24
+     ],
+     "ours": [
+      28,
+      28,
+      367,
+      24
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: the app icon and its label are one lockup (acom.product-lockup); live draws the label as a separate subtitle beside it"
+    },
+    {
+     "part": "heading-xs",
+     "live": [
+      28,
+      76,
+      367,
+      24
+     ],
+     "ours": [
+      28,
+      76,
+      367,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "heading-5 is 24/24 on desktop and 20/20 below 1280 in the design; live is 24/24 everywhere"
+    },
+    {
+     "part": "body-xs",
+     "live": [
+      28,
+      108,
+      367,
+      18
+     ],
+     "ours": [
+      28,
+      104,
+      367,
+      18
+     ],
+     "status": "KNOWN",
+     "why": "follows the parts above it"
+    },
+    {
+     "part": "heading-m",
+     "live": [
+      28,
+      168,
+      129,
+      39
+     ],
+     "ours": [
+      28,
+      164,
+      367,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "the price group: Display 18 on S2's 22 line (d-mc-price-line); live is 18/21, with the plan type in the same block"
+    },
+    {
+     "part": "addon",
+     "live": [
+      41,
+      248,
+      341,
+      18
+     ],
+     "ours": [
+      28,
+      228,
+      367,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a plain checkbox row, bold label (live: a gray panel with padding)"
+    },
+    {
+     "part": "footer",
+     "live": "hidden",
+     "ours": [
+      28,
+      272,
+      367,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "S2 Button, size l, two equal halves (d-mc-buttons); live sizes each button to its text"
+    },
+    {
+     "part": "whats-included",
+     "live": "hidden",
+     "ours": [
+      4,
+      378,
+      415,
+      68
+     ],
+     "status": "KNOWN",
+     "why": "closed behind the accordion, as designed (d-mc-features)"
+    }
+   ]
+  },
+  "1440": {
+   "container": 1200,
+   "rows": [
+    {
+     "part": "card",
+     "live": [
+      0,
+      0,
+      294,
+      1129
+     ],
+     "ours": [
+      0,
+      0,
+      294,
+      490
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a gray shell around a white top card, and features closed behind \"See what's included\" (live opens them at 1920 and 1440: d-mc-features)"
+    },
+    {
+     "part": "icons",
+     "live": [
+      28,
+      28,
+      24,
+      24
+     ],
+     "ours": [
+      28,
+      28,
+      238,
+      24
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: the app icon and its label are one lockup (acom.product-lockup); live draws the label as a separate subtitle beside it"
+    },
+    {
+     "part": "heading-xs",
+     "live": [
+      28,
+      76,
+      238,
+      24
+     ],
+     "ours": [
+      28,
+      76,
+      238,
+      24
+     ],
+     "status": "match"
+    },
+    {
+     "part": "body-xs",
+     "live": [
+      28,
+      108,
+      238,
+      36
+     ],
+     "ours": [
+      28,
+      108,
+      238,
+      36
+     ],
+     "status": "match"
+    },
+    {
+     "part": "heading-m",
+     "live": [
+      28,
+      222,
+      129,
+      57
+     ],
+     "ours": [
+      28,
+      204,
+      238,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "the price group: Display 18 on S2's 22 line (d-mc-price-line); live is 18/21, with the plan type in the same block"
+    },
+    {
+     "part": "addon",
+     "live": [
+      41,
+      320,
+      212,
+      18
+     ],
+     "ours": [
+      28,
+      268,
+      238,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a plain checkbox row, bold label (live: a gray panel with padding)"
+    },
+    {
+     "part": "footer",
+     "live": "hidden",
+     "ours": [
+      28,
+      312,
+      238,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "S2 Button, size l, two equal halves (d-mc-buttons); live sizes each button to its text"
+    },
+    {
+     "part": "whats-included",
+     "live": [
+      28,
+      561,
+      238,
+      374
+     ],
+     "ours": [
+      4,
+      418,
+      286,
+      68
+     ],
+     "status": "KNOWN",
+     "why": "closed behind the accordion, as designed (d-mc-features)"
+    }
+   ]
+  },
+  "1920": {
+   "container": 1600,
+   "rows": [
+    {
+     "part": "card",
+     "live": [
+      0,
+      0,
+      394,
+      973
+     ],
+     "ours": [
+      0,
+      0,
+      394,
+      472
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a gray shell around a white top card, and features closed behind \"See what's included\" (live opens them at 1920 and 1440: d-mc-features)"
+    },
+    {
+     "part": "icons",
+     "live": [
+      28,
+      28,
+      24,
+      24
+     ],
+     "ours": [
+      28,
+      28,
+      338,
+      24
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: the app icon and its label are one lockup (acom.product-lockup); live draws the label as a separate subtitle beside it"
+    },
+    {
+     "part": "heading-xs",
+     "live": [
+      28,
+      76,
+      338,
+      24
+     ],
+     "ours": [
+      28,
+      76,
+      338,
+      24
+     ],
+     "status": "match"
+    },
+    {
+     "part": "body-xs",
+     "live": [
+      28,
+      108,
+      338,
+      18
+     ],
+     "ours": [
+      28,
+      108,
+      338,
+      18
+     ],
+     "status": "match"
+    },
+    {
+     "part": "heading-m",
+     "live": [
+      28,
+      204,
+      129,
+      57
+     ],
+     "ours": [
+      28,
+      186,
+      338,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "the price group: Display 18 on S2's 22 line (d-mc-price-line); live is 18/21, with the plan type in the same block"
+    },
+    {
+     "part": "addon",
+     "live": [
+      41,
+      302,
+      312,
+      18
+     ],
+     "ours": [
+      28,
+      250,
+      338,
+      20
+     ],
+     "status": "KNOWN",
+     "why": "the redesign: a plain checkbox row, bold label (live: a gray panel with padding)"
+    },
+    {
+     "part": "footer",
+     "live": "hidden",
+     "ours": [
+      28,
+      294,
+      338,
+      40
+     ],
+     "status": "KNOWN",
+     "why": "S2 Button, size l, two equal halves (d-mc-buttons); live sizes each button to its text"
+    },
+    {
+     "part": "whats-included",
+     "live": [
+      28,
+      495,
+      338,
+      338
+     ],
+     "ours": [
+      4,
+      400,
+      386,
+      68
+     ],
+     "status": "KNOWN",
+     "why": "closed behind the accordion, as designed (d-mc-features)"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,371 @@
+/* Built by acom/scripts/build-blocks.mjs. Do not edit. acom-merch-card's own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */
+/* Shared parts only merch-card uses (not in acom-shared.css): */
+:root {
+  --s2-accent-color-700: var(--s2-blue-700);
+  --s2-accent-color-800: var(--s2-blue-800);
+  --s2-blue-700: light-dark(rgb(93, 137, 255), rgb(52, 91, 248));
+  --s2-line-height-font-size-300: 22px;
+  --s2-accent-color-1000: var(--s2-blue-1000);
+  --s2-blue-1000: light-dark(rgb(39, 77, 234), rgb(105, 149, 254));
+  --s2-static-blue-1000: rgb(39, 77, 234);
+  --s2-static-blue-900: rgb(59, 99, 251);
+  --acom-static-blue-1100: rgb(29, 62, 207);
+  --acom-type-body-sm-weight: var(--s2-regular-font-weight);
+  --s2-accent-background-color-default: light-dark(var(--s2-accent-color-900), var(--s2-static-blue-900));
+  --s2-accent-background-color-hover: light-dark(var(--s2-accent-color-1000), var(--s2-static-blue-1000));
+  --s2-accent-background-color-down: var(--acom-static-blue-1100);
+  --s2-accent-background-color-key-focus: var(--acom-static-blue-1100);
+  --s2-checkbox-control-size-medium: 16px;
+  --s2-divider-thickness-small: 1px;
+  --s2-focus-ring-gap: 2px;
+  --s2-spacing-25: 1px;
+}
+.s2a-button[data-variant="accent"] {
+  background-color: var(--s2-accent-background-color-default);
+  color: var(--s2-transparent-static-white-1000);
+}
+.s2a-button[data-variant="secondary"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-800);
+}
+.s2a-button[data-variant="accent"]:hover {
+  color: var(--s2-transparent-static-white-1000);
+}
+.s2a-button[data-variant="accent"]:active {
+  color: var(--s2-transparent-static-white-1000);
+}
+.s2a-button[data-variant="secondary"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-800);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="accent"] {
+  background-color: var(--s2-accent-background-color-default);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="secondary"][data-fill-style="outline"] {
+  background-color: transparent;
+  color: var(--s2-gray-800);
+  --s2a-button-bc: var(--s2-gray-300);
+}
+.s2a-button[data-variant="secondary"]:hover {
+  background-color: var(--s2-gray-200);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="secondary"]:active {
+  background-color: var(--s2-gray-200);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="secondary"]:focus-visible {
+  background-color: var(--s2-gray-200);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="secondary"]:disabled {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-400);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="accent"]:hover {
+  background-color: var(--s2-accent-background-color-hover);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="accent"]:active {
+  background-color: var(--s2-accent-background-color-down);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="accent"]:focus-visible {
+  background-color: var(--s2-accent-background-color-key-focus);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="accent"]:disabled {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-400);
+  --s2a-button-bc: transparent;
+}
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:hover {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:active {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:focus-visible {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:disabled {
+  background-color: transparent;
+  color: var(--s2-gray-400);
+  --s2a-button-bc: var(--s2-gray-300);
+}
+.s2a-button .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.s2a-button .icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* merch-card's own: */
+.acom-merch-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2-spacing-100);
+  color: var(--s2-gray-1000);
+}
+
+@media (width >= 768px) {
+  .acom-merch-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1280px) {
+  .acom-merch-card {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.acom-merch-card-item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: var(--s2-spacing-75);
+  border-radius: var(--s2-corner-radius-800);
+  background: var(--s2-gray-50);
+}
+
+.acom-merch-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  padding: var(--s2-spacing-400);
+  border-radius: 12px;
+  background: var(--s2-gray-25);
+}
+
+.acom-merch-card .acom-product-lockup-icon {
+  inline-size: var(--s2-spacing-400);
+  block-size: var(--s2-spacing-400);
+}
+
+.acom-merch-card .acom-product-lockup-label {
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.acom-merch-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+}
+
+.acom-merch-card-name {
+  margin: 0;
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  line-height: var(--acom-type-heading-5-line);
+  font-weight: var(--acom-type-heading-5-weight);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+.acom-merch-card-description,
+.acom-merch-card .s2a-checkbox,
+.acom-merch-card-secure,
+.acom-merch-card-included-toggle,
+.acom-feature-section {
+  font-family: var(--acom-type-body-sm-family);
+  font-size: var(--acom-type-body-sm-size);
+  line-height: var(--acom-type-body-sm-line);
+  font-weight: var(--acom-type-body-sm-weight);
+}
+
+.acom-merch-card-description p {
+  margin: 0;
+}
+
+.acom-merch-card-link {
+  color: var(--s2-accent-content-color-default);
+  text-decoration: underline;
+}
+
+.acom-feature-section .acom-merch-card-link {
+  color: inherit;
+}
+
+.acom-merch-card-link:focus-visible,
+.acom-merch-card-included-toggle:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-focus-ring-gap);
+}
+
+.acom-merch-card-buy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  margin-block-start: auto;
+}
+
+.acom-price-group p {
+  margin: 0;
+}
+
+.acom-price-group {
+  font-family: var(--acom-display-font-family);
+  font-size: var(--s2-font-size-300);
+  line-height: var(--s2-line-height-font-size-300);
+  font-weight: var(--s2-black-font-weight);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+  min-block-size: calc(var(--s2-line-height-font-size-300) + var(--acom-type-body-sm-line));
+}
+
+.acom-price-group .price-strikethrough,
+.acom-price-group .price-plan-type,
+.acom-price-group .price-tax-inclusivity {
+  font-family: var(--acom-type-body-sm-family);
+  font-size: var(--acom-type-body-sm-size);
+  line-height: var(--acom-type-body-sm-line);
+  font-weight: var(--acom-type-body-sm-weight);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.acom-price-group .price-plan-type {
+  display: block;
+}
+
+.acom-merch-card .s2a-checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--s2-spacing-100);
+  cursor: pointer;
+}
+
+.acom-merch-card .s2a-checkbox input {
+  inline-size: var(--s2-checkbox-control-size-medium);
+  block-size: var(--s2-checkbox-control-size-medium);
+  margin: var(--s2-spacing-50);
+  accent-color: var(--s2-accent-background-color-default);
+  flex-shrink: 0;
+}
+
+.acom-merch-card .s2a-checkbox .label {
+  flex: 1;
+  padding-block-start: var(--s2-spacing-25);
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+}
+
+.acom-merch-card .s2a-checkbox [is="inline-price"] {
+  display: none;
+}
+
+.acom-merch-card-ctas {
+  display: flex;
+  gap: var(--s2-spacing-100);
+}
+
+.acom-merch-card-ctas .s2a-button {
+  flex: 1;
+}
+
+.acom-merch-card-secure {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  inline-size: fit-content;
+  margin: 0;
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.acom-merch-card-secure svg {
+  flex-shrink: 0;
+}
+
+.acom-merch-card-included-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2-spacing-200);
+  padding: var(--s2-spacing-400);
+  list-style: none;
+  cursor: pointer;
+}
+
+.acom-merch-card-included-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.acom-merch-card-included[open] .acom-merch-card-included-toggle svg {
+  transform: scaleY(-1);
+}
+
+.acom-merch-card-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  padding: 0 var(--s2-spacing-400) var(--s2-spacing-400);
+}
+
+.acom-feature-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-200);
+}
+
+.acom-feature-section + .acom-feature-section {
+  padding-block-start: var(--s2-spacing-400);
+  border-block-start: var(--s2-divider-thickness-small) solid var(--s2-gray-200);
+}
+
+.acom-feature-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-75);
+  margin: 0;
+  font: inherit;
+}
+
+.acom-feature-section-icon {
+  flex-shrink: 0;
+}
+
+.acom-feature-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-200);
+  margin: 0;
+  padding-inline-start: var(--s2-spacing-400);
+  list-style: none;
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.acom-feature-section-items p {
+  margin: 0;
+}
+
+.acom-merch-card > merch-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}

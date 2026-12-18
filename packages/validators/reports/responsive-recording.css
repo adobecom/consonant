@@ -1,0 +1,96 @@
+/* Semantic tokens style the audit. Canvas dimensions and data-driven image
+   dimensions are recording geometry, separate from the unchanged Milo block. */
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1200px;
+  padding: var(--s2a-spacing-xl);
+  display: grid;
+  grid-template-rows: 44px 128px 88px minmax(0, 1fr) 44px;
+  gap: var(--s2a-spacing-md);
+  background: var(--s2a-color-surface-default);
+  color: var(--s2a-color-content-default);
+  font: var(--s2a-font-weight-body) var(--s2a-font-size-xl) / 1.5
+    var(--s2a-font-family-body);
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2a-spacing-lg);
+}
+h1 {
+  margin: 0;
+  font: var(--s2a-font-weight-heading) var(--s2a-font-size-3xl) / 1.5
+    var(--s2a-font-family-heading);
+}
+.muted,
+.label {
+  color: var(--s2a-color-content-body-subtle);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.15fr 1fr 1fr;
+  gap: var(--s2a-spacing-md);
+}
+.metric {
+  padding: var(--s2a-spacing-sm) var(--s2a-spacing-lg);
+  border: var(--s2a-border-width-sm) solid var(--s2a-color-border-subtle);
+  border-radius: var(--s2a-border-radius-md);
+}
+.metric:first-child {
+  border-color: var(--s2a-color-border-accent);
+  border-width: var(--s2a-border-width-md);
+}
+.label {
+  font-size: var(--s2a-font-size-lg);
+}
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2a-spacing-xs);
+  font-variant-numeric: tabular-nums;
+}
+.value strong {
+  font: var(--s2a-font-weight-heading) var(--s2a-font-size-6xl) / 1.25
+    var(--s2a-font-family-heading);
+}
+.metric:first-child strong {
+  font-size: var(--s2a-font-size-8xl);
+}
+.event {
+  border-left: var(--s2a-border-width-lg) solid var(--s2a-color-border-accent);
+  padding-left: var(--s2a-spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.event strong {
+  font-size: var(--s2a-font-size-2xl);
+  font-weight: var(--s2a-font-weight-label);
+}
+.stage {
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--s2a-spacing-lg);
+  border: var(--s2a-border-width-sm) solid var(--s2a-color-border-subtle);
+  border-radius: var(--s2a-border-radius-md);
+  background: var(--s2a-color-surface-subtle);
+}
+.stage img {
+  display: block;
+  flex: none;
+  outline: var(--s2a-border-width-sm) solid var(--s2a-color-border-default);
+}
+footer {
+  font-size: var(--s2a-font-size-lg);
+}

@@ -1,0 +1,308 @@
+{
+  "$comment": "Block contract (defs) for the Pricing page's filter bar. Judgment only. Written by the teardown, 2026-12-14; build fills layout, a11y, must-keep, performance.",
+  "id": "acom.pricing",
+  "tier": "block",
+  "slug": "pricing",
+  "name": "Pricing filter bar",
+  "status": "built",
+  "curated": "Claude Code, 2026-12-14, not yet reviewed",
+  "description": "The row above the Pricing page's cards: an 'All Filters' button, the filter pills, and a search field. One row on desktop, search stacked above the pills below 1280. A drop-in for the bar Milo's merch-card-collection-autoblock builds (buildProductPricingBar); the drawer it opens, the card grid and the cards stay Milo's and M@S's (owner, 2026-12-14: bar only). The reason to rebuild it: its first layout must be its last. Milo's bar measures itself before it has a width, stacks, then unstacks (WORKLOG 1).",
+  "milo": {
+    "name": "merch-card-collection-autoblock (product-pricing filter bar)",
+    "block": "merch-card-collection-autoblock",
+    "path": "context/milo/libs/blocks/merch-card-collection-autoblock/ (buildProductPricingBar, isStacked)",
+    "authored-as": "Not authored on its own: one M@S collection link in a section whose metadata sets default-filter, default-pricing, category-off-for, pricing-off-for, exclude-in-all (fixtures/live-page.plain.html). The pills come from the collection's M@S data. Unchanged by the rebuild."
+  },
+  "names": {
+    "code": "acom-pricing-bar",
+    "milo": "product-pricing-filter-bar",
+    "design": "Frame 2147230287 (Filter List + Nav Filter)"
+  },
+  "composition": [
+    {
+      "name": "All Filters button",
+      "treatment": "contract",
+      "id": "acom.filter-pill",
+      "note": "the trigger kind: icon and 'All Filters (n)', always knockout; opens Milo's drawer (a dialog)"
+    },
+    {
+      "name": "filter pills",
+      "treatment": "contract",
+      "id": "acom.filter-pill",
+      "count": "one per option, from M@S data (four on the page today: Featured, Individuals, Students & Teachers, Business)",
+      "note": "the option kind; the category group shows only its active pill, as Milo"
+    },
+    {
+      "name": "pill groups",
+      "treatment": "internal",
+      "why": "a radiogroup per filter group (arrow keys move within it); layout and semantics only, as Milo"
+    },
+    {
+      "name": "edge scroll buttons",
+      "treatment": "internal",
+      "count": 2,
+      "why": "pointer-only paging over the row's edge fades when the pills overflow (phones); hidden from assistive tech, as Milo"
+    },
+    {
+      "name": "search",
+      "treatment": "contract",
+      "id": "acom.search-field",
+      "note": "one card wide on desktop (261 to 474), 327 and centered when stacked"
+    }
+  ],
+  "handedBack": [
+    {
+      "part": "drawer",
+      "to": "Milo (buildProductPricingDrawer)",
+      "why": "bar only (owner, 2026-12-14); our trigger opens Milo's dialog"
+    },
+    {
+      "part": "card grid and cards",
+      "to": "M@S merch-card-collection",
+      "why": "bar only; our merch card is a separate drop-in (contracts/acom/merch-card)"
+    }
+  ],
+  "s2Fit": {
+    "checked": "2026-12-14",
+    "against": "@adobe/spectrum-wc components (action-group, action-button, text-field, close-button) and @adobe/spectrum-design-data (search-field, tag, tag-group, segmented-control)",
+    "verdict": "ours, from S2 parts",
+    "why": [
+      "No S2 component is a filter bar. S2's action-group lays out action buttons but has no overflow scroller or stacking rule."
+    ],
+    "kept": "S2 tokens for every size, gap and color; the parts below say which S2 component each is checked against"
+  },
+  "evidence": {
+    "design": "pricing.figma.evidence.json (scripts/read-figma-block.mjs --slug=pricing; Plans — A.com, read only; kept local, not in git: the design shows filter labels not yet live)",
+    "milo": "pricing.milo.evidence.json (scripts/read-milo-pricing-bar.mjs)",
+    "fragment": "fixtures/live-page.plain.html"
+  },
+  "code": {
+    "where": "acom/src/blocks/pricing/pricing.{js,css}",
+    "built": "acom/generated/blocks/pricing/ and acom/milo/blocks/acom-pricing/",
+    "entry": "buildBar(groups, placeholders, translate) returns Milo's shape { root, trigger, triggerLabel, searchInput, clearBtn }; init(el) is the plain block for test pages",
+    "swap": "scorecard/pricing-page.mjs (live page, one line of Milo's autoblock changed), scorecard/pricing-swap.mjs",
+    "atoms": {
+      "why": "None: the clear button is a plain button styled here (acom.action-button's look, not its code; d-pb-clear-button)."
+    }
+  },
+  "planned": {
+    "by": "teardown 2026-12-14",
+    "stage": "build"
+  },
+  "a11y": {
+    "policy": "Zero regression: each floor item is what Milo's bar does today, or what WCAG 2.2 AA asks.",
+    "floor": [
+      {
+        "id": "a11y-pb-radiogroup",
+        "rule": "Each filter group is a radiogroup named by its title; arrow keys move within it; the selected pill is checked.",
+        "check": "browser: scripts/check-pricing.mjs"
+      },
+      {
+        "id": "a11y-pb-pill-names",
+        "rule": "Category pills are named '<label> filter' (Milo's translated suffix); every pill's name contains its visible text (2.5.3).",
+        "check": "browser: scripts/check-pricing.mjs"
+      },
+      {
+        "id": "a11y-pb-trigger",
+        "rule": "All Filters is a button with aria-haspopup=dialog; focus moves into the drawer on open, as Milo.",
+        "check": "browser: scripts/check-pricing.mjs"
+      },
+      {
+        "id": "a11y-pb-search-name",
+        "rule": "The search input is named by its placeholder; the clear button is never shown without a name.",
+        "check": "browser: scripts/check-pricing.mjs"
+      },
+      {
+        "id": "a11y-pb-scroll-hidden",
+        "rule": "The edge scroll buttons are out of the tab order and hidden from assistive tech; keyboard focus scrolls each pill into view.",
+        "check": "browser: scripts/check-pricing.mjs"
+      },
+      {
+        "id": "a11y-pb-focus",
+        "rule": "Every pill, the trigger, the input and the clear button show a visible focus ring (2.4.7); targets are at least 24 px (2.5.8).",
+        "check": "browser: scripts/check-pricing.mjs"
+      }
+    ]
+  },
+  "must-keep": [
+    {
+      "id": "mk-pb-first-layout",
+      "rule": "The bar's first layout is its last: one row from the first paint at 1280 and up, stacked below; no layout shift from the bar at any width.",
+      "check": "browser: scripts/check-pricing.mjs"
+    },
+    {
+      "id": "mk-pb-hash",
+      "rule": "Pills and search read and write the URL hash exactly as Milo (filter, types, search, page), so deep links and the drawer stay in step.",
+      "check": "browser: scripts/check-pricing.mjs"
+    },
+    {
+      "id": "mk-pb-drawer",
+      "rule": "The drawer stays Milo's and stays in step with the bar's pills.",
+      "check": "browser: scripts/check-pricing.mjs"
+    }
+  ],
+  "motion": {
+    "none": true,
+    "why": "The bar does not animate. Milo's only movement is the stack-then-unstack jump this rebuild removes; the drawer is Milo's."
+  },
+  "performance": {
+    "budget": {
+      "js-gzip-bytes": {
+        "max": 2361,
+        "measured-from": "context/milo/libs/blocks/merch-card-collection-autoblock/ @ 8128ea41b (= live adobe.com, 2026-12-14): the bar's part only, scripts/budget-pricing-bar.mjs (buildProductPricingBar, buildPill, the layout helpers and their constants, the three icons the bar uses; CSS rules whose selector is the bar's, drawer excluded), whole-line comments stripped, gzip -9"
+      },
+      "css-gzip-bytes": {
+        "max": 1684,
+        "measured-from": "context/milo/libs/blocks/merch-card-collection-autoblock/ @ 8128ea41b (= live adobe.com, 2026-12-14): the bar's part only, scripts/budget-pricing-bar.mjs (buildProductPricingBar, buildPill, the layout helpers and their constants, the three icons the bar uses; CSS rules whose selector is the bar's, drawer excluded), whole-line comments stripped, gzip -9"
+      }
+    },
+    "goal": "layout shift from the bar 0 at every width (Milo: 0.16 to 0.18 at 1280 and up, lab)"
+  },
+  "pieces": [
+    {
+      "part": "acom-pricing-bar",
+      "what": "The bar: column (stacked) below 1280, one wrapping row from 1280",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-pricing-row",
+      "what": "The pill row and its edge buttons",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-pricing-pills",
+      "what": "The scroller: trigger then the groups",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-pricing-group",
+      "what": "A radiogroup; -active shows only its checked pill",
+      "source": "redesign"
+    },
+    {
+      "part": "acom-filter-pill",
+      "what": "An option (label + hidden radio) or the trigger (button)",
+      "contract": "acom.filter-pill"
+    },
+    {
+      "part": "acom-search-field",
+      "what": "Round search: input, icon, clear",
+      "contract": "acom.search-field"
+    },
+    {
+      "part": "acom-pricing-edge",
+      "what": "Edge fade + chevron, pointer-only paging",
+      "source": "Milo's behavior"
+    }
+  ],
+  "layout": {
+    "signoff": {
+      "owner": "Plans designer",
+      "status": "pending",
+      "note": "1280 columns and the 1920 frame (WORKLOG 2)."
+    },
+    "per-breakpoint": {
+      "1920": {
+        "design": "one row; search 474 on a 2560 frame (content 1920)",
+        "ours": "one row, bar 1600, search 394 (4 columns)",
+        "milo": "same as ours at rest"
+      },
+      "1440": {
+        "design": "(lg frame is 1280)",
+        "ours": "one row, bar 1200, search 294",
+        "milo": "same at rest"
+      },
+      "1280": {
+        "design": "one row, search 261 (4 columns of 1068)",
+        "ours": "one row, bar 1067, search 350 (3 columns, as Milo)",
+        "milo": "same at rest"
+      },
+      "1024": {
+        "design": "stacked, search 327 centered, pills centered",
+        "ours": "same",
+        "milo": "same"
+      },
+      "375": {
+        "design": "stacked, search 327, pills left with a fade",
+        "ours": "same",
+        "milo": "same"
+      }
+    }
+  },
+  "drift": [
+    {
+      "id": "d-pb-hook-class",
+      "what": "Our option pills also carry Milo's class product-pricing-pill, unstyled.",
+      "why": "Milo's wiring (hash sync, availability, change events) finds the inputs by it; the drop-in keeps Milo's wiring.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-pill-gap",
+      "what": "Pill gap 4 (the design) where Milo has 8.",
+      "why": "Design wins for looks.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-edge-fade",
+      "what": "The edge fade is 68 wide with its chevron 24 in from the outer edge (the design, 375 frame); Milo draws 80, its chevron 8 in on phones.",
+      "why": "Design wins for looks. Found in the overlay, 2026-12-14.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-pill-stroke",
+      "what": "Pills carry the design's 1px stroke as a transparent border (padding 1px less, same box): the fill shows through it, so it draws as drawn, and with forced colors it is each pill's visible edge. Milo has no stroke.",
+      "why": "Design wins for looks; the transparent border also keeps pills outlined in Windows high contrast. Found in the overlay, 2026-12-14.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-unselected",
+      "what": "Unselected pill fill is Spectrum gray-75 (#f3f3f3); the design and Milo draw 4% black (#f5f5f5 on white).",
+      "why": "No transparent-black token in Spectrum 2's web tokens; gray-75 is the closest gray.",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-placeholder",
+      "what": "Search placeholder in Spectrum's subdued content (gray-700) where the design draws 64% black.",
+      "why": "As the merch card (d-mc-subdued).",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-1280-columns",
+      "decision": {
+        "ask": "At 1280, should the search be 261 (four columns, as drawn) instead of 350 (three columns, as Milo and the card grid)?",
+        "decider": "design",
+        "recommend": "no-go",
+        "why": "The search is one card wide by rule, and the card grid is M@S's: change the grid first, and the search follows.",
+        "status": "pending"
+      },
+      "where": "design",
+      "what": "At 1280 the design draws four cards and a 261 search; ours and Milo show three cards and a 350 search.",
+      "fix": ""
+    },
+    {
+      "id": "d-pb-1920-frame",
+      "decision": {
+        "ask": "Should a 1920 window show the 2560 frame's 474 search instead of 394 (four columns of 1600)?",
+        "decider": "design",
+        "recommend": "no-go",
+        "why": "The 2560 frame is a different window size; at 1920, one card wide is 394, as the grid.",
+        "status": "pending"
+      },
+      "where": "design",
+      "what": "The design's widest frame is 2560 (content 1920, search 474); at a 1920 window ours and Milo show content 1600 and search 394.",
+      "fix": ""
+    },
+    {
+      "id": "d-pb-overflow-wrap",
+      "what": "From 1280, if the pills ever outgrow the row, the search wraps above them at card width; Milo stacked it at 327, centered.",
+      "why": "No measuring is the point; it can't happen with today's four pills (640 of 1067 at least).",
+      "status": "accepted"
+    },
+    {
+      "id": "d-pb-clear-button",
+      "what": "The clear button is a plain button styled here, not acom.action-button's code.",
+      "why": "One 24 px icon button; importing the atom would cost more than Milo's whole bar budget allows.",
+      "status": "accepted"
+    }
+  ]
+}

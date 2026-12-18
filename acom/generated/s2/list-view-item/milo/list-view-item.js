@@ -1,0 +1,40 @@
+/*
+ * List view item — atom, generated from list-view-item.contract.json by spec-dictionary.
+ * Do not edit by hand; change the contract and re-run:
+ *   npm run specs:render -- --slug=list-view-item --target=milo --system=spectrum
+ *
+ * An atom is never authored as rows. It is what the author already wrote,
+ * upgraded in place — the shape of Milo's own decorateButtons(). A block calls
+ * this on its element; the decorator finds the authored markup inside.
+ *
+ * Authored markup this upgrades:  li
+ * What it adds to that element:
+ *   .s2a-list-view-item
+ * Props are data attributes on the element (pass them in options, or let the
+ * authoring cue choose):
+ *   data-dividers: divided | plain
+ */
+export const AUTHORED = 'li';
+
+export default function decorateListViewItem(scope, options = {}) {
+  const targets = scope.matches?.(AUTHORED) ? [scope] : [...scope.querySelectorAll(AUTHORED)];
+  for (const el of targets) {
+    const cue = el.parentElement?.nodeName;
+    // Unwrap the cue, as Milo does: <strong><a> becomes <a>.
+    if (cue === 'STRONG' || cue === 'EM') el.parentElement.replaceWith(el);
+    // A composition can give each cue its own look: options.cues.EM.
+    const chosen = { ...options, ...options.cues?.[cue] };
+    el.classList.add('s2a-list-view-item');
+
+    if (chosen.dividers) el.dataset.dividers = chosen.dividers;
+    // Parts: the text is the label; anything the author placed before or
+    // after it is an icon.
+    const label = document.createElement('span');
+    label.className = 'label';
+    const textNodes = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    if (textNodes.length) { textNodes[0].before(label); textNodes.forEach((n) => label.append(n)); }
+
+    el.classList.add('s2a-list-view-item--ready');
+  }
+  return targets;
+}

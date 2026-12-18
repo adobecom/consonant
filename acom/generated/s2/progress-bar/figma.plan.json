@@ -1,0 +1,179 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "ProgressBar",
+  "setName": "ProgressBar — v2",
+  "anatomy": {
+    "name": ".root",
+    "source": null,
+    "element": "div",
+    "bindings": {},
+    "slot": null,
+    "children": [
+      {
+        "name": ".label",
+        "source": null,
+        "element": "span",
+        "bindings": {
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "color": [
+            "swc/gray/700"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".value",
+        "source": null,
+        "element": "span",
+        "bindings": {
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "color": [
+            "swc/gray/700"
+          ]
+        },
+        "slot": null,
+        "children": []
+      },
+      {
+        "name": ".track",
+        "source": null,
+        "element": "div",
+        "bindings": {
+          "block-size": [
+            "swc/progress/bar/thickness/medium"
+          ],
+          "background-color": [
+            "swc/gray/300"
+          ]
+        },
+        "slot": null,
+        "children": [
+          {
+            "name": ".fill",
+            "source": null,
+            "element": "div",
+            "bindings": {
+              "block-size": [
+                "swc/progress/bar/thickness/medium"
+              ],
+              "transition-duration": [
+                "swc/animation/duration/2000"
+              ],
+              "background-color": [
+                "swc/accent/color/900"
+              ]
+            },
+            "slot": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": ".description",
+        "source": null,
+        "element": "span",
+        "bindings": {
+          "font-size": [
+            "swc/font/size/100"
+          ],
+          "color": [
+            "swc/gray/700"
+          ]
+        },
+        "slot": null,
+        "children": []
+      }
+    ]
+  },
+  "anchors": {
+    "fileKey": "",
+    "kind": "none",
+    "nodeId": null,
+    "nodeName": null,
+    "componentSetKey": null,
+    "deprecated": false,
+    "successorNodeId": null,
+    "usages": []
+  },
+  "properties": [],
+  "states": [],
+  "layers": [
+    {
+      "name": ".swc-LinearProgress",
+      "selector": ".swc-LinearProgress",
+      "bindings": {}
+    },
+    {
+      "name": ".swc-LinearProgress-label",
+      "selector": ".swc-LinearProgress-label",
+      "bindings": {
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "color": [
+          "swc/gray/700"
+        ]
+      }
+    },
+    {
+      "name": ".swc-LinearProgress-value",
+      "selector": ".swc-LinearProgress-value",
+      "bindings": {
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "color": [
+          "swc/gray/700"
+        ]
+      }
+    },
+    {
+      "name": ".swc-LinearProgress-track",
+      "selector": ".swc-LinearProgress-track",
+      "bindings": {
+        "block-size": [
+          "swc/progress/bar/thickness/medium"
+        ],
+        "background-color": [
+          "swc/gray/300"
+        ]
+      }
+    },
+    {
+      "name": ".swc-LinearProgress-fill",
+      "selector": ".swc-LinearProgress-fill",
+      "bindings": {
+        "block-size": [
+          "swc/progress/bar/thickness/medium"
+        ],
+        "transition-duration": [
+          "swc/animation/duration/2000"
+        ],
+        "background-color": [
+          "swc/accent/color/900"
+        ]
+      }
+    },
+    {
+      "name": ".swc-LinearProgress-description",
+      "selector": ".swc-LinearProgress-description",
+      "bindings": {
+        "font-size": [
+          "swc/font/size/100"
+        ],
+        "color": [
+          "swc/gray/700"
+        ]
+      }
+    }
+  ],
+  "textStyles": []
+}

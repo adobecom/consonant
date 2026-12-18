@@ -1,0 +1,383 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "Picker",
+  "slug": "picker",
+  "status": "curated-draft",
+  "archetype": "select / dropdown",
+  "tier": "atom",
+  "description": "Picker, from the S2 Figma library. Adobe ships no web code for it, so this contract is the only code path: the design is the evidence and Milo gets a native select styled to it.",
+  "curated": {
+    "by": "written from the S2 Figma evidence, 2026-11-04",
+    "date": "2026-11-04"
+  },
+  "x-authored": {
+    "selector": "ul",
+    "build": "select",
+    "sample": "<ul><li>1 License</li><li>2 Licenses</li><li>3+ Licenses</li></ul><p>Save 7.5% your first year with 3+ licenses. See terms</p>",
+    "sampleOptions": {
+      "size": "l"
+    }
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+      "kind": "component-set",
+      "nodeId": "10109:92114",
+      "nodeName": "Picker",
+      "componentSetKey": "d55afc97c2e75ef0fc9678b92daeb41d4c2daa64"
+    },
+    "code": {
+      "importPath": "",
+      "export": "",
+      "cssClass": "s2a-picker",
+      "pending": true
+    }
+  },
+  "props": [
+    {
+      "name": "size",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "default": "m",
+      "figma": {
+        "kind": "VARIANT",
+        "property": "Size"
+      },
+      "code": {
+        "prop": "size"
+      },
+      "notes": "Small, Medium, Large, Extra-large in Figma."
+    },
+    {
+      "name": "label",
+      "lever": true,
+      "type": "string",
+      "default": "Select an option...",
+      "figma": {
+        "kind": "TEXT",
+        "property": "Placeholder label#2682:721"
+      },
+      "code": {
+        "prop": "label"
+      },
+      "notes": "The select's accessible name. The card hides S2's visible field label, so this is all a screen reader gets."
+    }
+  ],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :hover"
+      }
+    },
+    {
+      "name": "focus-visible",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :focus-visible"
+      }
+    },
+    {
+      "name": "disabled",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :disabled"
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".s2a-picker",
+      "figma": ".root",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "gap": "{swc.form.item.gap.medium}",
+        "inline-size": "raw:100%"
+      },
+      "tokensByProp": [
+        {
+          "prop": "size",
+          "map": {
+            "s": {
+              "gap": "{swc.form.item.gap.small}"
+            },
+            "m": {
+              "gap": "{swc.form.item.gap.medium}"
+            },
+            "l": {
+              "gap": "{swc.form.item.gap.large}"
+            },
+            "xl": {
+              "gap": "{swc.form.item.gap.extra-large}"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "field": {
+          "selector": ".s2a-picker .field",
+          "figma": "/Field",
+          "element": "div",
+          "layout": {
+            "display": "flex",
+            "align": "center"
+          },
+          "tokens": {
+            "position": "raw:relative",
+            "background-color": "{swc.gray.100}",
+            "border-radius": "{swc.corner.radius.medium.size.medium}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "border-radius": "{swc.corner.radius.medium.size.small}"
+                },
+                "m": {
+                  "border-radius": "{swc.corner.radius.medium.size.medium}"
+                },
+                "l": {
+                  "border-radius": "{swc.corner.radius.medium.size.large}"
+                },
+                "xl": {
+                  "border-radius": "{swc.corner.radius.medium.size.extra-large}"
+                }
+              }
+            }
+          ],
+          "states": {
+            "hover": {
+              "background-color": "{swc.gray.200}"
+            },
+            "focus-visible": {
+              "background-color": "{swc.gray.200}",
+              "outline-color": "{swc.focus.indicator.color}",
+              "outline-width": "{swc.focus.indicator.thickness}",
+              "outline-style": "raw:solid",
+              "outline-offset": "{swc.border.width.200}"
+            },
+            "disabled": {
+              "background-color": "{swc.gray.200}"
+            }
+          }
+        },
+        "value": {
+          "selector": ".s2a-picker .value",
+          "figma": "/Field/Field content/Value",
+          "element": "select",
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.regular.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "margin": "raw:0",
+            "line-height": "{swc.line.height.font.size.100}",
+            "appearance": "raw:none",
+            "background-color": "raw:transparent",
+            "border": "raw:0",
+            "outline": "raw:none",
+            "inline-size": "raw:100%",
+            "cursor": "raw:pointer",
+            "color": "{swc.neutral.content.color.default}",
+            "padding-inline": "{swc.base.padding.horizontal.medium}",
+            "padding-block": "{swc.base.padding.vertical.medium}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}",
+                  "line-height": "{swc.line.height.font.size.75}",
+                  "padding-inline": "{swc.base.padding.horizontal.small}",
+                  "padding-block": "{swc.base.padding.vertical.small}"
+                },
+                "m": {
+                  "font-size": "{swc.font.size.100}",
+                  "line-height": "{swc.line.height.font.size.100}",
+                  "padding-inline": "{swc.base.padding.horizontal.medium}",
+                  "padding-block": "{swc.base.padding.vertical.medium}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}",
+                  "line-height": "{swc.line.height.font.size.200}",
+                  "padding-inline": "{swc.base.padding.horizontal.large}",
+                  "padding-block": "{swc.base.padding.vertical.large}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}",
+                  "line-height": "{swc.line.height.font.size.300}",
+                  "padding-inline": "{swc.base.padding.horizontal.extra-large}",
+                  "padding-block": "{swc.base.padding.vertical.extra-large}"
+                }
+              }
+            }
+          ],
+          "states": {
+            "hover": {
+              "color": "{swc.neutral.content.color.hover}"
+            },
+            "focus-visible": {
+              "color": "{swc.neutral.content.color.key-focus}"
+            },
+            "disabled": {
+              "color": "{swc.disabled.content.color}"
+            }
+          }
+        },
+        "chevron": {
+          "selector": ".s2a-picker .chevron",
+          "figma": "/Field/End container/S2_Icon_UIChevron_N",
+          "element": "span",
+          "tokens": {
+            "position": "raw:absolute",
+            "inset-inline-end": "{swc.base.padding.horizontal.medium}",
+            "inset-block": "raw:0",
+            "margin-block": "raw:auto",
+            "inline-size": "{swc.ui.icon.medium}",
+            "block-size": "{swc.ui.icon.medium}",
+            "background-color": "{swc.neutral.content.color.default}",
+            "pointer-events": "raw:none",
+            "mask": "raw:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.299306 3.56202C0.299306 3.35108 0.380356 3.14014 0.541496 2.97901C0.863767 2.65674 1.38525 2.65674 1.70752 2.97901L5.99951 7.27003L10.2915 2.97901C10.6138 2.65674 11.1352 2.65674 11.4575 2.97901C11.7798 3.30128 11.7798 3.82276 11.4575 4.14503L6.58252 9.02003C6.26025 9.3423 5.73877 9.3423 5.4165 9.02003L0.541496 4.14503C0.380366 3.9839 0.299306 3.77296 0.299306 3.56202Z'/%3E%3C/svg%3E\") center / contain no-repeat"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.small}",
+                  "inline-size": "{swc.ui.icon.small}",
+                  "block-size": "{swc.ui.icon.small}"
+                },
+                "m": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.medium}",
+                  "inline-size": "{swc.ui.icon.medium}",
+                  "block-size": "{swc.ui.icon.medium}"
+                },
+                "l": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.large}",
+                  "inline-size": "{swc.ui.icon.large}",
+                  "block-size": "{swc.ui.icon.large}"
+                },
+                "xl": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.extra-large}",
+                  "inline-size": "{swc.ui.icon.extra-large}",
+                  "block-size": "{swc.ui.icon.extra-large}"
+                }
+              }
+            }
+          ]
+        },
+        "help-text": {
+          "selector": ".s2a-picker .help-text",
+          "figma": "/Help text",
+          "element": "p",
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.regular.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "margin": "raw:0",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral-subdued.content.color.default}"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}",
+                  "line-height": "{swc.line.height.font.size.75}"
+                },
+                "m": {
+                  "font-size": "{swc.font.size.100}",
+                  "line-height": "{swc.line.height.font.size.100}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}",
+                  "line-height": "{swc.line.height.font.size.200}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}",
+                  "line-height": "{swc.line.height.font.size.300}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "combobox",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "1.4.11"
+    ],
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "action": "Change the option"
+      },
+      {
+        "key": "Space",
+        "action": "Open the list"
+      }
+    ],
+    "notes": [
+      "A native select, so the browser supplies the keyboard and the mobile picker.",
+      "The closed field is 1.21 on light and 1.14 on dark against the card: its value and chevron identify it, not its edge."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "pk-no-web-code",
+      "question": "Figma says this set is RSP only, with no SWC. What is the evidence?",
+      "chose": "the S2 Figma file; a native select in Milo",
+      "status": "decided",
+      "decision": "the S2 Figma file; a native select in Milo"
+    },
+    {
+      "id": "pk-open-list",
+      "question": "The native select opens the browser's own list, not S2's Menu.",
+      "chose": "native for now: it is accessible and needs no script",
+      "alternatives": [
+        "build S2's Menu as an atom"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "pk-not-built",
+      "question": "Quiet, Side label, Error, Placeholder, Prefix and Loading exist in Figma. The merch card uses none of them.",
+      "chose": "left out until something needs them",
+      "status": "open"
+    },
+    {
+      "id": "pk-chevron-literal",
+      "question": "Figma's chevron frame is 10, 10, 12 and 14 px by size, typed in.",
+      "chose": "ui-icon tokens, which hold those values",
+      "status": "decided",
+      "decision": "Bind ui-icon-small, medium, large and extra-large, which are 10, 10, 12 and 14. Figma types the numbers in; the tokens exist."
+    },
+    {
+      "id": "pk-mobile",
+      "question": "S2's code doubles sizes on touch; the Figma library only has Desktop.",
+      "chose": "desktop values at every width",
+      "status": "open"
+    }
+  ]
+}

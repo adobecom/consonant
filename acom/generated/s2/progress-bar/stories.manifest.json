@@ -1,0 +1,140 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "progress-bar",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "size-s",
+      "name": "size: s",
+      "args": {
+        "size": "s"
+      }
+    },
+    {
+      "id": "size-m",
+      "name": "size: m",
+      "args": {
+        "size": "m"
+      }
+    },
+    {
+      "id": "size-l",
+      "name": "size: l",
+      "args": {
+        "size": "l"
+      }
+    },
+    {
+      "id": "size-xl",
+      "name": "size: xl",
+      "args": {
+        "size": "xl"
+      }
+    },
+    {
+      "id": "indeterminate-on",
+      "name": "indeterminate on",
+      "args": {
+        "indeterminate": true
+      }
+    },
+    {
+      "id": "indeterminate-off",
+      "name": "indeterminate off",
+      "args": {
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "labelposition-top",
+      "name": "labelPosition: top",
+      "args": {
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "labelposition-side",
+      "name": "labelPosition: side",
+      "args": {
+        "labelPosition": "side"
+      }
+    },
+    {
+      "id": "staticcolor-white",
+      "name": "staticColor: white",
+      "args": {
+        "staticColor": "white"
+      }
+    },
+    {
+      "id": "staticcolor-black",
+      "name": "staticColor: black",
+      "args": {
+        "staticColor": "black"
+      }
+    }
+  ],
+  "existing": [
+    {
+      "id": "atoms-progressbar--empty",
+      "name": "Empty",
+      "argKeys": [
+        "progress"
+      ]
+    },
+    {
+      "id": "atoms-progressbar--quarter",
+      "name": "Quarter",
+      "argKeys": [
+        "progress"
+      ]
+    },
+    {
+      "id": "atoms-progressbar--half",
+      "name": "Half",
+      "argKeys": [
+        "progress"
+      ]
+    },
+    {
+      "id": "atoms-progressbar--three-quarters",
+      "name": "Three Quarters",
+      "argKeys": [
+        "progress"
+      ]
+    },
+    {
+      "id": "atoms-progressbar--complete",
+      "name": "Complete",
+      "argKeys": [
+        "progress"
+      ]
+    },
+    {
+      "id": "atoms-progressbar--all-steps",
+      "name": "All steps (25 / 50 / 75 / 100)",
+      "argKeys": [
+        "progress"
+      ]
+    }
+  ],
+  "deferred": [
+    "size-s",
+    "size-l",
+    "size-xl",
+    "indeterminate-on",
+    "labelposition-side",
+    "staticcolor-white",
+    "staticcolor-black"
+  ],
+  "extra": [],
+  "matrix": null
+}
