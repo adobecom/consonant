@@ -9,9 +9,9 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
-- **December 18 (Claude Code, Opus 5.5), uncommitted, branch `acom/router-marquee`, PR #232.**
+- **December 18 (Claude Code, Opus 5.5), pushed (`6d6b590d`), branch `acom/router-marquee`, PR #232.**
   Product-page headings' Figma side: chapter 15, acom/SectionHeading 0.2.0, overlay pictures; "Choose a plan." added to 14.2.
-  Waiting for the owner's OK to commit. Tabs work before it is pushed (`96bacfd1`).
+  Tabs work before it pushed as `96bacfd1`. Next: C2-63 (our merch card inside Milo pages).
 - **December 17-18 (Claude Code, Opus 5.5), pushed `96bacfd1`, branch `acom/router-marquee`, PR #232.**
   Tabs: dark set built, motion matched (136 checks), and its Figma chapter 14 (Plans section): components, 14.2 frames, 14.3 overlays,
   14.4 recordings. The recordings found and we fixed two bugs (panel background covering cards; heading on #131313). Nothing
