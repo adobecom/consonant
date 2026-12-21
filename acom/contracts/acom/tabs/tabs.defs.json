@@ -141,10 +141,11 @@
       "what": "Text tabs are the heading-5 type role (Adobe Clean Display Black, 24/24 desktop, 20/20 tablet, 18/20 phone, -0.48 tracking; the design's Text-Tab), not S2's tab label type. Milo draws heading-5 too.",
       "fix": "",
       "decision": {
-        "ask": "Keep the design's display type on the text tabs?",
+        "ask": "Take S2's tab label type on the text tabs, or keep the design's display type (heading-5)?",
         "decider": "design (Will)",
-        "recommend": "yes: the design draws it and live ships it",
-        "status": "pending"
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the design's display type (heading-5) on the text tabs, not S2's tab label type: the design draws it and live ships it."
       }
     },
     {
@@ -153,10 +154,11 @@
       "what": "The December design draws the text tabs 20/20 at tablet; live is 18/20 below 1280.",
       "fix": "",
       "decision": {
-        "ask": "Tablet text tabs: the design's 20/20 or live's 18/20?",
+        "ask": "Tablet text tabs: take live's 18/20, or keep the design's 20/20?",
         "decider": "design (Will)",
-        "recommend": "the design's 20/20 (design wins on looks)",
-        "status": "pending"
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the design's 20/20 at tablet over live's 18/20: the design wins on looks."
       }
     },
     {
@@ -165,10 +167,11 @@
       "what": "The selected text tab's underline is blue (#3b63fb design, rgb(75,117,255) live), not S2's neutral indicator.",
       "fix": "",
       "decision": {
-        "ask": "Blue underline, from which token?",
+        "ask": "Take S2's neutral underline on the selected tab, or keep the design's blue (bound to an S2 blue token)?",
         "decider": "design (Will)",
-        "recommend": "keep blue; bind it to an S2 blue token at build",
-        "status": "pending"
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the redesign's blue underline over S2's neutral indicator, bound to an S2 blue token at build."
       }
     },
     {
@@ -177,10 +180,11 @@
       "what": "Tabs not selected: black at 64% (live, December design) or 48% (January spec).",
       "fix": "",
       "decision": {
-        "ask": "64% (newer design, live) over the January spec's 48%?",
+        "ask": "Tabs not selected: take the January spec's 48%, or keep the newer design's 64% (as live)?",
         "decider": "design (Will)",
-        "recommend": "64%",
-        "status": "pending"
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep 64% (the newer design, and live) over the January spec's 48%."
       }
     },
     {
@@ -189,10 +193,11 @@
       "what": "The radio set sits in a light pill (#f8f8f8, fully round, 458×44 in the design; live 468 wide), labels 14/18 bold; S2's radio group has no container and regular labels.",
       "fix": "",
       "decision": {
-        "ask": "Keep the design's pill and bold labels around S2's radios?",
+        "ask": "Take S2's radio group as it ships (no container, regular labels), or keep the design's pill and bold labels around it?",
         "decider": "design (Will)",
-        "recommend": "yes, as an acom treatment of s2.radio-group",
-        "status": "pending"
+        "recommend": "no-go",
+        "status": "pending",
+        "why": "Keep the design's pill and bold labels, as an acom treatment of s2.radio-group."
       }
     },
     {
@@ -203,8 +208,9 @@
       "decision": {
         "ask": "Use our picker (native select) for the phone radio set?",
         "decider": "owner",
-        "recommend": "yes: same choice, one control, the browser's own list on phones",
-        "status": "pending"
+        "recommend": "go",
+        "status": "pending",
+        "why": "Take ours: the S2 picker (a native select) on phones; same choice, one control, the browser's own list."
       }
     },
     {
@@ -213,11 +219,13 @@
       "what": "The product pages' dark set (Photoshop, Premiere, Firefly) is our text tabs on black: white words, the others at 64%, the blue underline, heading-4 (36/32, -1 tracking) from 768 and heading-5 on phones, as the design draws it (pdp-tabs.figma.evidence.json). Live draws a dark pill (a white highlight sliding on a black track).",
       "fix": "",
       "decision": {
-        "ask": "Follow the design's text tabs on black, or keep live's dark pill?",
+        "ask": "Take live's dark pill, or keep the design's text tabs on black?",
         "decider": "owner",
-        "recommend": "follow the design",
-        "status": "decided",
-        "decided": "2026-12-17: follow the design (owner)"
+        "recommend": "no-go",
+        "status": "no-go",
+        "why": "Keep the redesign's text tabs on black over live's dark pill: the design draws it.",
+        "date": "2026-12-17",
+        "by": "owner (Matt), Dec 17: \"follow the design\""
       }
     },
     {
@@ -228,8 +236,9 @@
       "decision": {
         "ask": "On phones: is a centered row that fits on screen right, and should the heading-to-tabs space follow the design (32 at tablet, 16 on phones)? Is the billing pill coming to live?",
         "decider": "design (Will)",
-        "recommend": "center the row; take the spacing as a page-spacing change, not the tabs block's",
-        "status": "pending"
+        "recommend": "go",
+        "status": "pending",
+        "why": "Take ours: center the row so all three tabs stay on screen; take the heading-to-tabs spacing as a page-spacing change, not the tabs block's; the billing pill waits for live content."
       }
     }
   ],

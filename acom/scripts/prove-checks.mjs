@@ -111,6 +111,8 @@ const CASES = [
     plant: [[milo('news'), css('.acom-news-item { color: red; }')]] },
   { id: 'milo-libs-relative', check: 'node scripts/build-blocks.mjs', why: "Milo's helpers reached by a path relative to the block (C2-64)",
     plant: [['acom/src/blocks/tabs/tabs.js', { replace: ['`${miloLibs()}/martech/attributes.js`', '`${dir}../../../martech/attributes.js`'] }]] },
+  { id: 'decisions-format', check: 'node scripts/decisions.mjs', why: 'a decision answered with no "by" (C2-67)',
+    plant: [['acom/contracts/acom/rich-content/rich-content.defs.json', { replace: ['"by": "owner (Matt), Dec 17 (recorded', '"by-was": "owner (Matt), Dec 17 (recorded'] }]] },
   { id: 'wiring-kr', check: 'node scripts/check-wiring-parity.mjs', why: "Korea's free-trial rule not run on /kr (C2-65)",
     plant: [['acom/milo/styles/acom-milo-rules.js', { replace: ['shouldBlockFreeTrialLinks?.(b)', 'void b'] }]] },
   { id: 'storybook', check: 'node scripts/check-storybook.mjs', why: 'Social Proof arrows with no name, in the story', storybook: true,
