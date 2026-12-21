@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>block-coverage</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/analysis.json topBlocks (instEst, pctInst) and blockInstancesEst = 1,803,387;
+// owner per block from deepdive/decisions.json blocks[].owner. Cumulative = running sum of instEst / total.
+const TOTAL = 1803387;
+const B = [
+  ['text', 778404, 'm'], ['editorial-card', 180935, 'm'], ['media', 121108, 'm'], ['icon-block', 92928, 'm'],
+  ['breadcrumbs', 88600, 'm'], ['aside', 52221, 'm'], ['accordion', 46328, 'm'], ['marquee', 37420, 'm'],
+  ['notification', 26718, 'm'], ['hero-marquee', 25627, 'm'], ['unity', 21226, 'p'], ['firefly-share', 18640, 'p'],
+  ['firefly-howto', 18267, 'p'], ['share', 17629, 'm'], ['card', 17108, 'm'], ['upload-marquee', 15658, 'p'],
+  ['action-item', 14838, 'm'], ['how-to', 14493, 'm'], ['template-x', 13177, 'p'], ['columns', 12888, 'm'],
+  ['brick', 11544, 'm'], ['aside-carousel', 10811, 'p'], ['table', 9934, 'm'], ['template-x-promo', 8659, 'p'],
+  ['long-text', 8659, 'p'], ['search-marquee', 7530, 'p'], ['seo-nav', 7153, 'p'], ['browse-by-category', 6777, 'p'],
+  ['collapsible-rows', 6400, 'p'], ['tabs', 5045, 'm'], ['link-list', 4894, 'p'], ['figure', 4860, 'm'],
+  ['blog-posts-v2', 4141, 'p'], ['faqv2', 4141, 'p'],
+];
+const { svg, W, H } = page({
+  title: '34 block types cover 95% of Milo content, and text alone is 43%',
+  subtitle: 'Share of an estimated 1.80M block instances on ~126,700 Milo pages (weighted 393-page sample). Set Express aside and 19 types reach 95%.',
+  legend: [
+    { label: 'Milo-owned block', color: C.s1 },
+    { label: 'Product-owned block (Express, Firefly, Unity, CC)', color: C.s3 },
+    { label: 'Cumulative share', color: C.line, shape: 'line' },
+  ],
+  note: 'Bars under 1% are ±50% (sample estimate). The 95% point has a range of 28–37 types.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/analysis.json (topBlocks, coverage) and scale.md section 3; owners from deepdive/decisions.json',
+});
+const left = 56, right = W - 20, pTop = 10, base = H - 118;
+const y = p => base - (p / 100) * (base - pTop);
+const slot = (right - left) / B.length, bw = Math.min(24, slot - 8);
+for (const t of [0, 25, 50, 75, 100]) {
+  el(svg, 'line', { x1: left, x2: right, y1: y(t), y2: y(t), stroke: t === 0 ? C.axis : C.grid });
+  text(svg, left - 12, y(t), `${t}%`, { size: 14, fill: C.ink2, anchor: 'end', attrs: { 'font-variant-numeric': 'tabular-nums' } });
+}
+// 95% reference
+el(svg, 'line', { x1: left, x2: right, y1: y(95), y2: y(95), stroke: '#6a6a6a', 'stroke-width': 1 });
+text(svg, left + 8, y(95) - 14, '95% of instances', { size: 14, fill: C.ink2 });
+let cum = 0; const pts = [];
+B.forEach(([name, n, o], i) => {
+  const cx = left + slot * i + slot / 2;
+  const p = (n / TOTAL) * 100;
+  vbar(svg, cx - bw / 2, base, bw, Math.max(2, base - y(p)), o === 'm' ? C.s1 : C.s3);
+  cum += p; pts.push([cx, y(cum), cum]);
+  text(svg, cx + 4, base + 14, name, { size: 13, fill: C.ink2, anchor: 'end', baseline: 'middle',
+    attrs: { transform: `rotate(-55 ${cx + 4} ${base + 14})` } });
+});
+text(svg, pts[0][0] + bw / 2 + 8, y(43.2) + 14, '43.2%', { size: 16, weight: 600 });
+el(svg, 'polyline', { points: pts.map(p => `${p[0]},${p[1]}`).join(' '), fill: 'none', stroke: C.line,
+  'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+for (const [i, lab] of [[9, '10 types: 80%'], [33, '34 types: 95.1%']]) {
+  const [cx, cy] = pts[i];
+  el(svg, 'circle', { cx, cy, r: 5, fill: C.line, stroke: C.surface, 'stroke-width': 2 });
+  text(svg, cx + (i === 33 ? -12 : 0), cy - 22, lab, { size: 16, weight: 600, anchor: i === 33 ? 'end' : 'middle' });
+}
+</script></body></html>

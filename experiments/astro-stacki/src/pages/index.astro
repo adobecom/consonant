@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import RouterMarquee from '../components/RouterMarquee.astro';
+import RichHeading from '../components/RichHeading.astro';
+import RichHero from '../components/RichHero.astro';
+import CategoryRouter from '../components/CategoryRouter.astro';
+import BaseCard from '../components/BaseCard.astro';
+import News from '../components/News.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Testimonial from '../components/Testimonial.astro';
+
+const sections = (await getCollection('home')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const BLOCKS: Record<string, any> = {
+  'router-marquee': RouterMarquee, 'rich-content-heading': RichHeading, 'rich-content-hero': RichHero,
+  'category-router': CategoryRouter, 'base-card': BaseCard, news: News, 'product-card': ProductCard,
+  'testimonial-carousel': Testimonials, testimonial: Testimonial,
+};
+---
+<Page title="Adobe homepage, Astro static build">
+  {sections.map((s) => (
+    <Section section={s}>
+      {s.blocks.map((b) => { const B = BLOCKS[b.type]; return <B block={b} />; })}
+    </Section>
+  ))}
+</Page>

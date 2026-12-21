@@ -1,0 +1,20 @@
+---
+// news: static, no client JS (a template port of acom-news's init).
+import { u } from '../lib/url';
+interface Props { block: any }
+const { block } = Astro.props;
+const STAGGER = [1.5, 3.25, 5.5, 7.75, 10, 12.25];
+const H = `h${block.heading.level}`;
+---
+<div class={['news', ...block.classes, 'acom-news'].join(' ')} data-block-status="loaded">
+  <div class="acom-news-headline"><img class="acom-news-icon" src={u(block.icon)} alt="" width="24" height="24" loading="lazy" /><H id={block.heading.id} class="acom-news-eyebrow">{block.heading.text}</H></div>
+  <div class="acom-news-items acom-stagger" style={`--acom-news-count: ${block.items.length};`}>
+    {block.items.map((it: any, i: number) => (
+      <div class="acom-news-item" style={`--acom-stagger-index: ${STAGGER[i] ?? 0};`}>
+        <h3 id={it.heading.id} class="acom-news-title">{it.heading.text}</h3>
+        <p class="acom-news-body">{it.body}</p>
+        <a href={it.link.href} aria-label={it.link.ariaLabel || undefined} class="acom-news-link"><span class="acom-news-link-text">{it.link.label}</span><svg aria-hidden="true" viewBox="0 0 3 6" overflow="visible"><path d="m0 0 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+    ))}
+  </div>
+</div>

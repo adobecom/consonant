@@ -1,0 +1,19 @@
+{
+  "name": "astro-stacki-homepage",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "content": "node scripts/extract-content.mjs",
+    "sync": "node scripts/sync-media.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:bench": "SITE_BASE=/astro astro build",
+    "preview": "astro preview",
+    "serve": "node bench/serve.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
+p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log('CONSOLE', m.type(), m.text().slice(0, 300)); });
+p.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 300)));
+p.on('requestfailed', (r) => console.log('FAILED', r.url().slice(0, 200), r.failure()?.errorText));
+p.on('response', (r) => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url().slice(0, 200)); });
+p.on('frameattached', (f) => console.log('FRAME', f.url()));
+await p.goto('http://127.0.0.1:4350/studio', { waitUntil: 'networkidle', timeout: 60000 });
+await p.waitForTimeout(15000);
+for (const f of p.frames()) console.log('frame', f.url());
+await b.close();

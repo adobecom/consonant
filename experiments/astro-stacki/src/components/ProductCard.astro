@@ -1,0 +1,8 @@
+---
+// explore-card (Products): static, no client JS (a template port of acom-products's init).
+import Picture from './Picture.astro';
+import { u } from '../lib/url';
+interface Props { block: any }
+const { block } = Astro.props;
+---
+<div class="explore-card acom-products products acom-product-card" data-block-status="loaded"><Picture pic={block.image} class="acom-product-card-background" /><a class="acom-product-card-link" href={block.href} data-tracking-label={block.heading.text}><img class="acom-product-card-icon" src={u(block.icon)} alt="" width="32" height="32" loading="lazy" /><div class="acom-product-card-copy"><h3 id={block.heading.id} class="acom-product-card-title">{block.heading.text}</h3><p class="acom-product-card-body">{block.body}</p></div></a></div>

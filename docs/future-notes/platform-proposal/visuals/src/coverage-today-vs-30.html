@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>coverage-today-vs-30</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/convert.md section 3 "Site-wide reach of the eight contracted blocks" (0.8%) and the
+// block-mix line (top 10 80%, top 20 89%, top 30 94%, top 40 96%); TL;DR "about 30 Milo blocks cover 94%".
+const rows = [
+  { label: 'Today', sub: 'the 8 blocks with an acom contract', v: 0.8, c: C.s1 },
+  { label: 'Top 10 blocks', sub: 'if contracted, by volume', v: 80, c: C.muted },
+  { label: 'Top 20 blocks', sub: 'if contracted, by volume', v: 89, c: C.muted },
+  { label: '~30 contracts', sub: 'top 30 blocks by volume, text first', v: 94, c: C.s1 },
+];
+const { svg, W, H } = page({
+  title: 'Contracts for about 30 Milo blocks would reach 94% of block instances; today’s 8 reach 0.8%',
+  subtitle: 'Share of site-wide block instances that sit in a block with a contract. This is reach, not conversion: each block also needs its look words decided (246 across the corpus).',
+  note: 'Today’s eight are mostly redesign blocks (rich-content, explore-card, base-card, tabs and others); the top 30 are mostly older high-volume blocks with no contract yet, led by text at 43%.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/convert.md (TL;DR and section 3, site-wide reach)',
+});
+const left = 400, right = W - 90, axisY = H - 30;
+const x = v => left + (v / 100) * (right - left);
+xGrid(svg, x, [0, 25, 50, 75, 100], 0, axisY, t => `${t}%`);
+el(svg, 'line', { x1: left, x2: left, y1: 0, y2: axisY, stroke: C.axis });
+const band = (axisY - 10) / rows.length, bh = 24;
+rows.forEach((r, i) => {
+  const yc = 10 + band * i + band / 2;
+  text(svg, 0, yc - 11, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 15, r.sub, { size: 15, fill: C.ink2 });
+  hbar(svg, left, yc - bh / 2, Math.max(3, x(r.v) - left), bh, r.c);
+  text(svg, Math.max(x(r.v), left + 3) + 12, yc, `${r.v}%`, { size: 20, weight: 600 });
+});
+</script></body></html>

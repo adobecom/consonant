@@ -1,0 +1,11 @@
+---
+interface Props { block: any }
+const { block } = Astro.props;
+const Q = `h${block.quote.level}`;
+---
+<div class={['rich-content', ...block.classes].join(' ')}><div><div>
+  <blockquote><Q id={block.quote.id}>{block.quote.text}</Q></blockquote>
+  <p><strong>{block.name}</strong></p>
+  <p>{block.role}</p>
+  {block.cta && <p><em><a href={block.cta.href}>{block.cta.label}</a></em></p>}
+</div></div></div>

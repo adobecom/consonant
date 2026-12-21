@@ -1,0 +1,25 @@
+---
+// Build-time test only: the same synthetic pages read straight from disk (synthetic-data/), not
+// through Astro's content layer, to see whether page rendering alone scales past the content
+// layer's limit. Empty unless synthetic-data/ exists.
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import RouterMarquee from '../../components/RouterMarquee.astro';
+import RichHeading from '../../components/RichHeading.astro';
+import News from '../../components/News.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+export function getStaticPaths() {
+  const dir = './synthetic-data';
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).map((f) => ({ params: { slug: f.replace(/\.json$/, '') }, props: { file: `${dir}/${f}` } }));
+}
+const page = JSON.parse(readFileSync(Astro.props.file, 'utf8'));
+const BLOCKS: Record<string, any> = { 'router-marquee': RouterMarquee, 'rich-content-heading': RichHeading, news: News, 'product-card': ProductCard };
+---
+<Page title={page.title}>
+  {page.sections.map((s: any) => (
+    <Section section={s}>{s.blocks.map((b: any) => { const B = BLOCKS[b.type]; return <B block={b} />; })}</Section>
+  ))}
+</Page>

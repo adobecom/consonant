@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>lab-js</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/astro-stacki.md section 2 (Weight and requests table) and astro-stacki-lab.json weight.*.js (bytes gzip).
+const rows = [
+  { label: 'Milo', sub: '26 JS files', v: 113.9 },
+  { label: 'Milo + acom', sub: '25 JS files', v: 109.6 },
+  { label: 'Astro static', sub: '4 JS files, interactive blocks only', v: 15.5 },
+];
+const { svg, W, H } = page({
+  title: 'Astro static shipped 86% less JavaScript than Milo for the same page',
+  subtitle: 'JavaScript, KB gzip, every file the page loads after scrolling to the end (lab, 20 loads). Whole-page requests were 74, 73 and 38.',
+  note: 'Requests to other hosts (Typekit, Adobe Launch, Milo’s federal placeholders, the privacy script) were blocked in every arm, so a real Milo page would load more.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/astro-stacki.md (section 2) and deepdive/astro-stacki-lab.json',
+});
+const left = 400, right = W - 120, axisY = H - 30;
+const x = v => left + (v / 120) * (right - left);
+xGrid(svg, x, [0, 30, 60, 90, 120], 0, axisY, t => `${t} KB`);
+el(svg, 'line', { x1: left, x2: left, y1: 0, y2: axisY, stroke: C.axis });
+const band = (axisY - 10) / rows.length, bh = 24;
+rows.forEach((r, i) => {
+  const yc = 10 + band * i + band / 2;
+  text(svg, 0, yc - 11, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 15, r.sub, { size: 15, fill: C.ink2 });
+  hbar(svg, left, yc - bh / 2, x(r.v) - left, bh, C.s1);
+  text(svg, x(r.v) + 12, yc, `${r.v.toFixed(1)} KB`, { size: 20, weight: 600 });
+});
+</script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>decisions-516</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/decisions.json effort.buckets (pairs) and decisions.md TL;DR. 132+65+249+42+15+13 = 516.
+const rows = [
+  { label: 'Drop', sub: 'does nothing in Milo today, or is a tag', v: 132, c: C.s1 },
+  { label: 'Rename', sub: 'same meaning, new name, now', v: 65, c: C.s1 },
+  { label: 'Map once decided', sub: 'mechanical after 12 shared scale maps', v: 249, c: C.s3 },
+  { label: 'Design call', sub: 'one word, one decision', v: 42, c: C.s2 },
+  { label: 'Shape to build or refuse', sub: 'engineering and design', v: 15, c: C.s2 },
+  { label: 'Behavior to port', sub: 'engineering', v: 13, c: C.s2 },
+];
+const { svg, W, H } = page({
+  title: '446 of Milo’s 516 block+word pairs turn mechanical once 12 scale maps are decided',
+  subtitle: 'Block+word pairs in the Milo-owned blocks among the 34 that carry 95% of instances. Product-owned blocks add 59 pairs their own teams decide (not shown).',
+  legend: [
+    { label: 'Mechanical now (197)', color: C.s1 },
+    { label: 'Mechanical after the shared maps (249)', color: C.s3 },
+    { label: 'Needs a person, pair by pair (70)', color: C.s2 },
+  ],
+  note: 'Estimated effort: 2–3 designer days for the shared maps, 2–4 days of design calls, 1–2 engineering weeks for shapes and behaviors.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/decisions.json (effort.buckets) and deepdive/decisions.md',
+});
+const left = 400, right = W - 90, axisY = H - 30;
+const x = v => left + (v / 260) * (right - left);
+xGrid(svg, x, [0, 50, 100, 150, 200, 250], 0, axisY);
+el(svg, 'line', { x1: left, x2: left, y1: 0, y2: axisY, stroke: C.axis });
+const band = (axisY - 10) / rows.length, bh = 24;
+rows.forEach((r, i) => {
+  const yc = 10 + band * i + band / 2;
+  text(svg, 0, yc - 11, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 15, r.sub, { size: 15, fill: C.ink2 });
+  hbar(svg, left, yc - bh / 2, x(r.v) - left, bh, r.c);
+  text(svg, x(r.v) + 12, yc, fmt(r.v), { size: 20, weight: 600 });
+});
+</script></body></html>

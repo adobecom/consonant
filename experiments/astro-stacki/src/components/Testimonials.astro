@@ -1,0 +1,7 @@
+---
+// Social proof: the carousel block, then one section per testimonial (keyed by section metadata, as
+// authored for Milo). acom-social-proof's JS gathers the slides as an island near the viewport.
+interface Props { block: any }
+const { block } = Astro.props;
+---
+<div class="carousel-c2 acom-social-proof" data-island="acom-social-proof"><div><div>{block.name}</div><div>{block.label}</div></div></div>

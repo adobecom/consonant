@@ -1,0 +1,162 @@
+{
+  "order": 6,
+  "style": [
+    "Three-up",
+    "container",
+    "wide",
+    "parallax stagger ltr",
+    "spacing-3xl-bottom"
+  ],
+  "background": {
+    "color": "#fff"
+  },
+  "blocks": [
+    {
+      "type": "base-card",
+      "classes": [],
+      "views": [
+        {
+          "viewport": "",
+          "copy": {
+            "icon": {
+              "src": "/fixtures/icons/premiere-pro.svg",
+              "label": "Adobe Premiere"
+            },
+            "heading": {
+              "level": 3,
+              "text": "Enter a new world of color.",
+              "id": "enter-a-new-world-of-color"
+            },
+            "body": "Color Mode revolutionizes grading for editors. Make the grade you imagine, your way.",
+            "cta": {
+              "label": "Explore Premiere",
+              "href": "https://www.adobe.com/products/premiere/color-mode.html"
+            }
+          },
+          "media": {
+            "image": {
+              "sources": [
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg",
+                  "media": "(min-width: 600px)"
+                },
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg"
+                },
+                {
+                  "type": "image/png",
+                  "srcset": "/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg",
+                  "media": "(min-width: 600px)"
+                }
+              ],
+              "src": "/media/whats-new/media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg",
+              "alt": "",
+              "width": 1440,
+              "height": 1080
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "base-card",
+      "classes": [],
+      "views": [
+        {
+          "viewport": "",
+          "copy": {
+            "icon": {
+              "src": "/fixtures/icons/creative-cloud.svg",
+              "label": "Creative Cloud"
+            },
+            "heading": {
+              "level": 3,
+              "text": "More time to make it your own.",
+              "id": "more-time-to-make-it-your-own"
+            },
+            "body": "Just ask AI Assistant for quick edits, suggestions, how-tos, and more.",
+            "cta": {
+              "label": "Explore AI Assistant",
+              "href": "https://www.adobe.com/ai/overview/ai-assistant.html"
+            }
+          },
+          "media": {
+            "image": {
+              "sources": [
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg",
+                  "media": "(min-width: 600px)"
+                },
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg"
+                },
+                {
+                  "type": "image/png",
+                  "srcset": "/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg",
+                  "media": "(min-width: 600px)"
+                }
+              ],
+              "src": "/media/whats-new/media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg",
+              "alt": "",
+              "width": 1440,
+              "height": 1080
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "base-card",
+      "classes": [],
+      "views": [
+        {
+          "viewport": "",
+          "copy": {
+            "icon": {
+              "src": "/fixtures/icons/premiere-pro.svg",
+              "label": "Adobe Premiere"
+            },
+            "heading": {
+              "level": 3,
+              "text": "Generate on your own timeline.",
+              "id": "generate-on-your-own-timeline"
+            },
+            "body": "Video. Images. Soundscapes. Music. Generate what you need — right in Premiere.",
+            "cta": {
+              "label": "Explore Premiere",
+              "href": "https://www.adobe.com/products/premiere.html"
+            }
+          },
+          "media": {
+            "image": {
+              "sources": [
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg",
+                  "media": "(min-width: 600px)"
+                },
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg"
+                },
+                {
+                  "type": "image/png",
+                  "srcset": "/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg",
+                  "media": "(min-width: 600px)"
+                }
+              ],
+              "src": "/media/whats-new/media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg",
+              "alt": "",
+              "width": 1440,
+              "height": 1080
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

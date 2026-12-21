@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>url-funnel</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/scale.md §1 (page counts) and §5 (locale copies); analysis.json populationWeighted, edsPagesEst.
+const rows = [
+  { label: 'Sitemap URLs', sub: 'every URL in the robots.txt sitemaps, 90 locales',
+    parts: [{ v: 126658, c: C.s1 }, { v: 29665, c: C.muted }], total: 156323,
+    aside: 'Includes /learn: 29,665 URLs, a separate Next.js app, not Milo' },
+  { label: 'Milo / Edge Delivery URLs', sub: 'all sitemap URLs except /learn',
+    parts: [{ v: 126658, c: C.s1 }], total: 126658,
+    aside: 'Includes Express: 16,189 URLs, its own Edge Delivery project and block library' },
+  { label: 'Source pages', sub: 'distinct locale-free paths behind those URLs',
+    parts: [{ v: 14573, c: C.s1 }], total: 14573,
+    aside: 'About 8.7 URLs per source page; 89% of non-US URLs mirror a US path' },
+];
+const { svg, W, H } = page({
+  title: '127k Milo URLs come from only 14,573 source pages',
+  subtitle: 'adobe.com public sitemaps, read 2026-12-18. Locales multiply the URLs, not the work.',
+  legend: [{ label: 'Milo / Edge Delivery', color: C.s1 }, { label: '/learn (not Milo)', color: C.muted }],
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/scale.md (sections 1 and 5) and deepdive/analysis.json',
+});
+const left = 380, right = W - 40, axisY = H - 30;
+const x = v => left + (v / 160000) * (right - left);
+const band = (axisY - 10) / rows.length, bh = 24;
+xGrid(svg, x, [0, 40000, 80000, 120000, 160000], 0, axisY, t => t === 0 ? '0' : `${t / 1000}K`);
+el(svg, 'line', { x1: left, x2: left, y1: 0, y2: axisY, stroke: C.axis });
+rows.forEach((r, i) => {
+  const yc = band * i + band / 2 - 14;
+  text(svg, 0, yc - 2, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 24, r.sub, { size: 15, fill: C.ink2 });
+  let acc = 0;
+  r.parts.forEach((p, j) => {
+    const x0 = x(acc) + (j > 0 ? 2 : 0); // 2px surface gap between segments
+    acc += p.v;
+    const x1 = x(acc);
+    if (j === r.parts.length - 1) hbar(svg, x0, yc - bh / 2, x1 - x0, bh, p.c);
+    else el(svg, 'rect', { x: x0, y: yc - bh / 2, width: x1 - x0, height: bh, fill: p.c });
+  });
+  const end = x(r.total);
+  text(svg, end + 12, yc, fmt(r.total), { size: 20, weight: 600 });
+  text(svg, left + 10, yc + 38, r.aside, { size: 16, fill: '#c8c8c8' });
+});
+</script></body></html>

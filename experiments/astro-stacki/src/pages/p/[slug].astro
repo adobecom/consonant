@@ -1,0 +1,22 @@
+---
+// Synthetic pages for the build-time test only (scripts/gen-synthetic.mjs). Empty unless generated.
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Section from '../../components/Section.astro';
+import RouterMarquee from '../../components/RouterMarquee.astro';
+import RichHeading from '../../components/RichHeading.astro';
+import News from '../../components/News.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('synthetic').catch(() => []);
+  return pages.map((p) => ({ params: { slug: p.id }, props: { page: p.data } }));
+}
+const { page } = Astro.props;
+const BLOCKS: Record<string, any> = { 'router-marquee': RouterMarquee, 'rich-content-heading': RichHeading, news: News, 'product-card': ProductCard };
+---
+<Page title={page.title}>
+  {page.sections.map((s: any) => (
+    <Section section={s}>{s.blocks.map((b: any) => { const B = BLOCKS[b.type]; return <B block={b} />; })}</Section>
+  ))}
+</Page>

@@ -1,0 +1,66 @@
+{
+  "order": 7,
+  "style": [
+    "container",
+    "rounded-corners-bottom",
+    "spacing-3xl-bottom"
+  ],
+  "background": {
+    "color": "#ffffff"
+  },
+  "blocks": [
+    {
+      "type": "news",
+      "classes": [
+        "quiet"
+      ],
+      "icon": "/fixtures/icons/experience-cloud-logo.svg",
+      "heading": {
+        "level": 2,
+        "text": "Adobe News",
+        "id": "adobe-news"
+      },
+      "items": [
+        {
+          "heading": {
+            "level": 3,
+            "text": "Create and edit videos with Firefly and Premiere mobile",
+            "id": "create-and-edit-videos-with-firefly-and-premiere-mobile"
+          },
+          "body": "Adobe Firefly and Premiere mobile unlock new ways to create videos, edit content and find the perfect soundtrack for your stories.",
+          "link": {
+            "label": "Read story",
+            "ariaLabel": "Read story about Adobe brings docs into focus like never before.",
+            "href": "https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories"
+          }
+        },
+        {
+          "heading": {
+            "level": 3,
+            "text": "Create with more control across Creative Cloud and Firefly",
+            "id": "create-with-more-control-across-creative-cloud-and-firefly"
+          },
+          "body": "Explore new ways to create across Creative Cloud and Adobe Firefly while advancing your craft with more precision, choice and control.",
+          "link": {
+            "label": "Read story",
+            "ariaLabel": "Read story about Introducing Adobe Brand Visibility.",
+            "href": "https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control"
+          }
+        },
+        {
+          "heading": {
+            "level": 3,
+            "text": "Adobe and Microsoft expand creative possibilities on Windows",
+            "id": "adobe-and-microsoft-expand-creative-possibilities-on-windows"
+          },
+          "body": "Adobe and Microsoft expand creativity for everyone in Windows.",
+          "link": {
+            "label": "Read story",
+            "ariaLabel": "Read story about Explore new ways to share information with PDF Spaces.",
+            "href": "https://blog.adobe.com/en/publish/2026/11/10/more-apps-ways-create-adobe-microsoft-expand-possibilities-windows"
+          }
+        }
+      ]
+    }
+  ]
+}

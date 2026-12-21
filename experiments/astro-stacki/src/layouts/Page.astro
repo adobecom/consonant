@@ -1,0 +1,33 @@
+---
+// The page shell. CSS is the same files the Milo page loads, imported here so Vite bundles them:
+// Milo's C2 foundation sheet and its section and video sheets, and acom's block sheets (the router
+// marquee's sheet carries acom-shared). They are copies in src/vendor, made by scripts/sync-media.mjs.
+import '../vendor/milo/c2/styles/styles.css';
+import '../vendor/milo/c2/blocks/section-metadata/section-metadata.css';
+import '../vendor/milo/blocks/video/video.css';
+import '../vendor/acom/blocks/acom-router-marquee/acom-router-marquee.css';
+import '../vendor/acom/blocks/acom-rich-content/acom-rich-content.css';
+import '../vendor/acom/blocks/acom-category-router/acom-category-router.css';
+import '../vendor/acom/blocks/acom-whats-new/acom-whats-new.css';
+import '../vendor/acom/blocks/acom-news/acom-news.css';
+import '../vendor/acom/blocks/acom-products/acom-products.css';
+import '../vendor/acom/blocks/acom-social-proof/acom-social-proof.css';
+import '../styles/overrides.css';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <!-- An island's authored rows are not its design: keep them invisible until its JS has run (Milo
+       hides the whole body for the same reason). Space is kept, so nothing below jumps. -->
+  <style is:inline>[data-island]:not([data-block-status="loaded"]) { visibility: hidden; }</style>
+</head>
+<body>
+  <main><slot /></main>
+  <script src="../scripts/islands.js"></script>
+</body>
+</html>

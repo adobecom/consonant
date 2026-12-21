@@ -1,0 +1,94 @@
+{
+  "order": 5,
+  "style": [
+    "container",
+    "parallax-scale-down-grid"
+  ],
+  "background": {
+    "color": "#ffffff"
+  },
+  "blocks": [
+    {
+      "type": "base-card",
+      "classes": [
+        "full-width",
+        "featured"
+      ],
+      "views": [
+        {
+          "viewport": "Mobile",
+          "copy": {
+            "icon": {
+              "src": "/fixtures/icons/firefly-appicon-256.svg",
+              "label": "Adobe Firefly"
+            },
+            "heading": {
+              "level": 3,
+              "text": "Make it unmistakably yours in Firefly.",
+              "id": "make-it-unmistakably-yours-in-firefly"
+            },
+            "body": "Elevate ideas with Quick Actions, precision image editing, and more intuitive video tools.",
+            "cta": {
+              "label": "Explore Firefly",
+              "href": "https://firefly.adobe.com/?ff_source=adobe-com&ff_campaign=homepage"
+            }
+          },
+          "media": {
+            "video": "/media_14619811c9e6752b1462bb62fc2532be496637c11.mp4",
+            "poster": {
+              "sources": [
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png",
+                  "media": "(min-width: 600px)"
+                },
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png"
+                },
+                {
+                  "type": "image/png",
+                  "srcset": "/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png",
+                  "media": "(min-width: 600px)"
+                }
+              ],
+              "src": "/media/whats-new/media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png",
+              "alt": "",
+              "width": 1440,
+              "height": 1080
+            }
+          }
+        },
+        {
+          "viewport": "Tablet",
+          "copy": null,
+          "media": {
+            "video": "/media_1c7debc78bfb4eb6b1dac59bda11b6f56694cef2f.mp4",
+            "poster": {
+              "sources": [
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png",
+                  "media": "(min-width: 600px)"
+                },
+                {
+                  "type": "image/webp",
+                  "srcset": "/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png"
+                },
+                {
+                  "type": "image/png",
+                  "srcset": "/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png",
+                  "media": "(min-width: 600px)"
+                }
+              ],
+              "src": "/media/whats-new/media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png",
+              "alt": "",
+              "width": 3840,
+              "height": 1720
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

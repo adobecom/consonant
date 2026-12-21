@@ -1,0 +1,24 @@
+---
+// A page section, decorated at build time the way Milo's section-metadata does it in the browser:
+// style words become classes, the background becomes a .section-background layer. The raw metadata
+// is kept (hidden by Milo's CSS) only where a block reads it, the testimonial carousel's slide key.
+import Picture from './Picture.astro';
+interface Props { section: any }
+const { section } = Astro.props;
+const { style, background, extra = {} } = section;
+const pics = background?.pictures ?? [];
+const vp = pics.length === 2 ? ['mobile-only', 'tablet-only desktop-only'] : ['mobile-only', 'tablet-only', 'desktop-only'];
+// Milo's toClassName: authors write "Three-up" or "parallax stagger ltr".
+const toClass = (v: string) => v.toLowerCase().replace(/[^0-9a-z]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+const classes = ['section', ...style.map(toClass), background && 'has-background', extra.layout].filter(Boolean);
+---
+<div class={classes.join(' ')}>
+  {background && (
+    <div class="section-background">
+      {background.color ? <div style={`background: ${background.color};`}></div>
+        : pics.map((p: any, i: number) => <Picture pic={p} class={pics.length > 1 ? vp[i] : undefined} />)}
+    </div>
+  )}
+  <slot />
+  {extra.carousel && <div class="section-metadata"><div><div>carousel</div><div>{extra.carousel}</div></div></div>}
+</div>

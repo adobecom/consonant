@@ -1,0 +1,62 @@
+{
+  "order": 8,
+  "style": [
+    "spacing-4xl-top",
+    "parallax-garage-door-reveal"
+  ],
+  "background": {
+    "pictures": [
+      {
+        "sources": [
+          {
+            "type": "image/webp",
+            "srcset": "/media/products/media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg?width=2000&format=webply&optimize=medium",
+            "media": "(min-width: 600px)"
+          },
+          {
+            "type": "image/webp",
+            "srcset": "/media/products/media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg?width=750&format=webply&optimize=medium"
+          },
+          {
+            "type": "image/jpeg",
+            "srcset": "/media/products/media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg?width=2000&format=jpg&optimize=medium",
+            "media": "(min-width: 600px)"
+          }
+        ],
+        "src": "/media/products/media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg?width=750&format=jpg&optimize=medium",
+        "alt": "",
+        "width": 5760,
+        "height": 2360
+      }
+    ]
+  },
+  "extra": {
+    "images": "3x"
+  },
+  "blocks": [
+    {
+      "type": "rich-content-hero",
+      "classes": [
+        "center",
+        "dark",
+        "hero",
+        "body-lg",
+        "button-lg",
+        "container"
+      ],
+      "heading": {
+        "level": 2,
+        "text": "Tools that work for you.",
+        "id": "tools-that-work-for-you"
+      },
+      "body": [
+        "Bring any idea to life with products for creators, businesses, and beyond."
+      ],
+      "cta": {
+        "label": "See all products",
+        "href": "https://www.adobe.com/products/catalog.html",
+        "fill": "outline"
+      }
+    }
+  ]
+}

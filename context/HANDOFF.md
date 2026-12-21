@@ -9,6 +9,18 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 18, evening (Claude Code, Opus 5.5), uncommitted, branch `acom/router-marquee`.**
+  Platform deep dive (goal: make the next redesign cheap). Done: `docs/future-notes/platform-proposal.md` (round one,
+  six points of view) and `docs/future-notes/platform-deep-dive.md` (numbers: 14,573 source pages, 34 block types = 95%,
+  14 shared look decisions, C2 ~100 engineer-months, Astro+Stacki lab vs Milo, redesign drill, conversion prototype).
+  Evidence in `docs/future-notes/platform-proposal/deepdive/`; prototypes in `experiments/content-convert/` and
+  `experiments/astro-stacki/`. Figma page "↳ Platform map" (17389:199404) is built: a read-me-first section (17399:199405)
+  and nine sections in a 3x3 wall (17399:199751–199759), cloned note cards, each ending with "Connects to".
+  Visuals done: 29 figures (9 charts, 5 screenshots, 15 code snippets with file:line) inside the nine sections,
+  38 Dev Mode annotations (category Development) with the technical detail, a Threads section on the left with
+  14 labeled lines between parts. Sections stack top to bottom. Assets: docs/future-notes/platform-proposal/visuals/
+  (charts + src/, shots/, snippets.json, evidence/ = cached converter files copied in from the scratchpad). Logged C2-64 (helper import paths) and C2-65 (Korea free-trial rule,
+  analytics labels). Nothing committed.
 - **December 18, later (Claude Code, Opus 5.5), pushed `9438cf80`, branch `acom/router-marquee`, PR #232.**
   C2-63 done: our merch card answers Milo's M@S autoblocks; test page `acom/harness/milo/plans-cards.html` (9 panels,
   24 cards); `overlay-plans-cards.mjs` 38 match, 0 fail (in check:all); tabs' card motion now takes our cards.
