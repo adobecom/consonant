@@ -38,6 +38,9 @@ export function tabTarget(tab, hasId, ownId) {
   return [id, keyName(String(n))];
 }
 
+export const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
 export const milo = {
   fallback: async (block) => {
     const url = (ext) => `${dir}tabs.${ext}?acom-fallback`;
@@ -46,8 +49,8 @@ export const milo = {
     return init(block);
   },
   tracking: () => Promise.all([
-    import(/* @vite-ignore */ `${dir}../../../martech/attributes.js`),
-    import(/* @vite-ignore */ `${dir}../../../utils/utils.js`),
+    import(/* @vite-ignore */ `${miloLibs()}/martech/attributes.js`),
+    import(/* @vite-ignore */ `${miloLibs()}/utils/utils.js`),
   ]).then(([m, u]) => (label) => m.processTrackingLabels(label, u.getConfig(), 3)).catch(() => null),
 };
 

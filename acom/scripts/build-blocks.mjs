@@ -296,8 +296,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let bad = 0;
   guard(['milo/blocks', 'milo/styles'], { script: 'build-blocks' });
   const results = build();
+  // A refused block stops the whole build before anything is written (C2-66): built without it, the
+  // shared sheet loses the tokens only it brings and the other blocks' files change with it, so the
+  // pages break while the refusal is being fixed. What was built last stays as it was.
+  const refusedAll = results.filter((r) => r.refused.length);
+  if (refusedAll.length) {
+    for (const r of refusedAll) r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`));
+    console.log(`Nothing written: ${refusedAll.length} block(s) refused.`);
+    process.exit(1);
+  }
   for (const r of results) {
-    if (r.refused.length) { bad++; r.refused.forEach((m) => console.log(`  REFUSED ${r.slug}: ${m}`)); continue; }
     (r.warnings ?? []).forEach((m) => console.log(`  WARN ${r.slug}: ${m}`));
     const dir = join(PKG, 'generated/blocks', r.slug);
     mkdirSync(dir, { recursive: true });
