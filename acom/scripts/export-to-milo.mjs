@@ -44,6 +44,7 @@ if (step === 'add') {
     write(`libs/c2/blocks/${name}/${name}.${ext}`, body);
   }
   write('libs/c2/styles/acom-shared.css', readFileSync(join(PKG, 'milo/styles/acom-shared.css'), 'utf8'));
+  write('libs/c2/styles/acom-milo-rules.js', readFileSync(join(PKG, 'milo/styles/acom-milo-rules.js'), 'utf8'));
 }
 
 if (step === 'register') {

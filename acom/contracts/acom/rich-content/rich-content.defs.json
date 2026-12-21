@@ -9,7 +9,11 @@
     "name": "rich-content",
     "path": "context/milo/libs/c2/blocks/rich-content/ (267 lines JS, 986 CSS; 3033 B + 4628 B gzip)",
     "authored-as": "One table per use, usually its own section. Homepage uses, checked live 2026-12-07: two section headings ('rich-content center container wide parallax-line-height' above the category router; 'rich-content center container' above What's New), three customer quotes ('rich-content dark' in carousel slides), one dark hero ('rich-content center dark hero container', 'Tools that work for you.').",
-    "also-does": "jump links, media cells, opening-quote hanging, price (mas) fields, a hero overlay and nav-height offsets; used on other pages."
+    "also-does": "jump links, media cells, opening-quote hanging, price (mas) fields, a hero overlay and nav-height offsets; used on other pages.",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's rich-content applies Korea's free-trial rule to authored buttons (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours runs Milo's own function on /kr before reading them (C2-65)."
   },
   "drop-in": {
     "replaces": "rich-content",
@@ -135,7 +139,7 @@
     "component": "acom/SectionHeading",
     "file": "BbK14RqKK7Cz1NoXl8AVnj",
     "node": "16895:14235",
-    "section": "acom \u2014 S2 wrappers (16612:198389)",
+    "section": "acom — S2 wrappers (16612:198389)",
     "version": "0.1.0",
     "variants": "Breakpoint=desktop|tablet|mobile, pinned to the S2A Responsive modes lg, md, sm",
     "properties": "Show Eyebrow (boolean); Eyebrow, Heading, Body (text)",
@@ -279,7 +283,7 @@
     {
       "id": "d-rc-narrow-measure",
       "where": "design",
-      "what": "narrow: ours takes Milo's measure (heading 680, 800 from 1440; paragraph 415, 515 from 1440). The Photoshop design (Product \u2014 A.com 7069:31820, lg) draws the heading 722-744 wide.",
+      "what": "narrow: ours takes Milo's measure (heading 680, 800 from 1440; paragraph 415, 515 from 1440). The Photoshop design (Product — A.com 7069:31820, lg) draws the heading 722-744 wide.",
       "fix": "",
       "decision": {
         "ask": "Which measure for the product pages' headings: Milo's 680 or the design's ~740?",

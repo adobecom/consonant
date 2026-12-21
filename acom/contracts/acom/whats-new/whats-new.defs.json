@@ -9,7 +9,11 @@
     "name": "base-card (x4) + rich-content (heading)",
     "path": "context/milo/libs/c2/blocks/base-card/",
     "authored-as": "Three sections of the fragment /homepage/fragments/loggedout/redesign/default/explore-whats-new/: a rich-content heading; one 'base-card full-width featured' (section style 'container, parallax-scale-down-grid'); three 'base-card's (section style 'Three-up, container, wide, parallax stagger ltr').",
-    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-scale-down-grid, parallax-stagger-ltr, parallax-scale-down) and base-card.css (grow-featured-card-radius). Video and its pause button: context/milo/libs/utils/decorate.js."
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-scale-down-grid, parallax-stagger-ltr, parallax-scale-down) and base-card.css (grow-featured-card-radius). Video and its pause button: context/milo/libs/utils/decorate.js.",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's base-card applies Korea's free-trial rule to authored buttons (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours runs Milo's own function on /kr before reading them (C2-65)."
   },
   "content": {
     "source": "src/blocks/whats-new/fixtures/live-fragment.plain.html (fetched 2026-12-06)",

@@ -33,11 +33,12 @@ const byName = (path) => {
 // Drop-ins (C2-6): a page that sets <meta name="acom-libs" content="/swap-libs"> gets Milo's libs as they
 // are, except the blocks we replace, which are answered with ours under Milo's own names. The page
 // keeps Milo's tables; only the code inside the block changes, as it would on adobe.com.
-export const SWAPS = { 'base-card': 'acom-whats-new', 'elastic-carousel': 'acom-category-router', 'rich-content': 'acom-rich-content', 'carousel-c2': 'acom-social-proof', news: 'acom-news', 'explore-card': 'acom-products', tabs: 'acom-tabs', 'merch-card-collection-autoblock': 'acom-merch-card', 'merch-card-autoblock': 'acom-merch-card' };
+export const SWAPS = { 'router-marquee': 'acom-router-marquee', 'base-card': 'acom-whats-new', 'elastic-carousel': 'acom-category-router', 'rich-content': 'acom-rich-content', 'carousel-c2': 'acom-social-proof', news: 'acom-news', 'explore-card': 'acom-products', tabs: 'acom-tabs', 'merch-card-collection-autoblock': 'acom-merch-card', 'merch-card-autoblock': 'acom-merch-card' };
 // A swapped block that hands a shape back to Milo (rich-content's fallback, d-rc-fallback) asks for
 // its own file with ?acom-fallback: that request gets Milo's original.
 function swapped(path, fallback = false) {
   if (!path.startsWith('/swap-libs/')) return null;
+  if (/^\/swap-libs\/(?:c2\/)?styles\/acom-milo-rules\.js$/.test(path)) return { type: '.js', body: readFileSync(join(PKG, 'milo/styles/acom-milo-rules.js')) };
   if (path === '/swap-libs/c2/styles/acom-shared.css') return { type: '.css', body: readFileSync(join(PKG, 'milo/styles/acom-shared.css')) };
   // Test pages only: Milo's merch module (what starts commerce.js) is answered by a stand-in that
   // writes the live page's prices (harness/merch-card/commerce-stand-in.js, offers.json).

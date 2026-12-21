@@ -31,6 +31,7 @@
     "serve:milo": "node scripts/serve-milo.mjs",
     "measure:milo": "node scripts/measure-milo.mjs",
     "check:milo-trim": "node scripts/check-milo-trim.mjs",
+    "check:wiring": "node scripts/check-wiring-parity.mjs",
     "decisions": "node scripts/decisions.mjs",
     "check:storybook": "node scripts/check-storybook.mjs",
     "check:category-router-storybook": "node scripts/check-category-router-storybook.mjs",

@@ -111,6 +111,8 @@ const CASES = [
     plant: [[milo('news'), css('.acom-news-item { color: red; }')]] },
   { id: 'milo-libs-relative', check: 'node scripts/build-blocks.mjs', why: "Milo's helpers reached by a path relative to the block (C2-64)",
     plant: [['acom/src/blocks/tabs/tabs.js', { replace: ['`${miloLibs()}/martech/attributes.js`', '`${dir}../../../martech/attributes.js`'] }]] },
+  { id: 'wiring-kr', check: 'node scripts/check-wiring-parity.mjs', why: "Korea's free-trial rule not run on /kr (C2-65)",
+    plant: [['acom/milo/styles/acom-milo-rules.js', { replace: ['shouldBlockFreeTrialLinks?.(b)', 'void b'] }]] },
   { id: 'storybook', check: 'node scripts/check-storybook.mjs', why: 'Social Proof arrows with no name, in the story', storybook: true,
     plant: [['acom/generated/blocks/social-proof/social-proof.js', { replace: ["'Previous slide'", "''"] }]] },
   { id: 'sheet-order', check: 'node scripts/check-sheet-order.mjs', why: "a one-class rule on an atom (the router card lockup bug of 2026-12-15)", storybook: true,

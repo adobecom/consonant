@@ -49,6 +49,7 @@ const CHECKS = [
   ['Social Proof against the design', 'node scripts/overlay-social-proof.mjs', 'browser'],
   ["What's New against the design", 'node scripts/overlay-whats-new.mjs', 'browser'],
   ['Milo trim', 'node scripts/check-milo-trim.mjs', 'browser'],
+  ['Wiring parity (en-US, de, kr)', 'node scripts/check-wiring-parity.mjs', 'browser'],
   // Storybook on 6006.
   ['stories in Storybook', 'node scripts/check-storybook.mjs', 'storybook'],
   ['stories hold when the shared sheet loads last', 'node scripts/check-sheet-order.mjs', 'storybook'],

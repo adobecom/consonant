@@ -476,6 +476,19 @@
       "what": "Phones have no hover. Milo plays a card's video once it is 60% on screen and uncovered, and rewinds it when the next card covers it. Ours does the same (one observer, the frontmost card plays), never under reduced motion.",
       "decider": "owner",
       "status": "closed 2026-12-04 (as Milo)"
+    },
+    {
+      "id": "d-cr-kr-rule",
+      "where": "milo",
+      "what": "Milo's elastic-carousel applies Korea's free-trial rule to authored buttons (decorateButtons); ours doesn't. The live content has no button in this block (only plain links), so nothing differs today.",
+      "fix": "Add the rule as the other blocks have it (milo.button-rules: kr-free-trial): about 64 B gzip, and the block is at its JS budget (2,835 B).",
+      "decision": {
+        "ask": "Add Korea's free-trial rule to the category router, raising its JS budget by about 64 B gzip (2,835 to about 2,900), or leave it out while its content has no buttons?",
+        "decider": "owner",
+        "recommend": "no-go",
+        "why": "No button is authored in this block today, so the rule has nothing to remove; raising a budget for a case with no content isn't worth it. Revisit if authors add a CTA here.",
+        "status": "pending"
+      }
     }
   ],
   "composition": [

@@ -10,7 +10,11 @@
     "foundation": "c2",
     "path": "libs/c2/blocks/router-marquee",
     "carries-shared-sheet": true,
-    "carries-shared-sheet-why": "Always the first block on the homepage. Milo waits for the first block's CSS before showing the page, so the shared sheet inside it adds no wait; linked in the head it cost the desktop hero 57 ms (live, 60 loads, 2026-12-05, scorecard FINDINGS). Owner decision 2026-12-05."
+    "carries-shared-sheet-why": "Always the first block on the homepage. Milo waits for the first block's CSS before showing the page, so the shared sheet inside it adds no wait; linked in the head it cost the desktop hero 57 ms (live, 60 loads, 2026-12-05, scorecard FINDINGS). Owner decision 2026-12-05.",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's router-marquee applies Korea's free-trial rule to authored buttons (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours runs Milo's own function on /kr before reading them (C2-65)."
   },
   "pieces": [
     {

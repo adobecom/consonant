@@ -12,7 +12,11 @@
     "name": "carousel-c2 (+ a dark rich-content per slide)",
     "path": "context/milo/libs/c2/blocks/carousel-c2/",
     "authored-as": "Fragment /homepage/fragments/loggedout/redesign/default/customer-testimonials/: a carousel-c2 table (homepage-carousel | Customer testimonials) in the first section; three slide sections, each a 'rich-content dark button-lg' with section metadata background (2 pictures) and carousel: homepage-carousel.",
-    "motion-lives-in": "carousel-c2.css (view timeline --carousel-wrapper: slide-spread, slide-enter, button-enter, content-enter; translate transition 500ms) and carousel-c2.js (clones, moves, swipe)"
+    "motion-lives-in": "carousel-c2.css (view timeline --carousel-wrapper: slide-spread, slide-enter, button-enter, content-enter; translate transition 500ms) and carousel-c2.js (clones, moves, swipe)",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's carousel-c2 leaves each slide's buttons to Milo's rich-content, which applies Korea's free-trial rule (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours builds those buttons itself, so it runs Milo's own function on /kr first (C2-65, found by check-wiring-parity)."
   },
   "composition": [
     {

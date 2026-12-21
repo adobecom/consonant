@@ -30,6 +30,31 @@ const gz = (text) => gzipSync(Buffer.from(text), { level: 9 }).length;
 // the block whose defs say milo["carries-shared-sheet"] (the hero) starts its CSS file with it, and
 // every block checks for it before drawing, loading the standalone file once when no block brought
 // it (a page without the hero). The sheet marks itself with --acom-shared.
+// Milo's rules for authored buttons that its decorateButtons applies and our blocks' own readers
+// don't (C2-65): Korea's free-trial rule removes a trial CTA on /kr pages. Each block checks the
+// path (a few bytes in its wrapper, only for blocks whose contract lists milo.button-rules
+// kr-free-trial: where Milo's own block applies the rule); only on /kr does it load milo/styles/acom-milo-rules.js, which runs Milo's
+// own function on the links decorateButtons would take, before the block reads them.
+export const MILO_RULES_MODULE = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. Milo's button rules our blocks need (C2-65),
+ * run with Milo's own functions on the links Milo's decorateButtons takes. Loaded by a block on /kr only. */
+const libs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\\/[\\w-]*libs\\/utils\\/utils\\.js([?#]|$)/.test(e.name))?.name.replace(/\\/utils\\/utils\\.js.*$/, '');
+export default async function rules(el) {
+  if (!libs() || el.tagName === 'A') return;
+  const { shouldBlockFreeTrialLinks } = await import(\`\${libs()}/utils/utils.js\`);
+  // A carousel's slides are sections of their own, named in their metadata ("carousel: <name>");
+  // Milo's rich-content decorates them, so the rule covers them too (Social Proof, C2-65).
+  const name = el.querySelector(':scope > div > div')?.textContent.trim();
+  const area = el.closest('.fragment, main') ?? document;
+  const slides = name ? [...area.querySelectorAll('.section-metadata > div > div:first-child')]
+    .filter((k) => k.textContent.trim() === 'carousel' && k.nextElementSibling?.textContent.trim() === name)
+    .map((k) => k.closest('.section')).filter(Boolean) : [];
+  [el, ...slides].flatMap((r) => [...r.querySelectorAll('em a, strong a, p > a strong')]).forEach((b) => {
+    const merchLink = (b.classList.contains('merch-card-autoblock') || b.classList.contains('merch')) && b.classList.contains('link-block');
+    if (!merchLink) shouldBlockFreeTrialLinks?.(b);
+  });
+}
+`;
 export const SHARED_GUARD = "const acomShared=()=>getComputedStyle(document.body).getPropertyValue('--acom-shared')||(window.acomShared??=new Promise(r=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('../../styles/acom-shared.css',import.meta.url),onload:r,onerror:r}))));";
 export const stripJsComments = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\n{3,}/g, '\n\n');
 const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
@@ -195,8 +220,10 @@ export function build() {
     });
     const blockBody = stripJsComments(js).replace(/^import .*\n/gm, '').replace(/^export default function/m, 'function').replace(/^export (const|function)/gm, '$1');
     if (/^(import|export) /m.test(blockBody)) refused.push('the block has imports or exports the bundle does not understand');
+    // Korea's free-trial rule (C2-65), where Milo's own block applies it (the contract says which).
+    const krRule = (contract.milo?.['button-rules'] ?? []).includes('kr-free-trial');
     const milo = {
-      [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\n${SHARED_GUARD}\n\nexport default async function decorate(el) {\n  await acomShared();\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
+      [`${name}.js`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}: ${slug} on Spectrum 2 atoms, for Milo. */\n${scoped.join('\n\n')}\n\n${blockBody.trim()}\n\n${SHARED_GUARD}\n\nexport default async function decorate(el) {\n${krRule ? "  if (location.pathname.startsWith('/kr/')) await import('../../styles/acom-milo-rules.js').then((m) => m.default(el), () => {});\n" : ''}  await acomShared();\n  el.classList.add('${slug}');\n  return init(el);\n}\n`,
       [`${name}.css`]: `/* Built by acom/scripts/build-blocks.mjs. Do not edit. ${name}'s own styles and component tokens; Spectrum 2, the shared parts and the semantic layer are in /styles/acom-shared.css. */\n${blockCss}\n`,
     };
     // What a Milo page loads is what is weighed: the bundle, atoms included, against Milo's file.
@@ -354,6 +381,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(join(PKG, 'milo/styles'), { recursive: true });
   const marked = shared.css.replace(/^(\/\*[\s\S]*?\*\/\n)/, '$1:root { --acom-shared: 1; }\n');
   writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), marked);
+  writeFileSync(join(PKG, 'milo/styles/acom-milo-rules.js'), MILO_RULES_MODULE);
   // The block that is always first on a page carries the shared sheet at the top of its own CSS file:
   // Milo waits for that file before showing the page anyway, so the sheet adds no wait of its own
   // (a link in the head did: desktop +57 ms, live, 60 loads).

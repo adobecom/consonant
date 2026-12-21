@@ -10,7 +10,11 @@
     "block": "news",
     "path": "context/milo/libs/c2/blocks/news/ (52 lines JS, 83 CSS)",
     "authored-as": "Fragment /homepage/fragments/loggedout/redesign/default/news/: one 'news quiet' table: a headline row (a link to an SVG icon, an h2 'Adobe News'), then one row per story (h3, p, p with a 'Read story | Read story about …' link). Section style 'container, rounded-corners-bottom, spacing-3xl-bottom', background #ffffff: the page panel's last section.",
-    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (parallax-stagger-ltr with two-up | three-up | four-up | six-up, inside @supports animation-timeline), added by news.js on the items row."
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (parallax-stagger-ltr with two-up | three-up | four-up | six-up, inside @supports animation-timeline), added by news.js on the items row.",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's news applies Korea's free-trial rule to authored buttons (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours runs Milo's own function on /kr before reading them (C2-65)."
   },
   "names": {
     "code": "news",

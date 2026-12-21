@@ -13,7 +13,7 @@ write, keep the other session's entries, and add your own.
   merch-card reach Milo's helpers via `miloLibs()` (from the utils.js the page loaded); build refuses relative
   paths into Milo; proven cross-origin. Then C2-66: a refused block made the build write a partial shared sheet; now a
   refused build writes nothing (0388a185, pushed). Logged C2-67 (open-decisions format at HEAD) and C2-68
-  (localization, in depth: to iterate with the owner). Next: C2-65.
+  (localization, in depth: to iterate with the owner). Then C2-65 (uncommitted): six blocks run Milo's Korea free-trial rule on /kr (contracts' `milo.button-rules`, shared `milo/styles/acom-milo-rules.js`); new `npm run check:wiring` holds our blocks to Milo's wiring in en-US, de and kr, 24 of 24, in check:all, proven by check:prove `wiring-kr`. check:all 38 pass, 1 fail (open decisions, C2-67, pre-existing). Category router left out: decision d-cr-kr-rule pending (no-go recommended). Logged C2-69 (MEP in the parity check). Next: owner's OK to commit, then C2-67.
 - **December 18, evening (Claude Code, Opus 5.5), uncommitted, branch `acom/router-marquee`.**
   Platform deep dive (goal: make the next redesign cheap). Done: `docs/future-notes/platform-proposal.md` (round one,
   six points of view) and `docs/future-notes/platform-deep-dive.md` (numbers: 14,573 source pages, 34 block types = 95%,

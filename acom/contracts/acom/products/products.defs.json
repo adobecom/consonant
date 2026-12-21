@@ -10,7 +10,11 @@
     "block": "explore-card",
     "path": "context/milo/libs/c2/blocks/explore-card/ (80 lines JS, 204 CSS)",
     "authored-as": "Two sections. The page's own: 'rich-content center dark hero body-lg button-lg container' (h2, a line, p > em > a 'See all products'), section style 'spacing-4xl-top, parallax-garage-door-reveal', a background picture. Then the fragment /…/all-products-card/: nine explore-card tables (icon link, h3, p, p > a; a background picture), section style 'three-up, container, dark, parallax stagger ltr', background #000.",
-    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-garage-door-reveal on the hero section, parallax-stagger-ltr on the grid) and explore-card.css (the picture's fade on hover)."
+    "motion-lives-in": "context/milo/libs/c2/styles/styles.css (@supports animation-timeline: parallax-garage-door-reveal on the hero section, parallax-stagger-ltr on the grid) and explore-card.css (the picture's fade on hover).",
+    "button-rules": [
+      "kr-free-trial"
+    ],
+    "button-rules-why": "Milo's explore-card applies Korea's free-trial rule to authored buttons (decorateButtons / shouldBlockFreeTrialLinks, libs/utils/utils.js:698-713); ours runs Milo's own function on /kr before reading them (C2-65)."
   },
   "names": {
     "code": "products",
