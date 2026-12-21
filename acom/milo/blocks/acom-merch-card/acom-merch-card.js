@@ -189,9 +189,11 @@ function fragmentUrl(href, lang = globalThis.document?.documentElement.lang) {
   return `${MAS_FRAGMENT}?id=${id}&api_key=${MAS_CLIENT}&locale=${locale}`;
 }
 
-const here = () => import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');
+const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
 const milo = {
-  commerce: () => import(/* @vite-ignore */ `${here()}../merch/merch.js`).then((m) => m.initService()),
+  commerce: () => import(/* @vite-ignore */ `${miloLibs()}/blocks/merch/merch.js`).then((m) => m.initService()),
 };
 
 function fromAutoblock(link) {

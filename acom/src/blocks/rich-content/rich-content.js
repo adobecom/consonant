@@ -113,10 +113,15 @@ function buildHero(block) {
   return block;
 }
 
-// Milo's reader, beside Milo's own rich-content: ours is served at its path (a drop-in), so Milo's
-// utils are three folders up. A story or a test sets its own (`milo.decorate`).
+// Where Milo's libs are (C2-64): the folder the page loaded Milo's utils.js from. Reaching Milo's
+// helpers from there works wherever this block is served (Milo's path, a product's code, Milo's
+// externalLibs) and gets the same modules, with the page's config. Null before Milo has loaded.
+export const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
+// Milo's reader for per-size rows, from Milo's libs. A story or a test sets its own (`milo.decorate`).
 export const milo = {
-  decorate: () => import(/* @vite-ignore */ `${import.meta.url.replace(/[^/?#]*([?#].*)?$/, '')}../../../utils/decorate.js`),
+  decorate: () => import(/* @vite-ignore */ `${miloLibs()}/utils/decorate.js`),
 };
 
 /** The heading in its one row: eyebrow, heading, paragraphs, marked with ours. */

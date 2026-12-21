@@ -165,11 +165,16 @@ export function fragmentUrl(href, lang = globalThis.document?.documentElement.la
   return `${MAS_FRAGMENT}?id=${id}&api_key=${MAS_CLIENT}&locale=${locale}`;
 }
 
-// Milo's own modules, from the autoblock's folder (libs/blocks/<autoblock>/): commerce starts as
-// Milo's autoblock starts it (merch.js initService: prices and checkout). A test sets its own.
-const here = () => import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');
+// Where Milo's libs are (C2-64): the folder the page loaded Milo's utils.js from. Reaching Milo's
+// helpers from there works wherever this block is served (Milo's path, a product's code, Milo's
+// externalLibs) and gets the same modules, with the page's config. Null before Milo has loaded.
+export const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
+// Commerce starts as Milo's autoblock starts it (merch.js initService: prices and checkout), from
+// Milo's libs. A test sets its own.
 export const milo = {
-  commerce: () => import(/* @vite-ignore */ `${here()}../merch/merch.js`).then((m) => m.initService()),
+  commerce: () => import(/* @vite-ignore */ `${miloLibs()}/blocks/merch/merch.js`).then((m) => m.initService()),
 };
 
 /** Milo's M@S autoblocks hand ours the link itself, with no stylesheet (styles: false): the cards go

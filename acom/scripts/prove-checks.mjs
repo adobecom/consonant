@@ -109,6 +109,8 @@ const CASES = [
     plant: [['acom/milo/tokens.css', css(':root { --acom-prove-hotfix: 1; }')]] },
   { id: 'milo-guard-blocks', check: 'node scripts/build-blocks.mjs', why: 'a hand edit to a built block file, which the build would overwrite',
     plant: [[milo('news'), css('.acom-news-item { color: red; }')]] },
+  { id: 'milo-libs-relative', check: 'node scripts/build-blocks.mjs', why: "Milo's helpers reached by a path relative to the block (C2-64)",
+    plant: [['acom/src/blocks/tabs/tabs.js', { replace: ['`${miloLibs()}/martech/attributes.js`', '`${dir}../../../martech/attributes.js`'] }]] },
   { id: 'storybook', check: 'node scripts/check-storybook.mjs', why: 'Social Proof arrows with no name, in the story', storybook: true,
     plant: [['acom/generated/blocks/social-proof/social-proof.js', { replace: ["'Previous slide'", "''"] }]] },
   { id: 'sheet-order', check: 'node scripts/check-sheet-order.mjs', why: "a one-class rule on an atom (the router card lockup bug of 2026-12-15)", storybook: true,

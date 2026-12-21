@@ -116,6 +116,8 @@ export function build() {
       atomCss += gz(['.css', '.tokens.css', '.overrides.css'].map((x) => readFileSync(at(a + x), 'utf8')).join('\n'));
     }
     for (const m of js.matchAll(/^import .* from '([^']+)'/gm)) if (!m[1].startsWith('../../../generated/atoms/')) refused.push(`imports ${m[1]}; a block may import only generated atoms`);
+    // C2-64: Milo's helpers come from miloLibs(), never by climbing folders from this file.
+    for (const m of js.matchAll(/(?:\.\.\/)+(utils|martech|features|scripts|blocks\/merch)\//g)) refused.push(`reaches Milo's ${m[1]}/ by a relative path; use miloLibs() (C2-64)`);
 
     const local = new Set([...[...css.matchAll(/[{;\s](--[a-z0-9-]+)\s*:/g)].map((m) => m[1]), ...[...js.matchAll(/setProperty\('(--[a-z0-9-]+)'/g)].map((m) => m[1])]);
     const check = checkCss(css, { defined, local });

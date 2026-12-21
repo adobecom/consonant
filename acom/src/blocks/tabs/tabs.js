@@ -61,6 +61,12 @@ export function tabTarget(tab, hasId, ownId) {
   return [id, keyName(String(n))];
 }
 
+// Where Milo's libs are (C2-64): the folder the page loaded Milo's utils.js from. Reaching Milo's
+// helpers from there works wherever this block is served (Milo's path, a product's code, Milo's
+// externalLibs) and gets the same modules, with the page's config. Null before Milo has loaded.
+export const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
 export const milo = {
   fallback: async (block) => {
     const url = (ext) => `${dir}tabs.${ext}?acom-fallback`;
@@ -70,8 +76,8 @@ export const milo = {
   },
   // Milo's analytics label for a panel (data-nested-lh), from Milo's own helpers when present.
   tracking: () => Promise.all([
-    import(/* @vite-ignore */ `${dir}../../../martech/attributes.js`),
-    import(/* @vite-ignore */ `${dir}../../../utils/utils.js`),
+    import(/* @vite-ignore */ `${miloLibs()}/martech/attributes.js`),
+    import(/* @vite-ignore */ `${miloLibs()}/utils/utils.js`),
   ]).then(([m, u]) => (label) => m.processTrackingLabels(label, u.getConfig(), 3)).catch(() => null),
 };
 

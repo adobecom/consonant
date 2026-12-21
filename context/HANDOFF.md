@@ -9,6 +9,11 @@ write, keep the other session's entries, and add your own.
 
 ## Last session
 
+- **December 21 (Claude Code, Opus 5.5), branch `acom/router-marquee`.** C2-64 done: tabs, rich-content and
+  merch-card reach Milo's helpers via `miloLibs()` (from the utils.js the page loaded); build refuses relative
+  paths into Milo; proven cross-origin. Logged C2-66 (fresh build drops tokens tabs need from the shared sheet:
+  keep committed CSS; tabs checks fail on rebuilt CSS) and C2-67 (open-decisions format at HEAD). Next: C2-66,
+  then C2-65.
 - **December 18, evening (Claude Code, Opus 5.5), uncommitted, branch `acom/router-marquee`.**
   Platform deep dive (goal: make the next redesign cheap). Done: `docs/future-notes/platform-proposal.md` (round one,
   six points of view) and `docs/future-notes/platform-deep-dive.md` (numbers: 14,573 source pages, 34 block types = 95%,

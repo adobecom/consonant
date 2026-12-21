@@ -108,8 +108,11 @@ function buildHero(block) {
   return block;
 }
 
+const miloLibs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))?.name.replace(/\/utils\/utils\.js.*$/, '') ?? null;
+
 const milo = {
-  decorate: () => import(/* @vite-ignore */ `${import.meta.url.replace(/[^/?#]*([?#].*)?$/, '')}../../../utils/decorate.js`),
+  decorate: () => import(/* @vite-ignore */ `${miloLibs()}/utils/decorate.js`),
 };
 
 function buildHeading(target) {
