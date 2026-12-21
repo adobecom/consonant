@@ -12,7 +12,7 @@ write, keep the other session's entries, and add your own.
 - **December 21 (Claude Code, Opus 5.5), branch `acom/router-marquee`.** C2-64 done: tabs, rich-content and
   merch-card reach Milo's helpers via `miloLibs()` (from the utils.js the page loaded); build refuses relative
   paths into Milo; proven cross-origin. Then C2-66: a refused block made the build write a partial shared sheet; now a
-  refused build writes nothing (uncommitted). Logged C2-67 (open-decisions format at HEAD) and C2-68
+  refused build writes nothing (0388a185, pushed). Logged C2-67 (open-decisions format at HEAD) and C2-68
   (localization, in depth: to iterate with the owner). Next: C2-65.
 - **December 18, evening (Claude Code, Opus 5.5), uncommitted, branch `acom/router-marquee`.**
   Platform deep dive (goal: make the next redesign cheap). Done: `docs/future-notes/platform-proposal.md` (round one,
