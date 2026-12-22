@@ -144,8 +144,10 @@
         "ask": "Take S2's tab label type on the text tabs, or keep the design's display type (heading-5)?",
         "decider": "design (Will)",
         "recommend": "no-go",
-        "status": "pending",
-        "why": "Keep the design's display type (heading-5) on the text tabs, not S2's tab label type: the design draws it and live ships it."
+        "status": "no-go",
+        "why": "Keep the design's display type (heading-5) on the text tabs, not S2's tab label type: the design draws it and live ships it.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -157,8 +159,10 @@
         "ask": "Tablet text tabs: take live's 18/20, or keep the design's 20/20?",
         "decider": "design (Will)",
         "recommend": "no-go",
-        "status": "pending",
-        "why": "Keep the design's 20/20 at tablet over live's 18/20: the design wins on looks."
+        "status": "no-go",
+        "why": "Keep the design's 20/20 at tablet over live's 18/20: the design wins on looks.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -170,8 +174,10 @@
         "ask": "Take S2's neutral underline on the selected tab, or keep the design's blue (bound to an S2 blue token)?",
         "decider": "design (Will)",
         "recommend": "no-go",
-        "status": "pending",
-        "why": "Keep the redesign's blue underline over S2's neutral indicator, bound to an S2 blue token at build."
+        "status": "no-go",
+        "why": "Keep the redesign's blue underline over S2's neutral indicator, bound to an S2 blue token at build.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -183,8 +189,10 @@
         "ask": "Tabs not selected: take the January spec's 48%, or keep the newer design's 64% (as live)?",
         "decider": "design (Will)",
         "recommend": "no-go",
-        "status": "pending",
-        "why": "Keep 64% (the newer design, and live) over the January spec's 48%."
+        "status": "no-go",
+        "why": "Keep 64% (the newer design, and live) over the January spec's 48%.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -196,8 +204,10 @@
         "ask": "Take S2's radio group as it ships (no container, regular labels), or keep the design's pill and bold labels around it?",
         "decider": "design (Will)",
         "recommend": "no-go",
-        "status": "pending",
-        "why": "Keep the design's pill and bold labels, as an acom treatment of s2.radio-group."
+        "status": "no-go",
+        "why": "Keep the design's pill and bold labels, as an acom treatment of s2.radio-group.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -209,8 +219,10 @@
         "ask": "Use our picker (native select) for the phone radio set?",
         "decider": "owner",
         "recommend": "go",
-        "status": "pending",
-        "why": "Take ours: the S2 picker (a native select) on phones; same choice, one control, the browser's own list."
+        "status": "go",
+        "why": "Take ours: the S2 picker (a native select) on phones; same choice, one control, the browser's own list.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     },
     {
@@ -237,8 +249,10 @@
         "ask": "On phones: is a centered row that fits on screen right, and should the heading-to-tabs space follow the design (32 at tablet, 16 on phones)? Is the billing pill coming to live?",
         "decider": "design (Will)",
         "recommend": "go",
-        "status": "pending",
-        "why": "Take ours: center the row so all three tabs stay on screen; take the heading-to-tabs spacing as a page-spacing change, not the tabs block's; the billing pill waits for live content."
+        "status": "go",
+        "why": "Take ours: center the row so all three tabs stay on screen; take the heading-to-tabs spacing as a page-spacing change, not the tabs block's; the billing pill waits for live content.",
+        "date": "2026-12-22",
+        "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
     }
   ],
