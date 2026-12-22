@@ -1,7 +1,8 @@
 # Where we are: the hidden wiring, and what's left
 
-Script for video 6 of 6 (about 9 minutes, December 22, 2026). Not recorded yet. Each scene names
-what's on screen and gives the narration to read over it. [All transcripts](README.md).
+Script for video 6 of 6 (6:02, December 22, 2026). Rendered with the same kit as videos 1 to 5
+(slides and a generated voice, not a screen recording); the narration below is what it says, near
+word for word. Each scene names what to show if you record it live instead. [All transcripts](README.md).
 
 **Before recording** (about 10 minutes):
 1. In `acom/`: `npm run build`, then `npm run serve:milo` (test pages at `http://localhost:6020`).
