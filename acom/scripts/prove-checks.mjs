@@ -115,6 +115,8 @@ const CASES = [
     plant: [['acom/contracts/acom/rich-content/rich-content.defs.json', { replace: ['"by": "owner (Matt), Dec 17 (recorded', '"by-was": "owner (Matt), Dec 17 (recorded'] }]] },
   { id: 'wiring-kr', check: 'node scripts/check-wiring-parity.mjs', why: "Korea's free-trial rule not run on /kr (C2-65)",
     plant: [['acom/milo/styles/acom-milo-rules.js', { replace: ['shouldBlockFreeTrialLinks?.(b)', 'void b'] }]] },
+  { id: 'wiring-mep', check: 'node scripts/check-wiring-parity.mjs', why: 'a block that sets its own link address, so a personalized link never shows (C2-69)',
+    plant: [['acom/milo/blocks/acom-news/acom-news.js', { replace: ["link.className = 'acom-news-link';", "link.className = 'acom-news-link'; link.href = '/news.html';"] }]] },
   { id: 'storybook', check: 'node scripts/check-storybook.mjs', why: 'Social Proof arrows with no name, in the story', storybook: true,
     plant: [['acom/generated/blocks/social-proof/social-proof.js', { replace: ["'Previous slide'", "''"] }]] },
   { id: 'sheet-order', check: 'node scripts/check-sheet-order.mjs', why: "a one-class rule on an atom (the router card lockup bug of 2026-12-15)", storybook: true,
