@@ -1,0 +1,6 @@
+---
+import { u, srcset } from '../lib/url';
+interface Props { pic: { sources: { type: string; srcset: string; media?: string }[]; src: string; alt: string; width?: number; height?: number }; class?: string; eager?: boolean }
+const { pic, class: className, eager = false } = Astro.props;
+---
+<picture class={className}>{pic.sources.map((s) => <source type={s.type || undefined} srcset={srcset(s.srcset)} media={s.media} />)}<img loading={eager ? 'eager' : 'lazy'} alt={pic.alt} src={u(pic.src)} width={pic.width} height={pic.height} /></picture>

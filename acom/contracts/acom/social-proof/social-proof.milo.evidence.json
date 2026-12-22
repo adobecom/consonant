@@ -1,0 +1,7236 @@
+{
+  "$comment": "Milo carousel-c2 on the live homepage, measured by scripts/read-milo-social-proof.mjs. Rest is the reduced-motion layout (no scroll animation); scroll and click are recorded with motion on. Read, never typed.",
+  "url": "https://www.adobe.com/",
+  "read": "2026-12-08T18:29:07.392Z",
+  "widths": {
+    "375": {
+      "rest": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 582,
+          "padding-top": "0px",
+          "padding-bottom": "40px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 542
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 24,
+          "y": 0,
+          "w": 327,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -311,
+          "y": 0,
+          "w": 327,
+          "h": 542
+        },
+        "next": {
+          "x": 359,
+          "y": 0,
+          "w": 327,
+          "h": 542
+        },
+        "gap": 8,
+        "background": {
+          "x": 24,
+          "y": -1,
+          "w": 327,
+          "h": 544,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 24,
+          "y": 158,
+          "w": 327,
+          "h": 384
+        },
+        "quote": {
+          "x": 48,
+          "y": 182,
+          "w": 279,
+          "h": 224,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "32px",
+          "line-height": "32px",
+          "letter-spacing": "-0.96px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 48,
+          "y": 414,
+          "w": 98,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 48,
+          "y": 434,
+          "w": 75.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 48,
+          "y": 478,
+          "w": 137.7,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [],
+        "dots": [
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": true,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "reducedAdvance": {
+        "how": "swipe",
+        "samples": [
+          {
+            "t": 76,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 117,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 159,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 206,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 248,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 291,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 333,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 376,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 418,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 461,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 503,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 546,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 588,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 634,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 676,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 720,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 767,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          },
+          {
+            "t": 813,
+            "active": 5,
+            "x": 24,
+            "w": 327,
+            "wrapperTransform": "none",
+            "nextX": 359,
+            "opacity": "1"
+          }
+        ]
+      },
+      "afterAdvance": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 582,
+          "padding-top": "0px",
+          "padding-bottom": "40px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 542
+        },
+        "slides": {
+          "count": 9,
+          "authored": 3,
+          "active": 5
+        },
+        "active": {
+          "x": 24,
+          "y": 0,
+          "w": 327,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -311,
+          "y": 0,
+          "w": 327,
+          "h": 542
+        },
+        "next": {
+          "x": 359,
+          "y": 0,
+          "w": 327,
+          "h": 542
+        },
+        "gap": 8,
+        "background": {
+          "x": 24,
+          "y": -1,
+          "w": 327,
+          "h": 544,
+          "img": "media_127b44845b27211a3891163fd7c9bac8b3a315041.png"
+        },
+        "content": {
+          "x": 24,
+          "y": 190,
+          "w": 327,
+          "h": 352
+        },
+        "quote": {
+          "x": 48,
+          "y": 214,
+          "w": 279,
+          "h": 192,
+          "tag": "H3",
+          "text": "\"Creative Cloud lets me create effortlessly and allows me to",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "32px",
+          "line-height": "32px",
+          "letter-spacing": "-0.96px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 48,
+          "y": 414,
+          "w": 95.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 48,
+          "y": 434,
+          "w": 69.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 48,
+          "y": 478,
+          "w": 125.7,
+          "h": 40,
+          "text": "See all plans",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [],
+        "dots": [
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": true,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -100.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "scroll": [
+        {
+          "top": 6255,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6238,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6215,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6192,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6166,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6140,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6112,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6085,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6057,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6029,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 6001,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5973,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5945,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5917,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5889,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5861,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5833,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5805,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5777,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5748,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5720,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5692,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5664,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5636,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5608,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5580,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5552,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5524,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5496,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5468,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5440,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5412,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5384,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5356,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5328,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5300,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5272,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5244,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5216,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        },
+        {
+          "top": 5188,
+          "active": {
+            "x": 0,
+            "w": 375
+          },
+          "prev": {
+            "x": -522,
+            "w": 375
+          },
+          "next": {
+            "x": 523,
+            "w": 375
+          },
+          "btnPrev": {
+            "x": 0,
+            "w": 0
+          },
+          "btnNext": {
+            "x": 0,
+            "w": 0
+          },
+          "content": "matrix(1, 0, 0, 1, -13.95, 235.2)"
+        }
+      ],
+      "settled": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 582,
+          "padding-top": "0px",
+          "padding-bottom": "40px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 542
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -522.5,
+          "y": 0,
+          "w": 375,
+          "h": 542
+        },
+        "next": {
+          "x": 522.5,
+          "y": 0,
+          "w": 375,
+          "h": 542
+        },
+        "gap": 147.5,
+        "background": {
+          "x": 0,
+          "y": -1,
+          "w": 375,
+          "h": 544,
+          "img": ""
+        },
+        "content": {
+          "x": 0,
+          "y": 158,
+          "w": 375,
+          "h": 384
+        },
+        "quote": {
+          "x": 11.5,
+          "y": 649.2,
+          "w": 320,
+          "h": 224,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "32px",
+          "line-height": "32px",
+          "letter-spacing": "-0.96px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 11.5,
+          "y": 669.2,
+          "w": 112.4,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 11.5,
+          "y": 689.2,
+          "w": 86.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 11.5,
+          "y": 753.2,
+          "w": 158,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [],
+        "dots": [
+          {
+            "x": 0,
+            "y": -5124.1,
+            "w": 0,
+            "h": 0,
+            "active": true,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -5124.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          },
+          {
+            "x": 0,
+            "y": -5124.1,
+            "w": 0,
+            "h": 0,
+            "active": false,
+            "background-color": "rgba(0, 0, 0, 0)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "motionAdvance": {
+        "how": "swipe",
+        "samples": [
+          {
+            "t": 65,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 107,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 148,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 189,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 232,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 272,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 315,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 356,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 397,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 439,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 482,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 524,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 567,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 609,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 652,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 695,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 738,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          },
+          {
+            "t": 781,
+            "active": 1,
+            "x": 0,
+            "w": 375,
+            "wrapperTransform": "none",
+            "nextX": 523,
+            "opacity": "1"
+          }
+        ]
+      }
+    },
+    "1024": {
+      "rest": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 606,
+          "padding-top": "0px",
+          "padding-bottom": "64px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 542
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 85.3,
+          "y": 0,
+          "w": 853.3,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -776,
+          "y": 0,
+          "w": 853.3,
+          "h": 542
+        },
+        "next": {
+          "x": 946.6,
+          "y": 0,
+          "w": 853.3,
+          "h": 542
+        },
+        "gap": 8,
+        "background": {
+          "x": 85.3,
+          "y": -1,
+          "w": 853.3,
+          "h": 544,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 85.3,
+          "y": 23,
+          "w": 853.3,
+          "h": 496
+        },
+        "quote": {
+          "x": 149.3,
+          "y": 47,
+          "w": 360,
+          "h": 336,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "48px",
+          "line-height": "48px",
+          "letter-spacing": "-1.44px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 149.3,
+          "y": 391,
+          "w": 98,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 149.3,
+          "y": 411,
+          "w": 75.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 149.3,
+          "y": 455,
+          "w": 137.7,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 17.3,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 966.7,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 492,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 508,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 524,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "reducedAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 33,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 74,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 116,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 161,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 204,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 246,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 289,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 331,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 373,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 416,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 462,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 504,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 548,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 594,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 639,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 682,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 727,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          },
+          {
+            "t": 770,
+            "active": 5,
+            "x": 85,
+            "w": 853,
+            "wrapperTransform": "none",
+            "nextX": 947,
+            "opacity": "1"
+          }
+        ]
+      },
+      "afterAdvance": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 606,
+          "padding-top": "0px",
+          "padding-bottom": "64px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 542
+        },
+        "slides": {
+          "count": 9,
+          "authored": 3,
+          "active": 5
+        },
+        "active": {
+          "x": 85.3,
+          "y": 0,
+          "w": 853.3,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -776.1,
+          "y": 0,
+          "w": 853.3,
+          "h": 542
+        },
+        "next": {
+          "x": 946.6,
+          "y": 0,
+          "w": 853.3,
+          "h": 542
+        },
+        "gap": 8,
+        "background": {
+          "x": 85.3,
+          "y": -1,
+          "w": 853.3,
+          "h": 544,
+          "img": "media_127b44845b27211a3891163fd7c9bac8b3a315041.png"
+        },
+        "content": {
+          "x": 85.3,
+          "y": 47,
+          "w": 853.3,
+          "h": 448
+        },
+        "quote": {
+          "x": 149.3,
+          "y": 71,
+          "w": 360,
+          "h": 288,
+          "tag": "H3",
+          "text": "\"Creative Cloud lets me create effortlessly and allows me to",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "48px",
+          "line-height": "48px",
+          "letter-spacing": "-1.44px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 149.3,
+          "y": 367,
+          "w": 95.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 149.3,
+          "y": 387,
+          "w": 69.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 149.3,
+          "y": 431,
+          "w": 125.7,
+          "h": 40,
+          "text": "See all plans",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 17.3,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 966.7,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 492,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 508,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 524,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "scroll": [
+        {
+          "top": 2487,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2470,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2449,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2425,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2399,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2372,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2344,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2317,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2289,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2261,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2233,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2205,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2177,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2149,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2121,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2093,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2065,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2037,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 2009,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1981,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1953,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1925,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1897,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1869,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1841,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1813,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1785,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1757,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1729,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1701,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1673,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1645,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1617,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1589,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1561,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1533,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1505,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1477,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1449,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        },
+        {
+          "top": 1421,
+          "active": {
+            "x": 0,
+            "w": 1024
+          },
+          "prev": {
+            "x": -1373,
+            "w": 1024
+          },
+          "next": {
+            "x": 1373,
+            "w": 1024
+          },
+          "btnPrev": {
+            "x": -764,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 1748,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -18, 313.6)"
+        }
+      ],
+      "settled": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 606,
+          "padding-top": "0px",
+          "padding-bottom": "64px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 542
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 542,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1373.3,
+          "y": 0,
+          "w": 1024,
+          "h": 542
+        },
+        "next": {
+          "x": 1373.3,
+          "y": 0,
+          "w": 1024,
+          "h": 542
+        },
+        "gap": 349.3,
+        "background": {
+          "x": 0,
+          "y": -1,
+          "w": 1024,
+          "h": 544,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 0,
+          "y": 23,
+          "w": 1024,
+          "h": 496
+        },
+        "quote": {
+          "x": 55.2,
+          "y": 704.6,
+          "w": 432,
+          "h": 336,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "48px",
+          "line-height": "48px",
+          "letter-spacing": "-1.44px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 55.2,
+          "y": 724.6,
+          "w": 117.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 55.2,
+          "y": 744.6,
+          "w": 90.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 55.2,
+          "y": 808.6,
+          "w": 165.3,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": -764.1,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 1748.1,
+            "y": 251,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 492,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 508,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 524,
+            "y": 510,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "motionAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 71,
+            "active": 5,
+            "x": 916,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1959,
+            "opacity": "1"
+          },
+          {
+            "t": 122,
+            "active": 5,
+            "x": 902,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1945,
+            "opacity": "1"
+          },
+          {
+            "t": 163,
+            "active": 5,
+            "x": 838,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1880,
+            "opacity": "1"
+          },
+          {
+            "t": 205,
+            "active": 5,
+            "x": 628,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1670,
+            "opacity": "1"
+          },
+          {
+            "t": 247,
+            "active": 5,
+            "x": 388,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1430,
+            "opacity": "1"
+          },
+          {
+            "t": 289,
+            "active": 5,
+            "x": 264,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1306,
+            "opacity": "1"
+          },
+          {
+            "t": 330,
+            "active": 5,
+            "x": 175,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1217,
+            "opacity": "1"
+          },
+          {
+            "t": 373,
+            "active": 5,
+            "x": 130,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1172,
+            "opacity": "1"
+          },
+          {
+            "t": 415,
+            "active": 5,
+            "x": 100,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1142,
+            "opacity": "1"
+          },
+          {
+            "t": 457,
+            "active": 5,
+            "x": 79,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1121,
+            "opacity": "1"
+          },
+          {
+            "t": 499,
+            "active": 5,
+            "x": 64,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1106,
+            "opacity": "1"
+          },
+          {
+            "t": 542,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 583,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 625,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 667,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 710,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 753,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          },
+          {
+            "t": 802,
+            "active": 5,
+            "x": 55,
+            "w": 914,
+            "wrapperTransform": "none",
+            "nextX": 1097,
+            "opacity": "1"
+          }
+        ]
+      }
+    },
+    "1440": {
+      "rest": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 795.5,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 120,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1088,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5
+        },
+        "next": {
+          "x": 1328,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5
+        },
+        "gap": 8,
+        "background": {
+          "x": 120,
+          "y": -1,
+          "w": 1200,
+          "h": 669.5,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 120,
+          "y": 85.8,
+          "w": 1200,
+          "h": 496
+        },
+        "quote": {
+          "x": 200,
+          "y": 109.8,
+          "w": 512,
+          "h": 336,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 200,
+          "y": 453.8,
+          "w": 98,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 200,
+          "y": 473.8,
+          "w": 75.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 200,
+          "y": 517.8,
+          "w": 137.7,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 32,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 1368,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 700,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 716,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 732,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "reducedAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 39,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 81,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 122,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 165,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 207,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 249,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 292,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 336,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 381,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 427,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 471,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 515,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 560,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 603,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 646,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 690,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 736,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          },
+          {
+            "t": 783,
+            "active": 5,
+            "x": 120,
+            "w": 1200,
+            "wrapperTransform": "none",
+            "nextX": 1328,
+            "opacity": "1"
+          }
+        ]
+      },
+      "afterAdvance": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 795.5,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5
+        },
+        "slides": {
+          "count": 9,
+          "authored": 3,
+          "active": 5
+        },
+        "active": {
+          "x": 120,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1088,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5
+        },
+        "next": {
+          "x": 1328,
+          "y": 0,
+          "w": 1200,
+          "h": 667.5
+        },
+        "gap": 8,
+        "background": {
+          "x": 120,
+          "y": -1,
+          "w": 1200,
+          "h": 669.5,
+          "img": "media_127b44845b27211a3891163fd7c9bac8b3a315041.png"
+        },
+        "content": {
+          "x": 120,
+          "y": 113.8,
+          "w": 1200,
+          "h": 440
+        },
+        "quote": {
+          "x": 200,
+          "y": 137.8,
+          "w": 512,
+          "h": 280,
+          "tag": "H3",
+          "text": "\"Creative Cloud lets me create effortlessly and allows me to",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 200,
+          "y": 425.8,
+          "w": 95.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 200,
+          "y": 445.8,
+          "w": 69.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 200,
+          "y": 489.8,
+          "w": 125.7,
+          "h": 40,
+          "text": "See all plans",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 32,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 1368,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 700,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 716,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 732,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "scroll": [
+        {
+          "top": 2935,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2918,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2897,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2873,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2847,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2820,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2793,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2765,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2737,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2709,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2681,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2653,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2625,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2597,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2569,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2541,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2513,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2485,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2457,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2429,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2401,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2373,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2345,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2317,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2289,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2261,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2233,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2205,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2177,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2149,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2121,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2093,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2065,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2037,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 2009,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 1981,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 1953,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 1925,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 1897,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        },
+        {
+          "top": 1869,
+          "active": {
+            "x": 0,
+            "w": 1440
+          },
+          "prev": {
+            "x": -1928,
+            "w": 1440
+          },
+          "next": {
+            "x": 1928,
+            "w": 1440
+          },
+          "btnPrev": {
+            "x": -1061,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 2461,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -25.6, 313.6)"
+        }
+      ],
+      "settled": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 795.5,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1928,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5
+        },
+        "next": {
+          "x": 1928,
+          "y": 0,
+          "w": 1440,
+          "h": 667.5
+        },
+        "gap": 488,
+        "background": {
+          "x": 0,
+          "y": -1,
+          "w": 1440,
+          "h": 669.5,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 0,
+          "y": 85.8,
+          "w": 1440,
+          "h": 496
+        },
+        "quote": {
+          "x": 65.3,
+          "y": 767.4,
+          "w": 614.4,
+          "h": 336,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 65.3,
+          "y": 787.4,
+          "w": 117.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 65.3,
+          "y": 807.4,
+          "w": 90.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 65.3,
+          "y": 871.4,
+          "w": 165.3,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": -1060.7,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 2460.7,
+            "y": 313.8,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 700,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 716,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 732,
+            "y": 635.5,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "motionAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 66,
+            "active": 5,
+            "x": 1295,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 2692,
+            "opacity": "1"
+          },
+          {
+            "t": 107,
+            "active": 5,
+            "x": 1265,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 2662,
+            "opacity": "1"
+          },
+          {
+            "t": 149,
+            "active": 5,
+            "x": 1145,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 2542,
+            "opacity": "1"
+          },
+          {
+            "t": 191,
+            "active": 5,
+            "x": 796,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 2193,
+            "opacity": "1"
+          },
+          {
+            "t": 233,
+            "active": 5,
+            "x": 506,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1903,
+            "opacity": "1"
+          },
+          {
+            "t": 275,
+            "active": 5,
+            "x": 326,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1723,
+            "opacity": "1"
+          },
+          {
+            "t": 317,
+            "active": 5,
+            "x": 240,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1637,
+            "opacity": "1"
+          },
+          {
+            "t": 359,
+            "active": 5,
+            "x": 183,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1579,
+            "opacity": "1"
+          },
+          {
+            "t": 402,
+            "active": 5,
+            "x": 143,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1540,
+            "opacity": "1"
+          },
+          {
+            "t": 444,
+            "active": 5,
+            "x": 117,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1514,
+            "opacity": "1"
+          },
+          {
+            "t": 487,
+            "active": 5,
+            "x": 100,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1497,
+            "opacity": "1"
+          },
+          {
+            "t": 529,
+            "active": 5,
+            "x": 90,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1487,
+            "opacity": "1"
+          },
+          {
+            "t": 572,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          },
+          {
+            "t": 613,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          },
+          {
+            "t": 656,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          },
+          {
+            "t": 698,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          },
+          {
+            "t": 741,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          },
+          {
+            "t": 784,
+            "active": 5,
+            "x": 88,
+            "w": 1263,
+            "wrapperTransform": "none",
+            "nextX": 1485,
+            "opacity": "1"
+          }
+        ]
+      }
+    },
+    "1920": {
+      "rest": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1018,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 890
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 160,
+          "y": 0,
+          "w": 1600,
+          "h": 890,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1448,
+          "y": 0,
+          "w": 1600,
+          "h": 890
+        },
+        "next": {
+          "x": 1768,
+          "y": 0,
+          "w": 1600,
+          "h": 890
+        },
+        "gap": 8,
+        "background": {
+          "x": 160,
+          "y": -1,
+          "w": 1600,
+          "h": 892,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 160,
+          "y": 225,
+          "w": 1600,
+          "h": 440
+        },
+        "quote": {
+          "x": 240,
+          "y": 249,
+          "w": 640,
+          "h": 280,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 240,
+          "y": 537,
+          "w": 98,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 240,
+          "y": 557,
+          "w": 75.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 240,
+          "y": 601,
+          "w": 137.7,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 72,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 1808,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 940,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 956,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 972,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "reducedAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 33,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 75,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 120,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 162,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 204,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 245,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 287,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 329,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 373,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 416,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 459,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 501,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 543,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 585,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 628,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 670,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 713,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          },
+          {
+            "t": 754,
+            "active": 5,
+            "x": 160,
+            "w": 1600,
+            "wrapperTransform": "none",
+            "nextX": 1768,
+            "opacity": "1"
+          }
+        ]
+      },
+      "afterAdvance": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1018,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 890
+        },
+        "slides": {
+          "count": 9,
+          "authored": 3,
+          "active": 5
+        },
+        "active": {
+          "x": 160,
+          "y": 0,
+          "w": 1600,
+          "h": 890,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -1448,
+          "y": 0,
+          "w": 1600,
+          "h": 890
+        },
+        "next": {
+          "x": 1768,
+          "y": 0,
+          "w": 1600,
+          "h": 890
+        },
+        "gap": 8,
+        "background": {
+          "x": 160,
+          "y": -1,
+          "w": 1600,
+          "h": 892,
+          "img": "media_127b44845b27211a3891163fd7c9bac8b3a315041.png"
+        },
+        "content": {
+          "x": 160,
+          "y": 253,
+          "w": 1600,
+          "h": 384
+        },
+        "quote": {
+          "x": 240,
+          "y": 277,
+          "w": 640,
+          "h": 224,
+          "tag": "H3",
+          "text": "\"Creative Cloud lets me create effortlessly and allows me to",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 240,
+          "y": 509,
+          "w": 95.7,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 240,
+          "y": 529,
+          "w": 69.6,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 240,
+          "y": 573,
+          "w": 125.7,
+          "h": 40,
+          "text": "See all plans",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": 72,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 1808,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 940,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 956,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 972,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "scroll": [
+        {
+          "top": 2854,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2821,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2778,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2729,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2678,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2624,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2568,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2513,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2457,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2401,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2345,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2290,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2236,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2178,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2124,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2068,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 2012,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1954,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1898,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1842,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1786,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1732,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1674,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1618,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1562,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1508,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1450,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1393,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1338,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1282,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1228,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1170,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1114,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1058,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 1002,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 946,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 890,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 834,
+          "active": {
+            "x": 0,
+            "w": 1920
+          },
+          "prev": {
+            "x": -2568,
+            "w": 1920
+          },
+          "next": {
+            "x": 2568,
+            "w": 1920
+          },
+          "btnPrev": {
+            "x": -1357,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3237,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 778,
+          "active": {
+            "x": 1,
+            "w": 1919
+          },
+          "prev": {
+            "x": -2564,
+            "w": 1919
+          },
+          "next": {
+            "x": 2565,
+            "w": 1919
+          },
+          "btnPrev": {
+            "x": -1351,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3231,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        },
+        {
+          "top": 722,
+          "active": {
+            "x": 5,
+            "w": 1909
+          },
+          "prev": {
+            "x": -2531,
+            "w": 1909
+          },
+          "next": {
+            "x": 2541,
+            "w": 1909
+          },
+          "btnPrev": {
+            "x": -1309,
+            "w": 40
+          },
+          "btnNext": {
+            "x": 3189,
+            "w": 40
+          },
+          "content": "matrix(1, 0, 0, 1, -32, 274.4)"
+        }
+      ],
+      "settled": {
+        "section": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1018,
+          "padding-top": "0px",
+          "padding-bottom": "128px",
+          "background-color": "rgba(0, 0, 0, 0)"
+        },
+        "block": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 890
+        },
+        "slides": {
+          "count": 3,
+          "authored": 3,
+          "active": 1
+        },
+        "active": {
+          "x": 71.9,
+          "y": 0,
+          "w": 1776.1,
+          "h": 890,
+          "border-radius": "16px",
+          "padding-top": "0px",
+          "padding-left": "0px",
+          "clip-path": "none",
+          "overflow": "clip"
+        },
+        "prev": {
+          "x": -2064.4,
+          "y": 0,
+          "w": 1776.1,
+          "h": 890
+        },
+        "next": {
+          "x": 2208.3,
+          "y": 0,
+          "w": 1776.1,
+          "h": 890
+        },
+        "gap": 360.2,
+        "background": {
+          "x": 71.9,
+          "y": -1,
+          "w": 1776.1,
+          "h": 892,
+          "img": "media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png"
+        },
+        "content": {
+          "x": 71.9,
+          "y": 225,
+          "w": 1776.1,
+          "h": 440
+        },
+        "quote": {
+          "x": 127.7,
+          "y": 767.2,
+          "w": 710.4,
+          "h": 280,
+          "tag": "H3",
+          "text": "\"What I love about Firefly is being able to move between ima",
+          "font-family": "\"Adobe Clean Display Black\", \"Adobe Clean Display\", adobe-clean-display, \"Arial Bold Adjusted\", sans-serif",
+          "font-weight": "900",
+          "font-size": "56px",
+          "line-height": "56px",
+          "letter-spacing": "-1.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        "name": {
+          "x": 127.7,
+          "y": 812.4,
+          "w": 108.8,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 127.7,
+          "y": 832.4,
+          "w": 83.9,
+          "h": 20,
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "400",
+          "font-size": "16px",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "cta": {
+          "x": 127.7,
+          "y": 896.4,
+          "w": 152.9,
+          "h": 40,
+          "text": "Explore Firefly",
+          "font-family": "\"Adobe Clean\", adobe-clean, \"Trebuchet MS\", sans-serif",
+          "font-weight": "700",
+          "font-size": "14px",
+          "line-height": "18px",
+          "letter-spacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-radius": "999px",
+          "padding-left": "24px",
+          "padding-top": "0px",
+          "border": "2px solid rgb(255, 255, 255)",
+          "backdrop-filter": "none"
+        },
+        "buttons": [
+          {
+            "label": "Previous slide",
+            "cls": "prev",
+            "x": -714.2,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "label": "Next slide",
+            "cls": "next",
+            "x": 2594.2,
+            "y": 425,
+            "w": 40,
+            "h": 40,
+            "background-color": "rgb(255, 255, 255)",
+            "border-radius": "999px",
+            "backdrop-filter": "none",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "dots": [
+          {
+            "x": 940,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": true,
+            "background-color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          {
+            "x": 956,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          },
+          {
+            "x": 972,
+            "y": 858,
+            "w": 8,
+            "h": 8,
+            "active": false,
+            "background-color": "rgba(255, 255, 255, 0.64)",
+            "opacity": "1"
+          }
+        ],
+        "aria": {
+          "live": "polite",
+          "roledesc": "carousel",
+          "label": "Customer testimonials"
+        }
+      },
+      "motionAdvance": {
+        "how": "click next",
+        "samples": [
+          {
+            "t": 859,
+            "active": 5,
+            "x": 1740,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 3511,
+            "opacity": "1"
+          },
+          {
+            "t": 902,
+            "active": 5,
+            "x": 1699,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 3470,
+            "opacity": "1"
+          },
+          {
+            "t": 944,
+            "active": 5,
+            "x": 1527,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 3298,
+            "opacity": "1"
+          },
+          {
+            "t": 986,
+            "active": 5,
+            "x": 1030,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 2802,
+            "opacity": "1"
+          },
+          {
+            "t": 1027,
+            "active": 5,
+            "x": 656,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 2427,
+            "opacity": "1"
+          },
+          {
+            "t": 1069,
+            "active": 5,
+            "x": 460,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 2231,
+            "opacity": "1"
+          },
+          {
+            "t": 1111,
+            "active": 5,
+            "x": 338,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 2109,
+            "opacity": "1"
+          },
+          {
+            "t": 1153,
+            "active": 5,
+            "x": 258,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 2029,
+            "opacity": "1"
+          },
+          {
+            "t": 1195,
+            "active": 5,
+            "x": 204,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1975,
+            "opacity": "1"
+          },
+          {
+            "t": 1236,
+            "active": 5,
+            "x": 168,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1939,
+            "opacity": "1"
+          },
+          {
+            "t": 1277,
+            "active": 5,
+            "x": 146,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1918,
+            "opacity": "1"
+          },
+          {
+            "t": 1319,
+            "active": 5,
+            "x": 135,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1906,
+            "opacity": "1"
+          },
+          {
+            "t": 1361,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          },
+          {
+            "t": 1403,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          },
+          {
+            "t": 1445,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          },
+          {
+            "t": 1488,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          },
+          {
+            "t": 1530,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          },
+          {
+            "t": 1575,
+            "active": 5,
+            "x": 133,
+            "w": 1654,
+            "wrapperTransform": "none",
+            "nextX": 1904,
+            "opacity": "1"
+          }
+        ]
+      }
+    }
+  }
+}

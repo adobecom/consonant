@@ -1,0 +1,111 @@
+{
+  "id": "acom.price-group",
+  "name": "Price group",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A plan's price: the regular price struck through when there is a promo, the price, and the plan-type and tax line under it. The text comes from M@S's commerce code (inline-price), which fills it after the card draws; this contract owns the layout and type only. Every M@S card variant shows a price, so both outputs (Milo and Lit) share this one. Composed of its own parts. Derived from contracts/acom/price-group/price-group.defs.json; every value is read from src/blocks/merch-card/merch-card.css.",
+  "archetype": "none",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "price",
+      "type": "text",
+      "description": "The plan's price, written by M@S's commerce code (inline-price).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "inline-price"
+        }
+      }
+    },
+    {
+      "name": "promo",
+      "type": "boolean",
+      "description": "A promo price: the regular price shows struck through before it.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": ".price-strikethrough present"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "description": "The price: Display family, black weight, Spectrum's font-size-300, heading-5 tracking. Holds room for the price and its plan line before commerce fills them, so nothing below moves. Code: .acom-price-group.",
+      "element": "div",
+      "tokens": {
+        "font-family": "{acom.display.font.family}",
+        "font-size": "{swc.font.size.300}",
+        "line-height": "{swc.line.height.font.size.300}",
+        "font-weight": "{swc.black.font.weight}",
+        "letter-spacing": "{acom.type.heading.5.tracking}"
+      },
+      "literals": {
+        "min-block-size": "calc(var(--s2-line-height-font-size-300) + var(--acom-type-body-sm-line))"
+      },
+      "parts": {
+        "strikethrough": {
+          "description": "The regular price on a promo, struck through: body-sm, subdued. Code: .acom-price-group .price-strikethrough.",
+          "element": "span",
+          "tokens": {
+            "font-family": "{acom.type.body.sm.family}",
+            "font-size": "{acom.type.body.sm.size}",
+            "line-height": "{acom.type.body.sm.line}",
+            "font-weight": "{acom.type.body.sm.weight}",
+            "color": "{swc.neutral.subdued.content.color.default}"
+          }
+        },
+        "legal": {
+          "description": "The plan type ('Annual, billed monthly') on its own line: body-sm, subdued. Code: .acom-price-group .price-plan-type.",
+          "element": "span",
+          "tokens": {
+            "font-family": "{acom.type.body.sm.family}",
+            "font-size": "{acom.type.body.sm.size}",
+            "line-height": "{acom.type.body.sm.line}",
+            "font-weight": "{acom.type.body.sm.weight}",
+            "color": "{swc.neutral.subdued.content.color.default}"
+          },
+          "literals": {
+            "display": "block"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "Not focusable: text only.",
+    "notes": "The strikethrough price is announced with words, not only struck through (WCAG 1.4.1): a visually hidden 'Regular price' before it. The 64% black text passes 4.5:1 on white (check at build). The price updates when commerce fills it; it is not a live region, since it fills before anyone reads it."
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "acom/src/blocks/merch-card/merch-card.js",
+        "export": "default"
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:725482bcd75fa961504e113b58de1564493bc8162bc0fe298f2e7bd65e669e74",
+    "source": {
+      "kind": "code",
+      "adapter": "acom-derive-molecule@1",
+      "revision": "sha256:422b45c68858d32ab9fdad98e78f528dbf2f032a24851e54f7801c7669bc5100"
+    }
+  }
+}

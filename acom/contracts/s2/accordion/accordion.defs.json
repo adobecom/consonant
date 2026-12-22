@@ -1,0 +1,480 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "Accordion",
+  "slug": "accordion",
+  "status": "curated-draft",
+  "description": "Accordion, as the implementation ships it.",
+  "curated": {
+    "by": "scaffold --from=code, read from accordion.js, accordion.css, accordion.d.ts",
+    "date": "2026-12-10"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "",
+      "kind": "none"
+    },
+    "code": {
+      "importPath": "@adobe/spectrum-wc/components/accordion",
+      "export": "Accordion",
+      "cssClass": "swc-AccordionItem"
+    }
+  },
+  "props": [
+    {
+      "name": "allowMultiple",
+      "lever": true,
+      "type": "boolean",
+      "default": false,
+      "figma": "NONE",
+      "code": {
+        "prop": "allowMultiple"
+      },
+      "notes": "When set, multiple items may be open at the same time. By default only one item can be open."
+    },
+    {
+      "name": "level",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "figma": "NONE",
+      "code": {
+        "prop": "level"
+      },
+      "notes": "Heading level applied to every item header (2–6). Defaults to 3. Values outside that range are clamped."
+    },
+    {
+      "name": "size",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "figma": "NONE",
+      "code": {
+        "prop": "size",
+        "attr": "data-size"
+      },
+      "notes": "The size of the item. Inherited from the parent accordion; controls which chevron icon is displayed. Has no effect when the item is used standalone."
+    },
+    {
+      "name": "density",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "compact",
+        "regular",
+        "spacious"
+      ],
+      "default": "regular",
+      "figma": "NONE",
+      "code": {
+        "prop": "density"
+      },
+      "notes": "Controls vertical spacing between items."
+    },
+    {
+      "name": "quiet",
+      "lever": true,
+      "type": "boolean",
+      "default": false,
+      "figma": "NONE",
+      "code": {
+        "prop": "quiet",
+        "attr": "data-quiet"
+      },
+      "notes": "Renders the accordion in its quiet (no-border) visual variant."
+    },
+    {
+      "name": "disabled",
+      "lever": true,
+      "type": "boolean",
+      "default": false,
+      "figma": "NONE",
+      "code": {
+        "prop": "disabled"
+      },
+      "notes": "Whether the accordion item is disabled. A disabled item keeps its header in the tab order but blocks toggling."
+    },
+    {
+      "name": "open",
+      "lever": true,
+      "type": "boolean",
+      "default": false,
+      "figma": "NONE",
+      "code": {
+        "prop": "open",
+        "attr": "data-open"
+      },
+      "notes": "Whether the accordion item panel is expanded."
+    },
+    {
+      "name": "default",
+      "lever": true,
+      "type": "string",
+      "figma": "NONE",
+      "code": {
+        "prop": "default"
+      },
+      "notes": "One or more `swc-accordion-item` elements."
+    },
+    {
+      "name": "label",
+      "lever": true,
+      "type": "string",
+      "figma": "NONE",
+      "code": {
+        "prop": "label"
+      },
+      "notes": "The heading text for this accordion item."
+    },
+    {
+      "name": "actions",
+      "lever": true,
+      "type": "string",
+      "figma": "NONE",
+      "code": {
+        "prop": "actions"
+      },
+      "notes": "Optional actions rendered adjacent to the heading, outside"
+    }
+  ],
+  "states": [],
+  "composition": [],
+  "anatomy": {
+    "root": {
+      "selector": ".swc-AccordionItem",
+      "tokens": {
+        "display": "raw:block",
+        "min-inline-size": "{swc.accordion.minimum.width}",
+        "inline-size": "raw:100%",
+        "box-sizing": "raw:border-box",
+        "border-block-end": "raw:1px solid var(--swc-accordion-item-divider-color, var(--swc-gray-200))",
+        "margin-top": "raw:0",
+        "margin-right": "raw:0",
+        "margin-bottom": "raw:0",
+        "margin-left": "raw:0",
+        "font": "raw:inherit",
+        "margin-block-start": "raw:0",
+        "margin-block-end": "raw:0"
+      },
+      "parts": {
+        "row": {
+          "selector": ".swc-AccordionItem-row",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "display": "raw:flex",
+            "row-gap": "raw:8px",
+            "column-gap": "raw:8px",
+            "align-items": "raw:center"
+          }
+        },
+        "heading": {
+          "selector": ".swc-AccordionItem-heading",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "flex": "raw:1 1 auto",
+            "min-inline-size": "raw:0",
+            "padding-top": "raw:0",
+            "padding-right": "raw:0",
+            "padding-bottom": "raw:0",
+            "padding-left": "raw:0",
+            "margin-top": "raw:0",
+            "margin-right": "raw:0",
+            "margin-bottom": "raw:0",
+            "margin-left": "raw:0",
+            "font": "raw:inherit"
+          }
+        },
+        "header": {
+          "selector": ".swc-AccordionItem-header",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "display": "raw:flex",
+            "row-gap": "raw:6px",
+            "column-gap": "raw:6px",
+            "align-items": "raw:center",
+            "inline-size": "raw:100%",
+            "padding-block": "raw:var(--_swc-accordion-item-padding-top) var(--_swc-accordion-item-padding-bottom)",
+            "padding-inline": "raw:8px",
+            "font-family": "raw:inherit",
+            "font-size": "{swc.font.size.200}",
+            "font-weight": "raw:700",
+            "line-height": "raw:1.3",
+            "color": "{swc.gray.800}",
+            "text-align": "raw:start",
+            "background-color": "raw:transparent",
+            "border-width": "raw:0",
+            "border-radius": "raw:0",
+            "appearance": "raw:none"
+          },
+          "tokensByProp": [
+            {
+              "prop": "quiet",
+              "map": {
+                "true": {
+                  "border-radius": "raw:8px"
+                }
+              }
+            }
+          ],
+          "states": {
+            "focus-visible": {
+              "border-radius": "raw:8px",
+              "outline-width": "raw:2px",
+              "outline-style": "raw:solid",
+              "outline-color": "{swc.blue.800}",
+              "outline-offset": "raw:-2px"
+            }
+          },
+          "statesByProp": [
+            {
+              "prop": "size",
+              "state": "focus-visible",
+              "map": {
+                "s": {
+                  "border-radius": "raw:7px"
+                },
+                "l": {
+                  "border-radius": "raw:9px"
+                },
+                "xl": {
+                  "border-radius": "raw:10px"
+                }
+              }
+            }
+          ]
+        },
+        "indicator": {
+          "selector": ".swc-AccordionItem-indicator",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "flex-shrink": "raw:0",
+            "rotate": "raw:0deg",
+            "transition": "raw:rotate .13s cubic-bezier(.45,0,.4,1)"
+          },
+          "tokensByProp": [
+            {
+              "prop": "open",
+              "map": {
+                "true": {
+                  "rotate": "raw:90deg"
+                }
+              }
+            }
+          ]
+        },
+        "label": {
+          "selector": ".swc-AccordionItem-label",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "flex": "raw:1"
+          }
+        },
+        "actions": {
+          "selector": ".swc-AccordionItem-actions",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "display": "raw:flex",
+            "flex": "raw:0 0 auto",
+            "row-gap": "raw:8px",
+            "column-gap": "raw:8px",
+            "align-items": "raw:center",
+            "margin-inline-end": "raw:8px"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "margin-inline-end": "raw:8px"
+                },
+                "l": {
+                  "margin-inline-end": "raw:12px"
+                },
+                "xl": {
+                  "margin-inline-end": "raw:16px"
+                }
+              }
+            }
+          ]
+        },
+        "content": {
+          "selector": ".swc-AccordionItem-content",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "display": "raw:none"
+          },
+          "tokensByProp": [
+            {
+              "prop": "open",
+              "map": {
+                "true": {
+                  "display": "raw:block"
+                }
+              }
+            }
+          ]
+        },
+        "contentBody": {
+          "selector": ".swc-AccordionItem-contentBody",
+          "tokens": {
+            "box-sizing": "raw:border-box",
+            "padding-block": "raw:8px 16px",
+            "padding-inline": "raw:8px",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "raw:400",
+            "line-height": "raw:1.3",
+            "color": "{swc.gray.700}"
+          }
+        }
+      }
+    }
+  },
+  "forbiddenCombinations": [],
+  "decisions": [
+    {
+      "id": "a-rule-0",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Accordion` conditions on something the props do not express (.swc-Accordion). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-corner-radius: 8px"
+    },
+    {
+      "id": "a-rule-1",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `:host([size=\"s\"]) .swc-Accordion` conditions on something the props do not express (.swc-Accordion). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-corner-radius: 7px"
+    },
+    {
+      "id": "a-rule-2",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `:host([size=\"l\"]) .swc-Accordion` conditions on something the props do not express (.swc-Accordion). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-corner-radius: 9px"
+    },
+    {
+      "id": "a-rule-3",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `:host([size=\"xl\"]) .swc-Accordion` conditions on something the props do not express (.swc-Accordion). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-corner-radius: 10px"
+    },
+    {
+      "id": "a-rule-4",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `:host(:first-child) .swc-AccordionItem` conditions on something the props do not express (:first-child). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "border-block-start: 1px solid var(--swc-accordion-item-divider-color, var(--swc-gray-200))"
+    },
+    {
+      "id": "a-rule-5",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-AccordionItem:has(.swc-AccordionItem-header:focus-visible)` conditions on something the props do not express (a :has() structure). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-item-header-background: rgba(0, 0, 0, .08); --_swc-accordion-item-header-text-color: var(--swc-gray-900)"
+    },
+    {
+      "id": "a-rule-6",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-AccordionItem:has(.swc-AccordionItem-header:hover)` conditions on something the props do not express (a :has() structure). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-item-header-background: rgba(0, 0, 0, .08); --_swc-accordion-item-header-text-color: var(--swc-gray-900)"
+    },
+    {
+      "id": "a-rule-7",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-AccordionItem:has(.swc-AccordionItem-header:active)` conditions on something the props do not express (a :has() structure). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-item-header-background: rgba(0, 0, 0, .16); --_swc-accordion-item-header-text-color: var(--swc-gray-900)"
+    },
+    {
+      "id": "a-rule-8",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-AccordionItem:has(.swc-AccordionItem-header[aria-disabled=true])` conditions on something the props do not express (a :has() structure). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-item-header-background: transparent; --_swc-accordion-item-header-text-color: var(--swc-gray-400)"
+    },
+    {
+      "id": "a-rule-9",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-AccordionItem:has(.swc-AccordionItem-header[aria-disabled=true]:hover)` conditions on something the props do not express (a :has() structure). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--_swc-accordion-item-header-background: transparent; --_swc-accordion-item-header-text-color: var(--swc-gray-400)"
+    },
+    {
+      "id": "a-rule-10",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `:host([open]):dir(rtl) .swc-AccordionItem-indicator` conditions on something the props do not express (:dir). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "rotate: -90deg"
+    },
+    {
+      "id": "a-conditional-rules",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "3 rules apply only under a condition the contract does not model (@supports (height: calc-size(auto,size)); @media (prefers-reduced-motion:reduce)). They are not in the draft.",
+      "confidence": "high",
+      "fix": "If one carries a real variant, add the prop it keys on; forced-colours and reduced-motion rules are platform behaviour and stay out.",
+      "evidence": "@supports (height: calc-size(auto,size)) .swc-AccordionItem-content; @supports (height: calc-size(auto,size)) :host([open]) .swc-AccordionItem-content; @supports (height: calc-size(auto,size)) @media (prefers-reduced-motion:reduce) .swc-AccordionItem-content"
+    },
+    {
+      "id": "a-composite-values",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "2 values mix a token with a literal (calc(), a gradient, a shadow) and are kept as raw: 1px solid var(--swc-accordion-item-divider-color, var(--swc-gray-200)) · var(--_swc-accordion-item-padding-top) var(--_swc-accordion-item-padding-bottom).",
+      "chose": "kept raw, unbound",
+      "confidence": "high",
+      "fix": "Name a token that carries the computed value, or accept the literal."
+    },
+    {
+      "id": "a-elements",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "No markup was available to read the element of .swc-AccordionItem, .swc-AccordionItem-row, .swc-AccordionItem-heading, .swc-AccordionItem-header, .swc-AccordionItem-indicator, .swc-AccordionItem-label, .swc-AccordionItem-actions, .swc-AccordionItem-content, .swc-AccordionItem-contentBody; the renderer will default.",
+      "confidence": "medium",
+      "fix": "Set element on each part."
+    },
+    {
+      "id": "a-rebuilt-from-code",
+      "status": "decided",
+      "owner": "scaffold",
+      "question": "Drafted from the implementation (@adobe/spectrum-wc/components/accordion): 40 rules, 10 declared props, 8 parts. The design file was not consulted.",
+      "chose": "code is the source; design is the check",
+      "confidence": "high",
+      "decision": "For a shipped library the stylesheet and the type declarations are the contract. Every token, condition and state here is read from a rule; nothing is transcribed from the design file's layer tree.",
+      "evidence": "acom/contracts/s2/accordion/accordion.js, acom/contracts/s2/accordion/accordion.css, acom/contracts/s2/accordion/accordion.d.ts"
+    }
+  ]
+}

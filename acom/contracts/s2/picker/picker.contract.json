@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.picker",
+  "name": "Picker",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Picker, from the S2 Figma library. Adobe ships no web code for it, so this contract is the only code path: the design is the evidence and Milo gets a native select styled to it.",
+  "semantics": {
+    "element": "div",
+    "role": "combobox"
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "s",
+          "m",
+          "l",
+          "xl"
+        ]
+      },
+      "description": "Small, Medium, Large, Extra-large in Figma.",
+      "default": "\"m\"",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size"
+        },
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The select's accessible name. The card hides S2's visible field label, so this is all a screen reader gets.",
+      "default": "\"Select an option...\"",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Placeholder label#2682:721"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "anatomy": {
+    "root": {
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "tokens": {
+        "gap": "{swc.form.item.gap.medium}"
+      },
+      "literals": {
+        "inline-size": "100%"
+      },
+      "tokensByProp": [
+        {
+          "prop": "size",
+          "map": {
+            "s": {
+              "gap": "{swc.form.item.gap.small}"
+            },
+            "m": {
+              "gap": "{swc.form.item.gap.medium}"
+            },
+            "l": {
+              "gap": "{swc.form.item.gap.large}"
+            },
+            "xl": {
+              "gap": "{swc.form.item.gap.extra-large}"
+            }
+          }
+        }
+      ],
+      "parts": {
+        "field": {
+          "element": "div",
+          "layout": {
+            "display": "flex",
+            "align": "center"
+          },
+          "tokens": {
+            "background-color": "{swc.gray.100}",
+            "border-radius": "{swc.corner.radius.medium.size.medium}"
+          },
+          "literals": {
+            "position": "relative"
+          },
+          "states": {
+            "hover": {
+              "background-color": "{swc.gray.200}"
+            },
+            "focus-visible": {
+              "background-color": "{swc.gray.200}",
+              "outline-color": "{swc.focus.indicator.color}",
+              "outline-width": "{swc.focus.indicator.thickness}",
+              "outline-offset": "{swc.border.width.200}"
+            },
+            "disabled": {
+              "background-color": "{swc.gray.200}"
+            }
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "border-radius": "{swc.corner.radius.medium.size.small}"
+                },
+                "m": {
+                  "border-radius": "{swc.corner.radius.medium.size.medium}"
+                },
+                "l": {
+                  "border-radius": "{swc.corner.radius.medium.size.large}"
+                },
+                "xl": {
+                  "border-radius": "{swc.corner.radius.medium.size.extra-large}"
+                }
+              }
+            }
+          ]
+        },
+        "value": {
+          "element": "select",
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.regular.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral.content.color.default}",
+            "padding-inline": "{swc.base.padding.horizontal.medium}",
+            "padding-block": "{swc.base.padding.vertical.medium}"
+          },
+          "literals": {
+            "margin": "0",
+            "appearance": "none",
+            "background-color": "transparent",
+            "border": "0",
+            "outline": "none",
+            "inline-size": "100%",
+            "cursor": "pointer"
+          },
+          "states": {
+            "hover": {
+              "color": "{swc.neutral.content.color.hover}"
+            },
+            "focus-visible": {
+              "color": "{swc.neutral.content.color.key-focus}"
+            },
+            "disabled": {
+              "color": "{swc.disabled.content.color}"
+            }
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}",
+                  "line-height": "{swc.line.height.font.size.75}",
+                  "padding-inline": "{swc.base.padding.horizontal.small}",
+                  "padding-block": "{swc.base.padding.vertical.small}"
+                },
+                "m": {
+                  "font-size": "{swc.font.size.100}",
+                  "line-height": "{swc.line.height.font.size.100}",
+                  "padding-inline": "{swc.base.padding.horizontal.medium}",
+                  "padding-block": "{swc.base.padding.vertical.medium}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}",
+                  "line-height": "{swc.line.height.font.size.200}",
+                  "padding-inline": "{swc.base.padding.horizontal.large}",
+                  "padding-block": "{swc.base.padding.vertical.large}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}",
+                  "line-height": "{swc.line.height.font.size.300}",
+                  "padding-inline": "{swc.base.padding.horizontal.extra-large}",
+                  "padding-block": "{swc.base.padding.vertical.extra-large}"
+                }
+              }
+            }
+          ]
+        },
+        "chevron": {
+          "element": "span",
+          "tokens": {
+            "inset-inline-end": "{swc.base.padding.horizontal.medium}",
+            "inline-size": "{swc.ui.icon.medium}",
+            "block-size": "{swc.ui.icon.medium}",
+            "background-color": "{swc.neutral.content.color.default}"
+          },
+          "literals": {
+            "position": "absolute",
+            "inset-block": "0",
+            "margin-block": "auto",
+            "pointer-events": "none",
+            "mask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.299306 3.56202C0.299306 3.35108 0.380356 3.14014 0.541496 2.97901C0.863767 2.65674 1.38525 2.65674 1.70752 2.97901L5.99951 7.27003L10.2915 2.97901C10.6138 2.65674 11.1352 2.65674 11.4575 2.97901C11.7798 3.30128 11.7798 3.82276 11.4575 4.14503L6.58252 9.02003C6.26025 9.3423 5.73877 9.3423 5.4165 9.02003L0.541496 4.14503C0.380366 3.9839 0.299306 3.77296 0.299306 3.56202Z'/%3E%3C/svg%3E\") center / contain no-repeat"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.small}",
+                  "inline-size": "{swc.ui.icon.small}",
+                  "block-size": "{swc.ui.icon.small}"
+                },
+                "m": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.medium}",
+                  "inline-size": "{swc.ui.icon.medium}",
+                  "block-size": "{swc.ui.icon.medium}"
+                },
+                "l": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.large}",
+                  "inline-size": "{swc.ui.icon.large}",
+                  "block-size": "{swc.ui.icon.large}"
+                },
+                "xl": {
+                  "inset-inline-end": "{swc.base.padding.horizontal.extra-large}",
+                  "inline-size": "{swc.ui.icon.extra-large}",
+                  "block-size": "{swc.ui.icon.extra-large}"
+                }
+              }
+            }
+          ]
+        },
+        "help-text": {
+          "element": "p",
+          "tokens": {
+            "font-family": "{swc.sans.font.family.stack}",
+            "font-size": "{swc.font.size.100}",
+            "font-weight": "{swc.regular.font.weight}",
+            "letter-spacing": "{swc.letter.spacing}",
+            "line-height": "{swc.line.height.font.size.100}",
+            "color": "{swc.neutral-subdued.content.color.default}"
+          },
+          "literals": {
+            "margin": "0"
+          },
+          "tokensByProp": [
+            {
+              "prop": "size",
+              "map": {
+                "s": {
+                  "font-size": "{swc.font.size.75}",
+                  "line-height": "{swc.line.height.font.size.75}"
+                },
+                "m": {
+                  "font-size": "{swc.font.size.100}",
+                  "line-height": "{swc.line.height.font.size.100}"
+                },
+                "l": {
+                  "font-size": "{swc.font.size.200}",
+                  "line-height": "{swc.line.height.font.size.200}"
+                },
+                "xl": {
+                  "font-size": "{swc.font.size.300}",
+                  "line-height": "{swc.line.height.font.size.300}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "combobox",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "1.4.11"
+    ],
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "action": "Change the option"
+      },
+      {
+        "key": "Space",
+        "action": "Open the list"
+      }
+    ],
+    "notes": [
+      "A native select, so the browser supplies the keyboard and the mobile picker.",
+      "The closed field is 1.21 on light and 1.14 on dark against the card: its value and chevron identify it, not its edge."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+        "componentSetKey": "d55afc97c2e75ef0fc9678b92daeb41d4c2daa64",
+        "nodeId": "10109:92114"
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": ""
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:471c6bb1869e51784884e788b6a79ad888555c800634bbb8b9f7e78088966ebc",
+    "source": {
+      "kind": "design",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:471c6bb1869e51784884e788b6a79ad888555c800634bbb8b9f7e78088966ebc"
+    }
+  }
+}

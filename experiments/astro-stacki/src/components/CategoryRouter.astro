@@ -1,0 +1,23 @@
+---
+// Category router (elastic-carousel's place). Cards come from the category-cards collection, the
+// block made editable in Stacki. Interactive (hover video, keyboard), so acom's JS runs as an island.
+import { getCollection } from 'astro:content';
+import { u } from '../lib/url';
+interface Props { block: any }
+const { block } = Astro.props;
+const cards = (await getCollection('category-cards')).map((c) => c.data).sort((a, b) => a.order - b.order);
+---
+<div class={['elastic-carousel', ...block.classes, 'acom-category-router'].join(' ')} data-island="acom-category-router">
+  {cards.map((c) => (
+    <div>
+      <div>
+        <p><img src={u(c.icon)} alt="" /></p>
+        <p>{c.eyebrow}</p>
+        <h3>{c.title}</h3>
+        <p>{c.body}</p>
+        <p><a href={c.href}>{c.href}</a></p>
+      </div>
+      <div><picture><img src={u(c.poster)} alt={c.video ? `${u(c.video)} | ${c.posterLabel}` : c.posterLabel} /></picture></div>
+    </div>
+  ))}
+</div>

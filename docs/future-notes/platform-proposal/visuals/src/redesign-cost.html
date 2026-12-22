@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>redesign-cost</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/redesign-cost.md section 3.2 base case (a) 300, (b) 170 (169), (c) 1,020 (1,022);
+// section 3.3 k = 0.7 row: (b) 122, headline "about 120". C2 so far: section 1.2, ~100 engineer-months (75-130).
+const rows = [
+  { label: 'As today', sub: 'rebuild blocks, re-author pages, run C1 + C2 + C3', v: 300 },
+  { label: 'With a token and contract layer', sub: 'half the change expressible as tokens (base case)', v: 170 },
+  { label: 'Designed to be token-driven', sub: '70% of the change expressible as tokens', v: 120 },
+  { label: 'Re-platform', sub: 'new platform build, every page moves', v: 1020 },
+];
+const { svg, W, H } = page({
+  title: 'The next redesign costs ~300 person-months as today, ~170 with a layer underneath',
+  subtitle: 'Planning model for the next redesign at 1,000 pages, base case. A model, not a quote: every coefficient is in the source so it can be replaced with Adobe’s own numbers.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/redesign-cost.md (sections 1.2, 3.2 and 3.3)',
+  note: 'C2 so far is Milo engineering only (range 75–130 engineer-months); with design, PM, QA and authoring the whole program is likely 150–250 person-months.',
+});
+const left = 430, right = W - 110, axisY = H - 30;
+const x = v => left + (v / 1100) * (right - left);
+xGrid(svg, x, [0, 200, 400, 600, 800, 1000], 50, axisY);
+el(svg, 'line', { x1: left, x2: left, y1: 50, y2: axisY, stroke: C.axis });
+const band = (axisY - 60) / rows.length, bh = 24;
+rows.forEach((r, i) => {
+  const yc = 60 + band * i + band / 2;
+  text(svg, 0, yc - 11, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 15, r.sub, { size: 15, fill: C.ink2 });
+  hbar(svg, left, yc - bh / 2, x(r.v) - left, bh, C.s1);
+  text(svg, x(r.v) + 12, yc, `~${fmt(r.v)}`, { size: 20, weight: 600 });
+});
+// Reference: C2 so far
+const rx = x(100);
+el(svg, 'line', { x1: rx, x2: rx, y1: 30, y2: axisY, stroke: C.ink2, 'stroke-width': 1.5 });
+text(svg, rx + 8, 14, 'C2 so far: ~100 engineer-months, 12 months, about a dozen page templates', { size: 15, fill: C.ink });
+</script></body></html>

@@ -1,0 +1,15 @@
+---
+// rich-content, dark hero shape (the Products intro): static, no client JS. The button is S2's
+// markup as acom's decorateButton writes it.
+interface Props { block: any }
+const { block } = Astro.props;
+const H = `h${block.heading.level}`;
+const { cta } = block;
+---
+<div class={['rich-content', ...block.classes, 'acom-rich-content', 'acom-rc-hero'].join(' ')} data-block-status="loaded">
+  <div class="foreground"><div class="acom-rc content">
+    <H id={block.heading.id} class="acom-rc-heading">{block.heading.text}</H>
+    {block.body.map((t: string) => <p class="acom-rc-body">{t}</p>)}
+    <p class="acom-rc-cta"><a href={cta.href} class="s2a-button s2a-button--ready" data-variant="primary" data-fill-style={cta.fill} data-static-color="white" data-size="l" data-treatment={cta.fill === 'fill' ? 'cta-solid' : 'cta'}><span class="label">{cta.label}</span></a></p>
+  </div></div>
+</div>

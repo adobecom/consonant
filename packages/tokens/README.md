@@ -1,5 +1,8 @@
 # S2A Design Tokens
 
+> **S2A is in maintenance (2026-12-02).** Fixes only; new adobe.com work goes in `acom/` (see `acom/README.md`). `main` still ships this package.
+
+
 This package is the **source of truth** for every design token that ships in S2A.
 It outputs **CSS only** (no JS runtime required).
 All CSS is generated from our internal Figma Variables → JSON export (`json/`), but these raw JSON files are **not** included in the published package.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>lab-lcp</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/astro-stacki.md section 2 (Speed table, phone LCP medians) and astro-stacki-lab.json results.phone.
+const rows = [
+  { label: 'Milo', sub: 'homepage test content on Milo today', v: 1544 },
+  { label: 'Milo + acom', sub: 'same page, acom block code inside Milo', v: 1444 },
+  { label: 'Astro static', sub: 'same page, built as a static Astro site', v: 872 },
+];
+const { svg, W, H } = page({
+  title: 'Astro static painted the hero in 872 ms on a slowed phone, against 1,544 ms for Milo',
+  subtitle: 'Phone LCP, median of 20 loads per arm (lab, 20 loads). 390×844 at 4× CPU slowdown, 150 ms latency, 4 Mbps down. The LCP element is the hero title in every arm.',
+  note: 'Lab numbers on one machine; they compare the arms with each other, not field data. Desktop LCP was the same in all three (52–56 ms). CLS and TBT were 0 everywhere.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/astro-stacki.md (section 2) and deepdive/astro-stacki-lab.json',
+});
+const left = 400, right = W - 120, axisY = H - 30;
+const x = v => left + (v / 1600) * (right - left);
+xGrid(svg, x, [0, 400, 800, 1200, 1600], 0, axisY, t => `${fmt(t)} ms`);
+el(svg, 'line', { x1: left, x2: left, y1: 0, y2: axisY, stroke: C.axis });
+const band = (axisY - 10) / rows.length, bh = 24;
+rows.forEach((r, i) => {
+  const yc = 10 + band * i + band / 2;
+  text(svg, 0, yc - 11, r.label, { size: 20, weight: 600 });
+  text(svg, 0, yc + 15, r.sub, { size: 15, fill: C.ink2 });
+  hbar(svg, left, yc - bh / 2, x(r.v) - left, bh, C.s1);
+  text(svg, x(r.v) + 12, yc, `${fmt(r.v)} ms`, { size: 20, weight: 600 });
+});
+</script></body></html>

@@ -1,0 +1,1408 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json (not yet published)"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "S2 merch card",
+  "slug": "s2-merch-card",
+  "cssClass": "s2-merch-card",
+  "figmaNodeId": "15806:28508",
+  "description": "The merch card rebuilt from S2's parts. S2 has no merch card, so this is a composition: Picker, Button and the updated list, on S2's tokens.",
+  "variants": {},
+  "props": [],
+  "tokenBindings": {
+    "root-padding": "--swc-spacing-75",
+    "root-border-radius": "--swc-corner-radius-800",
+    "root-background-color": "--swc-background-layer-1-color",
+    "body-gap": "--swc-spacing-400",
+    "body-padding": "--swc-spacing-400",
+    "body-border-radius": "--swc-corner-radius-700",
+    "body-background-color": "--swc-background-layer-2-color",
+    "content-gap": "--swc-spacing-300",
+    "lockup-font-family": "--swc-sans-font-family-stack",
+    "lockup-font-size": "--swc-font-size-100",
+    "lockup-font-weight": "--swc-bold-font-weight",
+    "lockup-letter-spacing": "--swc-letter-spacing",
+    "lockup-line-height": "--swc-line-height-font-size-100",
+    "lockup-color": "--swc-neutral-content-color-default",
+    "lockup-gap": "--swc-spacing-300",
+    "app-icon-inline-size": "--swc-spacing-400",
+    "app-icon-block-size": "--swc-spacing-400",
+    "plan-header-gap": "--swc-spacing-400",
+    "name-area-gap": "--swc-spacing-75",
+    "plan-name-font-family": "--swc-sans-font-family-stack",
+    "plan-name-font-size": "--swc-font-size-500",
+    "plan-name-font-weight": "--swc-extra-bold-font-weight",
+    "plan-name-letter-spacing": "--swc-letter-spacing",
+    "plan-name-line-height": "--swc-line-height-font-size-500",
+    "plan-name-color": "--swc-neutral-content-color-default",
+    "description-font-family": "--swc-sans-font-family-stack",
+    "description-font-size": "--swc-font-size-100",
+    "description-font-weight": "--swc-regular-font-weight",
+    "description-letter-spacing": "--swc-letter-spacing",
+    "description-line-height": "--swc-body-line-height",
+    "description-color": "--swc-neutral-content-color-default",
+    "pricing-gap": "--swc-spacing-50",
+    "strikethrough-font-family": "--swc-sans-font-family-stack",
+    "strikethrough-font-size": "--swc-font-size-100",
+    "strikethrough-font-weight": "--swc-regular-font-weight",
+    "strikethrough-letter-spacing": "--swc-letter-spacing",
+    "strikethrough-line-height": "--swc-body-line-height",
+    "strikethrough-color": "--swc-neutral-subdued-content-color-default",
+    "price-font-family": "--swc-sans-font-family-stack",
+    "price-font-size": "--swc-font-size-500",
+    "price-font-weight": "--swc-extra-bold-font-weight",
+    "price-letter-spacing": "--swc-letter-spacing",
+    "price-line-height": "--swc-line-height-font-size-500",
+    "price-color": "--swc-neutral-content-color-default",
+    "billing-font-family": "--swc-sans-font-family-stack",
+    "billing-font-size": "--swc-font-size-100",
+    "billing-font-weight": "--swc-regular-font-weight",
+    "billing-letter-spacing": "--swc-letter-spacing",
+    "billing-line-height": "--swc-body-line-height",
+    "billing-color": "--swc-neutral-subdued-content-color-default",
+    "details-font-family": "--swc-sans-font-family-stack",
+    "details-font-size": "--swc-font-size-100",
+    "details-font-weight": "--swc-regular-font-weight",
+    "details-letter-spacing": "--swc-letter-spacing",
+    "details-line-height": "--swc-body-line-height",
+    "details-color": "--swc-neutral-subdued-content-color-default",
+    "cta-gap": "--swc-spacing-100",
+    "actions-gap": "--swc-spacing-100",
+    "trust-font-family": "--swc-sans-font-family-stack",
+    "trust-font-size": "--swc-font-size-100",
+    "trust-font-weight": "--swc-regular-font-weight",
+    "trust-letter-spacing": "--swc-letter-spacing",
+    "trust-line-height": "--swc-body-line-height",
+    "trust-color": "--swc-neutral-subdued-content-color-default",
+    "trust-gap": "--swc-spacing-100",
+    "trust-icon-color": "--swc-neutral-content-color-default",
+    "features-padding-block-start": "--swc-spacing-400",
+    "features-padding-inline": "--swc-spacing-400",
+    "features-padding-block-end": "--swc-spacing-700"
+  },
+  "tier": "block",
+  "composedOf": [
+    "picker",
+    "button",
+    "icon",
+    "list-updated"
+  ],
+  "a11y": {
+    "role": "group",
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.11"
+    ],
+    "keyboard": [],
+    "notes": [
+      "Default-state contrast measured from Figma on 2026-11-04: all text passes in both modes; the tightest is the accent button label, 4.51 on dark."
+    ]
+  },
+  "states": [],
+  "anatomy": {
+    "selector": ".s2-merch-card",
+    "figma": ".root",
+    "element": "div",
+    "layout": {
+      "display": "flex",
+      "direction": "column"
+    },
+    "tokens": {
+      "box-sizing": {
+        "value": "raw:border-box",
+        "raw": true,
+        "tokens": []
+      },
+      "padding": {
+        "value": "{swc.spacing.75}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.spacing.75}",
+            "cssVar": "--swc-spacing-75",
+            "figma": "swc/spacing/75",
+            "shipped": true,
+            "value": "4px"
+          }
+        ]
+      },
+      "border-radius": {
+        "value": "{swc.corner.radius.800}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.corner.radius.800}",
+            "cssVar": "--swc-corner-radius-800",
+            "figma": "swc/corner/radius/800",
+            "shipped": true,
+            "value": "16px"
+          }
+        ]
+      },
+      "background-color": {
+        "value": "{swc.background.layer-1.color}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.background.layer-1.color}",
+            "cssVar": "--swc-background-layer-1-color",
+            "figma": "swc/background/layer-1/color",
+            "shipped": true,
+            "value": "light-dark(rgb(248, 248, 248), rgb(27, 27, 27))"
+          }
+        ]
+      },
+      "inline-size": {
+        "value": "raw:100%",
+        "raw": true,
+        "tokens": []
+      }
+    },
+    "parts": {
+      "body": {
+        "selector": ".s2-merch-card .body",
+        "figma": "/.body",
+        "element": "div",
+        "layout": {
+          "display": "flex",
+          "direction": "column"
+        },
+        "tokens": {
+          "gap": {
+            "value": "{swc.spacing.400}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.400}",
+                "cssVar": "--swc-spacing-400",
+                "figma": "swc/spacing/400",
+                "shipped": true,
+                "value": "24px"
+              }
+            ]
+          },
+          "padding": {
+            "value": "{swc.spacing.400}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.400}",
+                "cssVar": "--swc-spacing-400",
+                "figma": "swc/spacing/400",
+                "shipped": true,
+                "value": "24px"
+              }
+            ]
+          },
+          "border-radius": {
+            "value": "{swc.corner.radius.700}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.corner.radius.700}",
+                "cssVar": "--swc-corner-radius-700",
+                "figma": "swc/corner/radius/700",
+                "shipped": true,
+                "value": "10px"
+              }
+            ]
+          },
+          "background-color": {
+            "value": "{swc.background.layer-2.color}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.background.layer-2.color}",
+                "cssVar": "--swc-background-layer-2-color",
+                "figma": "swc/background/layer-2/color",
+                "shipped": true,
+                "value": "light-dark(\n    light-dark(rgb(255, 255, 255), rgb(17, 17, 17)),\n    light-dark(rgb(243, 243, 243), rgb(34, 34, 34))\n  )"
+              }
+            ]
+          }
+        },
+        "parts": {
+          "content": {
+            "selector": ".s2-merch-card .content",
+            "figma": "/.body/.content",
+            "element": "div",
+            "layout": {
+              "display": "flex",
+              "direction": "column"
+            },
+            "tokens": {
+              "gap": {
+                "value": "{swc.spacing.300}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{swc.spacing.300}",
+                    "cssVar": "--swc-spacing-300",
+                    "figma": "swc/spacing/300",
+                    "shipped": true,
+                    "value": "16px"
+                  }
+                ]
+              }
+            },
+            "parts": {
+              "lockup": {
+                "selector": ".s2-merch-card .lockup",
+                "figma": "/.body/.content/.lockup: no S2 component",
+                "element": "div",
+                "layout": {
+                  "display": "flex",
+                  "align": "center"
+                },
+                "tokens": {
+                  "font-family": {
+                    "value": "{swc.sans.font.family.stack}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.sans.font.family.stack}",
+                        "cssVar": "--swc-sans-font-family-stack",
+                        "figma": "swc/sans/font/family/stack",
+                        "shipped": true,
+                        "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                      }
+                    ]
+                  },
+                  "font-size": {
+                    "value": "{swc.font.size.100}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.font.size.100}",
+                        "cssVar": "--swc-font-size-100",
+                        "figma": "swc/font/size/100",
+                        "shipped": true,
+                        "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                      }
+                    ]
+                  },
+                  "font-weight": {
+                    "value": "{swc.bold.font.weight}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.bold.font.weight}",
+                        "cssVar": "--swc-bold-font-weight",
+                        "figma": "swc/bold/font/weight",
+                        "shipped": true,
+                        "value": "700"
+                      }
+                    ]
+                  },
+                  "letter-spacing": {
+                    "value": "{swc.letter.spacing}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.letter.spacing}",
+                        "cssVar": "--swc-letter-spacing",
+                        "figma": "swc/letter/spacing",
+                        "shipped": true,
+                        "value": "0em"
+                      }
+                    ]
+                  },
+                  "margin": {
+                    "value": "raw:0",
+                    "raw": true,
+                    "tokens": []
+                  },
+                  "line-height": {
+                    "value": "{swc.line.height.font.size.100}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.line.height.font.size.100}",
+                        "cssVar": "--swc-line-height-font-size-100",
+                        "figma": "swc/line/height/font/size/100",
+                        "shipped": true,
+                        "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "value": "{swc.neutral.content.color.default}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.neutral.content.color.default}",
+                        "cssVar": "--swc-neutral-content-color-default",
+                        "figma": "swc/neutral/content/color/default",
+                        "shipped": true,
+                        "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+                      }
+                    ]
+                  },
+                  "gap": {
+                    "value": "{swc.spacing.300}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.spacing.300}",
+                        "cssVar": "--swc-spacing-300",
+                        "figma": "swc/spacing/300",
+                        "shipped": true,
+                        "value": "16px"
+                      }
+                    ]
+                  }
+                },
+                "x-row": "inline",
+                "parts": {
+                  "app-icon": {
+                    "selector": ".s2-merch-card .app-icon",
+                    "figma": "/.body/.content/.lockup: no S2 component/B_app_AdobeAcrobatPDF",
+                    "element": "img",
+                    "tokens": {
+                      "inline-size": {
+                        "value": "{swc.spacing.400}",
+                        "raw": false,
+                        "tokens": [
+                          {
+                            "ref": "{swc.spacing.400}",
+                            "cssVar": "--swc-spacing-400",
+                            "figma": "swc/spacing/400",
+                            "shipped": true,
+                            "value": "24px"
+                          }
+                        ]
+                      },
+                      "block-size": {
+                        "value": "{swc.spacing.400}",
+                        "raw": false,
+                        "tokens": [
+                          {
+                            "ref": "{swc.spacing.400}",
+                            "cssVar": "--swc-spacing-400",
+                            "figma": "swc/spacing/400",
+                            "shipped": true,
+                            "value": "24px"
+                          }
+                        ]
+                      },
+                      "flex-shrink": {
+                        "value": "raw:0",
+                        "raw": true,
+                        "tokens": []
+                      }
+                    },
+                    "x-match": "img, picture, svg"
+                  }
+                }
+              },
+              "plan-header": {
+                "selector": ".s2-merch-card .plan-header",
+                "figma": "/.body/.content/.plan-header",
+                "element": "div",
+                "layout": {
+                  "display": "flex",
+                  "direction": "column"
+                },
+                "tokens": {
+                  "gap": {
+                    "value": "{swc.spacing.400}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.spacing.400}",
+                        "cssVar": "--swc-spacing-400",
+                        "figma": "swc/spacing/400",
+                        "shipped": true,
+                        "value": "24px"
+                      }
+                    ]
+                  }
+                },
+                "parts": {
+                  "name-area": {
+                    "selector": ".s2-merch-card .name-area",
+                    "figma": "/.body/.content/.plan-header/.name-area",
+                    "element": "div",
+                    "layout": {
+                      "display": "flex",
+                      "direction": "column"
+                    },
+                    "tokens": {
+                      "gap": {
+                        "value": "{swc.spacing.75}",
+                        "raw": false,
+                        "tokens": [
+                          {
+                            "ref": "{swc.spacing.75}",
+                            "cssVar": "--swc-spacing-75",
+                            "figma": "swc/spacing/75",
+                            "shipped": true,
+                            "value": "4px"
+                          }
+                        ]
+                      }
+                    },
+                    "x-row": true,
+                    "parts": {
+                      "plan-name": {
+                        "selector": ".s2-merch-card .plan-name",
+                        "figma": "/.plan-name",
+                        "element": "h3",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.500}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.500}",
+                                "cssVar": "--swc-font-size-500",
+                                "figma": "swc/font/size/500",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 27px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.extra-bold.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.extra-bold.font.weight}",
+                                "cssVar": "--swc-extra-bold-font-weight",
+                                "figma": "swc/extra-bold/font/weight",
+                                "shipped": true,
+                                "value": "800"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.line.height.font.size.500}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.line.height.font.size.500}",
+                                "cssVar": "--swc-line-height-font-size-500",
+                                "figma": "swc/line/height/font/size/500",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 26px)\n    var(--swc-theme--sizeL, 32px)"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral.content.color.default}",
+                                "cssVar": "--swc-neutral-content-color-default",
+                                "figma": "swc/neutral/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "description": {
+                        "selector": ".s2-merch-card .description",
+                        "figma": "/.description",
+                        "element": "p",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.100}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.100}",
+                                "cssVar": "--swc-font-size-100",
+                                "figma": "swc/font/size/100",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.regular.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.regular.font.weight}",
+                                "cssVar": "--swc-regular-font-weight",
+                                "figma": "swc/regular/font/weight",
+                                "shipped": true,
+                                "value": "400"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.body.line.height}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.body.line.height}",
+                                "cssVar": "--swc-body-line-height",
+                                "figma": "swc/body/line/height",
+                                "shipped": true,
+                                "value": "1.5"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral.content.color.default}",
+                                "cssVar": "--swc-neutral-content-color-default",
+                                "figma": "swc/neutral/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pricing": {
+                    "selector": ".s2-merch-card .pricing",
+                    "figma": "/.pricing: no S2 component",
+                    "element": "div",
+                    "layout": {
+                      "display": "flex",
+                      "direction": "column"
+                    },
+                    "tokens": {
+                      "gap": {
+                        "value": "{swc.spacing.50}",
+                        "raw": false,
+                        "tokens": [
+                          {
+                            "ref": "{swc.spacing.50}",
+                            "cssVar": "--swc-spacing-50",
+                            "figma": "swc/spacing/50",
+                            "shipped": true,
+                            "value": "2px"
+                          }
+                        ]
+                      }
+                    },
+                    "x-row": true,
+                    "parts": {
+                      "strikethrough": {
+                        "selector": ".s2-merch-card .strikethrough",
+                        "figma": "/.strikethrough",
+                        "element": "p",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.100}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.100}",
+                                "cssVar": "--swc-font-size-100",
+                                "figma": "swc/font/size/100",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.regular.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.regular.font.weight}",
+                                "cssVar": "--swc-regular-font-weight",
+                                "figma": "swc/regular/font/weight",
+                                "shipped": true,
+                                "value": "400"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.body.line.height}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.body.line.height}",
+                                "cssVar": "--swc-body-line-height",
+                                "figma": "swc/body/line/height",
+                                "shipped": true,
+                                "value": "1.5"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral-subdued.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral-subdued.content.color.default}",
+                                "cssVar": "--swc-neutral-subdued-content-color-default",
+                                "figma": "swc/neutral-subdued/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+                              }
+                            ]
+                          },
+                          "text-decoration": {
+                            "value": "raw:line-through",
+                            "raw": true,
+                            "tokens": []
+                          }
+                        }
+                      },
+                      "price": {
+                        "selector": ".s2-merch-card .price",
+                        "figma": "/.price",
+                        "element": "p",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.500}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.500}",
+                                "cssVar": "--swc-font-size-500",
+                                "figma": "swc/font/size/500",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 27px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.extra-bold.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.extra-bold.font.weight}",
+                                "cssVar": "--swc-extra-bold-font-weight",
+                                "figma": "swc/extra-bold/font/weight",
+                                "shipped": true,
+                                "value": "800"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.line.height.font.size.500}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.line.height.font.size.500}",
+                                "cssVar": "--swc-line-height-font-size-500",
+                                "figma": "swc/line/height/font/size/500",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 26px)\n    var(--swc-theme--sizeL, 32px)"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral.content.color.default}",
+                                "cssVar": "--swc-neutral-content-color-default",
+                                "figma": "swc/neutral/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "billing": {
+                        "selector": ".s2-merch-card .billing",
+                        "figma": "/.billing",
+                        "element": "p",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.100}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.100}",
+                                "cssVar": "--swc-font-size-100",
+                                "figma": "swc/font/size/100",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.regular.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.regular.font.weight}",
+                                "cssVar": "--swc-regular-font-weight",
+                                "figma": "swc/regular/font/weight",
+                                "shipped": true,
+                                "value": "400"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.body.line.height}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.body.line.height}",
+                                "cssVar": "--swc-body-line-height",
+                                "figma": "swc/body/line/height",
+                                "shipped": true,
+                                "value": "1.5"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral-subdued.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral-subdued.content.color.default}",
+                                "cssVar": "--swc-neutral-subdued-content-color-default",
+                                "figma": "swc/neutral-subdued/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "details": {
+                        "selector": ".s2-merch-card .details",
+                        "figma": "/.details",
+                        "element": "p",
+                        "tokens": {
+                          "font-family": {
+                            "value": "{swc.sans.font.family.stack}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.sans.font.family.stack}",
+                                "cssVar": "--swc-sans-font-family-stack",
+                                "figma": "swc/sans/font/family/stack",
+                                "shipped": true,
+                                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                              }
+                            ]
+                          },
+                          "font-size": {
+                            "value": "{swc.font.size.100}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.font.size.100}",
+                                "cssVar": "--swc-font-size-100",
+                                "figma": "swc/font/size/100",
+                                "shipped": true,
+                                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                              }
+                            ]
+                          },
+                          "font-weight": {
+                            "value": "{swc.regular.font.weight}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.regular.font.weight}",
+                                "cssVar": "--swc-regular-font-weight",
+                                "figma": "swc/regular/font/weight",
+                                "shipped": true,
+                                "value": "400"
+                              }
+                            ]
+                          },
+                          "letter-spacing": {
+                            "value": "{swc.letter.spacing}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.letter.spacing}",
+                                "cssVar": "--swc-letter-spacing",
+                                "figma": "swc/letter/spacing",
+                                "shipped": true,
+                                "value": "0em"
+                              }
+                            ]
+                          },
+                          "margin": {
+                            "value": "raw:0",
+                            "raw": true,
+                            "tokens": []
+                          },
+                          "line-height": {
+                            "value": "{swc.body.line.height}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.body.line.height}",
+                                "cssVar": "--swc-body-line-height",
+                                "figma": "swc/body/line/height",
+                                "shipped": true,
+                                "value": "1.5"
+                              }
+                            ]
+                          },
+                          "color": {
+                            "value": "{swc.neutral-subdued.content.color.default}",
+                            "raw": false,
+                            "tokens": [
+                              {
+                                "ref": "{swc.neutral-subdued.content.color.default}",
+                                "cssVar": "--swc-neutral-subdued-content-color-default",
+                                "figma": "swc/neutral-subdued/content/color/default",
+                                "shipped": true,
+                                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "options": {
+                "selector": ".s2-merch-card .options",
+                "figma": "/.body/.content/.options",
+                "element": "div",
+                "slot": {
+                  "name": "options",
+                  "accepts": [
+                    "Picker"
+                  ],
+                  "acceptsMode": "restrict",
+                  "min": 0,
+                  "max": 1,
+                  "x-options": {
+                    "size": "l"
+                  }
+                },
+                "x-row": true
+              }
+            }
+          },
+          "cta": {
+            "selector": ".s2-merch-card .cta",
+            "figma": "/.body/.cta",
+            "element": "div",
+            "layout": {
+              "display": "flex",
+              "direction": "column"
+            },
+            "tokens": {
+              "gap": {
+                "value": "{swc.spacing.100}",
+                "raw": false,
+                "tokens": [
+                  {
+                    "ref": "{swc.spacing.100}",
+                    "cssVar": "--swc-spacing-100",
+                    "figma": "swc/spacing/100",
+                    "shipped": true,
+                    "value": "8px"
+                  }
+                ]
+              }
+            },
+            "parts": {
+              "actions": {
+                "selector": ".s2-merch-card .actions",
+                "figma": "/.body/.cta/.actions",
+                "element": "div",
+                "layout": {
+                  "display": "flex"
+                },
+                "tokens": {
+                  "gap": {
+                    "value": "{swc.spacing.100}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.spacing.100}",
+                        "cssVar": "--swc-spacing-100",
+                        "figma": "swc/spacing/100",
+                        "shipped": true,
+                        "value": "8px"
+                      }
+                    ]
+                  }
+                },
+                "slot": {
+                  "name": "actions",
+                  "accepts": [
+                    "Button"
+                  ],
+                  "acceptsMode": "restrict",
+                  "min": 1,
+                  "max": 2,
+                  "x-options": {
+                    "size": "l",
+                    "cues": {
+                      "STRONG": {
+                        "variant": "accent"
+                      },
+                      "EM": {
+                        "variant": "secondary",
+                        "fillStyle": "outline"
+                      }
+                    }
+                  }
+                },
+                "x-row": "inline",
+                "parts": {
+                  "action-start": {
+                    "selector": ".s2-merch-card .action-start",
+                    "element": "a",
+                    "tokens": {
+                      "flex": {
+                        "value": "raw:1 1 auto",
+                        "raw": true,
+                        "tokens": []
+                      }
+                    }
+                  },
+                  "action-end": {
+                    "selector": ".s2-merch-card .action-end",
+                    "element": "a",
+                    "tokens": {
+                      "flex": {
+                        "value": "raw:1 1 auto",
+                        "raw": true,
+                        "tokens": []
+                      }
+                    }
+                  }
+                }
+              },
+              "trust": {
+                "selector": ".s2-merch-card .trust",
+                "figma": "/.body/.cta/.trust: no S2 component",
+                "element": "div",
+                "layout": {
+                  "display": "flex",
+                  "align": "center"
+                },
+                "tokens": {
+                  "font-family": {
+                    "value": "{swc.sans.font.family.stack}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.sans.font.family.stack}",
+                        "cssVar": "--swc-sans-font-family-stack",
+                        "figma": "swc/sans/font/family/stack",
+                        "shipped": true,
+                        "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+                      }
+                    ]
+                  },
+                  "font-size": {
+                    "value": "{swc.font.size.100}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.font.size.100}",
+                        "cssVar": "--swc-font-size-100",
+                        "figma": "swc/font/size/100",
+                        "shipped": true,
+                        "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                      }
+                    ]
+                  },
+                  "font-weight": {
+                    "value": "{swc.regular.font.weight}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.regular.font.weight}",
+                        "cssVar": "--swc-regular-font-weight",
+                        "figma": "swc/regular/font/weight",
+                        "shipped": true,
+                        "value": "400"
+                      }
+                    ]
+                  },
+                  "letter-spacing": {
+                    "value": "{swc.letter.spacing}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.letter.spacing}",
+                        "cssVar": "--swc-letter-spacing",
+                        "figma": "swc/letter/spacing",
+                        "shipped": true,
+                        "value": "0em"
+                      }
+                    ]
+                  },
+                  "margin": {
+                    "value": "raw:0",
+                    "raw": true,
+                    "tokens": []
+                  },
+                  "line-height": {
+                    "value": "{swc.body.line.height}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.body.line.height}",
+                        "cssVar": "--swc-body-line-height",
+                        "figma": "swc/body/line/height",
+                        "shipped": true,
+                        "value": "1.5"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "value": "{swc.neutral-subdued.content.color.default}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.neutral-subdued.content.color.default}",
+                        "cssVar": "--swc-neutral-subdued-content-color-default",
+                        "figma": "swc/neutral-subdued/content/color/default",
+                        "shipped": true,
+                        "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+                      }
+                    ]
+                  },
+                  "gap": {
+                    "value": "{swc.spacing.100}",
+                    "raw": false,
+                    "tokens": [
+                      {
+                        "ref": "{swc.spacing.100}",
+                        "cssVar": "--swc-spacing-100",
+                        "figma": "swc/spacing/100",
+                        "shipped": true,
+                        "value": "8px"
+                      }
+                    ]
+                  }
+                },
+                "slot": {
+                  "name": "trust",
+                  "accepts": [
+                    "Icon",
+                    "kind:text"
+                  ],
+                  "acceptsMode": "prefer",
+                  "x-options": {
+                    "size": "l"
+                  }
+                },
+                "x-row": "inline",
+                "parts": {
+                  "trust-icon": {
+                    "selector": ".s2-merch-card .trust-icon",
+                    "element": "span",
+                    "tokens": {
+                      "color": {
+                        "value": "{swc.neutral.content.color.default}",
+                        "raw": false,
+                        "tokens": [
+                          {
+                            "ref": "{swc.neutral.content.color.default}",
+                            "cssVar": "--swc-neutral-content-color-default",
+                            "figma": "swc/neutral/content/color/default",
+                            "shipped": true,
+                            "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+                          }
+                        ]
+                      }
+                    },
+                    "x-match": "span.icon"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "selector": ".s2-merch-card .features",
+        "figma": "/.features",
+        "element": "div",
+        "tokens": {
+          "padding-block-start": {
+            "value": "{swc.spacing.400}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.400}",
+                "cssVar": "--swc-spacing-400",
+                "figma": "swc/spacing/400",
+                "shipped": true,
+                "value": "24px"
+              }
+            ]
+          },
+          "padding-inline": {
+            "value": "{swc.spacing.400}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.400}",
+                "cssVar": "--swc-spacing-400",
+                "figma": "swc/spacing/400",
+                "shipped": true,
+                "value": "24px"
+              }
+            ]
+          },
+          "padding-block-end": {
+            "value": "{swc.spacing.700}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.spacing.700}",
+                "cssVar": "--swc-spacing-700",
+                "figma": "swc/spacing/700",
+                "shipped": true,
+                "value": "48px"
+              }
+            ]
+          }
+        },
+        "slot": {
+          "name": "features",
+          "accepts": [
+            "List updated"
+          ],
+          "acceptsMode": "restrict",
+          "min": 0,
+          "max": 1
+        },
+        "x-row": true
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "BbK14RqKK7Cz1NoXl8AVnj",
+        "kind": "pattern-frame",
+        "nodeId": "15806:28508",
+        "nodeName": ".s2-merch-card",
+        "componentSetKey": null,
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": null
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": "",
+        "controller": null,
+        "cssClass": "s2-merch-card"
+      },
+      "evidence": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "mc-home",
+      "question": "S2 has no merch card, yet this sits under the spectrum system. Where does a composition on S2's parts belong?",
+      "chose": "acom/contracts/s2 for now, since its atoms and tokens live there",
+      "status": "open"
+    },
+    {
+      "id": "mc-token-prefix",
+      "question": "These tokens render as --s2-*, so the card needs no Adobe stylesheet and cannot collide with Milo's --s2a-*.",
+      "chose": "--s2-*, one constant in lib/token-subset.mjs",
+      "alternatives": [
+        "--s2a-*",
+        "Forge's --spectrum2-*"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "mc-pricing",
+      "question": "Pricing is authored text here. Milo's real card takes prices from the commerce service.",
+      "chose": "text rows; a commerce price element can sit inside them",
+      "status": "open"
+    },
+    {
+      "id": "mc-radius-literal",
+      "question": "Card radius 16 and body radius 10 are literals on the Figma frame, and S2 does not publish radius variables.",
+      "chose": "bound here to corner radius 800 and 700, which are the same values",
+      "status": "decided",
+      "decision": "bound here to corner radius 800 and 700, which are the same values"
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:a02166de2065cc765522e206ac57ec5aaeaa7247368fcf15142d458d8219c8b6",
+    "codeEvidence": null,
+    "figmaEvidence": null,
+    "generator": "s2a-spec-transform@1"
+  }
+}

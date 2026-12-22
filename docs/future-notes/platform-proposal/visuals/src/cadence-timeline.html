@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>cadence-timeline</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/cadence.md (generations table and averages). Start/end years are placed at the
+// month the table names; "~2010/11" is drawn at 2011.0 and marked approximate.
+// Next-redesign marker: deepdive/redesign-cost.md section 6 ("expected in about two years", written 2026-12).
+const gens = [
+  { a: 2008.0, b: 2011.0, name: '/lib template', row: 0 },
+  { a: 2011.0, b: 2013.6, name: 'wwwimages grid (~2010/11)', row: 1 },
+  { a: 2013.6, b: 2014.6, name: 'CQ "dotcom"', row: 0, end: true },
+  { a: 2014.6, b: 2018.8, name: 'Responsive, then AEM "beagle"', row: 1 },
+  { a: 2018.8, b: 2023.75, name: 'Dexter (AEM, Spectrum CSS, Consonant)', row: 0 },
+  { a: 2023.75, b: 2026.96, name: 'Milo on Edge Delivery', row: 1 },
+];
+const redesigns = [
+  { t: 2008.0, l: '2008' }, { t: 2011.0, l: '~2010/11' }, { t: 2013.6, l: '2013' }, { t: 2014.6, l: '2014' },
+  { t: 2017.45, l: '2017', inferred: true }, { t: 2018.8, l: '2018' }, { t: 2023.75, l: '2023' },
+  { t: 2026.4, l: '2026 (C2)' },
+];
+const { svg, W, H } = page({
+  title: 'adobe.com gets a new look about every 2.6 years and a new platform about every 3.75',
+  subtitle: 'Platform generations and visual redesigns, 2008–2026, read from Wayback snapshots and public Adobe posts. Deep pages trailed the homepage by 3–20 months.',
+  legend: [
+    { label: 'Platform generation', color: C.s1 },
+    { label: 'Visual redesign', color: C.s2, shape: 'dot' },
+    { label: 'Inferred or expected', color: C.s2, shape: 'ring' },
+  ],
+  note: 'Platform average is about 5 years if the short 2013 CQ step is left out. 2015 snapshots are missing.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/cadence.md; next-redesign marker from deepdive/redesign-cost.md section 6',
+});
+const left = 40, right = W - 40, x = t => left + ((t - 2008) / (2029 - 2008)) * (right - left);
+const axisY = H - 40;
+for (let yr = 2008; yr <= 2028; yr += 2) {
+  el(svg, 'line', { x1: x(yr), x2: x(yr), y1: 20, y2: axisY, stroke: C.grid });
+  text(svg, x(yr), axisY + 20, String(yr), { size: 14, fill: C.ink2, anchor: 'middle', attrs: { 'font-variant-numeric': 'tabular-nums' } });
+}
+el(svg, 'line', { x1: left, x2: right, y1: axisY, y2: axisY, stroke: C.axis });
+// Lane labels
+const redY = 150, platY = 350;
+text(svg, left, redY - 80, 'Visual redesigns', { size: 18, weight: 600 });
+text(svg, left, platY - 70, 'Platform generations', { size: 18, weight: 600 });
+// Platform spans (2px surface gap between neighbours)
+gens.forEach(g => {
+  const x0 = x(g.a) + 1, x1 = x(g.b) - 1;
+  const fill = g.row ? '#1b64be' : C.s1;
+  el(svg, 'rect', { x: x0, y: platY - 14, width: x1 - x0, height: 28, rx: 4, fill });
+  const ly = platY + 40 + g.row * 56;
+  const lxp = g.end ? x1 - 8 : x0 + 1;
+  el(svg, 'line', { x1: lxp, x2: lxp, y1: platY + 16, y2: ly - 12, stroke: '#5a5a5a' });
+  text(svg, lxp, ly, g.name, { size: 16, fill: C.ink, anchor: g.end ? 'end' : 'start' });
+});
+// Today marker
+const now = 2026.96;
+el(svg, 'line', { x1: x(now), x2: x(now), y1: 40, y2: axisY, stroke: '#8a8a8a' });
+text(svg, x(now) + 6, 48, 'Dec 2026', { size: 14, fill: C.ink2 });
+// Redesign dots
+el(svg, 'line', { x1: x(2008), x2: x(2028.6), y1: redY, y2: redY, stroke: C.axis });
+redesigns.forEach((r, i) => {
+  el(svg, 'circle', { cx: x(r.t), cy: redY, r: 7, fill: r.inferred ? C.surface : C.s2, stroke: r.inferred ? C.s2 : C.surface, 'stroke-width': 2 });
+  text(svg, x(r.t), redY + (i % 2 ? 30 : -28), r.l, { size: 15, fill: C.ink, anchor: 'middle' });
+});
+// Next redesign
+el(svg, 'circle', { cx: x(2028.6), cy: redY, r: 7, fill: C.surface, stroke: C.s2, 'stroke-width': 2 });
+text(svg, x(2028.6), redY - 28, 'Next ~2028', { size: 15, weight: 600, anchor: 'end', attrs: { dx: 20 } });
+</script></body></html>

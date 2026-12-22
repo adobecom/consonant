@@ -1,0 +1,161 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "Link",
+  "slug": "link",
+  "status": "curated-draft",
+  "description": "Link, as the implementation ships it.",
+  "curated": {
+    "by": "scaffold --from=code, read from link.css",
+    "date": "2026-12-10"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "",
+      "kind": "none"
+    },
+    "code": {
+      "importPath": "acom/contracts/s2/link/link.js",
+      "export": "Link",
+      "cssClass": "swc-Link"
+    }
+  },
+  "props": [],
+  "states": [],
+  "composition": [],
+  "anatomy": {
+    "root": {
+      "selector": ".swc-Link",
+      "tokens": {
+        "inline-size": "raw:fit-content",
+        "font-family": "{swc.sans.font.family.stack}",
+        "font-size": "{swc.font.size.100}",
+        "font-style": "raw:normal",
+        "font-weight": "raw:400",
+        "line-height": "raw:1.30",
+        "color": "{swc.gray.800}",
+        "text-decoration": "raw:underline",
+        "text-decoration-thickness": "raw:1px",
+        "text-underline-offset": "raw:1px",
+        "transition": "raw:color 130ms ease-in-out"
+      },
+      "states": {
+        "hover": {
+          "color": "{swc.gray.900}"
+        },
+        "active": {
+          "color": "{swc.gray.900}"
+        },
+        "focus-visible": {
+          "color": "{swc.gray.900}",
+          "border-radius": "raw:4px",
+          "outline-width": "raw:2px",
+          "outline-style": "raw:solid",
+          "outline-color": "{swc.transparent.static.white.1000}",
+          "outline-offset": "raw:2px"
+        }
+      }
+    }
+  },
+  "forbiddenCombinations": [],
+  "decisions": [
+    {
+      "id": "l-rule-0",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link:lang(ja)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.50"
+    },
+    {
+      "id": "l-rule-1",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link:lang(zh)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.50"
+    },
+    {
+      "id": "l-rule-2",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link:lang(ko)` conditions on something the props do not express (:lang). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "line-height: 1.50"
+    },
+    {
+      "id": "l-rule-3",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--standalone` conditions on something the props do not express (standalone). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "font-weight: 500"
+    },
+    {
+      "id": "l-rule-4",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--secondary` conditions on something the props do not express (secondary). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--swc-link-text-color-default: var(--swc-gray-800); --swc-link-text-color-hover: var(--swc-gray-900); --swc-link-text-color-down: var(--swc-gray-900); --swc-link-text-color-focus: var(--swc-gray-900)"
+    },
+    {
+      "id": "l-rule-5",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--staticWhite` conditions on something the props do not express (staticWhite). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--swc-link-text-color-default: var(--swc-transparent-static-white-1000); --swc-link-text-color-hover: var(--swc-transparent-static-white-1000); --swc-link-text-color-down: var(--swc-transparent-static-white-1000); --swc-link-text-color-focus: var(--swc-transparent-static-white-1000); --swc-link-focus-indicator-color: var(--swc-transparent-static-white-1000)"
+    },
+    {
+      "id": "l-rule-6",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--staticBlack` conditions on something the props do not express (staticBlack). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "--swc-link-text-color-default: var(--swc-transparent-static-black-1000); --swc-link-text-color-hover: var(--swc-transparent-static-black-1000); --swc-link-text-color-down: var(--swc-transparent-static-black-1000); --swc-link-text-color-focus: var(--swc-transparent-static-black-1000); --swc-link-focus-indicator-color: var(--swc-transparent-static-black-1000)"
+    },
+    {
+      "id": "l-rule-7",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--quiet.swc-Link--standalone` conditions on something the props do not express (quiet, standalone). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "-webkit-text-decoration: none; text-decoration: none"
+    },
+    {
+      "id": "l-rule-8",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "The rule `.swc-Link--quiet.swc-Link--standalone:hover` conditions on something the props do not express (quiet, standalone). It is not in the draft.",
+      "confidence": "high",
+      "fix": "If this is a real variant, add the prop it keys on and re-scaffold; if it is internal state, leave it out.",
+      "evidence": "-webkit-text-decoration: underline; text-decoration: underline"
+    },
+    {
+      "id": "l-elements",
+      "status": "open",
+      "owner": "scaffold",
+      "question": "No markup was available to read the element of .swc-Link; the renderer will default.",
+      "confidence": "medium",
+      "fix": "Set element on each part."
+    },
+    {
+      "id": "l-rebuilt-from-code",
+      "status": "decided",
+      "owner": "scaffold",
+      "question": "Drafted from the implementation: 11 rules, 0 declared props, 0 parts. The design file was not consulted.",
+      "chose": "code is the source; design is the check",
+      "confidence": "high",
+      "decision": "For a shipped library the stylesheet and the type declarations are the contract. Every token, condition and state here is read from a rule; nothing is transcribed from the design file's layer tree.",
+      "evidence": "acom/contracts/s2/link/link.css"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../spec-dictionary/southleft/contract.schema.json",
+  "id": "s2.tabs",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Tabs, from Spectrum 2's design data. Adobe ships no web code for it yet (@adobe/spectrum-wc 2.0.0-beta.6 has no tabs), so this contract is the only code path: S2's spec and tokens are the evidence, and Milo gets buttons with the tab roles, styled to them, as the checkbox and picker are.",
+  "archetype": "tabs",
+  "semantics": {
+    "element": "div",
+    "role": "tablist"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "text",
+      "description": "one label per tab; the adobe.com sets are label only (S2 contentVariant label-only).",
+      "default": "[]",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "selectedIndex",
+      "type": "number",
+      "description": "authored as 'active tab', 1-based.",
+      "default": "0",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "selected"
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "description": "adobe.com uses horizontal only.",
+      "default": "\"horizontal\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "orientation"
+        }
+      }
+    },
+    {
+      "name": "density",
+      "type": {
+        "enum": [
+          "compact",
+          "regular"
+        ]
+      },
+      "description": "the plans pages' text tabs are compact: 24 between tabs (--swc-tab-item-to-tab-item-compact-horizontal-medium), as measured live.",
+      "default": "\"regular\"",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "density"
+        }
+      }
+    },
+    {
+      "name": "isFluid",
+      "type": "boolean",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "fluid"
+        }
+      }
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "description": "per item in S2; not used on adobe.com.",
+      "default": "false",
+      "bindings": {
+        "figma": {
+          "kind": "NONE",
+          "property": "—"
+        },
+        "code": {
+          "prop": "disabled"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover"
+  ],
+  "anatomy": {
+    "root": {
+      "description": "gap: S2's compact tab gap (tab-item-to-tab-item-compact-horizontal-medium, 24) is not in the token subset Milo gets; spacing-400 is the same 24",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "row"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.400}"
+      },
+      "parts": {
+        "item": {
+          "description": "the label; the selected one carries the indicator under it",
+          "element": "button"
+        },
+        "indicator": {
+          "description": "S2 slides the indicator to the new tab; the view changes at once (S2 guideline 'Animation')",
+          "element": "button",
+          "tokens": {
+            "border-block-end-width": "{swc.tab-selection-indicator-thickness}"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "contrast": "AA",
+    "role": "tablist",
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2",
+      "2.4.7"
+    ],
+    "keyboard": [
+      {
+        "key": "ArrowLeft / ArrowRight",
+        "action": "Move focus to the previous or next tab (flipped right to left)"
+      },
+      {
+        "key": "Home / End",
+        "action": "Focus the first or last tab"
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Select the focused tab (manual activation, as Milo)"
+      },
+      {
+        "key": "Tab",
+        "action": "Into the selected tab's panel"
+      }
+    ],
+    "notes": [
+      "One tab stop: the selected tab is focusable, the others take tabindex -1 (roving focus), as Milo.",
+      "Each tab names its panel with aria-controls; each panel is a tabpanel labeled by its tab.",
+      "The set has an accessible name: adobe.com authors it as 'pretext'."
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": null,
+        "componentSetKey": null
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": ""
+      }
+    }
+  },
+  "provenance": {
+    "version": 1,
+    "canonicalRevision": "sha256:d3f85b9f00aa52ca6718023d84b54bcc98ba2c632591a7815b96e5309b1642bb",
+    "source": {
+      "kind": "design",
+      "adapter": "s2a-spec-transform@1",
+      "revision": "sha256:d3f85b9f00aa52ca6718023d84b54bcc98ba2c632591a7815b96e5309b1642bb"
+    }
+  }
+}

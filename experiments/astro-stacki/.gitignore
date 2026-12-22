@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+public/media/
+public/fixtures/
+public/*.mp4
+bench/results/*.raw.json
+synthetic/
+src/content/synthetic/
+src/vendor/
+# Stacki Studio (npm create stacki@latest -- --yes): ~750 MB with its own node_modules, so not
+# committed here; reinstall it to try the editor.
+studio/
+.stacki/preview/
+.stacki/
+synthetic-data/

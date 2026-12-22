@@ -1,0 +1,161 @@
+{
+  "$comment": "Molecule contract (defs) for the feature section, a part of the merch card. Judgment only. Written by the merch card teardown, 2026-12-10.",
+  "id": "acom.feature-section",
+  "tier": "molecule",
+  "name": "Feature section",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-10, not yet reviewed",
+  "description": "One group in 'See what's included': an icon and a title, then a list of items. Repeats, usually three to a card; from the second on, a line above it.",
+  "composition": [
+    {
+      "name": "icon",
+      "treatment": "icon",
+      "note": "S2 workflow icon (PenBrush, AcrobatPDFEdit, ...), decorative: the title names the group"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "body-sm"
+    },
+    {
+      "name": "item",
+      "treatment": "internal",
+      "role": "body-sm",
+      "count": "one per feature",
+      "note": "64% black; a list item"
+    },
+    {
+      "name": "line above",
+      "treatment": "contract",
+      "id": "s2.divider",
+      "note": "from the second section on"
+    }
+  ],
+  "usedBy": [
+    "acom.merch-card"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-10",
+    "against": "s2.list-view-item and s2.list-updated (contracts/s2)",
+    "verdict": "ours",
+    "why": [
+      "S2's list view item is an interactive row (selection, actions); these are static lines of text under a heading."
+    ],
+    "kept": "S2 Divider, S2 icons, S2 type and color tokens"
+  },
+  "code": {
+    "css": "src/blocks/merch-card/merch-card.css",
+    "js": "src/blocks/merch-card/merch-card.js"
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "Not focusable: inside the accordion's region.",
+    "notes": "The title is a heading inside the region (level under the card's h3) and the items a real list (ul/li). The icon is decorative. The line above is decorative (the S2 Divider's separator role is dropped, since the heading already separates)."
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The group's name (Apps, Creative AI, Extras).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "title"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "A Spectrum 2 workflow icon, decorative.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "type": "text",
+      "description": "The features, one list item each.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "position",
+      "type": {
+        "enum": [
+          "first",
+          "rest"
+        ]
+      },
+      "description": "From the second section on, a divider above it.",
+      "default": "first",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "position",
+          "values": {
+            "first": "the first section",
+            "rest": "the second on"
+          }
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-feature-section",
+      "element": "section",
+      "description": "One group: icon and title, then the list. Body-sm.",
+      "parts": {
+        "title": {
+          "selector": ".acom-feature-section-title",
+          "element": "h4",
+          "description": "The icon and the title on one line.",
+          "parts": {
+            "icon": {
+              "selector": ".acom-feature-section-icon",
+              "element": "svg",
+              "description": "The workflow icon; decorative."
+            }
+          }
+        },
+        "items": {
+          "selector": ".acom-feature-section-items",
+          "element": "ul",
+          "description": "The features, indented under the title, subdued."
+        },
+        "link": {
+          "selector": ".acom-feature-section .acom-merch-card-link",
+          "element": "a",
+          "description": "A link in a feature ('generative credits'): S2 Link, secondary, the text's color."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "position": {
+      "rest": {
+        "root": ".acom-feature-section + .acom-feature-section"
+      }
+    }
+  },
+  "semantics": {
+    "element": "section"
+  }
+}

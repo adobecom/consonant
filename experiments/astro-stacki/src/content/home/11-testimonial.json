@@ -1,0 +1,75 @@
+{
+  "order": 11,
+  "style": [],
+  "background": {
+    "pictures": [
+      {
+        "sources": [
+          {
+            "type": "image/webp",
+            "srcset": "/media/social-proof/media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png?width=2000&format=webply&optimize=medium",
+            "media": "(min-width: 600px)"
+          },
+          {
+            "type": "image/webp",
+            "srcset": "/media/social-proof/media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png?width=750&format=webply&optimize=medium"
+          },
+          {
+            "type": "image/png",
+            "srcset": "/media/social-proof/media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png?width=2000&format=png&optimize=medium",
+            "media": "(min-width: 600px)"
+          }
+        ],
+        "src": "/media/social-proof/media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png?width=750&format=png&optimize=medium",
+        "alt": "",
+        "width": 654,
+        "height": 1084
+      },
+      {
+        "sources": [
+          {
+            "type": "image/webp",
+            "srcset": "/media/social-proof/media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png?width=2000&format=webply&optimize=medium",
+            "media": "(min-width: 600px)"
+          },
+          {
+            "type": "image/webp",
+            "srcset": "/media/social-proof/media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png?width=750&format=webply&optimize=medium"
+          },
+          {
+            "type": "image/png",
+            "srcset": "/media/social-proof/media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png?width=2000&format=png&optimize=medium",
+            "media": "(min-width: 600px)"
+          }
+        ],
+        "src": "/media/social-proof/media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png?width=750&format=png&optimize=medium",
+        "alt": "",
+        "width": 2960,
+        "height": 1648
+      }
+    ]
+  },
+  "extra": {
+    "carousel": "homepage-carousel"
+  },
+  "blocks": [
+    {
+      "type": "testimonial",
+      "classes": [
+        "dark",
+        "button-lg"
+      ],
+      "quote": {
+        "level": 3,
+        "text": "\"What I love about Firefly is being able to move between image, video, and audio without breaking the creative flow.\"",
+        "id": "what-i-love-about-firefly-is-being-able-to-move-between-image-video-and-audio-without-breaking-the-creative-flow"
+      },
+      "name": "Magdiel Lopez",
+      "role": "Visual artist",
+      "cta": {
+        "label": "Explore Firefly",
+        "href": "https://www.adobe.com/products/firefly.html#_button-fill"
+      }
+    }
+  ]
+}

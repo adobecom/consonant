@@ -1,0 +1,329 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json (not yet published)"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "Radio group",
+  "slug": "radio-group",
+  "cssClass": "s2a-radio-group",
+  "description": "Radio group, from Spectrum 2's design data (radio-group and radio-button). Adobe ships no web code for it yet (@adobe/spectrum-wc 2.0.0-beta.6 has no radio), so this contract is the only code path: S2's spec and tokens are the evidence, and Milo gets native radio inputs in a fieldset, styled to them, as the checkbox is.",
+  "variants": {},
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "the group's name ('Plans for:'); adobe.com shows it beside the options (S2 labelPosition side).",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "label",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "labelPosition",
+      "type": "string",
+      "defaultValue": "\"top\"",
+      "enum": [
+        "top",
+        "side"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "labelPosition",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "type": "string",
+      "defaultValue": "\"vertical\"",
+      "description": "adobe.com: horizontal.",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "orientation",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "defaultValue": "\"m\"",
+      "description": "circle 14 at m (--swc-radio-button-control-size-medium); adobe.com draws 20 live.",
+      "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "size",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "isEmphasized",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": true,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "emphasized",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "disabled",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "required",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "isError",
+      "type": "boolean",
+      "defaultValue": "false",
+      "lever": false,
+      "bindings": {
+        "figma": "NONE",
+        "code": {
+          "prop": "invalid",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    }
+  ],
+  "tokenBindings": {
+    "option-gap": "--swc-text-to-control-100",
+    "control-inline-size": "--swc-radio-button-control-size-large",
+    "control-block-size": "--swc-radio-button-control-size-large",
+    "control-border-width": "--swc-border-width-200"
+  },
+  "tier": "atom",
+  "composedOf": [],
+  "a11y": {
+    "role": "radiogroup",
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2",
+      "2.4.7"
+    ],
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "action": "Move to and select the previous or next option"
+      },
+      {
+        "key": "Tab",
+        "action": "Into and out of the group (one stop)"
+      }
+    ],
+    "notes": [
+      "Native radios with one name inside a div role=radiogroup named by its visible label (aria-labelledby), as Milo: the browser supplies role, state, arrow keys and the single tab stop."
+    ]
+  },
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :hover"
+      }
+    },
+    {
+      "name": "selected",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :checked"
+      },
+      "notes": "S2: the ring thickens to the selection indicator (--swc-radio-button-selection-indicator, 4)"
+    },
+    {
+      "name": "keyboard-focus",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :focus-visible"
+      }
+    }
+  ],
+  "anatomy": {
+    "selector": ".s2a-radio-group",
+    "element": "div",
+    "layout": {
+      "display": "flex",
+      "direction": "row",
+      "align": "center"
+    },
+    "parts": {
+      "label": {
+        "selector": ".s2a-radio-group-label",
+        "element": "p",
+        "notes": "the group's name, beside the options; the group is labelled by it (aria-labelledby), as Milo"
+      },
+      "option": {
+        "selector": ".s2a-radio",
+        "element": "label",
+        "tokens": {
+          "gap": {
+            "value": "{swc.text-to-control.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.text-to-control.100}",
+                "cssVar": "--swc-text-to-control-100",
+                "figma": "swc/text-to-control/100",
+                "shipped": false
+              }
+            ]
+          }
+        }
+      },
+      "control": {
+        "selector": ".s2a-radio input",
+        "element": "input",
+        "tokens": {
+          "inline-size": {
+            "value": "{swc.radio-button.control.size.large}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.radio-button.control.size.large}",
+                "cssVar": "--swc-radio-button-control-size-large",
+                "figma": "swc/radio-button/control/size/large",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 20px)"
+              }
+            ]
+          },
+          "block-size": {
+            "value": "{swc.radio-button.control.size.large}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.radio-button.control.size.large}",
+                "cssVar": "--swc-radio-button-control-size-large",
+                "figma": "swc/radio-button/control/size/large",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 20px)"
+              }
+            ]
+          },
+          "border-width": {
+            "value": "{swc.border.width.200}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.border.width.200}",
+                "cssVar": "--swc-border-width-200",
+                "figma": "swc/border/width/200",
+                "shipped": true,
+                "value": "2px"
+              }
+            ]
+          }
+        },
+        "notes": "16 (large) in a 20 control area, as the design's 20px S2 radio icon; selected, the ring thickens to --swc-radio-button-selection-indicator (4)"
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "",
+        "kind": "none",
+        "nodeId": null,
+        "nodeName": null,
+        "componentSetKey": null,
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": null
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": "",
+        "controller": null,
+        "cssClass": "s2a-radio-group"
+      },
+      "evidence": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "rg-no-web-code",
+      "question": "S2 web components ship no radio. What is the evidence?",
+      "chose": "S2's design data and tokens; native radios in Milo",
+      "status": "decided",
+      "decision": "S2's design data and tokens; native radios in Milo"
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:b03f35dc4b7c966e96e06c18f6ae3aa0c3d9332fd9d8a1a15614d6c2c70a145e",
+    "codeEvidence": null,
+    "figmaEvidence": null,
+    "generator": "s2a-spec-transform@1"
+  }
+}

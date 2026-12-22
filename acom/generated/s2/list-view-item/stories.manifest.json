@@ -1,0 +1,63 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "list-view-item",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "dividers-divided",
+      "name": "dividers: divided",
+      "args": {
+        "dividers": "divided"
+      }
+    },
+    {
+      "id": "dividers-plain",
+      "name": "dividers: plain",
+      "args": {
+        "dividers": "plain"
+      }
+    }
+  ],
+  "existing": [],
+  "deferred": [
+    "dividers-divided",
+    "dividers-plain"
+  ],
+  "extra": [],
+  "matrix": {
+    "stateAxis": null,
+    "cols": [
+      "default"
+    ],
+    "rows": [
+      ""
+    ],
+    "rowValues": [
+      {}
+    ],
+    "cell": {
+      "w": 331,
+      "h": 94,
+      "pad": 12
+    },
+    "cells": [
+      {
+        "row": 0,
+        "col": 0,
+        "args": {},
+        "forced": null,
+        "label": "default",
+        "nodeId": "10108:6249"
+      }
+    ],
+    "missing": []
+  }
+}

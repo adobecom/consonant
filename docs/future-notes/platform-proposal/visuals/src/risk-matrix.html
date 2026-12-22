@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>risk-matrix</title>
+<link rel="stylesheet" href="chart.css"><script src="lib.js"></script></head>
+<body><script>
+// Data: deepdive/premortem.md section 1 "Ranked failure modes" (L, I 1-5). Risks 13 and 16 are placed at
+// their values for the recommended path (C, evolve Milo); under a re-platform (E) both score 20.
+const R = [
+  [1, 5, 5, 'Nobody owns it after the contractors leave'],
+  [2, 5, 4, 'Invisible plumbing breaks: MEP selectors, analytics labels'],
+  [3, 4, 5, 'Shared token route restyles every consumer site the same day'],
+  [4, 4, 5, 'No one can show redesigns got cheaper; funding ends'],
+  [5, 4, 4, 'Milo’s C2 team absorbs the ideas; the layer becomes a shadow'],
+  [6, 4, 4, 'A/B winners and design passes outrun the contracts'],
+  [7, 4, 4, 'Old layers never retired: C1, C2 and acom all live on'],
+  [8, 3, 5, 'Localization breaks at scale (RTL, CJK, string growth)'],
+  [9, 3, 4, 'Collides with the authoring migration under way'],
+  [10, 3, 4, 'Gnav, footer and M@S commerce belong to other teams'],
+  [11, 3, 4, 'Verification can’t keep up: review fatigue, noisy diffs'],
+  [12, 2, 5, 'Accessibility regression meets the EAA or an ADA letter'],
+  [13, 2, 5, 'SEO loss after markup or URL changes *'],
+  [14, 3, 3, 'Security review blocks new deps, CI tooling or LLM use'],
+  [15, 3, 3, 'Spectrum 2 moves under the thin layer'],
+  [16, 2, 4, 'Platform priorities win: adobe.com is the showcase *'],
+  [17, 2, 3, 'Caching and mixed versions during rollout'],
+];
+const { svg, W, H } = page({
+  title: 'The likeliest and costliest risk is that nobody owns the work',
+  subtitle: 'Pre-mortem set in late 2028: 17 ways the effort fails, likelihood and impact each scored 1–5. Placed for the recommended path, evolving Milo.',
+  note: '* Risks 13 (SEO loss) and 16 (platform priorities) rise to likelihood 4 and 5, score 20, under a re-platform.',
+  source: 'Source: docs/future-notes/platform-proposal/deepdive/premortem.md (section 1, ranked failure modes)',
+});
+const gx = 70, gy = 0, gh = H - 60, cell = gh / 5, gw = cell * 5;
+// Cells, washed by score (recessive one-hue ramp)
+for (let L = 1; L <= 5; L++) for (let I = 1; I <= 5; I++) {
+  const s = L * I, a = 0.04 + 0.30 * (s / 25);
+  el(svg, 'rect', { x: gx + (L - 1) * cell + 1, y: gy + (5 - I) * cell + 1, width: cell - 2, height: cell - 2,
+    rx: 4, fill: `rgba(51,140,237,${a.toFixed(3)})` });
+}
+for (let k = 1; k <= 5; k++) {
+  text(svg, gx + (k - 0.5) * cell, gy + gh + 20, String(k), { size: 15, fill: C.ink2, anchor: 'middle' });
+  text(svg, gx - 16, gy + (5 - k + 0.5) * cell, String(k), { size: 15, fill: C.ink2, anchor: 'middle' });
+}
+text(svg, gx + gw / 2, gy + gh + 46, 'Likelihood →', { size: 16, fill: C.ink2, anchor: 'middle' });
+text(svg, gx - 46, gy + gh / 2, 'Impact →', { size: 16, fill: C.ink2, anchor: 'middle',
+  attrs: { transform: `rotate(-90 ${gx - 46} ${gy + gh / 2})` } });
+// Dots: up to 3 per cell, laid out in a row
+const byCell = {};
+R.forEach(r => (byCell[`${r[1]},${r[2]}`] ||= []).push(r));
+for (const list of Object.values(byCell)) {
+  list.forEach((r, j) => {
+    const cx = gx + (r[1] - 0.5) * cell + (j - (list.length - 1) / 2) * 34;
+    const cy = gy + (5 - r[2] + 0.5) * cell;
+    el(svg, 'circle', { cx, cy, r: 14, fill: C.s1, stroke: C.surface, 'stroke-width': 2 });
+    text(svg, cx, cy + 1, String(r[0]), { size: 13, weight: 700, anchor: 'middle', fill: '#ffffff' });
+  });
+}
+// Key list
+const lx = gx + gw + 70, rowH = (gh + 20) / R.length;
+R.forEach((r, i) => {
+  const y = gy + i * rowH + rowH / 2;
+  text(svg, lx, y, String(r[0]), { size: 15, weight: 700, anchor: 'end' });
+  text(svg, lx + 14, y, r[3], { size: 15, fill: '#d0d0d0' });
+  text(svg, W - 10, y, String(r[1] * r[2]), { size: 15, fill: C.ink2, anchor: 'end', attrs: { 'font-variant-numeric': 'tabular-nums' } });
+});
+text(svg, W - 10, gy - 14, 'score', { size: 13, fill: C.ink2, anchor: 'end' });
+</script></body></html>

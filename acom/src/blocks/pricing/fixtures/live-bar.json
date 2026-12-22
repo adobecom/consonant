@@ -1,0 +1,110 @@
+{
+ "url": "https://www.adobe.com/pricing.html",
+ "read": "2026-12-14T19:17:00.691Z",
+ "groups": [
+  {
+   "title": "Category",
+   "deeplink": "filter",
+   "optional": false,
+   "category": true,
+   "options": [
+    {
+     "value": "all",
+     "label": "All"
+    },
+    {
+     "value": "featured",
+     "label": "Featured"
+    },
+    {
+     "value": "content-creation",
+     "label": "Content Creation"
+    },
+    {
+     "value": "acrobat-pdf",
+     "label": "Acrobat & PDF"
+    },
+    {
+     "value": "photography",
+     "label": "Photography"
+    },
+    {
+     "value": "video",
+     "label": "Video"
+    },
+    {
+     "value": "design",
+     "label": "Design"
+    },
+    {
+     "value": "marketing-data",
+     "label": "Marketing & Data"
+    },
+    {
+     "value": "additional-solutions",
+     "label": "Additional Solutions"
+    }
+   ],
+   "defaultValue": "featured"
+  },
+  {
+   "title": "Customer Type",
+   "deeplink": "pricing",
+   "optional": false,
+   "options": [
+    {
+     "value": "individuals",
+     "label": "Individuals"
+    },
+    {
+     "value": "students-and-teachers",
+     "label": "Students & Teachers"
+    },
+    {
+     "value": "business",
+     "label": "Business"
+    }
+   ],
+   "defaultValue": "individuals"
+  }
+ ],
+ "placeholders": {
+  "searchText": "Search",
+  "filtersText": "Filters",
+  "sortText": "Sort",
+  "popularityText": "Popularity",
+  "alphabeticallyText": "Alphabetically",
+  "noResultsText": "<p><strong>0 results</strong> based on your filters</p>",
+  "plansSidenavTitle": "Categories",
+  "catalogSidenavTitle": "REFINE YOUR RESULTS",
+  "catalogSidenavClose": "Close",
+  "catalogSpecialOffersAlt": "Special Offers - opens in a new window",
+  "sidenavFilterCategories": "filter by category",
+  "sidenavResources": "RESOURCES",
+  "resultText": "1 result in <span data-placeholder=\"filter\"></span>",
+  "resultsText": "<p><span data-placeholder=\"resultCount\"></span>&nbsp;results in&nbsp;<strong><span data-placeholder=\"filter\"></span></strong></p>",
+  "resultMobileText": "coll-result-mobile-text",
+  "resultsMobileText": "<p><span data-placeholder=\"resultCount\"></span>&nbsp;results in&nbsp;<strong><span data-placeholder=\"filter\"></span></strong></p>",
+  "searchResultText": "<p>1 result in&nbsp;<strong><span data-placeholder=\"searchTerm\"></span></strong></p>",
+  "searchResultsText": "<p><span data-placeholder=\"resultCount\"></span>&nbsp;results for&nbsp;<strong><span data-placeholder=\"searchTerm\"></span></strong></p>",
+  "searchResultMobileText": "<p>1 result in&nbsp;<strong><span data-placeholder=\"searchTerm\"></span></strong></p>",
+  "searchResultsMobileText": "<p><span data-placeholder=\"resultCount\"></span>&nbsp;results in&nbsp;<strong><span data-placeholder=\"searchTerm\"></span></strong></p>",
+  "noSearchResultsText": "<p>Your search for <strong><span data-placeholder=\"searchTerm\"></span></strong> did not yield any results</p>",
+  "noSearchResultsMobileText": "<p>Your search for <strong><span data-placeholder=\"searchTerm\"></span></strong> did not yield any results</p>",
+  "showMoreText": "Show more",
+  "allFilters": "All Filters",
+  "filtersCategory": "Category",
+  "filtersApplied": "Applied",
+  "filtersResults": "Results",
+  "filtersReset": "Reset",
+  "whatsIncludedLabel": "What’s Included",
+  "eduDisclaimer": "<p>Available for qualified students and teachers only. <a class=\"secondary-link\" href=\"https://www.adobe.com/offer-terms/student-teacher-eligibility.html\" target=\"_blank\">Check eligibility</a>.</p>",
+  "countdownTimerText": "countdown-timer-text",
+  "whatsIncludedToggleLabel": "See what's included",
+  "licenseLabel": "License|Licenses"
+ },
+ "translated": {
+  "filter-pill-suffix": "filter pill suffix",
+  "clear-results": "Clear results"
+ }
+}

@@ -1,0 +1,141 @@
+/* News: Spectrum 2 tokens (--s2-*) and adobe.com type roles (--acom-type-*) only.
+ * Only tokens that resolve on the page are used (several listed S2 color tokens do not; see NOTES.md). */
+.news {
+  position: relative;
+}
+
+.news .news-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding-inline: var(--s2-spacing-400);
+  margin-block-end: var(--s2-spacing-400);
+}
+
+.news .news-icon {
+  display: block;
+  inline-size: var(--s2-spacing-400);
+  block-size: var(--s2-spacing-400);
+}
+
+.news .news-eyebrow {
+  margin: 0;
+  font-family: var(--acom-type-eyebrow-family);
+  font-size: var(--acom-type-eyebrow-size);
+  font-weight: var(--acom-type-eyebrow-weight);
+  line-height: var(--acom-type-eyebrow-line);
+  letter-spacing: normal; /* the page's h2 rule tightens tracking; the eyebrow role has none */
+  color: var(--s2-transparent-neutral-800);
+}
+
+.news .news-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2-spacing-100);
+}
+
+.news .news-item {
+  padding-inline: var(--s2-spacing-400);
+  box-sizing: border-box;
+  height: 100%;
+  contain: layout;
+}
+
+.news .news-item > .foreground {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news .news-item-headline {
+  margin: 0 0 var(--s2-spacing-100);
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  font-weight: var(--acom-type-heading-5-weight);
+  line-height: var(--acom-type-heading-5-line);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+  color: var(--s2-gray-1000);
+}
+
+.news .news-item-body {
+  margin: 0 0 var(--s2-spacing-400);
+  font-family: var(--acom-type-body-md-family);
+  font-size: var(--acom-type-body-md-size);
+  font-weight: var(--acom-type-body-md-weight);
+  line-height: var(--acom-type-body-md-line);
+  color: var(--s2-transparent-neutral-800);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news .news-item-link {
+  margin: auto 0 0;
+}
+
+/* Spectrum 2 Link, secondary + quiet: no underline at rest, underline on hover, S2 focus ring. */
+.news .news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  font-weight: var(--acom-type-label-weight);
+  line-height: var(--acom-type-label-line);
+  color: var(--s2-gray-1000);
+  text-decoration: none;
+}
+
+.news .news-link-chevron {
+  flex: none;
+  inline-size: auto;
+  block-size: var(--s2-spacing-100);
+}
+
+.news .news-link:hover .news-link-text {
+  text-decoration: underline;
+}
+
+.news .news-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: var(--s2-spacing-75);
+}
+
+/* 768–1279: the design narrows the column padding to 16. */
+@media (width < 1280px) {
+  .news .news-headline,
+  .news .news-item {
+    padding-inline: var(--s2-spacing-300);
+  }
+}
+
+/* Phone: one column, 40 between header and stories and between stories. */
+@media (width < 768px) {
+  .news {
+    padding-inline: var(--s2-spacing-300);
+  }
+
+  .news .news-headline {
+    padding-inline: 0;
+    margin-block-end: var(--s2-spacing-600);
+  }
+
+  .news .news-eyebrow {
+    font-family: var(--acom-type-label-family);
+    font-size: var(--acom-type-label-size);
+    font-weight: var(--acom-type-label-weight);
+    line-height: var(--acom-type-label-line);
+  }
+
+  .news .news-items {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2-spacing-600);
+  }
+
+  .news .news-item {
+    padding-inline: 0;
+  }
+}

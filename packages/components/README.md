@@ -1,5 +1,8 @@
 # Components Package
 
+> **S2A is in maintenance (2026-12-02).** Fixes only; new adobe.com work goes in `acom/` (see `acom/README.md`). `main` still ships this package.
+
+
 Component library for the Consonant design system. Components are built using HTML, CSS, and JavaScript (only when needed) with data attributes for variant props.
 
 ## Button Component

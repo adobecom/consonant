@@ -1,0 +1,121 @@
+/*
+ * Products, the grid of product cards: adobe.com on Spectrum 2 (drop-in for Milo's explore-card).
+ * Values from the final design (Home — Final, Product Router), type in the --acom-type-* roles,
+ * sizes in --acom-products-* and --acom-product-card-*. The grid's columns and the stagger on scroll
+ * are Milo's page styles (three-up, parallax-stagger-ltr), unchanged. Layout is Will's call (C2-13):
+ * design values until he signs.
+ */
+
+/* The section's container and three-up classes (authored, kept) make the grid; ours sets the design's
+   width and gap. */
+.section:has(> .acom-product-card) {
+  gap: var(--acom-products-gap);
+  padding-inline: max(var(--acom-products-margin), (100% - var(--acom-products-max)) / 2); /* hardcoded: centered, one margin each side */
+}
+
+.acom-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--acom-product-card-height);
+  overflow: clip;
+  border-radius: var(--acom-product-card-radius);
+  background: var(--acom-surface-glass);
+  backdrop-filter: blur(var(--acom-surface-glass-blur));
+  color: var(--acom-product-card-content);
+}
+
+/* Behind the link, the card's size (the picture's own size never sets it); hidden until hover or
+   keyboard focus, as Milo's; the scrim fades with it. */
+.acom-product-card-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.acom-product-card-background img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.acom-product-card-background::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--acom-product-card-scrim));
+  content: '';
+}
+
+.acom-product-card:is(:hover, :has(:focus-visible)) .acom-product-card-background { opacity: 1; }
+
+.acom-product-card-link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--acom-product-card-pad);
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.acom-product-card-link:focus-visible {
+  outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+  outline-offset: calc(-1 * var(--s2-focus-indicator-thickness));
+}
+
+.acom-product-card-icon {
+  inline-size: var(--acom-product-card-icon);
+  block-size: var(--acom-product-card-icon);
+}
+
+/* The copy sits at the card's foot; the icon keeps the top. */
+.acom-product-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+  margin-block-start: auto;
+}
+
+.acom-product-card-copy > * { margin: 0; }
+
+.acom-product-card-title {
+  font: var(--acom-type-heading-5-weight) var(--acom-type-heading-5-size)/var(--acom-type-heading-5-line) var(--acom-type-heading-5-family);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+}
+
+.acom-product-card-body {
+  font: var(--acom-type-body-md-weight) var(--acom-type-body-md-size)/var(--acom-type-body-md-line) var(--acom-type-body-md-family);
+  opacity: var(--acom-product-card-subtle-opacity);
+}
+
+@media (width < 1280px) {
+  .section:has(> .acom-product-card) {
+    padding-inline: var(--acom-products-margin-tablet);
+  }
+
+  .acom-product-card { min-block-size: var(--acom-product-card-height-tablet); }
+}
+
+@media (width < 768px) {
+  .section:has(> .acom-product-card) {
+    padding: var(--acom-products-margin-phone);
+  }
+
+  .acom-product-card {
+    --acom-product-card-pad: var(--acom-product-card-pad-phone);
+
+    min-block-size: var(--acom-product-card-height-phone);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acom-product-card-background {
+    transition: opacity var(--acom-motion-duration-reveal) var(--acom-motion-easing-expressive);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section:has(> .acom-product-card) > * { animation: none; }
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "s2a-defs/1",
+  "component": "Tabs",
+  "slug": "tabs",
+  "status": "curated-draft",
+  "archetype": "tabs",
+  "tier": "atom",
+  "description": "Tabs, from Spectrum 2's design data. Adobe ships no web code for it yet (@adobe/spectrum-wc 2.0.0-beta.6 has no tabs), so this contract is the only code path: S2's spec and tokens are the evidence, and Milo gets buttons with the tab roles, styled to them, as the checkbox and picker are.",
+  "curated": {
+    "by": "written from @adobe/spectrum-design-data components/tabs.json and the S2 tab tokens, 2026-12-17 (tabs teardown, backlog C2-22)",
+    "date": "2026-12-17"
+  },
+  "x-authored": {
+    "selector": "ol",
+    "build": "div[role=tablist] > button[role=tab]",
+    "sample": "<ol><li>Photo</li><li>Design</li><li>Video</li></ol>"
+  },
+  "anchors": {
+    "spec": {
+      "source": "@adobe/spectrum-design-data",
+      "file": "components/tabs.json",
+      "specVersion": "1.0.0-draft"
+    },
+    "figma": {
+      "fileKey": "",
+      "kind": "none",
+      "note": "read the S2 / Web library's Tabs set (xHBWBBIe2eo5vwoCeNrC4Q) at build"
+    },
+    "code": {
+      "importPath": "",
+      "export": "",
+      "cssClass": "s2a-tabs",
+      "pending": true
+    }
+  },
+  "props": [
+    {
+      "name": "items",
+      "lever": true,
+      "type": "array",
+      "default": [],
+      "code": {
+        "prop": "items"
+      },
+      "notes": "one label per tab; the adobe.com sets are label only (S2 contentVariant label-only).",
+      "figma": "NONE"
+    },
+    {
+      "name": "selectedIndex",
+      "lever": true,
+      "type": "number",
+      "default": 0,
+      "code": {
+        "prop": "selected"
+      },
+      "notes": "authored as 'active tab', 1-based.",
+      "figma": "NONE"
+    },
+    {
+      "name": "orientation",
+      "lever": false,
+      "type": "string",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "code": {
+        "prop": "orientation"
+      },
+      "notes": "adobe.com uses horizontal only.",
+      "figma": "NONE"
+    },
+    {
+      "name": "density",
+      "lever": true,
+      "type": "string",
+      "enum": [
+        "compact",
+        "regular"
+      ],
+      "default": "regular",
+      "code": {
+        "prop": "density"
+      },
+      "notes": "the plans pages' text tabs are compact: 24 between tabs (--swc-tab-item-to-tab-item-compact-horizontal-medium), as measured live.",
+      "figma": "NONE"
+    },
+    {
+      "name": "isFluid",
+      "lever": false,
+      "type": "boolean",
+      "default": false,
+      "code": {
+        "prop": "fluid"
+      },
+      "figma": "NONE"
+    },
+    {
+      "name": "isDisabled",
+      "lever": false,
+      "type": "boolean",
+      "default": false,
+      "code": {
+        "prop": "disabled"
+      },
+      "notes": "per item in S2; not used on adobe.com.",
+      "figma": "NONE"
+    }
+  ],
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :hover"
+      }
+    },
+    {
+      "name": "selected",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "aria-selected=true"
+      }
+    },
+    {
+      "name": "keyboard-focus",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :focus-visible"
+      },
+      "notes": "S2: a focus ring around the tab"
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".s2a-tabs",
+      "element": "div",
+      "layout": {
+        "display": "flex",
+        "direction": "row"
+      },
+      "tokens": {
+        "gap": "{swc.spacing.400}"
+      },
+      "parts": {
+        "item": {
+          "selector": ".s2a-tabs [role=tab]",
+          "element": "button",
+          "notes": "the label; the selected one carries the indicator under it"
+        },
+        "indicator": {
+          "selector": ".s2a-tabs [role=tab][aria-selected=true]",
+          "element": "button",
+          "tokens": {
+            "border-block-end-width": "{swc.tab-selection-indicator-thickness}"
+          },
+          "notes": "S2 slides the indicator to the new tab; the view changes at once (S2 guideline 'Animation')"
+        }
+      },
+      "notes": "gap: S2's compact tab gap (tab-item-to-tab-item-compact-horizontal-medium, 24) is not in the token subset Milo gets; spacing-400 is the same 24"
+    }
+  },
+  "a11y": {
+    "role": "tablist",
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2",
+      "2.4.7"
+    ],
+    "keyboard": [
+      {
+        "key": "ArrowLeft / ArrowRight",
+        "action": "Move focus to the previous or next tab (flipped right to left)"
+      },
+      {
+        "key": "Home / End",
+        "action": "Focus the first or last tab"
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Select the focused tab (manual activation, as Milo)"
+      },
+      {
+        "key": "Tab",
+        "action": "Into the selected tab's panel"
+      }
+    ],
+    "notes": [
+      "One tab stop: the selected tab is focusable, the others take tabindex -1 (roving focus), as Milo.",
+      "Each tab names its panel with aria-controls; each panel is a tabpanel labeled by its tab.",
+      "The set has an accessible name: adobe.com authors it as 'pretext'."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "tabs-no-web-code",
+      "question": "S2 web components ship no tabs. What is the evidence?",
+      "chose": "S2's design data and tokens; buttons with tab roles in Milo",
+      "status": "decided",
+      "decision": "S2's design data and tokens; buttons with tab roles in Milo"
+    },
+    {
+      "id": "tabs-overflow",
+      "question": "Too many tabs for the width: S2 says a quiet picker or scrolling. Which on adobe.com?",
+      "status": "open",
+      "confidence": "medium",
+      "notes": "the plans pages' three tabs fit at 375 (192 wide), so not needed for the first build"
+    }
+  ]
+}

@@ -1,0 +1,1457 @@
+{
+  "$generated": {
+    "by": "s2a-spec-transform",
+    "version": "1",
+    "from": [
+      "defs.json",
+      "code.evidence.json",
+      "figma.evidence.json"
+    ],
+    "note": "Generated file: edit the defs, the component, or Figma, then run npm run specs:build. Hand edits fail npm run specs:check."
+  },
+  "name": "Picker",
+  "slug": "picker",
+  "cssClass": "s2a-picker",
+  "figmaNodeId": "10109:92114",
+  "description": "Picker, from the S2 Figma library. Adobe ships no web code for it, so this contract is the only code path: the design is the evidence and Milo gets a native select styled to it.",
+  "variants": {
+    "Size": [
+      "Small",
+      "Medium",
+      "Large",
+      "Extra-large"
+    ]
+  },
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "defaultValue": "\"m\"",
+      "description": "Small, Medium, Large, Extra-large in Figma.",
+      "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "lever": true,
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size",
+          "verified": true,
+          "options": [
+            "Small",
+            "Medium",
+            "Large",
+            "Extra-large"
+          ]
+        },
+        "code": {
+          "prop": "size",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "\"Select an option...\"",
+      "description": "The select's accessible name. The card hides S2's visible field label, so this is all a screen reader gets.",
+      "lever": true,
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Placeholder label#2682:721",
+          "verified": true
+        },
+        "code": {
+          "prop": "label",
+          "attr": null,
+          "extracted": false,
+          "jsdoc": null
+        }
+      }
+    }
+  ],
+  "tokenBindings": {
+    "root-gap": "--swc-form-item-gap-medium",
+    "root-gap@size=s": "--swc-form-item-gap-small",
+    "root-gap@size=m": "--swc-form-item-gap-medium",
+    "root-gap@size=l": "--swc-form-item-gap-large",
+    "root-gap@size=xl": "--swc-form-item-gap-extra-large",
+    "field-background-color": "--swc-gray-100",
+    "field-border-radius": "--swc-corner-radius-medium-size-medium",
+    "field-background-color:hover": "--swc-gray-200",
+    "field-background-color:focus-visible": "--swc-gray-200",
+    "field-outline-color:focus-visible": "--swc-focus-indicator-color",
+    "field-outline-width:focus-visible": "--swc-focus-indicator-thickness",
+    "field-outline-offset:focus-visible": "--swc-border-width-200",
+    "field-background-color:disabled": "--swc-gray-200",
+    "field-border-radius@size=s": "--swc-corner-radius-medium-size-small",
+    "field-border-radius@size=m": "--swc-corner-radius-medium-size-medium",
+    "field-border-radius@size=l": "--swc-corner-radius-medium-size-large",
+    "field-border-radius@size=xl": "--swc-corner-radius-medium-size-extra-large",
+    "value-font-family": "--swc-sans-font-family-stack",
+    "value-font-size": "--swc-font-size-100",
+    "value-font-weight": "--swc-regular-font-weight",
+    "value-letter-spacing": "--swc-letter-spacing",
+    "value-line-height": "--swc-line-height-font-size-100",
+    "value-color": "--swc-neutral-content-color-default",
+    "value-padding-inline": "--swc-base-padding-horizontal-medium",
+    "value-padding-block": "--swc-base-padding-vertical-medium",
+    "value-color:hover": "--swc-neutral-content-color-hover",
+    "value-color:focus-visible": "--swc-neutral-content-color-key-focus",
+    "value-color:disabled": "--swc-disabled-content-color",
+    "value-font-size@size=s": "--swc-font-size-75",
+    "value-line-height@size=s": "--swc-line-height-font-size-75",
+    "value-padding-inline@size=s": "--swc-base-padding-horizontal-small",
+    "value-padding-block@size=s": "--swc-base-padding-vertical-small",
+    "value-font-size@size=m": "--swc-font-size-100",
+    "value-line-height@size=m": "--swc-line-height-font-size-100",
+    "value-padding-inline@size=m": "--swc-base-padding-horizontal-medium",
+    "value-padding-block@size=m": "--swc-base-padding-vertical-medium",
+    "value-font-size@size=l": "--swc-font-size-200",
+    "value-line-height@size=l": "--swc-line-height-font-size-200",
+    "value-padding-inline@size=l": "--swc-base-padding-horizontal-large",
+    "value-padding-block@size=l": "--swc-base-padding-vertical-large",
+    "value-font-size@size=xl": "--swc-font-size-300",
+    "value-line-height@size=xl": "--swc-line-height-font-size-300",
+    "value-padding-inline@size=xl": "--swc-base-padding-horizontal-extra-large",
+    "value-padding-block@size=xl": "--swc-base-padding-vertical-extra-large",
+    "chevron-inset-inline-end": "--swc-base-padding-horizontal-medium",
+    "chevron-inline-size": "--swc-ui-icon-medium",
+    "chevron-block-size": "--swc-ui-icon-medium",
+    "chevron-background-color": "--swc-neutral-content-color-default",
+    "chevron-inset-inline-end@size=s": "--swc-base-padding-horizontal-small",
+    "chevron-inline-size@size=s": "--swc-ui-icon-small",
+    "chevron-block-size@size=s": "--swc-ui-icon-small",
+    "chevron-inset-inline-end@size=m": "--swc-base-padding-horizontal-medium",
+    "chevron-inline-size@size=m": "--swc-ui-icon-medium",
+    "chevron-block-size@size=m": "--swc-ui-icon-medium",
+    "chevron-inset-inline-end@size=l": "--swc-base-padding-horizontal-large",
+    "chevron-inline-size@size=l": "--swc-ui-icon-large",
+    "chevron-block-size@size=l": "--swc-ui-icon-large",
+    "chevron-inset-inline-end@size=xl": "--swc-base-padding-horizontal-extra-large",
+    "chevron-inline-size@size=xl": "--swc-ui-icon-extra-large",
+    "chevron-block-size@size=xl": "--swc-ui-icon-extra-large",
+    "help-text-font-family": "--swc-sans-font-family-stack",
+    "help-text-font-size": "--swc-font-size-100",
+    "help-text-font-weight": "--swc-regular-font-weight",
+    "help-text-letter-spacing": "--swc-letter-spacing",
+    "help-text-line-height": "--swc-line-height-font-size-100",
+    "help-text-color": "--swc-neutral-subdued-content-color-default",
+    "help-text-font-size@size=s": "--swc-font-size-75",
+    "help-text-line-height@size=s": "--swc-line-height-font-size-75",
+    "help-text-font-size@size=m": "--swc-font-size-100",
+    "help-text-line-height@size=m": "--swc-line-height-font-size-100",
+    "help-text-font-size@size=l": "--swc-font-size-200",
+    "help-text-line-height@size=l": "--swc-line-height-font-size-200",
+    "help-text-font-size@size=xl": "--swc-font-size-300",
+    "help-text-line-height@size=xl": "--swc-line-height-font-size-300"
+  },
+  "tier": "atom",
+  "composedOf": [],
+  "a11y": {
+    "role": "combobox",
+    "wcag": [
+      "2.1.1",
+      "2.4.7",
+      "4.1.2",
+      "1.4.11"
+    ],
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "action": "Change the option"
+      },
+      {
+        "key": "Space",
+        "action": "Open the list"
+      }
+    ],
+    "notes": [
+      "A native select, so the browser supplies the keyboard and the mobile picker.",
+      "The closed field is 1.21 on light and 1.14 on dark against the card: its value and chevron identify it, not its edge."
+    ]
+  },
+  "states": [
+    {
+      "name": "hover",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :hover"
+      }
+    },
+    {
+      "name": "focus-visible",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :focus-visible"
+      }
+    },
+    {
+      "name": "disabled",
+      "figma": "NONE",
+      "code": {
+        "mechanism": "CSS :disabled"
+      }
+    }
+  ],
+  "anatomy": {
+    "selector": ".s2a-picker",
+    "figma": ".root",
+    "element": "div",
+    "layout": {
+      "display": "flex",
+      "direction": "column"
+    },
+    "tokens": {
+      "gap": {
+        "value": "{swc.form.item.gap.medium}",
+        "raw": false,
+        "tokens": [
+          {
+            "ref": "{swc.form.item.gap.medium}",
+            "cssVar": "--swc-form-item-gap-medium",
+            "figma": "swc/form/item/gap/medium",
+            "shipped": true,
+            "value": "6px"
+          }
+        ]
+      },
+      "inline-size": {
+        "value": "raw:100%",
+        "raw": true,
+        "tokens": []
+      }
+    },
+    "tokensByProp": [
+      {
+        "prop": "size",
+        "map": {
+          "s": {
+            "gap": {
+              "value": "{swc.form.item.gap.small}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.form.item.gap.small}",
+                  "cssVar": "--swc-form-item-gap-small",
+                  "figma": "swc/form/item/gap/small",
+                  "shipped": true,
+                  "value": "4px"
+                }
+              ]
+            }
+          },
+          "m": {
+            "gap": {
+              "value": "{swc.form.item.gap.medium}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.form.item.gap.medium}",
+                  "cssVar": "--swc-form-item-gap-medium",
+                  "figma": "swc/form/item/gap/medium",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            }
+          },
+          "l": {
+            "gap": {
+              "value": "{swc.form.item.gap.large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.form.item.gap.large}",
+                  "cssVar": "--swc-form-item-gap-large",
+                  "figma": "swc/form/item/gap/large",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            }
+          },
+          "xl": {
+            "gap": {
+              "value": "{swc.form.item.gap.extra-large}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.form.item.gap.extra-large}",
+                  "cssVar": "--swc-form-item-gap-extra-large",
+                  "figma": "swc/form/item/gap/extra-large",
+                  "shipped": true,
+                  "value": "6px"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parts": {
+      "field": {
+        "selector": ".s2a-picker .field",
+        "figma": "/Field",
+        "element": "div",
+        "layout": {
+          "display": "flex",
+          "align": "center"
+        },
+        "tokens": {
+          "position": {
+            "value": "raw:relative",
+            "raw": true,
+            "tokens": []
+          },
+          "background-color": {
+            "value": "{swc.gray.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.gray.100}",
+                "cssVar": "--swc-gray-100",
+                "figma": "swc/gray/100",
+                "shipped": true,
+                "value": "light-dark(rgb(233, 233, 233), rgb(44, 44, 44))"
+              }
+            ]
+          },
+          "border-radius": {
+            "value": "{swc.corner.radius.medium.size.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.corner.radius.medium.size.medium}",
+                "cssVar": "--swc-corner-radius-medium-size-medium",
+                "figma": "swc/corner/radius/medium/size/medium",
+                "shipped": true,
+                "value": "8px"
+              }
+            ]
+          }
+        },
+        "states": {
+          "hover": {
+            "background-color": {
+              "value": "{swc.gray.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.200}",
+                  "cssVar": "--swc-gray-200",
+                  "figma": "swc/gray/200",
+                  "shipped": true,
+                  "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+                }
+              ]
+            }
+          },
+          "focus-visible": {
+            "background-color": {
+              "value": "{swc.gray.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.200}",
+                  "cssVar": "--swc-gray-200",
+                  "figma": "swc/gray/200",
+                  "shipped": true,
+                  "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+                }
+              ]
+            },
+            "outline-color": {
+              "value": "{swc.focus.indicator.color}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.focus.indicator.color}",
+                  "cssVar": "--swc-focus-indicator-color",
+                  "figma": "swc/focus/indicator/color",
+                  "shipped": true,
+                  "value": "light-dark(rgb(75, 117, 255), rgb(64, 105, 253))"
+                }
+              ]
+            },
+            "outline-width": {
+              "value": "{swc.focus.indicator.thickness}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.focus.indicator.thickness}",
+                  "cssVar": "--swc-focus-indicator-thickness",
+                  "figma": "swc/focus/indicator/thickness",
+                  "shipped": true,
+                  "value": "2px"
+                }
+              ]
+            },
+            "outline-style": {
+              "value": "raw:solid",
+              "raw": true,
+              "tokens": []
+            },
+            "outline-offset": {
+              "value": "{swc.border.width.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.border.width.200}",
+                  "cssVar": "--swc-border-width-200",
+                  "figma": "swc/border/width/200",
+                  "shipped": true,
+                  "value": "2px"
+                }
+              ]
+            }
+          },
+          "disabled": {
+            "background-color": {
+              "value": "{swc.gray.200}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.gray.200}",
+                  "cssVar": "--swc-gray-200",
+                  "figma": "swc/gray/200",
+                  "shipped": true,
+                  "value": "light-dark(rgb(225, 225, 225), rgb(50, 50, 50))"
+                }
+              ]
+            }
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "border-radius": {
+                  "value": "{swc.corner.radius.medium.size.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.corner.radius.medium.size.small}",
+                      "cssVar": "--swc-corner-radius-medium-size-small",
+                      "figma": "swc/corner/radius/medium/size/small",
+                      "shipped": true,
+                      "value": "7px"
+                    }
+                  ]
+                }
+              },
+              "m": {
+                "border-radius": {
+                  "value": "{swc.corner.radius.medium.size.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.corner.radius.medium.size.medium}",
+                      "cssVar": "--swc-corner-radius-medium-size-medium",
+                      "figma": "swc/corner/radius/medium/size/medium",
+                      "shipped": true,
+                      "value": "8px"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "border-radius": {
+                  "value": "{swc.corner.radius.medium.size.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.corner.radius.medium.size.large}",
+                      "cssVar": "--swc-corner-radius-medium-size-large",
+                      "figma": "swc/corner/radius/medium/size/large",
+                      "shipped": true,
+                      "value": "9px"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "border-radius": {
+                  "value": "{swc.corner.radius.medium.size.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.corner.radius.medium.size.extra-large}",
+                      "cssVar": "--swc-corner-radius-medium-size-extra-large",
+                      "figma": "swc/corner/radius/medium/size/extra-large",
+                      "shipped": true,
+                      "value": "10px"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "value": {
+        "selector": ".s2a-picker .value",
+        "figma": "/Field/Field content/Value",
+        "element": "select",
+        "tokens": {
+          "font-family": {
+            "value": "{swc.sans.font.family.stack}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.sans.font.family.stack}",
+                "cssVar": "--swc-sans-font-family-stack",
+                "figma": "swc/sans/font/family/stack",
+                "shipped": true,
+                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+              }
+            ]
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "font-weight": {
+            "value": "{swc.regular.font.weight}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.regular.font.weight}",
+                "cssVar": "--swc-regular-font-weight",
+                "figma": "swc/regular/font/weight",
+                "shipped": true,
+                "value": "400"
+              }
+            ]
+          },
+          "letter-spacing": {
+            "value": "{swc.letter.spacing}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.letter.spacing}",
+                "cssVar": "--swc-letter-spacing",
+                "figma": "swc/letter/spacing",
+                "shipped": true,
+                "value": "0em"
+              }
+            ]
+          },
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "line-height": {
+            "value": "{swc.line.height.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.line.height.font.size.100}",
+                "cssVar": "--swc-line-height-font-size-100",
+                "figma": "swc/line/height/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+              }
+            ]
+          },
+          "appearance": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          },
+          "background-color": {
+            "value": "raw:transparent",
+            "raw": true,
+            "tokens": []
+          },
+          "border": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "outline": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          },
+          "inline-size": {
+            "value": "raw:100%",
+            "raw": true,
+            "tokens": []
+          },
+          "cursor": {
+            "value": "raw:pointer",
+            "raw": true,
+            "tokens": []
+          },
+          "color": {
+            "value": "{swc.neutral.content.color.default}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.neutral.content.color.default}",
+                "cssVar": "--swc-neutral-content-color-default",
+                "figma": "swc/neutral/content/color/default",
+                "shipped": true,
+                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+              }
+            ]
+          },
+          "padding-inline": {
+            "value": "{swc.base.padding.horizontal.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.base.padding.horizontal.medium}",
+                "cssVar": "--swc-base-padding-horizontal-medium",
+                "figma": "swc/base/padding/horizontal/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 10px)"
+              }
+            ]
+          },
+          "padding-block": {
+            "value": "{swc.base.padding.vertical.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.base.padding.vertical.medium}",
+                "cssVar": "--swc-base-padding-vertical-medium",
+                "figma": "swc/base/padding/vertical/medium",
+                "shipped": true,
+                "value": "7px"
+              }
+            ]
+          }
+        },
+        "states": {
+          "hover": {
+            "color": {
+              "value": "{swc.neutral.content.color.hover}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.neutral.content.color.hover}",
+                  "cssVar": "--swc-neutral-content-color-hover",
+                  "figma": "swc/neutral/content/color/hover",
+                  "shipped": true,
+                  "value": "light-dark(rgb(19, 19, 19), rgb(242, 242, 242))"
+                }
+              ]
+            }
+          },
+          "focus-visible": {
+            "color": {
+              "value": "{swc.neutral.content.color.key-focus}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.neutral.content.color.key-focus}",
+                  "cssVar": "--swc-neutral-content-color-key-focus",
+                  "figma": "swc/neutral/content/color/key-focus",
+                  "shipped": true,
+                  "value": "light-dark(rgb(19, 19, 19), rgb(242, 242, 242))"
+                }
+              ]
+            }
+          },
+          "disabled": {
+            "color": {
+              "value": "{swc.disabled.content.color}",
+              "raw": false,
+              "tokens": [
+                {
+                  "ref": "{swc.disabled.content.color}",
+                  "cssVar": "--swc-disabled-content-color",
+                  "figma": "swc/disabled/content/color",
+                  "shipped": true,
+                  "value": "light-dark(rgb(198, 198, 198), rgb(68, 68, 68))"
+                }
+              ]
+            }
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "font-size": {
+                  "value": "{swc.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.75}",
+                      "cssVar": "--swc-font-size-75",
+                      "figma": "swc/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.75}",
+                      "cssVar": "--swc-line-height-font-size-75",
+                      "figma": "swc/line/height/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 20px)"
+                    }
+                  ]
+                },
+                "padding-inline": {
+                  "value": "{swc.base.padding.horizontal.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.small}",
+                      "cssVar": "--swc-base-padding-horizontal-small",
+                      "figma": "swc/base/padding/horizontal/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 8px)"
+                    }
+                  ]
+                },
+                "padding-block": {
+                  "value": "{swc.base.padding.vertical.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.vertical.small}",
+                      "cssVar": "--swc-base-padding-vertical-small",
+                      "figma": "swc/base/padding/vertical/small",
+                      "shipped": true,
+                      "value": "4px"
+                    }
+                  ]
+                }
+              },
+              "m": {
+                "font-size": {
+                  "value": "{swc.font.size.100}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.100}",
+                      "cssVar": "--swc-font-size-100",
+                      "figma": "swc/font/size/100",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.100}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.100}",
+                      "cssVar": "--swc-line-height-font-size-100",
+                      "figma": "swc/line/height/font/size/100",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                },
+                "padding-inline": {
+                  "value": "{swc.base.padding.horizontal.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.medium}",
+                      "cssVar": "--swc-base-padding-horizontal-medium",
+                      "figma": "swc/base/padding/horizontal/medium",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 10px)"
+                    }
+                  ]
+                },
+                "padding-block": {
+                  "value": "{swc.base.padding.vertical.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.vertical.medium}",
+                      "cssVar": "--swc-base-padding-vertical-medium",
+                      "figma": "swc/base/padding/vertical/medium",
+                      "shipped": true,
+                      "value": "7px"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "font-size": {
+                  "value": "{swc.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.200}",
+                      "cssVar": "--swc-font-size-200",
+                      "figma": "swc/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.200}",
+                      "cssVar": "--swc-line-height-font-size-200",
+                      "figma": "swc/line/height/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 20px)\n    var(--swc-theme--sizeL, 24px)"
+                    }
+                  ]
+                },
+                "padding-inline": {
+                  "value": "{swc.base.padding.horizontal.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.large}",
+                      "cssVar": "--swc-base-padding-horizontal-large",
+                      "figma": "swc/base/padding/horizontal/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "padding-block": {
+                  "value": "{swc.base.padding.vertical.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.vertical.large}",
+                      "cssVar": "--swc-base-padding-vertical-large",
+                      "figma": "swc/base/padding/vertical/large",
+                      "shipped": true,
+                      "value": "10px"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "font-size": {
+                  "value": "{swc.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.300}",
+                      "cssVar": "--swc-font-size-300",
+                      "figma": "swc/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.300}",
+                      "cssVar": "--swc-line-height-font-size-300",
+                      "figma": "swc/line/height/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 26px)"
+                    }
+                  ]
+                },
+                "padding-inline": {
+                  "value": "{swc.base.padding.horizontal.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.extra-large}",
+                      "cssVar": "--swc-base-padding-horizontal-extra-large",
+                      "figma": "swc/base/padding/horizontal/extra-large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "padding-block": {
+                  "value": "{swc.base.padding.vertical.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.vertical.extra-large}",
+                      "cssVar": "--swc-base-padding-vertical-extra-large",
+                      "figma": "swc/base/padding/vertical/extra-large",
+                      "shipped": true,
+                      "value": "13px"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "chevron": {
+        "selector": ".s2a-picker .chevron",
+        "figma": "/Field/End container/S2_Icon_UIChevron_N",
+        "element": "span",
+        "tokens": {
+          "position": {
+            "value": "raw:absolute",
+            "raw": true,
+            "tokens": []
+          },
+          "inset-inline-end": {
+            "value": "{swc.base.padding.horizontal.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.base.padding.horizontal.medium}",
+                "cssVar": "--swc-base-padding-horizontal-medium",
+                "figma": "swc/base/padding/horizontal/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 10px)"
+              }
+            ]
+          },
+          "inset-block": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "margin-block": {
+            "value": "raw:auto",
+            "raw": true,
+            "tokens": []
+          },
+          "inline-size": {
+            "value": "{swc.ui.icon.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.ui.icon.medium}",
+                "cssVar": "--swc-ui-icon-medium",
+                "figma": "swc/ui/icon/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+              }
+            ]
+          },
+          "block-size": {
+            "value": "{swc.ui.icon.medium}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.ui.icon.medium}",
+                "cssVar": "--swc-ui-icon-medium",
+                "figma": "swc/ui/icon/medium",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+              }
+            ]
+          },
+          "background-color": {
+            "value": "{swc.neutral.content.color.default}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.neutral.content.color.default}",
+                "cssVar": "--swc-neutral-content-color-default",
+                "figma": "swc/neutral/content/color/default",
+                "shipped": true,
+                "value": "light-dark(rgb(41, 41, 41), rgb(219, 219, 219))"
+              }
+            ]
+          },
+          "pointer-events": {
+            "value": "raw:none",
+            "raw": true,
+            "tokens": []
+          },
+          "mask": {
+            "value": "raw:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.299306 3.56202C0.299306 3.35108 0.380356 3.14014 0.541496 2.97901C0.863767 2.65674 1.38525 2.65674 1.70752 2.97901L5.99951 7.27003L10.2915 2.97901C10.6138 2.65674 11.1352 2.65674 11.4575 2.97901C11.7798 3.30128 11.7798 3.82276 11.4575 4.14503L6.58252 9.02003C6.26025 9.3423 5.73877 9.3423 5.4165 9.02003L0.541496 4.14503C0.380366 3.9839 0.299306 3.77296 0.299306 3.56202Z'/%3E%3C/svg%3E\") center / contain no-repeat",
+            "raw": true,
+            "tokens": []
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "inset-inline-end": {
+                  "value": "{swc.base.padding.horizontal.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.small}",
+                      "cssVar": "--swc-base-padding-horizontal-small",
+                      "figma": "swc/base/padding/horizontal/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 8px)"
+                    }
+                  ]
+                },
+                "inline-size": {
+                  "value": "{swc.ui.icon.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.small}",
+                      "cssVar": "--swc-ui-icon-small",
+                      "figma": "swc/ui/icon/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.ui.icon.small}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.small}",
+                      "cssVar": "--swc-ui-icon-small",
+                      "figma": "swc/ui/icon/small",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                }
+              },
+              "m": {
+                "inset-inline-end": {
+                  "value": "{swc.base.padding.horizontal.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.medium}",
+                      "cssVar": "--swc-base-padding-horizontal-medium",
+                      "figma": "swc/base/padding/horizontal/medium",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 10px)"
+                    }
+                  ]
+                },
+                "inline-size": {
+                  "value": "{swc.ui.icon.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.medium}",
+                      "cssVar": "--swc-ui-icon-medium",
+                      "figma": "swc/ui/icon/medium",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.ui.icon.medium}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.medium}",
+                      "cssVar": "--swc-ui-icon-medium",
+                      "figma": "swc/ui/icon/medium",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 10px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "inset-inline-end": {
+                  "value": "{swc.base.padding.horizontal.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.large}",
+                      "cssVar": "--swc-base-padding-horizontal-large",
+                      "figma": "swc/base/padding/horizontal/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "inline-size": {
+                  "value": "{swc.ui.icon.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.large}",
+                      "cssVar": "--swc-ui-icon-large",
+                      "figma": "swc/ui/icon/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 14px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.ui.icon.large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.large}",
+                      "cssVar": "--swc-ui-icon-large",
+                      "figma": "swc/ui/icon/large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 14px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "inset-inline-end": {
+                  "value": "{swc.base.padding.horizontal.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.base.padding.horizontal.extra-large}",
+                      "cssVar": "--swc-base-padding-horizontal-extra-large",
+                      "figma": "swc/base/padding/horizontal/extra-large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 12px)"
+                    }
+                  ]
+                },
+                "inline-size": {
+                  "value": "{swc.ui.icon.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.extra-large}",
+                      "cssVar": "--swc-ui-icon-extra-large",
+                      "figma": "swc/ui/icon/extra-large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 16px)"
+                    }
+                  ]
+                },
+                "block-size": {
+                  "value": "{swc.ui.icon.extra-large}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.ui.icon.extra-large}",
+                      "cssVar": "--swc-ui-icon-extra-large",
+                      "figma": "swc/ui/icon/extra-large",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 16px)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "help-text": {
+        "selector": ".s2a-picker .help-text",
+        "figma": "/Help text",
+        "element": "p",
+        "tokens": {
+          "font-family": {
+            "value": "{swc.sans.font.family.stack}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.sans.font.family.stack}",
+                "cssVar": "--swc-sans-font-family-stack",
+                "figma": "swc/sans/font/family/stack",
+                "shipped": true,
+                "value": "adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro',\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,\n    'Trebuchet MS', 'Lucida Grande', sans-serif"
+              }
+            ]
+          },
+          "font-size": {
+            "value": "{swc.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.font.size.100}",
+                "cssVar": "--swc-font-size-100",
+                "figma": "swc/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+              }
+            ]
+          },
+          "font-weight": {
+            "value": "{swc.regular.font.weight}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.regular.font.weight}",
+                "cssVar": "--swc-regular-font-weight",
+                "figma": "swc/regular/font/weight",
+                "shipped": true,
+                "value": "400"
+              }
+            ]
+          },
+          "letter-spacing": {
+            "value": "{swc.letter.spacing}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.letter.spacing}",
+                "cssVar": "--swc-letter-spacing",
+                "figma": "swc/letter/spacing",
+                "shipped": true,
+                "value": "0em"
+              }
+            ]
+          },
+          "margin": {
+            "value": "raw:0",
+            "raw": true,
+            "tokens": []
+          },
+          "line-height": {
+            "value": "{swc.line.height.font.size.100}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.line.height.font.size.100}",
+                "cssVar": "--swc-line-height-font-size-100",
+                "figma": "swc/line/height/font/size/100",
+                "shipped": true,
+                "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+              }
+            ]
+          },
+          "color": {
+            "value": "{swc.neutral-subdued.content.color.default}",
+            "raw": false,
+            "tokens": [
+              {
+                "ref": "{swc.neutral-subdued.content.color.default}",
+                "cssVar": "--swc-neutral-subdued-content-color-default",
+                "figma": "swc/neutral-subdued/content/color/default",
+                "shipped": true,
+                "value": "light-dark(rgb(80, 80, 80), rgb(175, 175, 175))"
+              }
+            ]
+          }
+        },
+        "tokensByProp": [
+          {
+            "prop": "size",
+            "map": {
+              "s": {
+                "font-size": {
+                  "value": "{swc.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.75}",
+                      "cssVar": "--swc-font-size-75",
+                      "figma": "swc/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 12px)\n    var(--swc-theme--sizeL, 15px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.75}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.75}",
+                      "cssVar": "--swc-line-height-font-size-75",
+                      "figma": "swc/line/height/font/size/75",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 20px)"
+                    }
+                  ]
+                }
+              },
+              "m": {
+                "font-size": {
+                  "value": "{swc.font.size.100}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.100}",
+                      "cssVar": "--swc-font-size-100",
+                      "figma": "swc/font/size/100",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 14px)\n    var(--swc-theme--sizeL, 17px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.100}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.100}",
+                      "cssVar": "--swc-line-height-font-size-100",
+                      "figma": "swc/line/height/font/size/100",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                }
+              },
+              "l": {
+                "font-size": {
+                  "value": "{swc.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.200}",
+                      "cssVar": "--swc-font-size-200",
+                      "figma": "swc/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 16px)\n    var(--swc-theme--sizeL, 19px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.200}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.200}",
+                      "cssVar": "--swc-line-height-font-size-200",
+                      "figma": "swc/line/height/font/size/200",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 20px)\n    var(--swc-theme--sizeL, 24px)"
+                    }
+                  ]
+                }
+              },
+              "xl": {
+                "font-size": {
+                  "value": "{swc.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.font.size.300}",
+                      "cssVar": "--swc-font-size-300",
+                      "figma": "swc/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 18px)\n    var(--swc-theme--sizeL, 22px)"
+                    }
+                  ]
+                },
+                "line-height": {
+                  "value": "{swc.line.height.font.size.300}",
+                  "raw": false,
+                  "tokens": [
+                    {
+                      "ref": "{swc.line.height.font.size.300}",
+                      "cssVar": "--swc-line-height-font-size-300",
+                      "figma": "swc/line/height/font/size/300",
+                      "shipped": true,
+                      "value": "var(--swc-theme--sizeM, 22px)\n    var(--swc-theme--sizeL, 26px)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "bindings": {
+    "figma": {
+      "anchors": {
+        "fileKey": "xHBWBBIe2eo5vwoCeNrC4Q",
+        "kind": "component-set",
+        "nodeId": "10109:92114",
+        "nodeName": "Picker",
+        "componentSetKey": "d55afc97c2e75ef0fc9678b92daeb41d4c2daa64",
+        "deprecated": false,
+        "successorNodeId": null,
+        "usages": []
+      },
+      "evidence": {
+        "hash": "sha256:82bef78f5fbb483ea38ae97ac7722301b3b63de9e3814b92feba19af8b2a8bf9",
+        "extractedAt": "2026-11-04T20:34:32.994Z",
+        "meta": {
+          "version": "",
+          "status": "",
+          "updated": "",
+          "changelog": ""
+        }
+      }
+    },
+    "code": {
+      "anchors": {
+        "importPath": "",
+        "export": "",
+        "controller": null,
+        "cssClass": "s2a-picker"
+      },
+      "evidence": null
+    }
+  },
+  "decisions": [
+    {
+      "id": "pk-no-web-code",
+      "question": "Figma says this set is RSP only, with no SWC. What is the evidence?",
+      "chose": "the S2 Figma file; a native select in Milo",
+      "status": "decided",
+      "decision": "the S2 Figma file; a native select in Milo"
+    },
+    {
+      "id": "pk-open-list",
+      "question": "The native select opens the browser's own list, not S2's Menu.",
+      "chose": "native for now: it is accessible and needs no script",
+      "alternatives": [
+        "build S2's Menu as an atom"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "pk-not-built",
+      "question": "Quiet, Side label, Error, Placeholder, Prefix and Loading exist in Figma. The merch card uses none of them.",
+      "chose": "left out until something needs them",
+      "status": "open"
+    },
+    {
+      "id": "pk-chevron-literal",
+      "question": "Figma's chevron frame is 10, 10, 12 and 14 px by size, typed in.",
+      "chose": "ui-icon tokens, which hold those values",
+      "status": "decided",
+      "decision": "Bind ui-icon-small, medium, large and extra-large, which are 10, 10, 12 and 14. Figma types the numbers in; the tokens exist."
+    },
+    {
+      "id": "pk-mobile",
+      "question": "S2's code doubles sizes on touch; the Figma library only has Desktop.",
+      "chose": "desktop values at every width",
+      "status": "open"
+    }
+  ],
+  "provenance": {
+    "defs": "sha256:471c6bb1869e51784884e788b6a79ad888555c800634bbb8b9f7e78088966ebc",
+    "codeEvidence": null,
+    "figmaEvidence": "sha256:82bef78f5fbb483ea38ae97ac7722301b3b63de9e3814b92feba19af8b2a8bf9",
+    "generator": "s2a-spec-transform@1"
+  }
+}

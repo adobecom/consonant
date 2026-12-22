@@ -1,0 +1,146 @@
+/* News. The section paints a static white surface, so text uses S2's static-black ramp. */
+.news {
+  --news-inline: var(--s2-spacing-400);
+  /* 64% black on the static white surface. The page does not define
+     --s2-transparent-static-black-800, so fall back to the same value built from tokens. */
+  --news-subdued: var(
+    --s2-transparent-static-black-800,
+    rgb(from var(--s2-transparent-static-black-1000) r g b / var(--s2-opacity-800))
+  );
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+
+  :is(h1, h2, h3, h4, h5, h6, p) { margin: 0; }
+
+  .news-headline { padding-inline: var(--news-inline); }
+
+  .headline {
+    display: flex;
+    align-items: center;
+    gap: var(--s2-spacing-300);
+  }
+
+  .icon {
+    display: block;
+    inline-size: var(--s2-spacing-400);
+    block-size: var(--s2-spacing-400);
+  }
+
+  .eyebrow {
+    font-family: var(--acom-type-eyebrow-family);
+    font-size: var(--acom-type-eyebrow-size);
+    font-weight: var(--acom-type-eyebrow-weight);
+    line-height: var(--acom-type-eyebrow-line);
+    color: var(--news-subdued);
+  }
+
+  .news-items.news-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s2-spacing-100);
+    align-items: stretch; /* page parallax styles set start; links sit on one line */
+  }
+  .news-items.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-items.four-up { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .news-item {
+    padding-inline: var(--news-inline);
+    box-sizing: border-box;
+    contain: layout;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .foreground {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .news-item-headline {
+    font-family: var(--acom-type-heading-5-family);
+    font-size: var(--acom-type-heading-5-size);
+    font-weight: var(--acom-type-heading-5-weight);
+    line-height: var(--acom-type-heading-5-line);
+    letter-spacing: var(--acom-type-heading-5-tracking);
+    color: var(--s2-transparent-static-black-1000);
+    margin-block-end: var(--s2-spacing-100);
+  }
+
+  .news-item-body {
+    font-family: var(--acom-type-body-md-family);
+    font-size: var(--acom-type-body-md-size);
+    font-weight: var(--acom-type-body-md-weight);
+    line-height: var(--acom-type-body-md-line);
+    color: var(--news-subdued);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .news-item-link {
+    margin-block-start: auto;
+    padding-block-start: var(--s2-spacing-400);
+  }
+
+  /* Spectrum 2 Link, quiet + static black: no underline at rest, underline on hover. */
+  .news-item-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2-spacing-100);
+    font-family: var(--acom-type-label-family);
+    font-size: var(--acom-type-label-size);
+    font-weight: var(--acom-type-label-weight);
+    line-height: var(--acom-type-label-line);
+    color: var(--s2-transparent-static-black-1000);
+    text-decoration: none;
+  }
+
+  .news-item-link a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: var(--s2-text-underline-thickness, var(--s2-border-width-100));
+  }
+
+  .news-item-link a:focus-visible {
+    outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+    outline-offset: var(--s2-spacing-50, var(--s2-focus-indicator-thickness));
+  }
+
+  .news-chevron {
+    inline-size: var(--s2-spacing-75);
+    block-size: var(--s2-spacing-100);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5; /* hardcoded: matches the design's 1.5 vector stroke; no S2 stroke-width token */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@media (width < 1280px) {
+  .news { --news-inline: var(--s2-spacing-300); }
+}
+
+@media (width < 768px) {
+  .news {
+    --news-inline: 0;
+    gap: var(--s2-spacing-600);
+    padding-inline: var(--s2-spacing-300);
+
+    .eyebrow {
+      font-family: var(--acom-type-label-family);
+      font-size: var(--acom-type-label-size);
+      font-weight: var(--acom-type-label-weight);
+      line-height: var(--acom-type-label-line);
+    }
+
+    .news-items.news-items {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2-spacing-600);
+    }
+  }
+}

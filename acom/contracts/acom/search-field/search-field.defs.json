@@ -1,0 +1,124 @@
+{
+  "$comment": "Molecule contract (defs) for the search field. Judgment only. Written by the Pricing teardown, 2026-12-14.",
+  "id": "acom.search-field",
+  "tier": "molecule",
+  "name": "Search field",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-14, not yet reviewed",
+  "description": "A fully round, 40 px search input: subtle fill and border, placeholder 'Search', a search icon at the end that gives way to a clear button once there is text. Spectrum 2's search field, as its design data describes it; Spectrum ships no web code for it.",
+  "composition": [
+    {
+      "name": "input",
+      "treatment": "internal",
+      "role": "body-sm",
+      "note": "type=search; placeholder in content/subtle; the native clear is hidden (it has no name and no keyboard access, as Milo notes)"
+    },
+    {
+      "name": "search icon",
+      "treatment": "icon",
+      "note": "S2 'Search' workflow icon, 16 in the design; hidden while there is text"
+    },
+    {
+      "name": "clear button",
+      "treatment": "contract",
+      "id": "acom.action-button",
+      "note": "quiet, icon only (cross), named by Gnav's translated 'clear results'; shown only with text"
+    }
+  ],
+  "usedBy": [
+    "acom.pricing"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-14",
+    "against": "search-field (@adobe/spectrum-design-data, no web code), s2 text-field (@adobe/spectrum-wc)",
+    "verdict": "ours, to S2's search-field design data",
+    "why": [
+      "Spectrum 2 defines a search field (round, icon, clear button) but ships no web component for it, as with the checkbox.",
+      "s2 text-field is a rectangle with a label above; the design and S2's search field are round with no visible label."
+    ],
+    "kept": "search-field's anatomy and S2 tokens; the clear button is the S2 action button we already wrap"
+  },
+  "props": [
+    {
+      "name": "placeholder",
+      "type": "text",
+      "description": "From M@S placeholders ('Search'); also the input's accessible name.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "placeholder"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "text",
+      "description": "The search term; mirrored to the URL hash by Milo's code (?search=).",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "value"
+        }
+      }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-search-field",
+      "element": "div",
+      "role": "search",
+      "description": "The field: 40 px tall, fully round, subtle fill and gray border, black border once focused or filled. Its width and order belong to the Pricing bar (`except`).",
+      "states": {
+        "focus-within": ":is(:focus-within, :has(input:not(:placeholder-shown)))"
+      },
+      "except": [
+        "order",
+        "inline-size",
+        "max-inline-size"
+      ],
+      "parts": {
+        "input": {
+          "selector": ".acom-search-field-input",
+          "element": "input",
+          "description": "The search input, body-sm; its placeholder is its accessible name."
+        },
+        "icon": {
+          "selector": ".acom-search-field .acom-pricing-icon",
+          "element": "svg",
+          "description": "The search icon at the end; hidden once there is text."
+        },
+        "clear": {
+          "selector": ".acom-search-field-clear",
+          "element": "button",
+          "description": "Clears the term. Shown once there is text and the button has a name."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "Tab to the input; the clear button follows it once shown; Escape is left to the browser.",
+    "notes": "Name = the placeholder text, as Milo (aria-label). The clear button is hidden until its translated name arrives, so it is never nameless. The placeholder at content/subtle must pass 4.5:1 on the subtle fill (check at build)."
+  },
+  "code": {
+    "css": "src/blocks/pricing/pricing.css",
+    "js": "src/blocks/pricing/pricing.js",
+    "builder": "buildSearch()"
+  },
+  "design": {
+    "ours": {
+      "component": "17194:197917",
+      "file": "s2a x s2 x forge x milo (BbK14RqKK7Cz1NoXl8AVnj)",
+      "version": "0.1.0"
+    }
+  },
+  "semantics": {
+    "element": "div",
+    "role": "search"
+  }
+}

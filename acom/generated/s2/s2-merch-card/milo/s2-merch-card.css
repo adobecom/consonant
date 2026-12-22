@@ -1,0 +1,602 @@
+@import url('./s2-merch-card.tokens.css');
+
+/* S2 merch card — generated from s2-merch-card.contract.json.
+ * Re-run: npm run specs:render -- --slug=s2-merch-card --target=milo --system=spectrum */
+
+.s2-merch-card [hidden],
+.s2-merch-card[hidden] {
+  display: none !important;
+}
+
+.s2-merch-card {
+  border: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--s2-spacing-75);
+  border-radius: var(--s2-corner-radius-800);
+  background-color: var(--s2-background-layer-1-color);
+  inline-size: 100%;
+}
+
+.s2-merch-card .body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+  padding: var(--s2-spacing-400);
+  border-radius: var(--s2-corner-radius-700);
+  background-color: var(--s2-background-layer-2-color);
+}
+
+.s2-merch-card .content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-300);
+}
+
+.s2-merch-card .lockup {
+  display: flex;
+  align-items: center;
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-bold-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-content-color-default);
+  gap: var(--s2-spacing-300);
+}
+
+.s2-merch-card .app-icon {
+  inline-size: var(--s2-spacing-400);
+  block-size: var(--s2-spacing-400);
+  flex-shrink: 0;
+}
+
+.s2-merch-card .plan-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-400);
+}
+
+.s2-merch-card .name-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-75);
+}
+
+.s2-merch-card .plan-name {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-500);
+  font-weight: var(--s2-extra-bold-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-500);
+  color: var(--s2-neutral-content-color-default);
+}
+
+.s2-merch-card .description {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-body-line-height);
+  color: var(--s2-neutral-content-color-default);
+}
+
+.s2-merch-card .pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-50);
+}
+
+.s2-merch-card .strikethrough {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-body-line-height);
+  color: var(--s2-neutral-subdued-content-color-default);
+  text-decoration: line-through;
+}
+
+.s2-merch-card .price {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-500);
+  font-weight: var(--s2-extra-bold-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-500);
+  color: var(--s2-neutral-content-color-default);
+}
+
+.s2-merch-card .billing {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-body-line-height);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.s2-merch-card .details {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-body-line-height);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.s2-merch-card .cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-100);
+}
+
+.s2-merch-card .actions {
+  display: flex;
+  gap: var(--s2-spacing-100);
+}
+
+.s2-merch-card .action-start {
+  flex: 1 1 auto;
+}
+
+.s2-merch-card .action-end {
+  flex: 1 1 auto;
+}
+
+.s2-merch-card .trust {
+  display: flex;
+  align-items: center;
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-body-line-height);
+  color: var(--s2-neutral-subdued-content-color-default);
+  gap: var(--s2-spacing-100);
+}
+
+.s2-merch-card .trust-icon {
+  color: var(--s2-neutral-content-color-default);
+}
+
+.s2-merch-card .features {
+  padding-block-start: var(--s2-spacing-400);
+  padding-inline: var(--s2-spacing-400);
+  padding-block-end: var(--s2-spacing-700);
+}
+
+
+/* Picker — atom, generated from picker.contract.json.
+ * Applied by decoratePicker() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=picker --target=milo --system=spectrum */
+
+.s2a-picker [hidden],
+.s2a-picker[hidden] {
+  display: none !important;
+}
+
+.s2a-picker {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+.s2a-picker[data-size="l"] {
+  gap: var(--s2-form-item-gap-large);
+}
+
+.s2a-picker .field {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: var(--s2-gray-100);
+}
+
+.s2a-picker:hover .field,
+.s2a-picker[data-state="hover"] .field {
+  background-color: var(--s2-gray-200);
+}
+
+.s2a-picker:has(:focus-visible) .field,
+.s2a-picker[data-state="focus"] .field {
+  background-color: var(--s2-gray-200);
+  outline-color: var(--s2-focus-indicator-color);
+  outline-width: var(--s2-focus-indicator-thickness);
+  outline-style: solid;
+  outline-offset: var(--s2-border-width-200);
+}
+
+.s2a-picker:has(:disabled) .field,
+.s2a-picker[data-state="disabled"] .field {
+  background-color: var(--s2-gray-200);
+}
+
+.s2a-picker[data-size="l"] .field {
+  border-radius: var(--s2-corner-radius-medium-size-large);
+}
+
+.s2a-picker .value {
+  font-family: var(--s2-sans-font-family-stack);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  appearance: none;
+  background-color: transparent;
+  border: 0;
+  outline: none;
+  inline-size: 100%;
+  cursor: pointer;
+  color: var(--s2-neutral-content-color-default);
+}
+
+.s2a-picker:hover .value,
+.s2a-picker[data-state="hover"] .value {
+  color: var(--s2-neutral-content-color-hover);
+}
+
+.s2a-picker:has(:focus-visible) .value,
+.s2a-picker[data-state="focus"] .value {
+  color: var(--s2-neutral-content-color-key-focus);
+}
+
+.s2a-picker:has(:disabled) .value,
+.s2a-picker[data-state="disabled"] .value {
+  color: var(--s2-disabled-content-color);
+}
+
+.s2a-picker[data-size="l"] .value {
+  font-size: var(--s2-font-size-200);
+  line-height: var(--s2-line-height-font-size-200);
+  padding-inline: var(--s2-base-padding-horizontal-large);
+  padding-block: var(--s2-base-padding-vertical-large);
+}
+
+.s2a-picker .chevron {
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;
+  background-color: var(--s2-neutral-content-color-default);
+  pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.299306 3.56202C0.299306 3.35108 0.380356 3.14014 0.541496 2.97901C0.863767 2.65674 1.38525 2.65674 1.70752 2.97901L5.99951 7.27003L10.2915 2.97901C10.6138 2.65674 11.1352 2.65674 11.4575 2.97901C11.7798 3.30128 11.7798 3.82276 11.4575 4.14503L6.58252 9.02003C6.26025 9.3423 5.73877 9.3423 5.4165 9.02003L0.541496 4.14503C0.380366 3.9839 0.299306 3.77296 0.299306 3.56202Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.s2a-picker[data-size="l"] .chevron {
+  inset-inline-end: var(--s2-base-padding-horizontal-large);
+  inline-size: var(--s2-ui-icon-large);
+  block-size: var(--s2-ui-icon-large);
+}
+
+.s2a-picker .help-text {
+  font-family: var(--s2-sans-font-family-stack);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.s2a-picker[data-size="l"] .help-text {
+  font-size: var(--s2-font-size-200);
+  line-height: var(--s2-line-height-font-size-200);
+}
+
+
+/* Button — atom, generated from button.contract.json.
+ * Applied by decorateButton() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=button --target=milo --system=spectrum */
+
+.s2a-button [hidden],
+.s2a-button[hidden] {
+  display: none !important;
+}
+
+.s2a-button {
+  box-sizing: border-box;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  min-width: 0;
+  appearance: none;
+  height: 40px; /* hardcoded: Figma Button v2 md is 40px tall and no semantic size token exists yet */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--s2-bold-font-weight);
+  font-family: var(--s2-sans-font-family-stack);
+  --s2a-button-bw: var(--s2-border-width-200);
+  box-shadow: inset 0 0 0 var(--s2a-button-bw, 0) var(--s2a-button-bc, transparent);
+}
+
+.s2a-button:focus-visible,
+.s2a-button[data-state="focus"] {
+  outline-color: var(--s2-focus-indicator-color);
+  outline-width: var(--s2-focus-indicator-thickness);
+  outline-style: solid;
+  outline-offset: var(--s2-border-width-200);
+}
+
+.s2a-button[data-size="l"] {
+  min-block-size: var(--s2-component-height-200);
+  font-size: var(--s2-font-size-200);
+  padding-inline: var(--s2-base-padding-horizontal-large);
+  padding-block: var(--s2-base-padding-vertical-large);
+  gap: var(--s2-base-gap-large);
+  border-radius: var(--s2-button-corner-radius-l);
+  line-height: var(--s2-line-height-font-size-200);
+}
+
+.s2a-button[data-fill-style="outline"] {
+  --s2a-button-bc: var(--s2-gray-800);
+}
+
+.s2a-button[data-variant="secondary"] {
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="accent"] {
+  background-color: var(--s2-accent-background-color-default);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="secondary"][data-fill-style="outline"] {
+  background-color: transparent;
+  color: var(--s2-gray-800);
+  --s2a-button-bc: var(--s2-gray-300);
+}
+
+.s2a-button[data-variant="secondary"]:hover,
+.s2a-button[data-variant="secondary"][data-state="hover"] {
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="secondary"]:active,
+.s2a-button[data-variant="secondary"][data-state="active"] {
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="secondary"]:focus-visible,
+.s2a-button[data-variant="secondary"][data-state="focus"] {
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="secondary"]:disabled,
+.s2a-button[data-variant="secondary"][data-state="disabled"] {
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="accent"]:hover,
+.s2a-button[data-variant="accent"][data-state="hover"] {
+  background-color: var(--s2-accent-background-color-hover);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="accent"]:active,
+.s2a-button[data-variant="accent"][data-state="active"] {
+  background-color: var(--s2-accent-background-color-down);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="accent"]:focus-visible,
+.s2a-button[data-variant="accent"][data-state="focus"] {
+  background-color: var(--s2-accent-background-color-key-focus);
+  color: var(--s2-transparent-static-white-1000);
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="accent"]:disabled,
+.s2a-button[data-variant="accent"][data-state="disabled"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-400);
+  --s2a-button-bc: transparent;
+}
+
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:hover,
+.s2a-button[data-variant="secondary"][data-fill-style="outline"][data-state="hover"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:active,
+.s2a-button[data-variant="secondary"][data-fill-style="outline"][data-state="active"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:focus-visible,
+.s2a-button[data-variant="secondary"][data-fill-style="outline"][data-state="focus"] {
+  background-color: var(--s2-gray-100);
+  color: var(--s2-gray-900);
+  --s2a-button-bc: var(--s2-gray-400);
+}
+
+.s2a-button[data-variant="secondary"][data-fill-style="outline"]:disabled,
+.s2a-button[data-variant="secondary"][data-fill-style="outline"][data-state="disabled"] {
+  background-color: transparent;
+  color: var(--s2-gray-400);
+  --s2a-button-bc: var(--s2-gray-300);
+}
+
+.s2a-button .icon {
+  --iconPrimary: currentColor;
+}
+
+.s2a-button .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s2a-button .icon > svg,
+.s2a-button .icon > [data-open-state] > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.s2a-button .label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+
+/* Icon — atom, generated from icon.contract.json.
+ * Applied by decorateIcon() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=icon --target=milo --system=spectrum */
+
+.s2a-icon [hidden],
+.s2a-icon[hidden] {
+  display: none !important;
+}
+
+.s2a-icon {
+  box-sizing: border-box;
+  display: block;
+  color: currentColor;
+}
+
+.s2a-icon[data-size="l"] {
+  inline-size: var(--s2-workflow-icon-large);
+  block-size: var(--s2-workflow-icon-large);
+}
+
+.s2a-icon .glyph {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+  --iconPrimary: currentColor;
+}
+
+.s2a-icon .glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s2a-icon .glyph > svg,
+.s2a-icon .glyph > [data-open-state] > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+
+/* List updated — atom, generated from list-updated.contract.json.
+ * Applied by decorateListUpdated() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=list-updated --target=milo --system=spectrum */
+
+.s2a-list-updated [hidden],
+.s2a-list-updated[hidden] {
+  display: none !important;
+}
+
+.s2a-list-updated {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-spacing-200);
+}
+
+.s2a-list-updated .divider {
+  margin: 0;
+  border: 0;
+}
+
+.s2a-list-updated .title {
+  display: flex;
+  align-items: center;
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-bold-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-content-color-default);
+  gap: var(--s2-spacing-100);
+}
+
+.s2a-list-updated .items {
+  list-style: none;
+  margin: 0;
+  padding-block: 0;
+  padding-inline-end: 0;
+  padding-inline-start: var(--s2-spacing-400);
+}
+
+
+/* Divider — atom, generated from divider.contract.json.
+ * Applied by decorateDivider() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=divider --target=milo --system=spectrum */
+
+.s2a-divider [hidden],
+.s2a-divider[hidden] {
+  display: none !important;
+}
+
+.s2a-divider {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  background-color: var(--s2-gray-200);
+  border-style: none;
+}
+
+.s2a-divider[data-size="s"] {
+  block-size: 1px; /* hardcoded: contract value, not a token */
+  border-radius: 1px; /* hardcoded: contract value, not a token */
+}
+
+
+/* List view item — atom, generated from list-view-item.contract.json.
+ * Applied by decorateListViewItem() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=list-view-item --target=milo --system=spectrum */
+
+.s2a-list-view-item [hidden],
+.s2a-list-view-item[hidden] {
+  display: none !important;
+}
+
+.s2a-list-view-item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--s2-component-height-200);
+  padding-inline: var(--s2-list-item-padding-horizontal);
+  padding-block: var(--s2-list-item-padding-vertical-regular);
+  border-block-end-width: var(--s2-border-width-100);
+  border-block-end-color: var(--s2-gray-300);
+  margin: 0;
+}
+
+.s2a-list-view-item[data-dividers="plain"] {
+  border-block-end-style: none;
+}
+
+.s2a-list-view-item .label {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-subdued-content-color-default);
+  padding-inline-end: var(--s2-list-item-gap-medium);
+  padding-block: 4px; /* hardcoded: contract value, not a token */
+}

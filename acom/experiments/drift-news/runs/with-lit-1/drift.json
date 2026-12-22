@@ -1,0 +1,149 @@
+{
+  "run": "with-lit-1",
+  "read": "2026-12-09T21:37:46.174Z",
+  "layout": {
+    "375": {
+      "drew": true,
+      "errors": [],
+      "within1px": 35,
+      "of": 45,
+      "off": [
+        "eyebrow.y 2 vs design 8",
+        "eyebrow.w 85 vs design 75",
+        "eyebrow.h 20 vs design 9",
+        "link#1.h 18 vs design 9",
+        "item#2.y 254 vs design 245",
+        "title#2.y 254 vs design 245",
+        "link#2.h 18 vs design 9",
+        "item#3.y 444 vs design 426",
+        "title#3.y 444 vs design 426",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 11
+    },
+    "1024": {
+      "drew": true,
+      "errors": [],
+      "within1px": 37,
+      "of": 40,
+      "off": [
+        "link#1.h 18 vs design 9",
+        "link#2.h 18 vs design 9",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 16
+    },
+    "1440": {
+      "drew": true,
+      "errors": [],
+      "within1px": 41,
+      "of": 44,
+      "off": [
+        "link#1.h 18 vs design 9",
+        "link#2.h 18 vs design 9",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 12
+    },
+    "1920": {
+      "drew": true,
+      "errors": [],
+      "within1px": 41,
+      "of": 44,
+      "off": [
+        "link#1.h 18 vs design 9",
+        "link#2.h 18 vs design 9",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 12
+    }
+  },
+  "a11y": {
+    "desktop": {
+      "eyebrow keeps h2": true,
+      "titles keep h3": true,
+      "link names are the authored names": true,
+      "link text is part of its name (2.5.3)": true,
+      "icon is decoration": true,
+      "links in reading order": true,
+      "axe: no serious or critical": true,
+      "focus ring on keyboard": true,
+      "reduced motion: nothing moves": true,
+      "titles painted on top": true,
+      "axe": []
+    },
+    "phone": {
+      "eyebrow keeps h2": true,
+      "titles keep h3": true,
+      "link names are the authored names": true,
+      "link text is part of its name (2.5.3)": true,
+      "icon is decoration": true,
+      "links in reading order": true,
+      "axe: no serious or critical": true,
+      "focus ring on keyboard": true,
+      "reduced motion: nothing moves": true,
+      "titles painted on top": true,
+      "axe": []
+    }
+  },
+  "redesign": {
+    "375": {
+      "followed": {
+        "color": "10 of 10",
+        "family": "10 of 10",
+        "size": "10 of 10"
+      },
+      "spacing": {
+        "item gap": [
+          -295,
+          -275
+        ],
+        "item inner padding": [
+          0,
+          0
+        ]
+      },
+      "stuck": []
+    },
+    "1440": {
+      "followed": {
+        "color": "10 of 10",
+        "family": "10 of 10",
+        "size": "7 of 10"
+      },
+      "spacing": {
+        "item gap": [
+          8,
+          10
+        ],
+        "item inner padding": [
+          24,
+          30
+        ]
+      },
+      "stuck": [
+        "title1 size stays 24px",
+        "title2 size stays 24px",
+        "title3 size stays 24px"
+      ]
+    }
+  },
+  "raw": {
+    "with a reason": 0,
+    "without a reason": 4,
+    "examples": [
+      "news.css:3: --acom-news-margin: 124px;",
+      "news.css:4: --acom-news-margin-tablet: 88px;",
+      "news.css:6: --acom-news-max: 1480px;",
+      "news.css:7: --acom-news-icon: 24px;"
+    ]
+  },
+  "size": {
+    "script gzip (own code)": 793,
+    "styles gzip": 1015,
+    "Milo's news, script gzip": 913,
+    "Milo's news, styles gzip": 576,
+    "script gzip with its framework": 3852
+  },
+  "uses our class names": true
+}

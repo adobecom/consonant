@@ -1,0 +1,27 @@
+/* Board chart frame: dark surface #131313, light neutral inks, system sans. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; height: 900px; background: #131313; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #efefef;
+  -webkit-font-smoothing: antialiased;
+}
+.viz-root {
+  color-scheme: dark;
+  width: 1600px; height: 900px;
+  padding: 56px 64px 40px;
+  display: flex; flex-direction: column;
+}
+header { flex: none; }
+h1 { font-size: 34px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; max-width: 1400px; }
+.sub { margin-top: 12px; font-size: 19px; line-height: 1.45; color: #9c9c9c; max-width: 1380px; }
+.legend { list-style: none; display: flex; gap: 28px; margin-top: 20px; font-size: 16px; color: #c8c8c8; }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
+.sw.dot { border-radius: 50%; }
+.sw.ring { border-radius: 50%; background: transparent; border: 2px solid var(--c); }
+.sw.line { width: 22px; height: 2px; border-radius: 1px; }
+.plot { flex: 1 1 auto; min-height: 0; margin-top: 24px; }
+.plot svg { display: block; overflow: visible; }
+footer { flex: none; margin-top: 16px; font-size: 14px; line-height: 1.5; color: #9c9c9c; }
+.note { margin-bottom: 4px; }

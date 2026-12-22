@@ -1,0 +1,184 @@
+{
+  "$comment": "adobe.com's own atom: S2A's DotPagination, built on Spectrum 2 tokens. Spectrum 2 has no pagination or page indicator (s2Fit). Its shape comes from the S2A spec (from-s2a/; S2A has no derived contract for it, so the spec is the source); its values follow the final design (Home — Final, Social Proof), each an adobe.com token pointing at a Spectrum 2 token. build-atoms.mjs refuses the atom when a value differs from the design's, and reports where S2A's own value differs.",
+  "id": "acom.dot-pagination",
+  "tier": "atom",
+  "name": "Dot pagination",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "One 8 px dot per slide, 8 apart, centered near the carousel's bottom edge. The current slide's dot is solid white; the others are white at 60%. Shows where you are; not a control (Milo's dots are list items, not buttons).",
+  "class": "acom-dot-pagination",
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "@adobe/spectrum-design-data components (97) and @adobe/spectrum-wc",
+    "verdict": "no match",
+    "why": [
+      "Spectrum 2 has no carousel, pagination or page indicator. The closest, coach-indicator, is a pulsing ring that points at a control, not a position."
+    ],
+    "kept": "Spectrum 2's static white color and spacing tokens."
+  },
+  "design": {
+    "figma": "plain ellipses in 'Carousel Pagination' (8473:17295 at 1440), not a component",
+    "size": 8,
+    "gap": "s2a/spacing/xs (8)",
+    "inset-bottom": "s2a/spacing/lg (24)",
+    "colors": {
+      "current": "White",
+      "other": "X Light (#ffffff99)"
+    },
+    "s2a": "S2A DotPagination (8350:234686)"
+  },
+  "milo": {
+    "evidence": "context/milo/libs/c2/blocks/carousel-c2/carousel-c2.js:319-325 (ul.indicators-container, li.slide-indicator with an sr-only 'Slide n of m')"
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "keyboard": "None: the dots are not controls; the arrows move the slides.",
+    "notes": "Each dot carries visually hidden 'Slide n of m' and the current one aria-current, as Milo's; they repeat what the carousel's live region announces. Open: are the dots worth making buttons (jump to a slide)? Milo's aren't; neither is the design's. Owner or design."
+  },
+  "usedBy": [
+    "acom.carousel"
+  ],
+  "teamFit": {
+    "checked": "2026-12-08",
+    "found": "S2A DotPagination (packages/components/src/dot-pagination, Figma 8350:234686): a row of 1–5 round white dots for dark and media surfaces",
+    "verdict": "bring over, keep its name"
+  },
+  "broughtFrom": {
+    "system": "s2a",
+    "contract": "from-s2a/dot-pagination.spec.json",
+    "note": "S2A ships a spec, no contract, for DotPagination (packages/components/src/dot-pagination, Figma 8350:234686). Copied on 2026-12-16; S2A keeps its own, untouched."
+  },
+  "atom": "acom.dot-pagination",
+  "kind": "own",
+  "contract": "from-s2a/dot-pagination.spec.json",
+  "markup": {
+    "$comment": "A list, not S2A's nav of buttons: the dots show the position and are not controls, as Milo's and the design's (see drift). Each dot carries visually hidden 'Slide n of m'.",
+    "root": "ul.acom-dot-pagination",
+    "parts": {
+      "dot": {
+        "element": "li",
+        "contract": "dot",
+        "state": "data-state=\"active\" and aria-current on the current one"
+      }
+    }
+  },
+  "gaps": [
+    {
+      "between": [
+        "dot",
+        "dot"
+      ],
+      "orientation": "horizontal",
+      "design": {
+        "value": "8px",
+        "where": "Home — Final, Section - Social Proof (8473:17259 at 1440): 8 apart"
+      },
+      "s2a": {
+        "token": "s2a.spacing.xs",
+        "breakpoint": "xl"
+      },
+      "token": "dot-pagination-gap",
+      "s2": "spacing-100"
+    },
+    {
+      "between": [
+        "dot",
+        "dot"
+      ],
+      "orientation": "size",
+      "design": {
+        "value": "8px",
+        "where": "Home — Final, Section - Social Proof (8473:17259 at 1440): each dot 8 across"
+      },
+      "s2a": {
+        "token": "s2a.spacing.xs",
+        "breakpoint": "xl"
+      },
+      "token": "dot-pagination-size",
+      "s2": "spacing-100"
+    }
+  ],
+  "drift": [
+    {
+      "id": "d-dp-not-buttons",
+      "what": "S2A's dots are buttons in a nav (jump to a slide); ours are list items, as Milo's and the design's: they show the position, the arrows move.",
+      "decision": {
+        "ask": "Make the dots buttons (jump to a slide)?",
+        "decider": "owner or design",
+        "recommend": "no, as Milo",
+        "status": "open"
+      }
+    },
+    {
+      "id": "d-dp-dim",
+      "what": "The other dots are white at 64% (Spectrum's transparent-static-white-800, the same as S2A's and Milo's); the design draws 60%, which Spectrum has no step for."
+    }
+  ],
+  "semantics": {
+    "element": "ul"
+  },
+  "composition": [
+    {
+      "name": "dot",
+      "treatment": "internal",
+      "why": "one list item per slide; a circle in a token color",
+      "count": "one per slide"
+    }
+  ],
+  "props": [
+    {
+      "name": "count",
+      "type": "text",
+      "description": "How many dots: one per slide.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "count"
+        }
+      }
+    },
+    {
+      "name": "current",
+      "type": "text",
+      "description": "Which dot is solid: the slide showing.",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "setCurrent(index)"
+        }
+      }
+    }
+  ],
+  "code": {
+    "css": "generated/atoms/dot-pagination/dot-pagination.css",
+    "js": "generated/atoms/dot-pagination/dot-pagination.js",
+    "builder": "own-atom.mjs (dotsCss, dotsJs)"
+  },
+  "anatomy": {
+    "root": {
+      "selector": ".acom-dot-pagination",
+      "element": "ul",
+      "description": "The row: dots centered, 8 apart. Where it sits is the carousel's.",
+      "parts": {
+        "dot": {
+          "selector": ".acom-dot-pagination-dot",
+          "element": "li",
+          "description": "One dot, 8 across, white at 64%; solid white on the current slide.",
+          "states": {
+            "current": "[data-state=\"active\"]"
+          }
+        },
+        "label": {
+          "selector": ".acom-dot-pagination-sr",
+          "element": "span",
+          "description": "'Slide n of m', visually hidden."
+        }
+      }
+    }
+  }
+}

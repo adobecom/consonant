@@ -1,0 +1,128 @@
+[
+ {
+  "id": "wiring-mep",
+  "section": "wiring",
+  "title": "Personalization names blocks by class and position",
+  "caption": "A test that says \"marquee1\" or \"primary-cta\" is turned into a search for the first block named marquee or a bold link, so renaming or reshaping a block quietly stops the test.",
+  "code": "function modifySelectorTerm(termParam) {\n  …\n  const specificSelectors = {\n    section: 'main > div',\n    'primary-cta': 'strong a',\n    'secondary-cta': 'em a',\n    'any-marquee': '[class*=\"marquee\"]',\n    …\n  };\n  …\n  if (!startText.startsWith('.')) term = `.${term}`;\n  if (endNumber) {\n    term = term.replace(endNumber, '');\n    term = `${term}:nth-child(${endNumber} of ${term})`;",
+  "source": "context/milo/libs/features/personalization/personalization.js:606-644"
+ },
+ {
+  "id": "wiring-daa-lh",
+  "section": "wiring",
+  "title": "Analytics labels come from position and the first 15 letters of the name",
+  "caption": "Every block gets an analytics label built from its place in the section and the first 15 characters of its class name, so a renamed or moved block splits the reports.",
+  "code": "export async function decorateSectionAnalytics(section, idx, config) {\n  const id = Number.isInteger(idx) ? `s${idx + 1}` : idx;\n  …\n  section.setAttribute('daa-lh', id);\n  …\n  section.querySelectorAll('[data-block]').forEach((block, blockIdx) => {\n    …\n      const blockName = block.classList[0] || '';\n      …\n      if (!blockDaaLh) block.setAttribute('daa-lh',\n        `b${blockIdx + 1}|${nestedLH}${blockName.slice(0, 15)}${mepMartech}`);",
+  "source": "context/milo/libs/martech/attributes.js:68-91"
+ },
+ {
+  "id": "wiring-korea",
+  "section": "wiring",
+  "title": "The Korea free-trial rule only runs if the block asks for it",
+  "caption": "On Korean pages, free-trial buttons must be removed, but only blocks that call this helper on their buttons get that protection; none of our blocks call it yet.",
+  "code": "export const shouldBlockFreeTrialLinks = (link) => {\n  const localePrefix = getConfig()?.locale?.prefix;\n  …\n    || localePrefix !== '/kr'\n    || (!link.dataset?.modalPath?.includes('/kr/cc-shared/fragments/trial-…')\n      && !matchesKrTrialCopy(link))) {\n    return false;\n  }\n  const parent = link.parentElement;\n  const elementToRemove = (parent?.tagName === 'STRONG'\n    || parent?.tagName === 'EM') && parent?.children?.length === 1\n    ? parent : link;\n  elementToRemove.remove();",
+  "source": "context/milo/libs/utils/utils.js:698-713"
+ },
+ {
+  "id": "wiring-loader-lists",
+  "section": "wiring",
+  "title": "Milo's loader decides where a block's code lives from lists of names",
+  "caption": "Hand-kept lists of block names decide which folder a block loads from and which links turn into blocks; a block whose name is not on the list loads from the wrong place.",
+  "code": "const C2_BLOCKS = [\n  'aside-c2',\n  'base-card',\n  …                         // 44 names in all\n  'router-marquee',\n  …\n];\n\nconst AUTO_BLOCKS = [\n  { fragment: '/fragments/', styles: false },\n  …\n  { merch: '/tools/ost?' },\n  { 'merch-card-autoblock': 'mas.adobe.com/studio.html', styles: false },",
+  "source": "context/milo/libs/utils/utils.js:121-188"
+ },
+ {
+  "id": "wiring-loader-deps",
+  "section": "wiring",
+  "title": "Preloads are also keyed by block name",
+  "caption": "Some blocks get their helper files fetched early because their name is in this table; a block under a new name loses that head start.",
+  "code": "const STATIC_BLOCK_DEPS = {\n  'merch-card-autoblock': [\n    getMasDepUrl('lit-all.min.js'),\n    getMasDepUrl('merch-card.js'),\n    …\n  ],\n  …\n  'router-marquee': [\n    () => `${getConfig().base}/martech/attributes.js`,\n    () => `${getConfig().base}/utils/action.js`,\n  ],\n  tabs: [() => `${getConfig().base}/martech/attributes.js`],\n};",
+  "source": "context/milo/libs/utils/utils.js:2440-2460"
+ },
+ {
+  "id": "wiring-relative-import",
+  "section": "wiring",
+  "title": "Our built tabs block reaches Milo's helpers by a relative path",
+  "caption": "Our tabs block finds Milo's analytics helpers by climbing three folders up from its own file, which only works when it is served from inside Milo (backlog C2-64).",
+  "code": "const dir = import.meta.url.replace(/[^/?#]*([?#].*)?$/, '');\n…\nconst milo = {\n  …\n  tracking: () => Promise.all([\n    import(/* @vite-ignore */ `${dir}../../../martech/attributes.js`),\n    import(/* @vite-ignore */ `${dir}../../../utils/utils.js`),\n  ]).then(([m, u]) => (label) =>\n    m.processTrackingLabels(label, u.getConfig(), 3)).catch(() => null),\n};",
+  "source": "acom/milo/blocks/acom-tabs/acom-tabs.js:4-53",
+  "note": "acom/milo/blocks is generated from acom/src/blocks/tabs/tabs.js:21 and :71-76, which carry the same lines."
+ },
+ {
+  "id": "look-words",
+  "section": "convert",
+  "title": "The look is written into the content",
+  "caption": "Authors type size, spacing, alignment, color and even hex values straight into the page, so every redesign has to re-read every document.",
+  "code": "<div class=\"text center left-mobile left-tablet xxl-spacing-top\n    m-spacing-bottom l-title xxxl-heading l-body\">\n  <div><div>#F0F0F7</div></div>\n…\n<div class=\"editorial-card l-heading s-body no-border desktop-border\n    s-padding-media m-rounded-corners-image h-shadow l-rounded-corners\n    footer-align-bottom\">\n…\n<div class=\"section-metadata\">\n  <div><div>style</div>\n    <div>Show-4-desktop, s spacing top, xxl spacing bottom</div></div>\n  <div><div>background</div><div>#F0F0F7</div></div>\n</div>",
+  "source": "docs/future-notes/platform-proposal/visuals/evidence/fragments-_cc-shared_fragments_products_firefly_features_explore.plain.html:3-124",
+  "origin": "Authored fragment /cc-shared/fragments/products/firefly/features/explore, from the converter's cached corpus (fetched earlier by fetch-corpus.mjs; not refetched). Tags re-flowed onto fewer lines; class words and values are exact."
+ },
+ {
+  "id": "convert-input",
+  "section": "convert",
+  "title": "Before: one block as an author wrote it",
+  "caption": "This is the homepage hero exactly as authored: a table whose class line carries six look words and whose cells hold the heading, text and button.",
+  "code": "<div class=\"rich-content center dark hero body-lg button-lg container\">\n  <div>\n    <div>\n      <h2 id=\"tools-that-work-for-you\">Tools that work for you.</h2>\n      <p>Bring any idea to life with products for creators, businesses, and\n         beyond.</p>\n      <p><em><a href=\"https://www.adobe.com/products/catalog.html\">See all\n         products</a></em></p>\n    </div>\n  </div>\n</div>",
+  "source": "docs/future-notes/platform-proposal/visuals/evidence/pages-_.plain.html:211-219",
+  "origin": "Cached authored homepage (/homepage/index-loggedout) in the converter's corpus; long lines wrapped at 80 characters."
+ },
+ {
+  "id": "convert-output",
+  "section": "convert",
+  "title": "After: the same block as typed content",
+  "caption": "The converter turns that table into named fields a contract can check, and keeps the look words apart as a short list of variants.",
+  "code": "{\n  \"block\": \"rich-content\",\n  \"variants\": [\"center\", \"dark\", \"hero\", \"body-lg\", \"button-lg\", \"container\"],\n  \"status\": \"converted\",\n  \"shape\": \"hero\",\n  \"fields\": {\n    \"heading\": { \"level\": 2, \"text\": \"Tools that work for you.\" },\n    \"body\": [\"Bring any idea to life with products for creators, …\"],\n    \"cta\": {\n      \"href\": \"https://www.adobe.com/products/catalog.html\",\n      \"text\": \"See all products\", \"wrap\": \"em\"\n    }\n  }\n}",
+  "source": "docs/future-notes/platform-proposal/visuals/evidence/home.typed.json:186-211",
+  "origin": "Output of experiments/content-convert/run.mjs from the existing run on cached data (not re-run; no network). JSON re-flowed onto fewer lines; \"type\" and \"slug\" omitted."
+ },
+ {
+  "id": "token-route",
+  "section": "tokens",
+  "title": "A token is one line that every C2 card reads",
+  "caption": "Change the value behind one of these names and every card using it changes at once, with no content edited.",
+  "code": "  /* tokens.semantic */\n  --s2a-border-radius-none: var(--s2a-border-radius-0);\n  --s2a-border-radius-3xs: var(--s2a-border-radius-2);\n  --s2a-border-radius-2xs: var(--s2a-border-radius-4);\n  --s2a-border-radius-xs: var(--s2a-border-radius-8);\n  --s2a-border-radius-sm: var(--s2a-border-radius-12);\n  --s2a-border-radius-md: var(--s2a-border-radius-16);\n  --s2a-border-radius-lg: var(--s2a-border-radius-22);\n  --s2a-border-radius-xl: var(--s2a-border-radius-32);",
+  "source": "context/milo/libs/c2/styles/styles.css:272-281"
+ },
+ {
+  "id": "token-route-bot",
+  "section": "tokens",
+  "title": "Milo's token bot pulls releases from this repo, pinned by hand",
+  "caption": "A nightly job copies a named, checksum-checked token release from this repo into Milo; a person bumps the version.",
+  "code": "const TARGET_FILE = './libs/c2/styles/styles.css';\nconst TOKENS_FILE = './libs/c2/styles/s2a-tokens.css';\n…\n// Upstream source for the deps package. …\n// so it is pinned here and bumped manually when a new release ships.\nconst DEPS_RELEASE_BASE_URL =\n  'https://github.com/adobecom/consonant/raw/main/releases';\nconst DEPS_PACKAGE = 'adobecom-s2a-tokens-0.0.21.tgz';\nconst DEPS_PACKAGE_SHA256 = '105edbd0…';",
+  "source": "context/milo/.github/workflows/update-s2a-styles.js:15-24"
+ },
+ {
+  "id": "token-route-load",
+  "section": "tokens",
+  "title": "Pages load those tokens from Milo with no version",
+  "caption": "Milo's pages ask for the C2 stylesheet at /libs, which is whatever is on Milo's main branch today, so a merged token change reaches every C2 page the same day.",
+  "code": "const miloLibs = '/libs';\n…\nfunction loadStyles() {\n  const paths = [];\n  const stylesPrefix = getMetadata('foundation') === 'c2' ? '/c2' : '';\n  paths.push(`${miloLibs}${stylesPrefix}/styles/styles.css`);",
+  "source": "context/milo/libs/scripts/scripts.js:67-86",
+  "note": "This is Milo's own site. Product sites do the same through setLibs('/libs') in their scripts/utils.js (cited in platform-proposal/milo-consumer.md), which is not in this repo, so that line is not quoted here."
+ },
+ {
+  "id": "astro-island",
+  "section": "astro",
+  "title": "Astro reuses our block code as an island",
+  "caption": "The Astro page renders most blocks as plain HTML at build time and runs our existing block scripts only for the interactive ones, when they scroll near view.",
+  "code": "import routerMarquee from '../vendor/acom/blocks/acom-router-marquee/…';\n\nconst modules = {\n  'acom-router-marquee': async () => ({ default: routerMarquee }),\n  'acom-category-router': () => import('../vendor/acom/blocks/…'),\n  …\n};\nconst EAGER = new Set(['acom-router-marquee']);\nconst run = async (el) => {\n  const { default: decorate } = await modules[el.dataset.island]();\n  await decorate(el);\n  …\ndocument.querySelectorAll('[data-island]').forEach((el) =>\n  (EAGER.has(el.dataset.island) ? run(el) : io.observe(el)));",
+  "source": "experiments/astro-stacki/src/scripts/islands.js:5-24"
+ },
+ {
+  "id": "astro-island-markup",
+  "section": "astro",
+  "title": "The island is fed the same authored rows Milo would see",
+  "caption": "The Astro template writes the card data back out as the rows our block expects, then hands the element to the block script.",
+  "code": "const cards = (await getCollection('category-cards'))…;\n---\n<div class={['elastic-carousel', …, 'acom-category-router'].join(' ')}\n     data-island=\"acom-category-router\">\n  {cards.map((c) => (\n    <div>\n      <div>\n        <p><img src={u(c.icon)} alt=\"\" /></p>\n        <p>{c.eyebrow}</p>\n        <h3>{c.title}</h3>\n        <p>{c.body}</p>\n        <p><a href={c.href}>{c.href}</a></p>\n      </div>\n      …",
+  "source": "experiments/astro-stacki/src/components/CategoryRouter.astro:8-22"
+ },
+ {
+  "id": "contract-excerpt",
+  "section": "contracts",
+  "title": "What a contract is",
+  "caption": "A contract names what an author fills in, where each piece lives in Figma and in code, and which tokens style it, so tools can check a page instead of a person.",
+  "code": "\"id\": \"acom.product-card\",\n\"archetype\": \"card\",\n\"props\": [\n  { \"name\": \"title\", \"type\": \"text\",\n    \"description\": \"The product's name: the author's heading, …\",\n    \"bindings\": { \"figma\": { \"kind\": \"TEXT\", \"property\": \"Title\" },\n                  \"code\": { \"prop\": \"the row's heading\" } } },\n  …\n],\n\"anatomy\": { \"root\": {\n  \"tokens\": { \"min-block-size\": \"{acom.product.card.height}\",\n              \"border-radius\": \"{acom.product.card.radius}\",\n              \"background\": \"{acom.surface.glass}\",\n              \"color\": \"{acom.product.card.content}\" }, …",
+  "source": "acom/contracts/acom/product-card/product-card.contract.json:2-96",
+  "note": "Derived file (built from product-card.defs.json). JSON re-flowed onto fewer lines."
+ }
+]

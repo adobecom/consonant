@@ -1,0 +1,201 @@
+/* Picker — atom, generated from picker.contract.json.
+ * Applied by decoratePicker() to the element the author wrote.
+ * Re-run: npm run specs:render -- --slug=picker --target=milo --system=spectrum */
+
+.s2a-picker [hidden],
+.s2a-picker[hidden] {
+  display: none !important;
+}
+
+.s2a-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2-form-item-gap-medium);
+  inline-size: 100%;
+}
+
+.s2a-picker[data-size="s"] {
+  gap: var(--s2-form-item-gap-small);
+}
+
+.s2a-picker[data-size="m"] {
+  gap: var(--s2-form-item-gap-medium);
+}
+
+.s2a-picker[data-size="l"] {
+  gap: var(--s2-form-item-gap-large);
+}
+
+.s2a-picker[data-size="xl"] {
+  gap: var(--s2-form-item-gap-extra-large);
+}
+
+.s2a-picker .field {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: var(--s2-gray-100);
+  border-radius: var(--s2-corner-radius-medium-size-medium);
+}
+
+.s2a-picker:hover .field,
+.s2a-picker[data-state="hover"] .field {
+  background-color: var(--s2-gray-200);
+}
+
+.s2a-picker:has(:focus-visible) .field,
+.s2a-picker[data-state="focus"] .field {
+  background-color: var(--s2-gray-200);
+  outline-color: var(--s2-focus-indicator-color);
+  outline-width: var(--s2-focus-indicator-thickness);
+  outline-style: solid;
+  outline-offset: var(--s2-border-width-200);
+}
+
+.s2a-picker:has(:disabled) .field,
+.s2a-picker[data-state="disabled"] .field {
+  background-color: var(--s2-gray-200);
+}
+
+.s2a-picker[data-size="s"] .field {
+  border-radius: var(--s2-corner-radius-medium-size-small);
+}
+
+.s2a-picker[data-size="m"] .field {
+  border-radius: var(--s2-corner-radius-medium-size-medium);
+}
+
+.s2a-picker[data-size="l"] .field {
+  border-radius: var(--s2-corner-radius-medium-size-large);
+}
+
+.s2a-picker[data-size="xl"] .field {
+  border-radius: var(--s2-corner-radius-medium-size-extra-large);
+}
+
+.s2a-picker .value {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  appearance: none;
+  background-color: transparent;
+  border: 0;
+  outline: none;
+  inline-size: 100%;
+  cursor: pointer;
+  color: var(--s2-neutral-content-color-default);
+  padding-inline: var(--s2-base-padding-horizontal-medium);
+  padding-block: var(--s2-base-padding-vertical-medium);
+}
+
+.s2a-picker:hover .value,
+.s2a-picker[data-state="hover"] .value {
+  color: var(--s2-neutral-content-color-hover);
+}
+
+.s2a-picker:has(:focus-visible) .value,
+.s2a-picker[data-state="focus"] .value {
+  color: var(--s2-neutral-content-color-key-focus);
+}
+
+.s2a-picker:has(:disabled) .value,
+.s2a-picker[data-state="disabled"] .value {
+  color: var(--s2-disabled-content-color);
+}
+
+.s2a-picker[data-size="s"] .value {
+  font-size: var(--s2-font-size-75);
+  line-height: var(--s2-line-height-font-size-75);
+  padding-inline: var(--s2-base-padding-horizontal-small);
+  padding-block: var(--s2-base-padding-vertical-small);
+}
+
+.s2a-picker[data-size="m"] .value {
+  font-size: var(--s2-font-size-100);
+  line-height: var(--s2-line-height-font-size-100);
+  padding-inline: var(--s2-base-padding-horizontal-medium);
+  padding-block: var(--s2-base-padding-vertical-medium);
+}
+
+.s2a-picker[data-size="l"] .value {
+  font-size: var(--s2-font-size-200);
+  line-height: var(--s2-line-height-font-size-200);
+  padding-inline: var(--s2-base-padding-horizontal-large);
+  padding-block: var(--s2-base-padding-vertical-large);
+}
+
+.s2a-picker[data-size="xl"] .value {
+  font-size: var(--s2-font-size-300);
+  line-height: var(--s2-line-height-font-size-300);
+  padding-inline: var(--s2-base-padding-horizontal-extra-large);
+  padding-block: var(--s2-base-padding-vertical-extra-large);
+}
+
+.s2a-picker .chevron {
+  position: absolute;
+  inset-inline-end: var(--s2-base-padding-horizontal-medium);
+  inset-block: 0;
+  margin-block: auto;
+  inline-size: var(--s2-ui-icon-medium);
+  block-size: var(--s2-ui-icon-medium);
+  background-color: var(--s2-neutral-content-color-default);
+  pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.299306 3.56202C0.299306 3.35108 0.380356 3.14014 0.541496 2.97901C0.863767 2.65674 1.38525 2.65674 1.70752 2.97901L5.99951 7.27003L10.2915 2.97901C10.6138 2.65674 11.1352 2.65674 11.4575 2.97901C11.7798 3.30128 11.7798 3.82276 11.4575 4.14503L6.58252 9.02003C6.26025 9.3423 5.73877 9.3423 5.4165 9.02003L0.541496 4.14503C0.380366 3.9839 0.299306 3.77296 0.299306 3.56202Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.s2a-picker[data-size="s"] .chevron {
+  inset-inline-end: var(--s2-base-padding-horizontal-small);
+  inline-size: var(--s2-ui-icon-small);
+  block-size: var(--s2-ui-icon-small);
+}
+
+.s2a-picker[data-size="m"] .chevron {
+  inset-inline-end: var(--s2-base-padding-horizontal-medium);
+  inline-size: var(--s2-ui-icon-medium);
+  block-size: var(--s2-ui-icon-medium);
+}
+
+.s2a-picker[data-size="l"] .chevron {
+  inset-inline-end: var(--s2-base-padding-horizontal-large);
+  inline-size: var(--s2-ui-icon-large);
+  block-size: var(--s2-ui-icon-large);
+}
+
+.s2a-picker[data-size="xl"] .chevron {
+  inset-inline-end: var(--s2-base-padding-horizontal-extra-large);
+  inline-size: var(--s2-ui-icon-extra-large);
+  block-size: var(--s2-ui-icon-extra-large);
+}
+
+.s2a-picker .help-text {
+  font-family: var(--s2-sans-font-family-stack);
+  font-size: var(--s2-font-size-100);
+  font-weight: var(--s2-regular-font-weight);
+  letter-spacing: var(--s2-letter-spacing);
+  margin: 0;
+  line-height: var(--s2-line-height-font-size-100);
+  color: var(--s2-neutral-subdued-content-color-default);
+}
+
+.s2a-picker[data-size="s"] .help-text {
+  font-size: var(--s2-font-size-75);
+  line-height: var(--s2-line-height-font-size-75);
+}
+
+.s2a-picker[data-size="m"] .help-text {
+  font-size: var(--s2-font-size-100);
+  line-height: var(--s2-line-height-font-size-100);
+}
+
+.s2a-picker[data-size="l"] .help-text {
+  font-size: var(--s2-font-size-200);
+  line-height: var(--s2-line-height-font-size-200);
+}
+
+.s2a-picker[data-size="xl"] .help-text {
+  font-size: var(--s2-font-size-300);
+  line-height: var(--s2-line-height-font-size-300);
+}

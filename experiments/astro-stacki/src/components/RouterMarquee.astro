@@ -1,0 +1,24 @@
+---
+// Hero router marquee. Interactive (timed slides, pause, card router), so it keeps acom's block JS as
+// an island: Astro writes the authored rows, the island decorates them when the block is visible.
+import Picture from './Picture.astro';
+import { u } from '../lib/url';
+interface Props { block: any }
+const { block } = Astro.props;
+---
+<div class="acom-router-marquee" data-island="acom-router-marquee">
+  <div><div>{block.variant}</div></div>
+  {block.slides.map((s: any) => (
+    <div>
+      <div>
+        <p>{s.eyebrow}</p>
+        <h1>{s.title}</h1>
+        <p>{s.body}</p>
+        <p>{s.primary && <em><strong><a href={s.primary.href}>{s.primary.label}</a></strong></em>} {s.secondary && <em><a href={s.secondary.href}>{s.secondary.label}</a></em>}</p>
+        {s.icon && <p><img src={u(s.icon)} alt="icon" /></p>}
+        <p><a href={s.cardLabel.href}>{s.cardLabel.label}</a></p>
+      </div>
+      <div>{s.image && <Picture pic={s.image} eager />}</div>
+    </div>
+  ))}
+</div>

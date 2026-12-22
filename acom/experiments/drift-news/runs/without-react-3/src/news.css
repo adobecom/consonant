@@ -1,0 +1,152 @@
+/* News — Spectrum 2 tokens for color, space and focus; adobe.com's shared type roles
+   (--acom-type-*, built on S2) for type, since S2 has no Adobe Clean Display heading role. */
+.news {
+  --news-ink: var(--s2-gray-1000);
+  /* s2a content/body-subtle and content/eyebrow: black at 64% */
+  --news-ink-subtle: color-mix(in srgb, var(--s2-gray-1000) calc(var(--s2-opacity-800) * 100%), transparent);
+  --news-gutter: var(--s2-spacing-400);
+
+  position: relative;
+  color: var(--news-ink);
+
+  .news-headline {
+    display: flex;
+    align-items: center;
+    gap: var(--s2-spacing-300);
+    padding-inline: var(--news-gutter);
+    margin-block-end: var(--s2-spacing-400);
+  }
+
+  .news-icon {
+    display: block;
+    inline-size: var(--s2-spacing-400);
+    block-size: var(--s2-spacing-400);
+    flex: none;
+  }
+
+  .news-eyebrow {
+    margin: 0;
+    font-family: var(--acom-type-eyebrow-family);
+    font-size: var(--acom-type-eyebrow-size);
+    font-weight: var(--acom-type-eyebrow-weight);
+    line-height: var(--acom-type-eyebrow-line);
+    letter-spacing: 0;
+    color: var(--news-ink-subtle);
+  }
+
+  .news-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: var(--s2-spacing-100);
+  }
+
+  .news-item {
+    box-sizing: border-box;
+    block-size: 100%;
+    padding-inline: var(--news-gutter);
+    contain: layout;
+  }
+
+  .foreground {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+  }
+
+  .news-item-headline {
+    margin: 0 0 var(--s2-spacing-100);
+    font-family: var(--acom-type-heading-5-family);
+    font-size: var(--acom-type-heading-5-size);
+    font-weight: var(--acom-type-heading-5-weight);
+    line-height: var(--acom-type-heading-5-line);
+    letter-spacing: var(--acom-type-heading-5-tracking);
+    color: var(--news-ink);
+  }
+
+  .news-item-body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 var(--s2-spacing-400);
+    font-family: var(--acom-type-body-md-family);
+    font-size: var(--acom-type-body-md-size);
+    font-weight: var(--acom-type-body-md-weight);
+    line-height: var(--acom-type-body-md-line);
+    color: var(--news-ink-subtle);
+  }
+
+  .news-item-link {
+    margin: auto 0 0;
+    font-family: var(--acom-type-label-family);
+    font-size: var(--acom-type-label-size);
+    font-weight: var(--acom-type-label-weight);
+    line-height: var(--acom-type-label-line);
+  }
+
+  /* Spectrum 2 Link, quiet + standalone: no underline at rest, underline on hover. */
+  .news-item-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2-spacing-100);
+    color: var(--news-ink);
+    text-decoration: none;
+    text-decoration-thickness: var(--s2-text-underline-thickness);
+    text-underline-offset: var(--s2-spacing-50);
+    border-radius: var(--s2-corner-radius-75);
+  }
+
+  .news-item-link a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: var(--s2-text-underline-thickness);
+  }
+
+  .news-item-link a:focus-visible {
+    outline: var(--s2-focus-indicator-thickness) solid var(--s2-focus-indicator-color);
+    outline-offset: var(--s2-focus-ring-gap);
+  }
+
+  .news-chevron {
+    inline-size: var(--s2-spacing-75);
+    block-size: var(--s2-spacing-100);
+    flex: none;
+  }
+}
+
+@media (width < 768px) {
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2-spacing-600);
+    padding-inline: var(--s2-spacing-300);
+
+    .news-headline {
+      padding-inline: 0;
+      margin-block-end: 0;
+    }
+
+    .news-eyebrow {
+      font-family: var(--acom-type-label-family);
+      font-size: var(--acom-type-label-size);
+      font-weight: var(--acom-type-label-weight);
+      line-height: var(--acom-type-label-line);
+    }
+
+    .news-items {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-flow: row;
+      gap: var(--s2-spacing-600);
+    }
+
+    .news-item {
+      padding-inline: 0;
+    }
+  }
+}
+
+/* Design: 16px card gutters at tablet widths, 24px from 1280 up. */
+@media (768px <= width < 1280px) {
+  .news { --news-gutter: var(--s2-spacing-300); }
+}

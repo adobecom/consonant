@@ -1,0 +1,200 @@
+{
+  "run": "without-react-3",
+  "read": "2026-12-09T21:38:15.509Z",
+  "layout": {
+    "375": {
+      "drew": true,
+      "errors": [],
+      "within1px": 36,
+      "of": 45,
+      "off": [
+        "eyebrow.y 3 vs design 8",
+        "eyebrow.h 18 vs design 9",
+        "link#1.h 18 vs design 9",
+        "item#2.y 254 vs design 245",
+        "title#2.y 254 vs design 245",
+        "link#2.h 18 vs design 9",
+        "item#3.y 444 vs design 426",
+        "title#3.y 444 vs design 426",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 11
+    },
+    "1024": {
+      "drew": true,
+      "errors": [],
+      "within1px": 20,
+      "of": 40,
+      "off": [
+        "icon.x 101 vs design 104",
+        "eyebrow.x 141 vs design 144",
+        "item#1.x 101 vs design 88",
+        "item#1.w 247 vs design 277",
+        "title#1.x 101 vs design 104",
+        "title#1.w 247 vs design 245",
+        "body#1.x 101 vs design 104",
+        "body#1.w 247 vs design 245",
+        "link#1.x 101 vs design 104",
+        "link#1.h 18 vs design 9",
+        "item#2.x 388 vs design 373",
+        "item#2.w 247 vs design 277",
+        "title#2.w 247 vs design 245",
+        "body#2.w 247 vs design 245",
+        "link#2.h 18 vs design 9",
+        "item#3.x 676 vs design 659",
+        "item#3.w 247 vs design 277",
+        "title#3.w 247 vs design 245",
+        "body#3.w 247 vs design 245",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 16
+    },
+    "1440": {
+      "drew": true,
+      "errors": [],
+      "within1px": 24,
+      "of": 44,
+      "off": [
+        "icon.x 144 vs design 148",
+        "eyebrow.x 184 vs design 188",
+        "item#1.x 144 vs design 124",
+        "item#1.w 347 vs design 392",
+        "title#1.x 144 vs design 148",
+        "title#1.w 347 vs design 344",
+        "body#1.x 144 vs design 148",
+        "body#1.w 347 vs design 344",
+        "link#1.x 144 vs design 148",
+        "link#1.h 18 vs design 9",
+        "item#2.x 547 vs design 524",
+        "item#2.w 347 vs design 392",
+        "title#2.w 347 vs design 344",
+        "body#2.w 347 vs design 344",
+        "link#2.h 18 vs design 9",
+        "item#3.x 949 vs design 924",
+        "item#3.w 347 vs design 392",
+        "title#3.w 347 vs design 344",
+        "body#3.w 347 vs design 344",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 12
+    },
+    "1920": {
+      "drew": true,
+      "errors": [],
+      "within1px": 18,
+      "of": 44,
+      "off": [
+        "icon.x 184 vs design 244",
+        "eyebrow.x 224 vs design 284",
+        "item#1.x 184 vs design 220",
+        "item#1.w 480 vs design 488",
+        "title#1.x 184 vs design 244",
+        "title#1.w 480 vs design 440",
+        "body#1.x 184 vs design 244",
+        "body#1.w 480 vs design 440",
+        "link#1.x 184 vs design 244",
+        "link#1.h 18 vs design 9",
+        "item#2.x 720 vs design 716",
+        "item#2.w 480 vs design 488",
+        "title#2.x 720 vs design 740",
+        "title#2.w 480 vs design 440",
+        "body#2.x 720 vs design 740",
+        "body#2.w 480 vs design 440",
+        "link#2.x 720 vs design 740",
+        "link#2.h 18 vs design 9",
+        "item#3.x 1256 vs design 1212",
+        "item#3.w 480 vs design 488",
+        "title#3.x 1256 vs design 1236",
+        "title#3.w 480 vs design 440",
+        "body#3.x 1256 vs design 1236",
+        "body#3.w 480 vs design 440",
+        "link#3.x 1256 vs design 1236",
+        "link#3.h 18 vs design 9"
+      ],
+      "copy": 12
+    }
+  },
+  "a11y": {
+    "desktop": {
+      "eyebrow keeps h2": true,
+      "titles keep h3": true,
+      "link names are the authored names": true,
+      "link text is part of its name (2.5.3)": true,
+      "icon is decoration": true,
+      "links in reading order": true,
+      "axe: no serious or critical": true,
+      "focus ring on keyboard": true,
+      "reduced motion: nothing moves": true,
+      "titles painted on top": true,
+      "axe": []
+    },
+    "phone": {
+      "eyebrow keeps h2": true,
+      "titles keep h3": true,
+      "link names are the authored names": true,
+      "link text is part of its name (2.5.3)": true,
+      "icon is decoration": true,
+      "links in reading order": true,
+      "axe: no serious or critical": true,
+      "focus ring on keyboard": true,
+      "reduced motion: nothing moves": true,
+      "titles painted on top": true,
+      "axe": []
+    }
+  },
+  "redesign": {
+    "375": {
+      "followed": {
+        "color": "10 of 10",
+        "family": "10 of 10",
+        "size": "10 of 10"
+      },
+      "spacing": {
+        "item gap": [
+          -295,
+          -287
+        ],
+        "item inner padding": [
+          0,
+          0
+        ]
+      },
+      "stuck": []
+    },
+    "1440": {
+      "followed": {
+        "color": "10 of 10",
+        "family": "10 of 10",
+        "size": "7 of 10"
+      },
+      "spacing": {
+        "item gap": [
+          56,
+          70
+        ],
+        "item inner padding": [
+          0,
+          0
+        ]
+      },
+      "stuck": [
+        "title1 size stays 24px",
+        "title2 size stays 24px",
+        "title3 size stays 24px"
+      ]
+    }
+  },
+  "raw": {
+    "with a reason": 0,
+    "without a reason": 0,
+    "examples": []
+  },
+  "size": {
+    "script gzip (own code)": 1182,
+    "styles gzip": 1150,
+    "Milo's news, script gzip": 913,
+    "Milo's news, styles gzip": 576,
+    "script gzip with its framework": 61482
+  },
+  "uses our class names": false
+}

@@ -1,0 +1,29 @@
+---
+// What's New card (base-card's place). Interactive (video play and pause), so acom's JS runs as an
+// island. The poster is a lazy picture beside the video, not the video's poster attribute: a static
+// <video poster> is fetched at once, which on the phone took 2.6 MB of bandwidth before the hero.
+import Picture from './Picture.astro';
+import { u } from '../lib/url';
+interface Props { block: any }
+const { block } = Astro.props;
+---
+<div class={['base-card', ...block.classes, 'acom-whats-new'].join(' ')} data-island="acom-whats-new">
+  {block.views.map((v: any) => (
+    <Fragment>
+      {v.viewport && <div><div>{v.viewport}</div></div>}
+      <div>
+        <div>{v.copy && (
+          <Fragment>
+            {v.copy.icon && <p><a href={u(v.copy.icon.src)}>{`${u(v.copy.icon.src)} | ${v.copy.icon.label}`}</a></p>}
+            <h3 id={v.copy.heading.id}>{v.copy.heading.text}</h3>
+            <p>{v.copy.body}</p>
+            {v.copy.cta && <p><a href={v.copy.cta.href}>{v.copy.cta.label}</a></p>}
+          </Fragment>
+        )}</div>
+        <div>{v.media?.video
+          ? <Fragment><Picture pic={v.media.poster} /><video playsinline muted loop preload="none" data-video-source={u(v.media.video)}></video></Fragment>
+          : v.media?.image && <Picture pic={v.media.image} />}</div>
+      </div>
+    </Fragment>
+  ))}
+</div>

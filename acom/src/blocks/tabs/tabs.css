@@ -1,0 +1,146 @@
+/* adobe.com's tabs on Spectrum 2 (contracts/acom/tabs/tabs.defs.json): S2 Tabs for quiet sets, S2
+   Radio group for radio sets with S2 Picker below 768. Sets handed back to Milo keep Milo's styles:
+   every rule here reaches only what this block builds. */
+
+/* Above the section's background layer (Milo draws it absolutely positioned), as Milo's tabs.css. */
+.acom-tabs { position: relative; z-index: 1; }
+.acom-tabs .acom-tabs-control { display: flex; }
+.acom-tabs.center .acom-tabs-control { justify-content: center; }
+
+/* S2 Tabs (s2.tabs), compact, label only, in the design's type: heading-5 (d-tabs-type). */
+.acom-tabs .s2a-tabs { display: flex; gap: var(--s2-spacing-400); } /* S2 tabs: 24 between compact tabs (tab-item-to-tab-item-compact-horizontal-medium), which the token subset does not carry; spacing-400 is the same 24 */
+.acom-tabs .s2a-tabs [role="tab"] {
+  appearance: none;
+  margin: 0;
+  padding: var(--s2-spacing-50) 0;
+  border: 0;
+  border-block-end: var(--s2-tab-selection-indicator-thickness) solid transparent;
+  background: none;
+  cursor: pointer;
+  font-family: var(--acom-type-heading-5-family);
+  font-size: var(--acom-type-heading-5-size);
+  line-height: var(--acom-type-heading-5-line);
+  font-weight: var(--acom-type-heading-5-weight);
+  letter-spacing: var(--acom-type-heading-5-tracking);
+  color: var(--acom-tabs-text-color);
+}
+.acom-tabs .s2a-tabs [role="tab"][aria-selected="true"] { border-block-end-color: var(--acom-tabs-indicator-color); }
+/* Not selected: the words at 64%, not the tab, so the focus ring keeps its full color. */
+.acom-tabs .s2a-tabs [role="tab"]:not([aria-selected="true"]) .s2a-tabs-label { opacity: var(--acom-tabs-unselected-opacity); }
+.acom-tabs .s2a-tabs [role="tab"]:hover .s2a-tabs-label { opacity: 1; }
+
+/* On a dark section (dark: Photoshop, Premiere, Firefly), the same tabs in white, heading-4 from 768
+   up and heading-5 on phones, as the product pages' design draws them, not live's pill (d-tabs-dark). */
+/* Milo's page styles paint every .dark element its dark background (#131313), live's pill track; the
+   design draws the tabs straight on the section's black. */
+.acom-tabs.dark { background-color: transparent; }
+.acom-tabs.dark .s2a-tabs [role="tab"] { color: var(--acom-tabs-dark-text-color); }
+@media (width >= 768px) {
+  .acom-tabs.dark .s2a-tabs [role="tab"] {
+    font-family: var(--acom-type-heading-4-family);
+    font-size: var(--acom-type-heading-4-size);
+    line-height: var(--acom-type-heading-4-line);
+    font-weight: var(--acom-type-heading-4-weight);
+    letter-spacing: var(--acom-type-heading-4-tracking);
+  }
+}
+
+/* S2 Radio group (s2.radio-group), horizontal, its label beside, in the design's pill (d-tabs-radio-pill). */
+.acom-tabs .s2a-radio-group {
+  display: flex;
+  align-items: center;
+  gap: var(--s2-spacing-300);
+  padding: var(--s2-spacing-200) var(--s2-spacing-300);
+  border-radius: 75px; /* hardcoded: the design's pill (radius 999); Spectrum's full radius is 50%, an ellipse on a wide pill */
+  background: var(--acom-tabs-radio-background);
+}
+.acom-tabs .s2a-radio-group-options { display: flex; gap: var(--s2-spacing-300); }
+.acom-tabs :is(.s2a-radio-group-label, .s2a-radio-label, .s2a-picker) {
+  margin: 0;
+  font-family: var(--acom-type-label-family);
+  font-size: var(--acom-type-label-size);
+  line-height: var(--acom-type-label-line);
+  font-weight: var(--acom-type-label-weight);
+  color: var(--acom-tabs-text-color);
+}
+.acom-tabs .s2a-radio-group-label,
+.acom-tabs .s2a-radio input:not(:checked) + .s2a-radio-label { opacity: var(--acom-tabs-unselected-opacity); }
+.acom-tabs .s2a-radio { display: flex; align-items: center; gap: var(--s2-spacing-100); cursor: pointer; }
+.acom-tabs .s2a-radio input {
+  appearance: none;
+  flex-shrink: 0;
+  inline-size: var(--s2-radio-button-control-size-large);
+  block-size: var(--s2-radio-button-control-size-large);
+  /* The 16 px circle in a 20 px control area, as S2's 20 px radio icon draws it in the design. */
+  margin: var(--s2-spacing-50);
+  border: var(--s2-border-width-200) solid var(--s2-neutral-content-color-default);
+  border-radius: var(--s2-corner-radius-full);
+  background: var(--s2-background-base-color);
+  cursor: pointer;
+}
+/* Selected: S2's ring thickens to the selection indicator. */
+.acom-tabs .s2a-radio input:checked { border-width: var(--s2-radio-button-selection-indicator); }
+
+/* S2 Picker (s2.picker), below 768 only, in place of the radio group. */
+.acom-tabs .s2a-picker { display: none; }
+@media (width < 768px) {
+  .acom-tabs .s2a-radio-group { display: none; }
+  /* One field: the set's label inside, then the choice; 24 in from each side, as Milo's dropdown
+     (live 327 wide at 375), on the radio pill's background. */
+  .acom-tabs .s2a-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--s2-spacing-100);
+    inline-size: 100%;
+    margin-inline: var(--s2-spacing-400);
+    block-size: var(--s2-component-height-200); /* the design's 40 (Segmentation-Tab-Dropdown) */
+    padding-inline: var(--s2-spacing-200);
+    border-radius: var(--s2-corner-radius-medium-default);
+    background: var(--acom-tabs-radio-background);
+  }
+  .acom-tabs .s2a-picker-label { flex-shrink: 0; opacity: var(--acom-tabs-unselected-opacity); }
+  .acom-tabs .s2a-picker select {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.acom-tabs :is([role="tab"], .s2a-radio input):focus-visible,
+.acom-tabs .s2a-picker:has(select:focus-visible) {
+  outline: 2px solid var(--acom-focus-ring); /* hardcoded: 2px, the ring every acom control draws */
+  outline-offset: 2px; /* hardcoded: as above */
+}
+
+/* A panel's section with a background (a picture or color from its metadata) keeps its content
+   above that layer, as Milo's tabs do: without this the product pages' black panels cover their
+   own cards. */
+.acom-tabs-panel .section { position: relative; }
+.acom-tabs-panel .section > .content { position: relative; z-index: 1; }
+
+/* The panel that opens (and the first one, at load): its merch cards rise and fade in, one after
+   another, as Milo's staggered-intro-merch-cards (motion in tabs.defs.json); M@S's merch-card or ours
+   (.acom-merch-card-item, the drop-in for Milo's M@S autoblocks, C2-63). Only transform and
+   opacity move; under reduced motion the cards are simply there. */
+@keyframes acom-tabs-card-in {
+  from { opacity: 0; transform: translateY(var(--acom-tabs-card-rise)); }
+  to { opacity: 1; transform: none; }
+}
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item) {
+  animation: acom-tabs-card-in var(--acom-motion-duration-move) var(--acom-motion-easing-card-entrance) both;
+}
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(2) { animation-delay: var(--acom-tabs-card-stagger); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(3) { animation-delay: calc(var(--acom-tabs-card-stagger) * 2); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(4) { animation-delay: calc(var(--acom-tabs-card-stagger) * 3); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(5) { animation-delay: calc(var(--acom-tabs-card-stagger) * 4); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(6) { animation-delay: calc(var(--acom-tabs-card-stagger) * 5); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(7) { animation-delay: calc(var(--acom-tabs-card-stagger) * 6); }
+.acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item):nth-child(8) { animation-delay: calc(var(--acom-tabs-card-stagger) * 7); }
+@media (prefers-reduced-motion: reduce) {
+  .acom-tabs.staggered-intro-merch-cards .acom-tabs-panel.acom-tabs-entering .section :is(merch-card, .acom-merch-card-item) { animation: none; }
+}

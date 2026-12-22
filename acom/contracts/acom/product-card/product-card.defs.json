@@ -1,0 +1,120 @@
+{
+  "$comment": "Molecule contract (defs) for one product card in the homepage's product grid. Judgment only. Written by the Products teardown, 2026-12-08.",
+  "id": "acom.product-card",
+  "tier": "molecule",
+  "name": "Product card",
+  "status": "draft",
+  "curated": "Claude Code, 2026-12-08, not yet reviewed",
+  "description": "One product: its app icon at the top, its name and one line at the foot, the whole card one link. On a dark section. Milo's explore-card, as a drop-in: the author's table is unchanged.",
+  "composition": [
+    {
+      "name": "app icon",
+      "treatment": "icon",
+      "note": "32 px, the author's SVG (the same app icons as the product lockup's); decorative, the name names the card"
+    },
+    {
+      "name": "title",
+      "treatment": "internal",
+      "role": "heading-5",
+      "note": "white (content/heading on dark); 24 / 20 / 18 by breakpoint, as the News title"
+    },
+    {
+      "name": "body",
+      "treatment": "internal",
+      "role": "body-md",
+      "note": "white at 64% (content/body-subtle on dark)"
+    },
+    {
+      "name": "background picture",
+      "treatment": "internal",
+      "why": "media inside this card only: Milo hides it and fades it in on hover; the design draws no picture (d-pc-surface)"
+    },
+    {
+      "name": "link",
+      "treatment": "internal",
+      "why": "the whole card is one link, named by its visible text (the title, then the line): no separate control"
+    }
+  ],
+  "usedBy": [
+    "acom.products"
+  ],
+  "s2Fit": {
+    "checked": "2026-12-08",
+    "against": "s2.card (Spectrum 2 Card, @adobe/spectrum-wc 'swc-card'), quiet variant with titleAsLink",
+    "verdict": "ours, close to S2's quiet card with its title as the link",
+    "why": [
+      "Anatomy: S2's card puts media first, then title and description; this card has the icon at the top, the copy at the foot and a picture behind everything.",
+      "States: S2's card answers hover with a drop shadow on its container; this card fades its picture in (Milo) or shows a glass fill (the design).",
+      "Values: S2 pads content 12 / 16 / 20 by density and sets the description small; the design pads 24 and sets title heading-5, body body-md (the category card's and What's New card's checks).",
+      "Weight: S2's card is a web component with its own script; Milo's card needs none, and the budget is Milo's."
+    ],
+    "kept": "S2's titleAsLink idea (the link's hit area covers the card, the name stays the visible text), Spectrum 2's spacing, radius and color tokens."
+  },
+  "code": {
+    "css": "src/blocks/products/products.css",
+    "js": "src/blocks/products/products.js",
+    "builder": "buildCard()"
+  },
+  "archetype": "card",
+  "semantics": {
+    "element": "div"
+  },
+  "props": [
+    {
+      "name": "icon",
+      "type": "text",
+      "description": "The app icon: the author's picture (an SVG) in the card's first paragraph.",
+      "bindings": { "figma": { "kind": "INSTANCE_SWAP", "property": "Icon" }, "code": { "prop": "the row's picture" } }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "The product's name: the author's heading, kept at its level (h3 on the homepage).",
+      "bindings": { "figma": { "kind": "TEXT", "property": "Title" }, "code": { "prop": "the row's heading" } }
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "description": "One line about the product.",
+      "bindings": { "figma": { "kind": "TEXT", "property": "Body" }, "code": { "prop": "the row's paragraph" } }
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "Where the card goes: the author's link.",
+      "bindings": { "figma": { "kind": "NONE", "property": "—" }, "code": { "prop": "the row's link" } }
+    },
+    {
+      "name": "background",
+      "type": "text",
+      "description": "The picture Milo fades in on hover (optional).",
+      "bindings": { "figma": { "kind": "NONE", "property": "—" }, "code": { "prop": "the row's background picture" } }
+    }
+  ],
+  "anatomy": {
+    "root": {
+      "selector": ".acom-product-card",
+      "element": "div",
+      "description": "The card; its width belongs to the grid.",
+      "parts": {
+        "link": { "selector": ".acom-product-card-link", "element": "a", "description": "The whole card: icon, title, body" },
+        "icon": { "selector": ".acom-product-card-icon", "element": "img", "description": "The app icon, decorative" },
+        "title": { "selector": ".acom-product-card-title", "element": "h3", "description": "The author's heading" },
+        "body": { "selector": ".acom-product-card-body", "element": "p", "description": "One line" },
+        "background": { "selector": ".acom-product-card-background", "element": "picture", "description": "Behind the copy; hidden until hover" }
+      }
+    }
+  },
+  "conditions": {
+    "breakpoint": {
+      "tablet": { "media": "(width < 1280px)" },
+      "mobile": { "media": "(width < 768px)" }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": "One link per card, in the tab order.",
+    "notes": "The link's name is its visible text (WCAG 2.5.3); the icon and the picture are decorative (empty alt). White text on the dark section and on the picture: contrast over the picture checked by hand (axe can't read text on a photo)."
+  }
+}

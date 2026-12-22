@@ -1,0 +1,117 @@
+{
+  "$generated": {
+    "name": "s2a-spec-transform",
+    "version": "1"
+  },
+  "component": "picker",
+  "storybookId": null,
+  "derived": [
+    {
+      "id": "default",
+      "name": "Default",
+      "args": {}
+    },
+    {
+      "id": "size-s",
+      "name": "size: s",
+      "args": {
+        "size": "s"
+      }
+    },
+    {
+      "id": "size-m",
+      "name": "size: m",
+      "args": {
+        "size": "m"
+      }
+    },
+    {
+      "id": "size-l",
+      "name": "size: l",
+      "args": {
+        "size": "l"
+      }
+    },
+    {
+      "id": "size-xl",
+      "name": "size: xl",
+      "args": {
+        "size": "xl"
+      }
+    }
+  ],
+  "existing": [],
+  "deferred": [
+    "size-s",
+    "size-m",
+    "size-l",
+    "size-xl"
+  ],
+  "extra": [],
+  "matrix": {
+    "stateAxis": null,
+    "cols": [
+      "default"
+    ],
+    "rows": [
+      "Small",
+      "Medium",
+      "Large",
+      "Extra-large"
+    ],
+    "rowValues": [
+      {
+        "Size": "Small"
+      },
+      {
+        "Size": "Medium"
+      },
+      {
+        "Size": "Large"
+      },
+      {
+        "Size": "Extra-large"
+      }
+    ],
+    "cell": {
+      "w": 264,
+      "h": 150,
+      "pad": 12
+    },
+    "cells": [
+      {
+        "row": 0,
+        "col": 0,
+        "args": {},
+        "forced": null,
+        "label": "Small / default",
+        "nodeId": "10109:92115"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "args": {},
+        "forced": null,
+        "label": "Medium / default",
+        "nodeId": "10109:92354"
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "args": {},
+        "forced": null,
+        "label": "Large / default",
+        "nodeId": "10109:92610"
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "args": {},
+        "forced": null,
+        "label": "Extra-large / default",
+        "nodeId": "10109:92866"
+      }
+    ],
+    "missing": []
+  }
+}

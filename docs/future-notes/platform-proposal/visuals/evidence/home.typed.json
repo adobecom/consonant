@@ -1,0 +1,2087 @@
+[
+ {
+  "doc": "/",
+  "sections": [
+   {
+    "meta": {
+     "starting-marquee": "1",
+     "style": "parallax-move-up-fast"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "visually-hidden",
+      "variants": [],
+      "status": "residue",
+      "reason": "no-contract",
+      "detail": "visually-hidden"
+     },
+     {
+      "type": "block",
+      "block": "router-marquee",
+      "variants": [],
+      "status": "residue",
+      "reason": "shape",
+      "detail": "viewport-groups: the buttons paragraph also holds another line (br)",
+      "tried": [
+       {
+        "shape": "viewport-groups",
+        "reason": "shape",
+        "detail": "the buttons paragraph also holds another line (br)"
+       }
+      ]
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "starting-marquee",
+         "values": [
+          {
+           "text": "1"
+          }
+         ]
+        },
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "parallax-move-up-fast"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "default",
+      "status": "converted",
+      "kind": "fragment",
+      "path": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need",
+      "href": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need"
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "default",
+      "status": "converted",
+      "kind": "fragment",
+      "path": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new",
+      "href": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new"
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "block",
+      "block": "block-group-start",
+      "variants": [
+       "hide-block"
+      ],
+      "status": "config",
+      "fields": {
+       "entries": []
+      }
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "default",
+      "status": "converted",
+      "kind": "fragment",
+      "path": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials",
+      "href": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials"
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "block",
+      "block": "block-group-end",
+      "variants": [
+       "hide-block"
+      ],
+      "status": "config",
+      "fields": {
+       "entries": []
+      }
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "default",
+      "status": "converted",
+      "kind": "fragment",
+      "path": "/homepage/fragments/loggedout/redesign/default/news/news",
+      "href": "/homepage/fragments/loggedout/redesign/default/news/news"
+     }
+    ]
+   },
+   {
+    "meta": {
+     "anchor": "brand-concierge"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "anchor",
+         "values": [
+          {
+           "text": "brand-concierge"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "background": [
+      {
+       "images": [
+        {
+         "src": "./media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg",
+         "alt": "",
+         "width": 5760,
+         "height": 2360
+        }
+       ]
+      }
+     ],
+     "style": "spacing-4xl-top, parallax-garage-door-reveal",
+     "images": "3x"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "center",
+       "dark",
+       "hero",
+       "body-lg",
+       "button-lg",
+       "container"
+      ],
+      "status": "converted",
+      "slug": "rich-content",
+      "shape": "hero",
+      "fields": {
+       "heading": {
+        "level": 2,
+        "text": "Tools that work for you."
+       },
+       "body": [
+        "Bring any idea to life with products for creators, businesses, and beyond."
+       ],
+       "cta": {
+        "href": "https://www.adobe.com/products/catalog.html",
+        "text": "See all products",
+        "wrap": "em"
+       }
+      },
+      "html": "<div class=\"rich-content center dark hero body-lg button-lg container\"><div><div><h2>Tools that work for you.</h2><p>Bring any idea to life with products for creators, businesses, and beyond.</p><p><em><a href=\"https://www.adobe.com/products/catalog.html\">See all products</a></em></p></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "background",
+         "values": [
+          {
+           "images": [
+            {
+             "src": "./media_172052cb5b8572f330e80da31f57777f7252dc36a.jpg",
+             "alt": "",
+             "width": 5760,
+             "height": 2360
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "spacing-4xl-top, parallax-garage-door-reveal"
+          }
+         ]
+        },
+        {
+         "key": "images",
+         "values": [
+          {
+           "text": "3x"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "default",
+      "status": "converted",
+      "kind": "fragment",
+      "path": "/homepage/fragments/loggedout/redesign/default/all-products-card/all-products-card",
+      "href": "/homepage/fragments/loggedout/redesign/default/all-products-card/all-products-card"
+     }
+    ]
+   },
+   {
+    "meta": null,
+    "items": [
+     {
+      "type": "block",
+      "block": "martech-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "Adobe homepage",
+         "values": [
+          {
+           "html": "<h3 id=\"adobe-homepage-2\">Adobe homepage</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Create at the highest level.",
+         "values": [
+          {
+           "html": "<h3 id=\"create-at-the-highest-level-1\">Create at the highest level.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "See terms",
+         "values": [
+          {
+           "html": "<h3 id=\"see-terms-1\">See terms</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Free trial",
+         "values": [
+          {
+           "html": "<h3 id=\"free-trial-1\">Free trial</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Creativity and design",
+         "values": [
+          {
+           "html": "<h3 id=\"creativity-and-design-1\">Creativity and design</h3>"
+          }
+         ]
+        },
+        {
+         "key": "All the best models, all in one place.",
+         "values": [
+          {
+           "html": "<h3 id=\"all-the-best-models-all-in-one-place-1\">All the best models, all in one place.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Create with Firefly",
+         "values": [
+          {
+           "html": "<h3 id=\"create-with-firefly-1\">Create with Firefly</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Content creation",
+         "values": [
+          {
+           "html": "<h3 id=\"content-creation-1\">Content creation</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Get work done. Faster.",
+         "values": [
+          {
+           "html": "<h3 id=\"get-work-done-faster-1\">Get work done. Faster.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "PDF and document essentials",
+         "values": [
+          {
+           "html": "<h3 id=\"pdf-and-document-essentials-1\">PDF and document essentials</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Orchestrate customer experiences with AI.",
+         "values": [
+          {
+           "html": "<h3 id=\"orchestrate-customer-experiences-with-ai-1\">Orchestrate customer experiences with AI.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "It starts with Adobe",
+         "values": [
+          {
+           "html": "<h3 id=\"it-starts-with-adobe-1\">It starts with Adobe</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Adobe for Business",
+         "values": [
+          {
+           "html": "<h3 id=\"adobe-for-business-1\">Adobe for Business</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Students and teachers save 71%.",
+         "values": [
+          {
+           "html": "<h3 id=\"students-and-teachers-save-71-1\">Students and teachers save 71%.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Students and teachers",
+         "values": [
+          {
+           "html": "<h3 id=\"students-and-teachers-1\">Students and teachers</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Everything you need to make anything.",
+         "values": [
+          {
+           "html": "<h3 id=\"everything-you-need-to-make-anything-1\">Everything you need to make anything.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Create with the top tools.",
+         "values": [
+          {
+           "html": "<h3 id=\"create-with-the-top-tools-1\">Create with the top tools.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Generate stunning content easily.",
+         "values": [
+          {
+           "html": "<h3 id=\"generate-stunning-content-easily-1\">Generate stunning content easily.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Do it all in less time.",
+         "values": [
+          {
+           "html": "<h3 id=\"do-it-all-in-less-time-1\">Do it all in less time.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Orchestrate customer experiences.",
+         "values": [
+          {
+           "html": "<h3 id=\"orchestrate-customer-experiences-1\">Orchestrate customer experiences.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Students and teachers save big.",
+         "values": [
+          {
+           "html": "<h3 id=\"students-and-teachers-save-big-1\">Students and teachers save big.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Explore what's new.",
+         "values": [
+          {
+           "html": "<h3 id=\"explore-whats-new-1\">Explore what's new.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Introducing Color Mode.​",
+         "values": [
+          {
+           "html": "<h3 id=\"introducing-color-mode-1\">Introducing Color Mode.​</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Explore Premiere",
+         "values": [
+          {
+           "html": "<h3 id=\"explore-premiere-1\">Explore Premiere</h3>"
+          }
+         ]
+        },
+        {
+         "key": "One place to make anything.",
+         "values": [
+          {
+           "html": "<h3 id=\"one-place-to-make-anything-1\">One place to make anything.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Explore Firefly",
+         "values": [
+          {
+           "html": "<h3 id=\"explore-firefly-1\">Explore Firefly</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Blend images seamlessly with Harmonize.",
+         "values": [
+          {
+           "html": "<h3 id=\"blend-images-seamlessly-with-harmonize-1\">Blend images seamlessly with Harmonize.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Explore Photoshop",
+         "values": [
+          {
+           "html": "<h3 id=\"explore-photoshop-1\">Explore Photoshop</h3>"
+          }
+         ]
+        },
+        {
+         "key": "\"Creative Cloud lets me create effortlessly and allows me to focus on what's important.\"",
+         "values": [
+          {
+           "html": "<h3 id=\"creative-cloud-lets-me-create-effortlessly-and-allows-me-to-focus-on-whats-important-1\">\"Creative Cloud lets me create effortlessly and allows me to focus on what's important.\"</h3>"
+          }
+         ]
+        },
+        {
+         "key": "See all plans",
+         "values": [
+          {
+           "html": "<h3 id=\"see-all-plans-1\">See all plans</h3>"
+          }
+         ]
+        },
+        {
+         "key": "\"With Acrobat, I can summarize key contract details in seconds.\"",
+         "values": [
+          {
+           "html": "<h3 id=\"with-acrobat-i-can-summarize-key-contract-details-in-seconds-1\">\"With Acrobat, I can summarize key contract details in seconds.\"</h3>"
+          }
+         ]
+        },
+        {
+         "key": "\"If it wasn't for Creative Cloud, I don't think I'd be here. I feel like I can create anything.\"",
+         "values": [
+          {
+           "html": "<h3 id=\"if-it-wasnt-for-creative-cloud-i-dont-think-id-be-here-i-feel-like-i-can-create-anything-1\">\"If it wasn't for Creative Cloud, I don't think I'd be here. I feel like I can create anything.\"</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Adobe News",
+         "values": [
+          {
+           "html": "<h3 id=\"adobe-news-1\">Adobe News</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Explore new ways to share information with PDF Spaces.",
+         "values": [
+          {
+           "html": "<h3 id=\"explore-new-ways-to-share-information-with-pdf-spaces-1\">Explore new ways to share information with PDF Spaces.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Read story",
+         "values": [
+          {
+           "html": "<h3 id=\"read-story-1\">Read story</h3>"
+          }
+         ]
+        },
+        {
+         "key": "How Adobe transformed its email marketing.",
+         "values": [
+          {
+           "html": "<h3 id=\"how-adobe-transformed-its-email-marketing-1\">How Adobe transformed its email marketing.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Adobe for creativity: a new way to create, now in Claude.",
+         "values": [
+          {
+           "html": "<h3 id=\"adobe-for-creativity-a-new-way-to-create-now-in-claude-1\">Adobe for creativity: a new way to create, now in Claude.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Tools that work for you.",
+         "values": [
+          {
+           "html": "<h3 id=\"tools-that-work-for-you-2\">Tools that work for you.</h3>"
+          }
+         ]
+        },
+        {
+         "key": "See all products",
+         "values": [
+          {
+           "html": "<h3 id=\"see-all-products-1\">See all products</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Firefly",
+         "values": [
+          {
+           "html": "<h3 id=\"firefly-1\">Firefly</h3>"
+          }
+         ]
+        },
+        {
+         "key": "link",
+         "values": [
+          {
+           "html": "<h3 id=\"link-1\">link</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Adobe Acrobat",
+         "values": [
+          {
+           "html": "<h3 id=\"adobe-acrobat-1\">Adobe Acrobat</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Photoshop",
+         "values": [
+          {
+           "html": "<h3 id=\"photoshop-1\">Photoshop</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Premiere",
+         "values": [
+          {
+           "html": "<h3 id=\"premiere-1\">Premiere</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Creative Cloud",
+         "values": [
+          {
+           "html": "<h3 id=\"creative-cloud-1\">Creative Cloud</h3>"
+          }
+         ]
+        },
+        {
+         "key": "GenStudio",
+         "values": [
+          {
+           "html": "<h3 id=\"genstudio-1\">GenStudio</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Business Products",
+         "values": [
+          {
+           "html": "<h3 id=\"business-products-1\">Business Products</h3>"
+          }
+         ]
+        },
+        {
+         "key": "Illustrator",
+         "values": [
+          {
+           "html": "<h3 id=\"illustrator-1\">Illustrator</h3>"
+          }
+         ]
+        },
+        {
+         "key": "All products",
+         "values": [
+          {
+           "html": "<h3 id=\"all-products-1\">All products</h3>"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "doc": "/homepage/fragments/loggedout/redesign/default/everything-you-need/everything-you-need",
+  "sections": [
+   {
+    "meta": {
+     "style": "rounded-corners-top, spacing-xl-top, spacing-xs-bottom",
+     "background": "#fff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "center",
+       "container",
+       "wide",
+       "body-lg",
+       "parallax-line-height"
+      ],
+      "status": "converted",
+      "slug": "rich-content",
+      "shape": "heading",
+      "fields": {
+       "eyebrow": null,
+       "heading": {
+        "level": 2,
+        "text": "Everything you need to make anything."
+       },
+       "body": [
+        "Whether you're a student, social influencer, creative professional, performance marketer, or global brand, Adobe has the apps you need to make it happen."
+       ]
+      },
+      "html": "<div class=\"rich-content center container wide body-lg parallax-line-height\"><div><div><h2>Everything you need to make anything.</h2><p>Whether you're a student, social influencer, creative professional, performance marketer, or global brand, Adobe has the apps you need to make it happen.</p></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "rounded-corners-top, spacing-xl-top, spacing-xs-bottom"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#fff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "style": "",
+     "background": "#fff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "elastic-carousel",
+      "variants": [
+       "parallax-move-up"
+      ],
+      "status": "converted",
+      "slug": "category-router",
+      "shape": "cards",
+      "fields": {
+       "intro": null,
+       "cards": [
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/creative-cloud.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Adobe Creative Cloud"
+         },
+         "category": "Creativity and design",
+         "title": {
+          "level": 3,
+          "text": "Create with the top tools."
+         },
+         "description": [
+          "Do it all with industry-leading apps for design, photo, video, and creative AI."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/creativecloud/creativity-and-design.html",
+          "text": "https://www.adobe.com/creativecloud/creativity-and-design.html | Adobe products",
+          "wrap": null
+         },
+         "poster": {
+          "src": "./media_123c15ca5b250c113b7f1027f0513ea6226f725cc.png",
+          "alt": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1015235c08232d2dba2550dcce0c73ba0fcc7ce5a.mp4 | A dramatic photo of a woman runner is opened in Photoshop, where the Select Subject feature instantly finds her outline in fine detail.",
+          "width": 992,
+          "height": 788
+         },
+         "video": {
+          "href": "./media_135af7f5f362245e4b0d9e1131ef1413367b497ab.mp4",
+          "text": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_135af7f5f362245e4b0d9e1131ef1413367b497ab.mp4",
+          "wrap": "bare"
+         }
+        },
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/firefly-appicon-256.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg | Adobe Firefly"
+         },
+         "category": "Content creation",
+         "title": {
+          "level": 3,
+          "text": "Generate stunning content easily."
+         },
+         "description": [
+          "Quickly create and edit images, video, and audio with creative AI."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/products/firefly.html",
+          "text": "https://www.adobe.com/products/firefly.html",
+          "wrap": null
+         },
+         "poster": {
+          "src": "./media_182beb06b779224bc280f16b61d7e49d21fe49b1b.png",
+          "alt": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1965f875c1ab7c9f930e4400aab3f16532a2b1229.mp4 | We see a striking image of a fashionably-dressed man standing in a a tranquil, lotus-dotted pool in front of green elevator doors. The scene pulls back to reveal that it was generated by a text prompt in Firefly.",
+          "width": 992,
+          "height": 788
+         },
+         "video": {
+          "href": "./media_1f760fc3eb419c5291638dfc40bd2d67e59744128.mp4",
+          "text": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1f760fc3eb419c5291638dfc40bd2d67e59744128.mp4",
+          "wrap": "bare"
+         }
+        },
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/acrobat-pro.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/acrobat-pro.svg | Adobe Acrobat"
+         },
+         "category": "PDF and document essentials",
+         "title": {
+          "level": 3,
+          "text": "Do it all in less time."
+         },
+         "description": [
+          "Create, edit, and share PDFs. Make edits and create presentations with AI."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/acrobat/pdf-and-document-essentials.html",
+          "text": "https://www.adobe.com/acrobat/pdf-and-document-essentials.html",
+          "wrap": null
+         },
+         "poster": {
+          "src": "./media_1d243344be7183a3379b1c3c6ae6d023587ccdd18.png",
+          "alt": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/elastic-carousel/media_11a15ed1156a2975055e954367adfb16c2832c04a.mp4 | Three pages of a sleek modern presentation deck converge under an AI assistant chat field which reads, \"How can I help you?\" The user prompt reads, \"Help me to come up with a plan to land more partnerships.\" Below the prompt field is a drop-down menu to \"Choose an assistant\"",
+          "width": 992,
+          "height": 788
+         },
+         "video": {
+          "href": "./media_198cc81437f917f14660ee6a66b2a99aa4649cd78.mp4",
+          "text": "main--upp--adobecom.aem.page/homepage/assets/video/sr/elastic-carousel/media_198cc81437f917f14660ee6a66b2a99aa4649cd78.mp4",
+          "wrap": "bare"
+         }
+        },
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/experience-cloud-logo.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg | Adobe for Business"
+         },
+         "category": "Adobe for Business",
+         "title": {
+          "level": 3,
+          "text": "Orchestrate customer experiences."
+         },
+         "description": [
+          "Deliver business impact, move faster, and personalize at scale."
+         ],
+         "link": {
+          "href": "https://business.adobe.com/",
+          "text": "https://business.adobe.com/",
+          "wrap": null
+         },
+         "poster": {
+          "src": "./media_1f42c38b1bfa9847b0a51aae46ad3d988f261f566.png",
+          "alt": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_14edf18ce10550433796883101b2bd5b4cac05a9a.mp4 | We see a stylish hand-model photo of a lotion bottle. Pull back to reveal it is one of a series of branded social posts by the same boutique company, which are being tracked and optimized for performance.",
+          "width": 992,
+          "height": 788
+         },
+         "video": {
+          "href": "./media_1cca6313162d5ee3fc4f78079f3c376530f0578e3.mp4",
+          "text": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1cca6313162d5ee3fc4f78079f3c376530f0578e3.mp4",
+          "wrap": "bare"
+         }
+        },
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/creative-cloud.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Adobe Creative Cloud"
+         },
+         "category": "Students and teachers",
+         "title": {
+          "level": 3,
+          "text": "Students and teachers save big."
+         },
+         "description": [
+          "Save a bundle on our biggest bundle of top industry creative tools."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/education/students/creativecloud.html",
+          "text": "https://www.adobe.com/education/students/creativecloud.html",
+          "wrap": null
+         },
+         "poster": {
+          "src": "./media_196fcd7a65634001581d6dede382ee51d1608c74f.png",
+          "alt": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_10db1f4cc9e3bc9b404e9bf22969087b2cc4c75b4.mp4 | We see a graphic high-contrast duotone numeral 1 with a distressed overlay to evoke a vintage weathered poster texture. The image pulls out to reveal that it is being crafted in Adobe Illustrator.",
+          "width": 992,
+          "height": 788
+         },
+         "video": {
+          "href": "./media_1cf4f3e08505517ae8a6376db7d21954c702e0527.mp4",
+          "text": "https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1cf4f3e08505517ae8a6376db7d21954c702e0527.mp4",
+          "wrap": "bare"
+         }
+        }
+       ]
+      },
+      "html": "<div class=\"elastic-carousel parallax-move-up\"><div><div><p><a href=\"/federal/assets/svgs/creative-cloud.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Adobe Creative Cloud</a></p><p>Creativity and design</p><h3>Create with the top tools.</h3><p>Do it all with industry-leading apps for design, photo, video, and creative AI.</p><p><a href=\"https://www.adobe.com/creativecloud/creativity-and-design.html\">https://www.adobe.com/creativecloud/creativity-and-design.html | Adobe products</a></p></div><div><picture><img src=\"./media_123c15ca5b250c113b7f1027f0513ea6226f725cc.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1015235c08232d2dba2550dcce0c73ba0fcc7ce5a.mp4 | A dramatic photo of a woman runner is opened in Photoshop, where the Select Subject feature instantly finds her outline in fine detail.\" width=\"992\" height=\"788\"></picture><a href=\"./media_135af7f5f362245e4b0d9e1131ef1413367b497ab.mp4\">https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_135af7f5f362245e4b0d9e1131ef1413367b497ab.mp4</a></div></div><div><div><p><a href=\"/federal/assets/svgs/firefly-appicon-256.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg | Adobe Firefly</a></p><p>Content creation</p><h3>Generate stunning content easily.</h3><p>Quickly create and edit images, video, and audio with creative AI.</p><p><a href=\"https://www.adobe.com/products/firefly.html\">https://www.adobe.com/products/firefly.html</a></p></div><div><picture><img src=\"./media_182beb06b779224bc280f16b61d7e49d21fe49b1b.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1965f875c1ab7c9f930e4400aab3f16532a2b1229.mp4 | We see a striking image of a fashionably-dressed man standing in a a tranquil, lotus-dotted pool in front of green elevator doors. The scene pulls back to reveal that it was generated by a text prompt in Firefly.\" width=\"992\" height=\"788\"></picture><a href=\"./media_1f760fc3eb419c5291638dfc40bd2d67e59744128.mp4\">https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1f760fc3eb419c5291638dfc40bd2d67e59744128.mp4</a></div></div><div><div><p><a href=\"/federal/assets/svgs/acrobat-pro.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/acrobat-pro.svg | Adobe Acrobat</a></p><p>PDF and document essentials</p><h3>Do it all in less time.</h3><p>Create, edit, and share PDFs. Make edits and create presentations with AI.</p><p><a href=\"https://www.adobe.com/acrobat/pdf-and-document-essentials.html\">https://www.adobe.com/acrobat/pdf-and-document-essentials.html</a></p></div><div><picture><img src=\"./media_1d243344be7183a3379b1c3c6ae6d023587ccdd18.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/assets/video/sr/elastic-carousel/media_11a15ed1156a2975055e954367adfb16c2832c04a.mp4 | Three pages of a sleek modern presentation deck converge under an AI assistant chat field which reads, &quot;How can I help you?&quot; The user prompt reads, &quot;Help me to come up with a plan to land more partnerships.&quot; Below the prompt field is a drop-down menu to &quot;Choose an assistant&quot;\" width=\"992\" height=\"788\"></picture><a href=\"./media_198cc81437f917f14660ee6a66b2a99aa4649cd78.mp4\">main--upp--adobecom.aem.page/homepage/assets/video/sr/elastic-carousel/media_198cc81437f917f14660ee6a66b2a99aa4649cd78.mp4</a></div></div><div><div><p><a href=\"/federal/assets/svgs/experience-cloud-logo.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg | Adobe for Business</a></p><p>Adobe for Business</p><h3>Orchestrate customer experiences.</h3><p>Deliver business impact, move faster, and personalize at scale.</p><p><a href=\"https://business.adobe.com/\">https://business.adobe.com/</a></p></div><div><picture><img src=\"./media_1f42c38b1bfa9847b0a51aae46ad3d988f261f566.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_14edf18ce10550433796883101b2bd5b4cac05a9a.mp4 | We see a stylish hand-model photo of a lotion bottle. Pull back to reveal it is one of a series of branded social posts by the same boutique company, which are being tracked and optimized for performance.\" width=\"992\" height=\"788\"></picture><a href=\"./media_1cca6313162d5ee3fc4f78079f3c376530f0578e3.mp4\">https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1cca6313162d5ee3fc4f78079f3c376530f0578e3.mp4</a></div></div><div><div><p><a href=\"/federal/assets/svgs/creative-cloud.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Adobe Creative Cloud</a></p><p>Students and teachers</p><h3>Students and teachers save big.</h3><p>Save a bundle on our biggest bundle of top industry creative tools.</p><p><a href=\"https://www.adobe.com/education/students/creativecloud.html\">https://www.adobe.com/education/students/creativecloud.html</a></p></div><div><picture><img src=\"./media_196fcd7a65634001581d6dede382ee51d1608c74f.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_10db1f4cc9e3bc9b404e9bf22969087b2cc4c75b4.mp4 | We see a graphic high-contrast duotone numeral 1 with a distressed overlay to evoke a vintage weathered poster texture. The image pulls out to reveal that it is being crafted in Adobe Illustrator.\" width=\"992\" height=\"788\"></picture><a href=\"./media_1cf4f3e08505517ae8a6376db7d21954c702e0527.mp4\">https://main--upp--adobecom.aem.page/homepage/assets/video/sr/08-new/media_1cf4f3e08505517ae8a6376db7d21954c702e0527.mp4</a></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": ""
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#fff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "doc": "/homepage/fragments/loggedout/redesign/default/explore-whats-new/explore-whats-new",
+  "sections": [
+   {
+    "meta": {
+     "style": "spacing-xs-bottom, spacing-3xl-top",
+     "background": "#fff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "center",
+       "container",
+       "body-lg"
+      ],
+      "status": "converted",
+      "slug": "rich-content",
+      "shape": "heading",
+      "fields": {
+       "eyebrow": "Features and Releases",
+       "heading": {
+        "level": 2,
+        "text": "Explore what's new."
+       },
+       "body": [
+        "Discover the latest product features from Adobe."
+       ]
+      },
+      "html": "<div class=\"rich-content center container body-lg\"><div><div><p>Features and Releases</p><h2>Explore what's new.</h2><p>Discover the latest product features from Adobe.</p></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "spacing-xs-bottom, spacing-3xl-top"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#fff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "style": "container, parallax-scale-down-grid",
+     "background": "#ffffff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "base-card",
+      "variants": [
+       "full-width",
+       "featured"
+      ],
+      "status": "converted",
+      "slug": "whats-new-card",
+      "shape": "card",
+      "fields": {
+       "cards": [
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/firefly-appicon-256.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg | Adobe Firefly"
+         },
+         "title": {
+          "level": 3,
+          "text": "Make it unmistakably yours in Firefly."
+         },
+         "description": [
+          "Elevate ideas with Quick Actions, precision image editing, and more intuitive video tools."
+         ],
+         "link": {
+          "href": "https://firefly.adobe.com/?ff_source=adobe-com&ff_campaign=homepage",
+          "text": "Explore Firefly",
+          "wrap": null
+         },
+         "media": [
+          {
+           "viewport": "mobile",
+           "image": {
+            "src": "./media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png",
+            "alt": "https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_14619811c9e6752b1462bb62fc2532be496637c11.mp4#_autoplay |",
+            "width": 1440,
+            "height": 1080
+           },
+           "video": null
+          },
+          {
+           "viewport": "tablet",
+           "image": {
+            "src": "./media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png",
+            "alt": "https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_1c7debc78bfb4eb6b1dac59bda11b6f56694cef2f.mp4#_autoplay |",
+            "width": 3840,
+            "height": 1720
+           },
+           "video": null
+          }
+         ]
+        }
+       ]
+      },
+      "html": "<div class=\"base-card full-width featured\"><div><div>Mobile</div></div><div><div><p><a href=\"/federal/assets/svgs/firefly-appicon-256.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg | Adobe Firefly</a></p><h3>Make it unmistakably yours in Firefly.</h3><p>Elevate ideas with Quick Actions, precision image editing, and more intuitive video tools.</p><p><a href=\"https://firefly.adobe.com/?ff_source=adobe-com&amp;ff_campaign=homepage\">Explore Firefly</a></p></div><div><picture><img src=\"./media_1ef9bc87a2df020511eb6a7ece988a6db5ba63180.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_14619811c9e6752b1462bb62fc2532be496637c11.mp4#_autoplay |\" width=\"1440\" height=\"1080\"></picture></div></div><div><div>Tablet</div></div><div><div></div><div><picture><img src=\"./media_1af73b532c69f7298e3c7c5f128913f3f796befd0.png\" alt=\"https://main--upp--adobecom.aem.page/homepage/videos/max-26/whats-new/media_1c7debc78bfb4eb6b1dac59bda11b6f56694cef2f.mp4#_autoplay |\" width=\"3840\" height=\"1720\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "container, parallax-scale-down-grid"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#ffffff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "style": "Three-up, container, wide, parallax stagger ltr, spacing-3xl-bottom",
+     "background": "#fff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "base-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "whats-new-card",
+      "shape": "card",
+      "fields": {
+       "cards": [
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/premiere-pro.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg | Adobe Premiere"
+         },
+         "title": {
+          "level": 3,
+          "text": "Enter a new world of color."
+         },
+         "description": [
+          "Color Mode revolutionizes grading for editors. Make the grade you imagine, your way."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/products/premiere/color-mode.html",
+          "text": "Explore Premiere",
+          "wrap": null
+         },
+         "media": [
+          {
+           "viewport": "all",
+           "image": {
+            "src": "./media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg",
+            "alt": "",
+            "width": 1440,
+            "height": 1080
+           },
+           "video": null
+          }
+         ]
+        }
+       ]
+      },
+      "html": "<div class=\"base-card\"><div><div><p><a href=\"/federal/assets/svgs/premiere-pro.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg | Adobe Premiere</a></p><h3>Enter a new world of color.</h3><p>Color Mode revolutionizes grading for editors. Make the grade you imagine, your way.</p><p><a href=\"https://www.adobe.com/products/premiere/color-mode.html\">Explore Premiere</a></p></div><div><picture><img src=\"./media_1844f471aa56159bcf862eed1cbc4c1891a971f18.jpg\" alt=\"\" width=\"1440\" height=\"1080\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "base-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "whats-new-card",
+      "shape": "card",
+      "fields": {
+       "cards": [
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/creative-cloud.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Creative Cloud"
+         },
+         "title": {
+          "level": 3,
+          "text": "More time to make it your own."
+         },
+         "description": [
+          "Just ask AI Assistant for quick edits, suggestions, how-tos, and more."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/ai/overview/ai-assistant.html",
+          "text": "Explore AI Assistant",
+          "wrap": null
+         },
+         "media": [
+          {
+           "viewport": "all",
+           "image": {
+            "src": "./media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg",
+            "alt": "",
+            "width": 1440,
+            "height": 1080
+           },
+           "video": null
+          }
+         ]
+        }
+       ]
+      },
+      "html": "<div class=\"base-card\"><div><div><p><a href=\"/federal/assets/svgs/creative-cloud.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg | Creative Cloud</a></p><h3>More time to make it your own.</h3><p>Just ask AI Assistant for quick edits, suggestions, how-tos, and more.</p><p><a href=\"https://www.adobe.com/ai/overview/ai-assistant.html\">Explore AI Assistant</a></p></div><div><picture><img src=\"./media_1d8b20b82e6241d10c46e7a445e75133c12b0c323.jpg\" alt=\"\" width=\"1440\" height=\"1080\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "base-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "whats-new-card",
+      "shape": "card",
+      "fields": {
+       "cards": [
+        {
+         "icon": {
+          "kind": "svg-link",
+          "href": "/federal/assets/svgs/premiere-pro.svg",
+          "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg | Adobe Premiere"
+         },
+         "title": {
+          "level": 3,
+          "text": "Generate on your own timeline."
+         },
+         "description": [
+          "Video. Images. Soundscapes. Music. Generate what you need — right in Premiere."
+         ],
+         "link": {
+          "href": "https://www.adobe.com/products/premiere.html",
+          "text": "Explore Premiere",
+          "wrap": null
+         },
+         "media": [
+          {
+           "viewport": "all",
+           "image": {
+            "src": "./media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg",
+            "alt": "",
+            "width": 1440,
+            "height": 1080
+           },
+           "video": null
+          }
+         ]
+        }
+       ]
+      },
+      "html": "<div class=\"base-card\"><div><div><p><a href=\"/federal/assets/svgs/premiere-pro.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg | Adobe Premiere</a></p><h3>Generate on your own timeline.</h3><p>Video. Images. Soundscapes. Music. Generate what you need — right in Premiere.</p><p><a href=\"https://www.adobe.com/products/premiere.html\">Explore Premiere</a></p></div><div><picture><img src=\"./media_162b3fac277d77d873ab4cb371903011e5b2f3f4b.jpg\" alt=\"\" width=\"1440\" height=\"1080\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "Three-up, container, wide, parallax stagger ltr, spacing-3xl-bottom"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#fff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "doc": "/homepage/fragments/loggedout/redesign/default/customer-testimonials/customer-testimonials",
+  "sections": [
+   {
+    "meta": {
+     "style": "spacing-3xl-bottom",
+     "background": "white"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "carousel-c2",
+      "variants": [],
+      "status": "converted",
+      "slug": "social-proof",
+      "shape": "config",
+      "fields": {
+       "name": "homepage-carousel",
+       "label": "Customer testimonials"
+      },
+      "html": "<div class=\"carousel-c2\"><div><div>homepage-carousel</div><div>Customer testimonials</div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "spacing-3xl-bottom"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "white"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "background": [
+      {
+       "images": [
+        {
+         "src": "./media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png",
+         "alt": "",
+         "width": 654,
+         "height": 1084
+        }
+       ]
+      },
+      {
+       "images": [
+        {
+         "src": "./media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png",
+         "alt": "",
+         "width": 2960,
+         "height": 1648
+        }
+       ]
+      }
+     ],
+     "carousel": "homepage-carousel"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "dark",
+       "button-lg"
+      ],
+      "status": "residue",
+      "reason": "shape",
+      "detail": "testimonial: no blockquote > heading",
+      "tried": [
+       {
+        "shape": "testimonial",
+        "reason": "shape",
+        "detail": "no blockquote > heading"
+       },
+       {
+        "shape": "hero",
+        "reason": "gate",
+        "detail": "hero needs dark and hero"
+       },
+       {
+        "shape": "heading",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       },
+       {
+        "shape": "heading-per-viewport",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       }
+      ]
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "background",
+         "values": [
+          {
+           "images": [
+            {
+             "src": "./media_151d8ffdc9f72d7f883772918f65a3e699c2c450f.png",
+             "alt": "",
+             "width": 654,
+             "height": 1084
+            }
+           ]
+          },
+          {
+           "images": [
+            {
+             "src": "./media_119f9c4cc1c2ed92b20f9b5d09bdb45a5f9f4e3d1.png",
+             "alt": "",
+             "width": 2960,
+             "height": 1648
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "key": "carousel",
+         "values": [
+          {
+           "text": "homepage-carousel"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "background": [
+      {
+       "images": [
+        {
+         "src": "./media_127b44845b27211a3891163fd7c9bac8b3a315041.png",
+         "alt": "",
+         "width": 654,
+         "height": 1084
+        }
+       ]
+      },
+      {
+       "images": [
+        {
+         "src": "./media_1772795b42db5e5242745f598cdf4d4140caca502.png",
+         "alt": "",
+         "width": 2960,
+         "height": 1648
+        }
+       ]
+      }
+     ],
+     "carousel": "homepage-carousel"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "dark",
+       "button-lg"
+      ],
+      "status": "residue",
+      "reason": "shape",
+      "detail": "testimonial: no blockquote > heading",
+      "tried": [
+       {
+        "shape": "testimonial",
+        "reason": "shape",
+        "detail": "no blockquote > heading"
+       },
+       {
+        "shape": "hero",
+        "reason": "gate",
+        "detail": "hero needs dark and hero"
+       },
+       {
+        "shape": "heading",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       },
+       {
+        "shape": "heading-per-viewport",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       }
+      ]
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "background",
+         "values": [
+          {
+           "images": [
+            {
+             "src": "./media_127b44845b27211a3891163fd7c9bac8b3a315041.png",
+             "alt": "",
+             "width": 654,
+             "height": 1084
+            }
+           ]
+          },
+          {
+           "images": [
+            {
+             "src": "./media_1772795b42db5e5242745f598cdf4d4140caca502.png",
+             "alt": "",
+             "width": 2960,
+             "height": 1648
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "key": "carousel",
+         "values": [
+          {
+           "text": "homepage-carousel"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "meta": {
+     "background": [
+      {
+       "images": [
+        {
+         "src": "./media_138ec8409385ca8acf9a868d2f5a3f1c508ffab55.png",
+         "alt": "",
+         "width": 654,
+         "height": 1084
+        }
+       ]
+      },
+      {
+       "images": [
+        {
+         "src": "./media_1ce404e84263acdfe906af985ad3a30791c126c05.png",
+         "alt": "",
+         "width": 2960,
+         "height": 1648
+        }
+       ]
+      }
+     ],
+     "carousel": "homepage-carousel"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "rich-content",
+      "variants": [
+       "dark",
+       "button-lg"
+      ],
+      "status": "residue",
+      "reason": "shape",
+      "detail": "testimonial: no blockquote > heading",
+      "tried": [
+       {
+        "shape": "testimonial",
+        "reason": "shape",
+        "detail": "no blockquote > heading"
+       },
+       {
+        "shape": "hero",
+        "reason": "gate",
+        "detail": "hero needs dark and hero"
+       },
+       {
+        "shape": "heading",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       },
+       {
+        "shape": "heading-per-viewport",
+        "reason": "gate",
+        "detail": "a heading with hero/button-lg"
+       }
+      ]
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "background",
+         "values": [
+          {
+           "images": [
+            {
+             "src": "./media_138ec8409385ca8acf9a868d2f5a3f1c508ffab55.png",
+             "alt": "",
+             "width": 654,
+             "height": 1084
+            }
+           ]
+          },
+          {
+           "images": [
+            {
+             "src": "./media_1ce404e84263acdfe906af985ad3a30791c126c05.png",
+             "alt": "",
+             "width": 2960,
+             "height": 1648
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "key": "carousel",
+         "values": [
+          {
+           "text": "homepage-carousel"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "doc": "/homepage/fragments/loggedout/redesign/default/news/news",
+  "sections": [
+   {
+    "meta": {
+     "style": "container, rounded-corners-bottom, spacing-3xl-bottom",
+     "background": "#ffffff"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "news",
+      "variants": [
+       "quiet"
+      ],
+      "status": "converted",
+      "slug": "news",
+      "shape": "headline-and-items",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/b-app-experiencecloud.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/b-app-experiencecloud.svg"
+       },
+       "eyebrow": {
+        "tag": "h2",
+        "text": "Adobe News"
+       },
+       "items": [
+        {
+         "title": {
+          "level": 3,
+          "text": "Create and edit videos with Firefly and Premiere mobile"
+         },
+         "body": "Adobe Firefly and Premiere mobile unlock new ways to create videos, edit content and find the perfect soundtrack for your stories.",
+         "link": {
+          "href": "https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories",
+          "text": "Read story | Read story about Adobe brings docs into focus like never before.",
+          "wrap": null
+         }
+        },
+        {
+         "title": {
+          "level": 3,
+          "text": "Create with more control across Creative Cloud and Firefly"
+         },
+         "body": "Explore new ways to create across Creative Cloud and Adobe Firefly while advancing your craft with more precision, choice and control.",
+         "link": {
+          "href": "https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control",
+          "text": "Read story | Read story about Introducing Adobe Brand Visibility.",
+          "wrap": null
+         }
+        },
+        {
+         "title": {
+          "level": 3,
+          "text": "Adobe and Microsoft expand creative possibilities on Windows"
+         },
+         "body": "Adobe and Microsoft expand creativity for everyone in Windows.",
+         "link": {
+          "href": "https://blog.adobe.com/en/publish/2026/11/10/more-apps-ways-create-adobe-microsoft-expand-possibilities-windows",
+          "text": "Read story | Read story about Explore new ways to share information with PDF Spaces.",
+          "wrap": null
+         }
+        }
+       ]
+      },
+      "html": "<div class=\"news quiet\"><div><div><p><a href=\"/federal/assets/svgs/b-app-experiencecloud.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/b-app-experiencecloud.svg</a></p><h2>Adobe News</h2></div></div><div><div><h3>Create and edit videos with Firefly and Premiere mobile</h3><p>Adobe Firefly and Premiere mobile unlock new ways to create videos, edit content and find the perfect soundtrack for your stories.</p><p><a href=\"https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories\">Read story | Read story about Adobe brings docs into focus like never before.</a></p></div></div><div><div><h3>Create with more control across Creative Cloud and Firefly</h3><p>Explore new ways to create across Creative Cloud and Adobe Firefly while advancing your craft with more precision, choice and control.</p><p><a href=\"https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control\">Read story | Read story about Introducing Adobe Brand Visibility.</a></p></div></div><div><div><h3>Adobe and Microsoft expand creative possibilities on Windows</h3><p>Adobe and Microsoft expand creativity for everyone in Windows.</p><p><a href=\"https://blog.adobe.com/en/publish/2026/11/10/more-apps-ways-create-adobe-microsoft-expand-possibilities-windows\">Read story | Read story about Explore new ways to share information with PDF Spaces.</a></p></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "container, rounded-corners-bottom, spacing-3xl-bottom"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#ffffff"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "doc": "/homepage/fragments/loggedout/redesign/default/all-products-card/all-products-card",
+  "sections": [
+   {
+    "meta": {
+     "style": "three-up, container, dark, parallax stagger ltr",
+     "background": "#000",
+     "layout": "product-grid"
+    },
+    "items": [
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/firefly-appicon-256.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Firefly"
+       },
+       "body": [
+        "Create and enhance images, video, and audio with AI-powered tools."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/products/firefly.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_177ad1e4e1f2ff11992428f533093c4766d7e730a.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/firefly-appicon-256.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/firefly-appicon-256.svg</a></p><h3>Firefly</h3><p>Create and enhance images, video, and audio with AI-powered tools.</p><p><a href=\"https://www.adobe.com/products/firefly.html\">link</a></p></div><div><picture><img src=\"./media_177ad1e4e1f2ff11992428f533093c4766d7e730a.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/acrobat-pro.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/acrobat-pro.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Adobe Acrobat"
+       },
+       "body": [
+        "The complete AI-powered PDF and design solution for business workflows."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/acrobat.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_1824349e98ea332d56e0c46ad3885f15f81e81d9c.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/acrobat-pro.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/acrobat-pro.svg</a></p><h3>Adobe Acrobat</h3><p>The complete AI-powered PDF and design solution for business workflows.</p><p><a href=\"https://www.adobe.com/acrobat.html\">link</a></p></div><div><picture><img src=\"./media_1824349e98ea332d56e0c46ad3885f15f81e81d9c.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/photoshop.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/photoshop.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Photoshop"
+       },
+       "body": [
+        "Create gorgeous images, rich graphics, and incredible art."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/products/photoshop.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_1dddcf68e4f8faee75c049540af63a1d8665eef63.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/photoshop.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/photoshop.svg</a></p><h3>Photoshop</h3><p>Create gorgeous images, rich graphics, and incredible art.</p><p><a href=\"https://www.adobe.com/products/photoshop.html\">link</a></p></div><div><picture><img src=\"./media_1dddcf68e4f8faee75c049540af63a1d8665eef63.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/premiere-pro.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Premiere"
+       },
+       "body": [
+        "Create everything from social clips to feature films with the leading video editor."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/products/premiere.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_192364a2460d346d635169225d1a899bd7ded0fb5.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/premiere-pro.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/premiere-pro.svg</a></p><h3>Premiere</h3><p>Create everything from social clips to feature films with the leading video editor.</p><p><a href=\"https://www.adobe.com/products/premiere.html\">link</a></p></div><div><picture><img src=\"./media_192364a2460d346d635169225d1a899bd7ded0fb5.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/creative-cloud.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Creative Cloud"
+       },
+       "body": [
+        "Get 20+ apps, including Photoshop, Illustrator, {{premiere}}, and Acrobat Pro."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/creativecloud.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_154cf82df7f4b5adf9cbf8ba16e799bc802b464c7.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/creative-cloud.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/creative-cloud.svg</a></p><h3>Creative Cloud</h3><p>Get 20+ apps, including Photoshop, Illustrator, {{premiere}}, and Acrobat Pro.</p><p><a href=\"https://www.adobe.com/creativecloud.html\">link</a></p></div><div><picture><img src=\"./media_154cf82df7f4b5adf9cbf8ba16e799bc802b464c7.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/experience-cloud-logo.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "GenStudio"
+       },
+       "body": [
+        "Scale your content supply chain."
+       ],
+       "link": {
+        "href": "https://business.adobe.com/products/genstudio.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_1f81c5db554aa9ec0e514f9d3cb5ea60dc2b41353.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/experience-cloud-logo.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg</a></p><h3>GenStudio</h3><p>Scale your content supply chain.</p><p><a href=\"https://business.adobe.com/products/genstudio.html\">link</a></p></div><div><picture><img src=\"./media_1f81c5db554aa9ec0e514f9d3cb5ea60dc2b41353.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/experience-cloud-logo.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Business Products"
+       },
+       "body": [
+        "Adobe solutions integrate our best-in-class products to help you tackle pressing business challenges."
+       ],
+       "link": {
+        "href": "https://business.adobe.com/",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_16a12df2eb12e5db3e1b23402493892b912e73c49.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/experience-cloud-logo.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/experience-cloud-logo.svg</a></p><h3>Business Products</h3><p>Adobe solutions integrate our best-in-class products to help you tackle pressing business challenges.</p><p><a href=\"https://business.adobe.com/\">link</a></p></div><div><picture><img src=\"./media_16a12df2eb12e5db3e1b23402493892b912e73c49.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/illustrator.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/illustrator.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "Illustrator"
+       },
+       "body": [
+        "Design precision vector graphics—from branding to illustration—that stay sharp, scalable, and fully editable at any size."
+       ],
+       "link": {
+        "href": "https://www.adobe.com/products/illustrator.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_1a019b385c3351c3d1bc776b3847795e8052dbe7d.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/illustrator.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/illustrator.svg</a></p><h3>Illustrator</h3><p>Design precision vector graphics—from branding to illustration—that stay sharp, scalable, and fully editable at any size.</p><p><a href=\"https://www.adobe.com/products/illustrator.html\">link</a></p></div><div><picture><img src=\"./media_1a019b385c3351c3d1bc776b3847795e8052dbe7d.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "explore-card",
+      "variants": [],
+      "status": "converted",
+      "slug": "product-card",
+      "shape": "card",
+      "fields": {
+       "icon": {
+        "kind": "svg-link",
+        "href": "/federal/assets/svgs/all-products.svg",
+        "text": "https://main--federal--adobecom.aem.page/federal/assets/svgs/all-products.svg"
+       },
+       "title": {
+        "level": 3,
+        "text": "All products"
+       },
+       "body": [
+        "See all Adobe products"
+       ],
+       "link": {
+        "href": "https://www.adobe.com/products/catalog.html",
+        "text": "link",
+        "wrap": null
+       },
+       "background": {
+        "src": "./media_18a0d69e96cb45c92f26c58399659d2e44094ce8d.png",
+        "alt": "",
+        "width": 976,
+        "height": 976
+       }
+      },
+      "html": "<div class=\"explore-card\"><div><div><p><a href=\"/federal/assets/svgs/all-products.svg\">https://main--federal--adobecom.aem.page/federal/assets/svgs/all-products.svg</a></p><h3>All products</h3><p>See all Adobe products</p><p><a href=\"https://www.adobe.com/products/catalog.html\">link</a></p></div><div><picture><img src=\"./media_18a0d69e96cb45c92f26c58399659d2e44094ce8d.png\" alt=\"\" width=\"976\" height=\"976\"></picture></div></div></div>"
+     },
+     {
+      "type": "block",
+      "block": "section-metadata",
+      "variants": [],
+      "status": "config",
+      "fields": {
+       "entries": [
+        {
+         "key": "style",
+         "values": [
+          {
+           "text": "three-up, container, dark, parallax stagger ltr"
+          }
+         ]
+        },
+        {
+         "key": "background",
+         "values": [
+          {
+           "text": "#000"
+          }
+         ]
+        },
+        {
+         "key": "layout",
+         "values": [
+          {
+           "text": "product-grid"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]
