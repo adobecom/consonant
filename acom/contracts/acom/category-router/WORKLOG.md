@@ -666,3 +666,33 @@ marquee WORKLOG 38): the card's lockup gap went from 16 to 12 when the shared sh
 block's sheet (the atom's `gap` won, same weight). Fix: `.acom-cr-lockup.acom-product-lockup`, two
 classes. Milo page CSS 2,512 / 3,087 B, block 2,263 / 3,087; contracts derive. The new
 `scripts/check-sheet-order.mjs` holds for every story.
+
+## 29 · 2026-12-22 · analytics: Milo's labels and hover event, held for the budget (C2-70)
+
+check:wiring now compares every link label and event. Milo's elastic-carousel labels each card `<title>-<n>--<category>` and sends one hover event per page (`user-hover|<section>|<block>`, e.g. `user-hover|s3|b1|elastic-carouse`); ours wrote `<category>-<n>--<title>` and sent none. The fix below makes ours match (the hover listener lives in the shared `milo/styles/acom-milo-analytics.js`, `hover(list)`), but brings the Milo page JS to 2,875 / 2,835 B gzip: refused. Held for decision d-cr-analytics-budget (owner, recommend go); check:wiring pins both differences until then. Fix to apply once decided:
+
+```diff
+@@ -64,9 +64,8 @@ function buildCard(card, index) {
+   const link = el('a', {
+     class: 'acom-cr-card',
+     href: card.href,
+-    // Named by its own text, in reading order: category, title, description (as Milo's is). A
+-    // shorter name fails WCAG 2.5.3 Label in Name: someone using speech says the words they see.
+-    'daa-ll': `${card.category.slice(0, 20)}-${index + 1}--${card.title.slice(0, 20)}`,
++    // Milo's analytics label (C2-70): title, then category. Milo's martech cleans and trims each part.
++    'daa-ll': `${card.title}-${index + 1}--${card.category}`,
+   });
+ 
+   // The shared product lockup atom: icon and category. The icon repeats nothing the card says
+@@ -143,6 +142,8 @@ export default function init(block) {
+     list.append(item);
+   });
+   block.replaceChildren(list);
++  // Milo's hover event, once per page (C2-70): the analytics helpers beside the shared sheet send it.
++  import(new URL('../../styles/acom-milo-analytics.js', import.meta.url)).then((m) => m.hover(list), () => {});
+   // Phones have no hover: the frontmost card at least 60% on screen plays, as Milo's; a card the
+   // next one covers stops and rewinds.
+   const phone = matchMedia('(width < 768px)');
+```
+
+When applying: import the helpers only on a Milo page, as the router marquee and What's New now do (`performance.getEntriesByType('resource')` holds Milo's `utils.js`); without that guard, Storybook and the block-only test page get a 404 and fail their checks (check:all, Dec 22).

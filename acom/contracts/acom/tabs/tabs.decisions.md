@@ -2,7 +2,16 @@
 
 Generated from `tabs.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**0 waiting, 8 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**1 waiting, 8 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+
+## For owner, with analytics
+
+### Take Milo panel labels (t1Ind on the Photo panel, a Milo bug, but what live reports have today), or keep ours (t1Pho, the tab the panel belongs to)?
+
+- **What differs:** Analytics: Milo labels a tab panel for the blocks inside it (data-nested-lh, t<n><3 letters>). Milo scans every section on the page from every tabs block, so each inner tab set (Individuals, Students & Teachers, Businesses) overwrites the outer panel label with its own first tab: the Photo panel is labeled t1Ind, not t1Pho. Ours labels each panel by its own tab (t1Pho, t2Des, t3Vid). Every label inside a tab panel differs. Found by check:wiring (C2-70).
+- **Recommendation:** no-go. Ours says which panel the visitor was in; Milo label says the same thing for all three panels, so reports cannot tell Photo from Design from Video. Tell analytics the labels change.
+- **Answer:** ☐ go ☐ no-go
+- `d-tabs-nested-label`
 
 ## Answered
 

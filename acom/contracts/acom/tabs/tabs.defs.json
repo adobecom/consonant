@@ -254,6 +254,19 @@
         "date": "2026-12-22",
         "by": "owner (Matt), Dec 22: design calls taken as recommended for now; Will can revisit"
       }
+    },
+    {
+      "id": "d-tabs-nested-label",
+      "where": "milo",
+      "what": "Analytics: Milo labels a tab panel for the blocks inside it (data-nested-lh, t<n><3 letters>). Milo scans every section on the page from every tabs block, so each inner tab set (Individuals, Students & Teachers, Businesses) overwrites the outer panel label with its own first tab: the Photo panel is labeled t1Ind, not t1Pho. Ours labels each panel by its own tab (t1Pho, t2Des, t3Vid). Every label inside a tab panel differs. Found by check:wiring (C2-70).",
+      "fix": "To match Milo, label the outer panels with the inner tab set first name (copy the bug).",
+      "decision": {
+        "ask": "Take Milo panel labels (t1Ind on the Photo panel, a Milo bug, but what live reports have today), or keep ours (t1Pho, the tab the panel belongs to)?",
+        "decider": "owner, with analytics",
+        "recommend": "no-go",
+        "why": "Ours says which panel the visitor was in; Milo label says the same thing for all three panels, so reports cannot tell Photo from Design from Video. Tell analytics the labels change.",
+        "status": "pending"
+      }
     }
   ],
   "motion": {

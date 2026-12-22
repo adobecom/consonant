@@ -55,6 +55,37 @@ export default async function rules(el) {
   });
 }
 `;
+export const MILO_ANALYTICS_MODULE = `/* Built by acom/scripts/build-blocks.mjs. Do not edit. Milo's analytics helpers our blocks need (C2-70):
+ * labels through processTrackingLabels (translated back to English with the page's config) and events through
+ * sendAnalytics, from the Milo the page loaded. Resolves to null without Milo. */
+const libs = () => globalThis.performance?.getEntriesByType?.('resource')
+  .find((e) => /\\/[\\w-]*libs\\/utils\\/utils\\.js([?#]|$)/.test(e.name))?.name.replace(/\\/utils\\/utils\\.js.*$/, '');
+let ready;
+export default function milo() {
+  ready ??= libs() ? Promise.all([import(\`\${libs()}/martech/helpers.js\`), import(\`\${libs()}/utils/utils.js\`)]).then(([m, u]) => {
+    const config = u.getConfig();
+    return { label: (t, n) => m.processTrackingLabels(t ?? '', config, n), send: m.sendAnalytics, martech: config?.mep?.martech || '' };
+  }, () => null) : Promise.resolve(null);
+  return ready;
+}
+// Milo's elastic-carousel hover event: the first time a card is hovered or focused, once per page,
+// user-hover|<section label>|<block label>.
+let hovered;
+export function hover(list) {
+  const on = (e) => {
+    if (hovered || !e.target.closest?.('a')) return;
+    hovered = true;
+    const block = list.closest('[daa-lh]');
+    milo().then((a) => a?.send(\`user-hover|\${block?.parentElement?.closest('[daa-lh]')?.getAttribute('daa-lh')}|\${block?.getAttribute('daa-lh')}\`));
+  };
+  list.addEventListener('pointerover', on);
+  list.addEventListener('focusin', on);
+}
+// Milo's words for a video's pause control (utils/decorate.js decoratePausePlayWrapper): [pause, play].
+let words;
+export const motionWords = () => (words ??= libs() ? Promise.all([import(\`\${libs()}/features/placeholders.js\`), import(\`\${libs()}/utils/utils.js\`)])
+  .then(([p, u]) => p.replaceKeyArray(['pause-motion', 'play-motion'], u.getFedsPlaceholderConfig()), () => null) : Promise.resolve(null));
+`;
 export const SHARED_GUARD = "const acomShared=()=>getComputedStyle(document.body).getPropertyValue('--acom-shared')||(window.acomShared??=new Promise(r=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('../../styles/acom-shared.css',import.meta.url),onload:r,onerror:r}))));";
 export const stripJsComments = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\n{3,}/g, '\n\n');
 const definedIn = (css) => new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]));
@@ -382,6 +413,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const marked = shared.css.replace(/^(\/\*[\s\S]*?\*\/\n)/, '$1:root { --acom-shared: 1; }\n');
   writeFileSync(join(PKG, 'milo/styles/acom-shared.css'), marked);
   writeFileSync(join(PKG, 'milo/styles/acom-milo-rules.js'), MILO_RULES_MODULE);
+  writeFileSync(join(PKG, 'milo/styles/acom-milo-analytics.js'), MILO_ANALYTICS_MODULE);
   // The block that is always first on a page carries the shared sheet at the top of its own CSS file:
   // Milo waits for that file before showing the page anyway, so the sheet adds no wait of its own
   // (a link in the head did: desktop +57 ms, live, 60 loads).

@@ -38,7 +38,8 @@ export const SWAPS = { 'router-marquee': 'acom-router-marquee', 'base-card': 'ac
 // its own file with ?acom-fallback: that request gets Milo's original.
 function swapped(path, fallback = false) {
   if (!path.startsWith('/swap-libs/')) return null;
-  if (/^\/swap-libs\/(?:c2\/)?styles\/acom-milo-rules\.js$/.test(path)) return { type: '.js', body: readFileSync(join(PKG, 'milo/styles/acom-milo-rules.js')) };
+  const shared = path.match(/^\/swap-libs\/(?:c2\/)?styles\/(acom-milo-(?:rules|analytics))\.js$/);
+  if (shared) return { type: '.js', body: readFileSync(join(PKG, `milo/styles/${shared[1]}.js`)) };
   if (path === '/swap-libs/c2/styles/acom-shared.css') return { type: '.css', body: readFileSync(join(PKG, 'milo/styles/acom-shared.css')) };
   // Test pages only: Milo's merch module (what starts commerce.js) is answered by a stand-in that
   // writes the live page's prices (harness/merch-card/commerce-stand-in.js, offers.json).

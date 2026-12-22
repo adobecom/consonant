@@ -141,6 +141,10 @@ function buildCard({ copy, media }, featured) {
 /** The visible video in a card (the other screen's stays unloaded). */
 const shown = (card) => [...card.querySelectorAll('video')].find((v) => v.checkVisibility());
 
+// The pause control's words: Milo's own placeholders (pause-motion, play-motion), so they are translated
+// and analytics reads what Milo's base-card says. English until they arrive, and without Milo.
+let words = ['Pause', 'Play'];
+
 function play(card, on) {
   const video = shown(card);
   const btn = card.querySelector('.acom-wn-pause');
@@ -150,8 +154,19 @@ function play(card, on) {
     video.play().catch(() => {});
   } else video.pause();
   btn.innerHTML = on ? PAUSE : PLAY;
-  btn.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  btn.setAttribute('aria-label', on ? words[0] : words[1]);
   card.dataset.playing = on;
+  label(card);
+}
+
+// Milo's analytics labels (C2-70), numbered in Milo's order: Milo's base-card has the link first and the
+// pause control after it, and labels each with the card's title. Milo's martech cleans and trims them.
+function label(card) {
+  const title = card.querySelector('.acom-wn-title')?.textContent.trim() ?? '';
+  const link = card.querySelector('.acom-wn-link');
+  link?.setAttribute('daa-ll', `${link.textContent.trim()}-1--${title}`);
+  const btn = card.querySelector('.acom-wn-pause');
+  btn?.setAttribute('daa-ll', `${btn.getAttribute('aria-label')}-${link ? 2 : 1}--${title}`);
 }
 
 export default function init(block) {
@@ -172,8 +187,15 @@ export default function init(block) {
     if (v) v.poster = v.dataset.poster;
     play(target, !reduced());
   }), { rootMargin: '50%' });
+  label(block);
   const btn = block.querySelector('.acom-wn-pause');
   if (btn) {
+    // Only on a Milo page (the page loaded Milo's utils.js); elsewhere the English words stay.
+    if (performance.getEntriesByType('resource').some((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))) import(new URL('../../styles/acom-milo-analytics.js', import.meta.url)).then((m) => m.motionWords()).then((w) => {
+      if (!w) return;
+      words = w;
+      if (block.dataset.playing) play(block, block.dataset.playing === 'true');
+    }, () => {});
     btn.addEventListener('click', () => play(block, block.dataset.playing !== 'true'));
     near.observe(block);
   }

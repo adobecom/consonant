@@ -134,6 +134,14 @@ const PROMO_SLIDE = /^promo-placeholder-slide-(\d+)$/;
 const isPromoPending = (node) => !!node?.matches(`.${PROMO}:not(.promo-resolved)`);
 const hasResolvedPromo = (node) => !!node?.querySelector('mas-field[data-promotion-project], mas-field [data-promotion-project]');
 
+const plain = { label: (t = '', n) => t.trim().slice(0, n), send: () => {}, martech: '' };
+let tracking;
+const onMilo = () => globalThis.performance?.getEntriesByType?.('resource').some((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name));
+const milo = () => (tracking ??= !onMilo() ? Promise.resolve(plain) : import(/* @vite-ignore */ new URL('../../styles/acom-milo-analytics.js', import.meta.url).href)
+  .then((m) => m.default()).then((a) => a ?? plain, () => plain));
+const titleOf = (slide) => slide.querySelector('.acom-rm-title')?.textContent ?? '';
+const navLabel = (a, slide, index) => `rm-nav-${index + 1}--${a.label(titleOf(slide), 20)}`;
+
 const STRINGS = {
   pause: 'Pause',
   play: 'Play',
@@ -325,7 +333,7 @@ function buildCard(slide, index, uid) {
     'aria-controls': slide.node.id,
     'aria-selected': 'false',
     'aria-label': [eyebrow, label].filter(Boolean).join(', '),
-    'daa-ll': `acom-rm-nav-${index + 1}--${label.slice(0, 20)}`,
+    'daa-ll': navLabel(plain, slide.node, index),
     ...(href ? { href } : { tabindex: '0' }),
   });
   const lockup = el('span', { class: 'acom-rm-card-lockup' });
@@ -354,7 +362,7 @@ function syncCard(card, slide, index) {
   const text = label.textContent.trim();
   const eyebrow = slide.node.querySelector('.acom-rm-eyebrow')?.textContent.trim();
   card.setAttribute('aria-label', [eyebrow, text].filter(Boolean).join(', '));
-  card.setAttribute('daa-ll', `acom-rm-nav-${index + 1}--${text.slice(0, 20)}`);
+  milo().then((a) => card.setAttribute('daa-ll', navLabel(a, slide.node, index)));
 }
 
 function retryFailedFields(block) {
@@ -388,7 +396,28 @@ function buildViewport(block, name, rows, state, strings) {
   let late = 0;
   const onLate = () => { late ||= requestAnimationFrame(() => { late = 0; refresh(); }); };
   const slides = rows.map((row, i) => { row.dataset.rmUid = uid; return buildSlide(row, i, rows.length, strings, onLate); });
-  slides.forEach((s, i) => { s.node.setAttribute('daa-lh', `b${i + 1}|acom-rm-slide`); if (i) defer(s.node); });
+  slides.forEach((s, i) => { s.node.setAttribute('daa-lh', `b${i + 1}|rm-slide`); if (i) defer(s.node); });
+  milo().then((a) => slides.forEach((s, i) => s.node.setAttribute('daa-lh', `b${i + 1}|rm-slide${a.martech}`)));
+  const seen = slides.map(() => ({ visible: false, sent: false }));
+  let byUser = false;
+  const section = block.closest('.section');
+  const sendSeen = (i) => {
+    if (i !== active || !seen[i].visible || seen[i].sent) return;
+    seen[i].sent = true;
+    const user = byUser;
+    byUser = false;
+    const go = () => milo().then((a) => a.send(`${user ? 'user' : 'auto'}-slideseen-${i + 1}--${a.label(titleOf(slides[i].node), 20)}|${section?.getAttribute('daa-lh')}|b${i + 1}`));
+    if (!section || section.getAttribute('daa-lh')) { go(); return; }
+    const mo = new MutationObserver(() => { if (section.getAttribute('daa-lh')) { mo.disconnect(); go(); } });
+    mo.observe(section, { attributes: true, attributeFilter: ['daa-lh'] });
+  };
+  const seenIo = 'IntersectionObserver' in window && new IntersectionObserver((entries) => entries.forEach((e) => {
+    const i = slides.findIndex((s) => s.node.contains(e.target));
+    if (i < 0) return;
+    seen[i].visible = e.isIntersecting;
+    sendSeen(i);
+  }), { threshold: 1 });
+  slides.forEach((s) => { const t = s.node.querySelector('.acom-rm-title'); if (t && seenIo) seenIo.observe(t); });
 
   const hint = el('p', { class: 'acom-rm-sr-hint' }, strings.hint);
   const pauseBtn = el('button', { type: 'button', class: 'acom-rm-pause-play', 'aria-label': strings.pause }, ICONS.pause + ICONS.play);
@@ -473,9 +502,10 @@ function buildViewport(block, name, rows, state, strings) {
     return ((index % n) + n) % n;
   };
 
-  function show(index, { dir = 1, instant = false, seek = dir < 0 ? -1 : 1 } = {}) {
+  function show(index, { dir = 1, instant = false, seek = dir < 0 ? -1 : 1, user = false } = {}) {
     const next = settle(index, seek);
     if (next === active) return;
+    byUser = user;
     const from = slides[active]?.node;
     const to = slides[next].node;
     load(to, { posterOnly: instant && !state.ready });
@@ -497,6 +527,7 @@ function buildViewport(block, name, rows, state, strings) {
     if (video && !state.paused && !reducedMotion()) { video.currentTime = 0; video.play().catch(() => {}); }
     active = next;
     state.index = next;
+    sendSeen(next);
     fit();
     cards.style.setProperty('--rm-track-x', `${-(cardEls[next].offsetLeft - (liveCards()[0] ?? cardEls[0]).offsetLeft)}px`);
     const warm = () => (window.requestIdleCallback ?? setTimeout)(() => load(slides[settle(next + 1, 1)].node));
@@ -532,12 +563,12 @@ function buildViewport(block, name, rows, state, strings) {
     if (e.target.closest('.acom-rm-pause-play')) return;
     if (!state.paused) pause();
     const i = cardEls.indexOf(e.target.closest('.acom-rm-card'));
-    if (i > -1) show(i, { dir: i > active ? 1 : -1 });
+    if (i > -1) show(i, { dir: i > active ? 1 : -1, user: true });
   });
   cardEls.forEach((card, i) => card.addEventListener('mouseenter', () => {
     if (matchMedia('(hover: none)').matches) return;
     pause();
-    show(i, { dir: i > active ? 1 : -1 });
+    show(i, { dir: i > active ? 1 : -1, user: true });
   }));
   cards.addEventListener('keydown', (e) => {
     const live = liveCards();
@@ -550,7 +581,7 @@ function buildViewport(block, name, rows, state, strings) {
     e.preventDefault();
     live[to].focus();
   });
-  reset.addEventListener('click', () => { pause(); show(0, { dir: -1, seek: 1 }); });
+  reset.addEventListener('click', () => { pause(); show(0, { dir: -1, seek: 1, user: true }); });
 
   function refresh() {
     slides.forEach((s, i) => syncCard(cardEls[i], s, i));
@@ -565,7 +596,7 @@ function buildViewport(block, name, rows, state, strings) {
     const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dx) < SWIPE_PX || Math.abs(dy) > Math.abs(dx)) return;
     pause();
-    show(active + (dx < 0 ? 1 : -1), { dir: dx < 0 ? 1 : -1 });
+    show(active + (dx < 0 ? 1 : -1), { dir: dx < 0 ? 1 : -1, user: true });
   }, { passive: true });
 
   return {

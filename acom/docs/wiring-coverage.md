@@ -21,6 +21,8 @@ States:
 ## TL;DR
 
 - **36 hooks: 6 tested, 8 hold but nothing guards them, 7 gaps, 11 untested, 4 n/a.**
+- **Dec 22, after fix order 1:** 13 tested, 5 hold unguarded, 1 named (tabs labels, decision), 2 gaps left (federated icons, one class name), 11 untested, 4 n/a.
+- **Dec 22, fix order 1 done:** analytics. Router marquee and What's New now match Milo's labels and events; tabs and category router are named and pinned (2 decisions and 1 budget call waiting). check:wiring compares every label and event; 2 planted faults prove it.
 - **The biggest find: analytics.** `check:wiring` compared only block-level labels, so C2-65's
   "same analytics labels" was true for blocks only. Inside the blocks, 4 of our blocks write
   different link labels than Milo's. Ours also send none of the 2 events Milo's send: the router
@@ -39,10 +41,10 @@ States:
 
 | # | Hook (wiring.md) | State | What we found | Fix |
 |---|---|---|---|---|
-| 1.1 | Block loads by name (`C2_BLOCKS`) | holds | Probe: every swapped block `data-block-status="loaded"`, no `data-failed` | Add the status to check:wiring |
+| 1.1 | Block loads by name (`C2_BLOCKS`) | tested | Every swapped block `data-block-status="loaded"`, no `data-failed`; check:wiring compares status since Dec 22 | none |
 | 1.2 | `useblockcode` forks in `libs/mep/` | untested | Forks of our blocks' names: tabs 5, rich-content 3, explore-card 3, elastic-carousel 2, news 2, router-marquee 1, base-card 1, carousel-c2 1. A live test that uses one swaps Milo's old code back in over ours | List the forks and the live tests behind them before launch; one test page with a fork |
-| 1.3 | Preloads per block name | holds | Probe: router marquee page preloads the same 5 files with ours | Add to check:wiring |
-| 1.4 | LCP preload knows listed names | holds | Same as 1.3 | Same |
+| 1.3 | Preloads per block name | tested | Same files preloaded with ours; check:wiring compares the preload list since Dec 22 | none |
+| 1.4 | LCP preload knows listed names | tested | Same as 1.3 | none |
 | 1.5 | LCP section = first with a block | holds | Our blocks stay `div.<name>` in their section | none |
 | 1.6 | LCP image rule | holds | Measured live: the hero image is the LCP (router-marquee WORKLOG §36) | none |
 | 1.7 | Auto-blocks from links (M@S, fragments) | tested for merch | Our merch card answers both M@S auto-blocks (C2-63, plans-cards overlay). Not tried: an M@S link inside another of our blocks | One fixture with an M@S link in a rich-content |
@@ -52,14 +54,14 @@ States:
 | 2.2 | MEP row and cell replaces | untested | | A manifest that replaces `row2` and `row1 col2` on each block |
 | 2.3 | `in-block:` commands (merch, gnav) | untested | Only merch and gnav read them; our merch card doesn't read `mep.inBlock.merch` | Read the code path, then a manifest with an in-block promo |
 | 2.4 | `useblockcode` analytics tag | holds | Keys on the class, which we keep | none |
-| 2.5 | `mep.martech` suffix on labels a block writes itself | gap | Milo's router marquee adds it to the labels it writes; ours doesn't | Add, with 3.2 |
+| 2.5 | `mep.martech` suffix on labels a block writes itself | fixed | Router marquee's slide labels carry it, from Milo's config (Dec 22) | none |
 | 2.6 | MEP LCP check looks for `.marquee` | n/a | Milo's own router marquee isn't found either; same as Milo | none |
 | 2.7 | `mep-lingo` regional swaps | untested | | A test page with a `mep-lingo` row |
 | 3.1 | Block label (`b1\|router-marquee`) | tested | check:wiring, en-US, de, kr | none |
-| 3.2 | Link and inner labels (`daa-ll`, inner `daa-lh`) | **gap** | Router marquee: slides `acom-rm-slide` (Milo `rm-slide`); nav `acom-rm-nav-1--<category>` (Milo `rm-nav-1--<slide heading>`). Category router: `<category>-1--<title>`, Milo's is `<link text>-1--<category>`. What's New: Milo labels the icon links and "pause motion", ours "Pause", and the counts differ. Tabs: Milo has 3 "Plans for Individual" labels ours lacks | Write Milo's label strings; check:wiring compares every `daa-ll` and inner `daa-lh` |
-| 3.3 | Labels translated back to English (`processTrackingLabels`) | gap | Milo's router marquee and category router call it; ours don't (tabs does) | Call it where Milo does |
-| 3.4 | Tabs nest the labels of blocks in panels | **gap** | Milo labels panels by the inner tab (`t1Ind`), ours by the outer (`t1Pho`), so every label inside a tab differs | Match Milo's, then check; ask analytics whether Milo's is what they want |
-| 3.5 | Events a block sends | **gap** | Milo's router marquee sends `auto-slideseen-N--<heading>\|s1\|bN` per slide; ours sends none. Milo's category router sends `user-hover\|s3\|b1\|elastic-carouse`; ours sends none | Send them; check:wiring catches events |
+| 3.2 | Link and inner labels (`daa-ll`, inner `daa-lh`) | fixed, tested | Dec 22: router marquee writes Milo's `rm-slide` and `rm-nav-<n>--<slide title>`; What's New numbers link then pause as Milo's base-card, with Milo's own pause words (also translated now). check:wiring compares every on-screen label without its position number. Named: router marquee position numbers (d-rm-link-positions, pending), category router order (d-cr-analytics-budget, pending) | Category router waits on its budget call |
+| 3.3 | Labels translated back to English (`processTrackingLabels`) | fixed | Router marquee calls it for the labels it writes late (as Milo's); labels set before Milo's martech runs are cleaned and trimmed by martech itself, part by part | none |
+| 3.4 | Tabs nest the labels of blocks in panels | named | Milo's own code mislabels the outer panels: every tabs block scans every section, so each inner tab set relabels the outer panel with its own first tab (Photo panel: `t1Ind`). Ours labels the panel by its tab (`t1Pho`). Pinned in check:wiring | d-tabs-nested-label (owner, with analytics; recommend keep ours) |
+| 3.5 | Events a block sends | fixed, tested | Dec 22: router marquee sends Milo's `auto-/user-slideseen-<n>--<title>\|<section>\|b<n>`, once per slide, when it is active and its title is fully on screen. check:wiring catches every event after 6 s of autoplay and a pointer over each block. Category router's hover event is written, held for its budget call | d-cr-analytics-budget |
 | 3.6 | Branch links carry the block name | holds | Class kept | none |
 | 3.7 | Activity Map | n/a | Lives outside Milo; reads the labels in 3.1 and 3.2 | Covered by 3.2 |
 | 4.1 | Link pipeline (localize, `#_blank`, `#_dnt`, `\| aria label`) | tested in part | Localized links match in de and kr. Hash flags and `\|` labels not tried | Author one link of each flag on the test pages |

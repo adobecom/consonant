@@ -1234,6 +1234,19 @@
       "where": "redesign",
       "what": "The design source of truth is the final file, Home — A.com (fMKQndDRSNu4yTjDYyiQoN), page 'Home — Final' (8450:13352), not 'Home — Original Design Specs' (9672:83669). Hero changes in the final: body text color content/default (white on the dark hero; the old frames used content/body-strong, which is #131313 in dark mode, failing contrast on every slide), eyebrow tracking 0, title on heading-1 (-1.68 at md and sm), one button instead of two. Card sizes unchanged.",
       "did-2026-12-02": "Our design copies (16649:205092, 24 frames) and the S2 rebuild in Figma (16612:28177) updated to the final values. The original frames on Playground left as they were."
+    },
+    {
+      "id": "d-rm-link-positions",
+      "where": "milo",
+      "what": "Analytics: Milo martech numbers each link by its place in the block (Learn more-42--<slide>). Milo router marquee keeps three copies of its slides (phone, tablet, desktop), so on desktop its links are numbered from 35, and its pause button and cards come before the slides. Ours builds one copy, slides first, numbered from 1. Same words, other numbers, on tablet and desktop; phone matches Milo first copy. check:wiring compares labels without the numbers (C2-70).",
+      "fix": "Keep all three copies in the page, in Milo order (undoes building one copy, which keeps hidden copies from downloading their pictures), or write Milo numbers into each label.",
+      "decision": {
+        "ask": "Take Milo position numbers on tablet and desktop (three copies, or numbers written to match), or keep ours (one copy, numbered from 1)?",
+        "decider": "owner, with analytics",
+        "recommend": "no-go",
+        "why": "The numbers come from hidden copies, not from what a visitor sees; the words that name each link match. Tell analytics the numbers change on tablet and desktop.",
+        "status": "pending"
+      }
     }
   ],
   "decisions": [

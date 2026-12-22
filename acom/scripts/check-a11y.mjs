@@ -186,7 +186,7 @@ const BLOCKS = {
         b.click(); await new Promise((r) => setTimeout(r, 200));
         return { muted: v.muted, before, after: b.getAttribute('aria-label'), pausedAfter: v.paused };
       });
-      expect('a11y-wn-video', where, video && video.muted && video.before === 'Pause' && video.after === 'Play' && video.pausedAfter, JSON.stringify(video));
+      expect('a11y-wn-video', where, video && video.muted && /^pause\b/i.test(video.before) && /^play\b/i.test(video.after) && video.pausedAfter, JSON.stringify(video));
       if (where === 'desktop') {
         const zoom = () => page.evaluate(() => getComputedStyle(document.querySelectorAll('.acom-wn-media')[1].querySelector('img, video')).transform);
         await page.mouse.move(1, 1); await settle(page, 900);

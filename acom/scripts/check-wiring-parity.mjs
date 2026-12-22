@@ -9,6 +9,14 @@
 //   kr        how many free-trial buttons are left (the rule removes them on /kr)
 //   mep       en-US again with a personalization manifest (C2-69): the same personalized text
 //             and links come through
+// And in en-US, after 6 s of autoplay and a pointer over each block (C2-70):
+//   inner     every analytics label inside the blocks (daa-lh below the block's own), as a set
+//   link      every link label (daa-ll) on screen, as a set, with its position number set aside
+//             (Milo's router marquee numbers three copies of its links; ours builds one, d-rm-link-positions)
+//   events    every analytics event sent (_satellite.track), as a set; slide-seen events only up to
+//             the slide both arms reached (autoplay timing differs by a frame or two)
+//   status    each block's load status (data-block-status), and nothing data-failed
+//   preload   the files Milo preloads for the page (modulepreload, preload)
 //   node scripts/check-wiring-parity.mjs            exit 1 on any difference
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
@@ -74,8 +82,39 @@ const read = () => {
       .map((e) => e.textContent.trim()).filter((t, i, all) => all.indexOf(t) === i).sort(), // which texts, not how many copies: Milo's router marquee draws each slide once per layout
     mepLinks: [...new Set([...main.querySelectorAll('a[href*="mep-link"]')].map((a) => a.textContent.trim()))].length,
     ours: main.querySelectorAll('[class*="acom-"]').length,
+    inner: [...new Set([...main.querySelectorAll('[daa-lh]')].filter((e) => !e.matches('.section, [data-block]') && e.checkVisibility()).map((e) => e.getAttribute('daa-lh')))].sort(),
+    // Icons authored as links to .svg files: on live, Milo turns them into pictures (their text is a full
+    // address); our test pages author short paths, so Milo leaves them as links. Not a link a visitor uses.
+    link: [...new Set([...main.querySelectorAll('[daa-ll]')].filter((e) => e.checkVisibility() && !/\.svg$/.test(e.getAttribute('href') ?? '')).map((e) => e.getAttribute('daa-ll').replace(/-\d+--/, '--')))].sort(),
+    events: [...new Set(window.acomEvents ?? [])].sort(),
+    status: [...main.querySelectorAll('[data-block-status]')].map((e) => `${e.classList[0]}:${e.dataset.blockStatus}`).concat([...main.querySelectorAll('[data-failed]')].map((e) => `${e.classList[0]}:failed`)),
+    preload: [...new Set([...document.head.querySelectorAll('link[rel=modulepreload], link[rel=preload]')].map((l) => new URL(l.href).pathname.replace(/^\/swap-libs\//, '/libs/')))].sort(),
   };
 };
+// Milo's own events go through window._satellite.track (martech/helpers.js fireAnalyticsEvent): catch their names.
+const catchEvents = () => { window.acomEvents = []; window._satellite = { track: (_, d) => window.acomEvents.push(d?.xdm?.web?.webInteraction?.name) }; };
+// Bring every block's motion and hover into play: autoplay first, then a pointer over each block's first link.
+async function exercise(p) {
+  await p.waitForTimeout(6000);
+  const n = await p.locator('main .section > div[class]').count();
+  for (let i = 0; i < n; i++) {
+    const link = p.locator('main .section > div[class]').nth(i).locator('a:visible').first();
+    if (await link.count()) await link.hover({ timeout: 2000 }).catch(() => {});
+    await p.waitForTimeout(300);
+  }
+  await p.waitForTimeout(800);
+}
+// Differences decided by a person (or waiting on one), pinned exactly: anything else still fails.
+const KNOWN = {
+  'category-router': {
+    link: ['d-cr-analytics-budget', { onlyMilo: ['Create with the top --Creativity and desig', 'Do it all in less ti--PDF and document ess', 'Generate stunning co--Content creation', 'Orchestrate customer--Adobe for Business'], onlyOurs: ['Adobe for Business--Orchestrate customer', 'Content creation--Generate stunning co', 'Creativity and desig--Create with the top', 'PDF and document ess--Do it all in less ti'] }],
+    events: ['d-cr-analytics-budget', { onlyMilo: ['user-hover|s3|b1|elastic-carouse'], onlyOurs: [] }],
+  },
+  tabs: {
+    inner: ['d-tabs-nested-label', { onlyMilo: ['b2|t1Ind--tabs', 'b3|t1Ind--t1Ind--content'], onlyOurs: ['b2|t1Pho--tabs', 'b3|t1Pho--t1Ind--content'] }],
+  },
+};
+const slideMax = (ev) => Math.max(0, ...ev.map((e) => Number(e.match(/slideseen-(\d+)/)?.[1] ?? 0)));
 
 const srv = await start(PORT);
 const browser = await chromium.launch();
@@ -88,6 +127,8 @@ for (const [name, milo, ours] of PAGES) {
     const got = {};
     for (const arm of ['milo', 'ours']) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const deep = run === '';
+      if (deep) await ctx.addInitScript(catchEvents);
       const p = await ctx.newPage();
       const path = `${locale}/${name}.html`;
       await p.route('**/*', async (route) => {
@@ -102,6 +143,7 @@ for (const [name, milo, ours] of PAGES) {
       });
       await p.goto(`http://localhost:${PORT}${path}`, { waitUntil: 'networkidle' }).catch(() => {});
       await p.waitForTimeout(1500);
+      if (deep) await exercise(p);
       got[arm] = await p.evaluate(read);
       await ctx.close();
     }
@@ -116,6 +158,18 @@ for (const [name, milo, ours] of PAGES) {
     if (JSON.stringify(got.milo.mep) !== JSON.stringify(got.ours.mep)) problems.push(`personalized text: Milo ${JSON.stringify(got.milo.mep)} / ours ${JSON.stringify(got.ours.mep)}`);
     if (got.milo.mepLinks !== got.ours.mepLinks) problems.push(`personalized links: Milo ${got.milo.mepLinks}, ours ${got.ours.mepLinks}`);
     if (got.milo.kr !== got.ours.kr) problems.push(`free-trial buttons left: Milo ${got.milo.kr}, ours ${got.ours.kr}`);
+    if (run === '') {
+      const reached = Math.min(slideMax(got.milo.events), slideMax(got.ours.events));
+      const ev = (a) => a.filter((e) => Number(e.match(/slideseen-(\d+)/)?.[1] ?? 0) <= reached);
+      if (slideMax(got.milo.events) && !slideMax(got.ours.events)) problems.push('slide-seen events: Milo sends them, ours sends none');
+      for (const key of ['inner', 'link', 'events', 'status', 'preload']) {
+        const [a, b] = key === 'events' ? [ev(got.milo.events), ev(got.ours.events)] : [got.milo[key], got.ours[key]];
+        if (JSON.stringify(a) === JSON.stringify(b)) continue;
+        const [why, pinned] = KNOWN[name]?.[key] ?? [];
+        if (pinned && JSON.stringify(diff(a, b)) === JSON.stringify(pinned)) { console.log(`     known ${name} ${key}: ${why}`); continue; }
+        problems.push(`${key}: ${JSON.stringify(diff(a, b))}`);
+      }
+    }
     if (problems.length) { bad++; console.log(`FAIL ${where}`); problems.forEach((x) => console.log(`     ${x}`)); }
     else console.log(`ok   ${where.padEnd(24)} ${got.ours.labels.length} labels, ${got.ours.links.length} links${locale === '/kr' ? `, ${got.ours.kr} free-trial left` : ''}${mep ? `, ${got.ours.mep.length} personalized texts, ${got.ours.mepLinks} links` : ''}`);
   }

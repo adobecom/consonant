@@ -2,7 +2,7 @@
 
 Generated from `router-marquee.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**14 waiting, 6 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**15 waiting, 6 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
 
 ## For Chip
 
@@ -119,6 +119,15 @@ Generated from `router-marquee.defs.json` by `scripts/decisions.mjs`. Change the
 - **Recommendation:** no-go. It comes from Milo's commerce library, not the hero design, and only touches short labels. The design does not ask for it.
 - **Answer:** ☐ go ☐ no-go
 - `d-checkout-label-min-width`
+
+## For owner, with analytics
+
+### Take Milo position numbers on tablet and desktop (three copies, or numbers written to match), or keep ours (one copy, numbered from 1)?
+
+- **What differs:** Analytics: Milo martech numbers each link by its place in the block (Learn more-42--<slide>). Milo router marquee keeps three copies of its slides (phone, tablet, desktop), so on desktop its links are numbered from 35, and its pause button and cards come before the slides. Ours builds one copy, slides first, numbered from 1. Same words, other numbers, on tablet and desktop; phone matches Milo first copy. check:wiring compares labels without the numbers (C2-70).
+- **Recommendation:** no-go. The numbers come from hidden copies, not from what a visitor sees; the words that name each link match. Tell analytics the numbers change on tablet and desktop.
+- **Answer:** ☐ go ☐ no-go
+- `d-rm-link-positions`
 
 ## Answered
 

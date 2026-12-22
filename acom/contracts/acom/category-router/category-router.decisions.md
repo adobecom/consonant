@@ -2,7 +2,16 @@
 
 Generated from `category-router.defs.json` by `scripts/decisions.mjs`. Change the contract, not this file.
 
-**0 waiting, 1 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+**1 waiting, 1 answered.** "Go" means take the change. "No-go" means keep what the redesign has, as an adobe.com override.
+
+## For owner
+
+### Raise the category router JS budget by about 40 B gzip (2,835 to about 2,875) to match Milo analytics labels and hover event, or keep ours?
+
+- **What differs:** Analytics: Milo elastic-carousel labels each card <title>-<n>--<category> and sends one hover event per page (user-hover|<section>|<block>). Ours labels <category>-<n>--<title> and sends no hover event. The fix (category-router WORKLOG 29, C2-70) adds about 40 B gzip and the block is at its JS budget (2,835; 2,875 with the fix). Until decided, check:wiring pins the two differences.
+- **Recommendation:** go. Reports would split on every card label and lose the hover event, and nothing on the page shows it. 40 B is 1.4% of the block.
+- **Answer:** ☐ go ☐ no-go
+- `d-cr-analytics-budget`
 
 ## Answered
 

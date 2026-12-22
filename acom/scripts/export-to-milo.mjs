@@ -45,6 +45,7 @@ if (step === 'add') {
   }
   write('libs/c2/styles/acom-shared.css', readFileSync(join(PKG, 'milo/styles/acom-shared.css'), 'utf8'));
   write('libs/c2/styles/acom-milo-rules.js', readFileSync(join(PKG, 'milo/styles/acom-milo-rules.js'), 'utf8'));
+  write('libs/c2/styles/acom-milo-analytics.js', readFileSync(join(PKG, 'milo/styles/acom-milo-analytics.js'), 'utf8'));
 }
 
 if (step === 'register') {

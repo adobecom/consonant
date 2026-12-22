@@ -491,6 +491,19 @@
         "date": "2026-12-22",
         "by": "owner (Matt), Dec 22: no-go"
       }
+    },
+    {
+      "id": "d-cr-analytics-budget",
+      "where": "milo",
+      "what": "Analytics: Milo elastic-carousel labels each card <title>-<n>--<category> and sends one hover event per page (user-hover|<section>|<block>). Ours labels <category>-<n>--<title> and sends no hover event. The fix (category-router WORKLOG 29, C2-70) adds about 40 B gzip and the block is at its JS budget (2,835; 2,875 with the fix). Until decided, check:wiring pins the two differences.",
+      "fix": "Take the fix and raise the JS budget to about 2,875 B gzip, or find 40 B elsewhere in the block.",
+      "decision": {
+        "ask": "Raise the category router JS budget by about 40 B gzip (2,835 to about 2,875) to match Milo analytics labels and hover event, or keep ours?",
+        "decider": "owner",
+        "recommend": "go",
+        "why": "Reports would split on every card label and lose the hover event, and nothing on the page shows it. 40 B is 1.4% of the block.",
+        "status": "pending"
+      }
     }
   ],
   "composition": [

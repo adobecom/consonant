@@ -106,6 +106,8 @@ function buildCard({ copy, media }, featured) {
 
 const shown = (card) => [...card.querySelectorAll('video')].find((v) => v.checkVisibility());
 
+let words = ['Pause', 'Play'];
+
 function play(card, on) {
   const video = shown(card);
   const btn = card.querySelector('.acom-wn-pause');
@@ -115,8 +117,17 @@ function play(card, on) {
     video.play().catch(() => {});
   } else video.pause();
   btn.innerHTML = on ? PAUSE : PLAY;
-  btn.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  btn.setAttribute('aria-label', on ? words[0] : words[1]);
   card.dataset.playing = on;
+  label(card);
+}
+
+function label(card) {
+  const title = card.querySelector('.acom-wn-title')?.textContent.trim() ?? '';
+  const link = card.querySelector('.acom-wn-link');
+  link?.setAttribute('daa-ll', `${link.textContent.trim()}-1--${title}`);
+  const btn = card.querySelector('.acom-wn-pause');
+  btn?.setAttribute('daa-ll', `${btn.getAttribute('aria-label')}-${link ? 2 : 1}--${title}`);
 }
 
 export default function init(block) {
@@ -135,8 +146,14 @@ export default function init(block) {
     if (v) v.poster = v.dataset.poster;
     play(target, !reduced());
   }), { rootMargin: '50%' });
+  label(block);
   const btn = block.querySelector('.acom-wn-pause');
   if (btn) {
+    if (performance.getEntriesByType('resource').some((e) => /\/[\w-]*libs\/utils\/utils\.js([?#]|$)/.test(e.name))) import(new URL('../../styles/acom-milo-analytics.js', import.meta.url)).then((m) => m.motionWords()).then((w) => {
+      if (!w) return;
+      words = w;
+      if (block.dataset.playing) play(block, block.dataset.playing === 'true');
+    }, () => {});
     btn.addEventListener('click', () => play(block, block.dataset.playing !== 'true'));
     near.observe(block);
   }
